@@ -1,0 +1,484 @@
+{
+  "id": "s2u11",
+  "title": "Active pieces",
+  "subtitle": "Put every piece where it works hardest",
+  "icon": "n",
+  "lessons": [
+    {
+      "id": "s2u11-l1",
+      "title": "Knights love the centre",
+      "goal": "Put knights on central squares, where they reach the most.",
+      "intro": "A piece is active when it reaches many squares and takes part in the game. Knights are short-range pieces, so they need to be close to the action.",
+      "exercises": [
+        {
+          "id": "s2u11-l1-e1",
+          "type": "show",
+          "fen": "7k/8/8/8/3N4/8/8/K6N w - - 0 1",
+          "prompt": "A knight in the centre reaches 8 squares. A knight in the corner reaches only 2.",
+          "highlights": [
+            {
+              "square": "b3",
+              "kind": "good"
+            },
+            {
+              "square": "b5",
+              "kind": "good"
+            },
+            {
+              "square": "c2",
+              "kind": "good"
+            },
+            {
+              "square": "c6",
+              "kind": "good"
+            },
+            {
+              "square": "e2",
+              "kind": "good"
+            },
+            {
+              "square": "e6",
+              "kind": "good"
+            },
+            {
+              "square": "f3",
+              "kind": "good"
+            },
+            {
+              "square": "f5",
+              "kind": "good"
+            },
+            {
+              "square": "g3",
+              "kind": "bad"
+            },
+            {
+              "square": "f2",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s2u11-l1-e2",
+          "type": "quiz",
+          "fen": "7k/8/8/8/8/8/8/N6K w - - 0 1",
+          "prompt": "Count the squares a corner knight can jump to.",
+          "question": "How many squares can a knight on a1 reach?",
+          "choices": [
+            "2",
+            "4",
+            "8"
+          ],
+          "answer": 0,
+          "explain": "From a1 the knight can only jump to b3 and c2. The edge of the board takes away the rest.",
+          "pattern": "active-knight"
+        },
+        {
+          "id": "s2u11-l1-e3",
+          "type": "tapSquare",
+          "fen": "4k3/8/8/8/8/8/8/1N2K3 w - - 0 1",
+          "prompt": "Tap the square where this knight would reach the most squares.",
+          "squares": [
+            "c3"
+          ],
+          "hints": [
+            "Which of the three squares is closest to the centre?"
+          ],
+          "explain": "From c3 the knight reaches 8 squares, from d2 it reaches 6, and from a3 only 4.",
+          "pattern": "active-knight",
+          "highlights": [
+            {
+              "square": "a3",
+              "kind": "hint"
+            },
+            {
+              "square": "c3",
+              "kind": "hint"
+            },
+            {
+              "square": "d2",
+              "kind": "hint"
+            }
+          ]
+        },
+        {
+          "id": "s2u11-l1-e4",
+          "type": "quiz",
+          "prompt": "Players have an old saying: a knight on the rim is dim. The rim is the edge of the board.",
+          "question": "What does the saying mean?",
+          "choices": [
+            "A knight on the edge reaches fewer squares",
+            "Knights are not allowed on the edge",
+            "Knights on the edge move faster"
+          ],
+          "answer": 0,
+          "explain": "On the edge a knight loses half its jumps or more. Bring it toward the centre instead.",
+          "pattern": "active-knight"
+        },
+        {
+          "id": "s2u11-l1-e5",
+          "type": "findMove",
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/3P1N1P/PPP2PP1/RNBQ1RK1 w - - 1 7",
+          "prompt": "White to move. Bring your last knight into the game.",
+          "solutions": [
+            "b1c3",
+            "b1d2"
+          ],
+          "hints": [
+            "Which knight hasn't moved yet? Which square points it at the centre?"
+          ],
+          "wrong": {
+            "b1a3": "On a3 the knight sits on the edge, where it reaches fewer squares."
+          },
+          "explain": "From c3 the knight eyes the centre squares d5 and e4. Now both your knights help in the centre.",
+          "pattern": "active-knight"
+        }
+      ]
+    },
+    {
+      "id": "s2u11-l2",
+      "title": "Rooks on open files",
+      "goal": "Put a rook on a file with no pawns, so it can travel far.",
+      "intro": "A file is a column of the board. When no pawns stand on it, it's an open file, and a rook there can travel straight into your opponent's half.",
+      "exercises": [
+        {
+          "id": "s2u11-l2-e1",
+          "type": "show",
+          "fen": "r4rk1/pp3ppp/2p1bn2/8/8/2N1B3/PP3PPP/R4RK1 w - - 0 1",
+          "prompt": "No pawns stand on the d-file or the e-file. They are open files: a rook there can run straight into Black's half.",
+          "arrows": [
+            [
+              "f1",
+              "d1",
+              "good"
+            ],
+            [
+              "d1",
+              "d8"
+            ]
+          ]
+        },
+        {
+          "id": "s2u11-l2-e2",
+          "type": "tapSquare",
+          "fen": "r4rk1/pp3ppp/2p1bn2/8/8/2N1B3/PP3PPP/R4RK1 w - - 0 1",
+          "prompt": "Tap any square on an open file.",
+          "squares": [
+            "d1",
+            "d2",
+            "d3",
+            "d4",
+            "d5",
+            "d6",
+            "d7",
+            "d8",
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ],
+          "hints": [
+            "Look for a column with no pawns at all."
+          ],
+          "explain": "The d-file and e-file have no pawns, so they are open. The c-file still has a Black pawn on c6.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s2u11-l2-e3",
+          "type": "quiz",
+          "fen": "r4rk1/pp3ppp/2p1bn2/8/8/2N1B3/PP3PPP/R4RK1 w - - 0 1",
+          "prompt": "Your rooks on a1 and f1 have not moved yet.",
+          "question": "Which rook move puts a rook on an open file?",
+          "choices": [
+            "Rook from f1 to d1",
+            "Rook from a1 to b1",
+            "Rook from a1 to c1"
+          ],
+          "answer": 0,
+          "explain": "The d-file has no pawns at all. The b-file and c-file still have pawns on them, which block the rook.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s2u11-l2-e4",
+          "type": "findMove",
+          "fen": "4r1k1/pp3ppp/2p5/8/8/7P/PP3PP1/3R2K1 w - - 0 1",
+          "prompt": "White to move. Use the open file to attack Black's pawns.",
+          "solutions": [
+            "d1d7"
+          ],
+          "hints": [
+            "How far can your rook travel up the open file?"
+          ],
+          "explain": "The rook runs to the seventh row, where it attacks the pawn on b7. Rooks on the opponent's second row often win pawns.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s2u11-l2-e5",
+          "type": "findMove",
+          "fen": "4r1k1/pp3pp1/7p/8/8/2P5/PP3PPP/3R2K1 b - - 0 1",
+          "prompt": "Black to move. Use the open file to make your rook active.",
+          "solutions": [
+            "e8e2"
+          ],
+          "hints": [
+            "Where does the open file lead your rook?"
+          ],
+          "explain": "Your rook reaches White's second row, where it attacks pawns and hems in the king.",
+          "pattern": "open-file"
+        }
+      ]
+    },
+    {
+      "id": "s2u11-l3",
+      "title": "Bishops on long diagonals",
+      "goal": "Aim bishops along long, open diagonals.",
+      "intro": "Bishops are long-range pieces. They love open diagonals, and the two longest run from corner to corner.",
+      "exercises": [
+        {
+          "id": "s2u11-l3-e1",
+          "type": "show",
+          "fen": "6k1/5p1p/6p1/8/8/1P4P1/PB3PBP/6K1 w - - 0 1",
+          "prompt": "A bishop on b2 or g2 sits on a long diagonal. With no pawns in the way it reaches right across the board.",
+          "arrows": [
+            [
+              "b2",
+              "h8",
+              "good"
+            ],
+            [
+              "g2",
+              "a8",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s2u11-l3-e2",
+          "type": "quiz",
+          "fen": "6k1/pp3ppp/8/8/2B5/8/PPPP1PPP/2B3K1 w - - 0 1",
+          "prompt": "Compare White's two bishops.",
+          "question": "Which white bishop is more active?",
+          "choices": [
+            "The bishop on c4",
+            "The bishop on c1"
+          ],
+          "answer": 0,
+          "explain": "The c1 bishop is boxed in by its own pawns on b2 and d2. The c4 bishop already aims deep into Black's side.",
+          "pattern": "long-diagonal"
+        },
+        {
+          "id": "s2u11-l3-e3",
+          "type": "tapSquare",
+          "fen": "6k1/5p1p/6p1/8/8/6P1/5PBP/6K1 w - - 0 1",
+          "prompt": "Tap the far corner this bishop is aiming at.",
+          "squares": [
+            "a8"
+          ],
+          "hints": [
+            "Follow the diagonal from g2 up and to the left."
+          ],
+          "explain": "From g2 the bishop looks through e4 and d5 all the way to a8, across the whole board.",
+          "pattern": "long-diagonal"
+        },
+        {
+          "id": "s2u11-l3-e4",
+          "type": "quiz",
+          "prompt": "Moving the pawn in front of the knight one square and putting the bishop behind it is called a fianchetto.",
+          "question": "Why do players fianchetto a bishop?",
+          "choices": [
+            "To put it on a long diagonal",
+            "To trade it at once",
+            "To hide it from the game"
+          ],
+          "answer": 0,
+          "explain": "On g2 or b2 the bishop sits on one of the two longest diagonals, aiming at the centre and beyond.",
+          "pattern": "long-diagonal"
+        }
+      ]
+    },
+    {
+      "id": "s2u11-l4",
+      "title": "Good and bad pieces",
+      "goal": "Tell an active piece from a passive one, and improve your worst piece.",
+      "intro": "Pieces on squares the same colour as many of your own pawns get blocked by them. A blocked piece is called bad; a free one is good.",
+      "exercises": [
+        {
+          "id": "s2u11-l4-e1",
+          "type": "show",
+          "fen": "6k1/pp1b1ppp/2p1p3/3pP3/3P4/2P5/PP3PPP/2B3K1 w - - 0 1",
+          "prompt": "White's pawns on c3, d4 and e5 stand on dark squares, the same colour as the bishop on c1. They block its lines: a bad bishop.",
+          "highlights": [
+            {
+              "square": "c3",
+              "kind": "bad"
+            },
+            {
+              "square": "d4",
+              "kind": "bad"
+            },
+            {
+              "square": "e5",
+              "kind": "bad"
+            },
+            {
+              "square": "c1",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s2u11-l4-e2",
+          "type": "quiz",
+          "fen": "6k1/pp1b1ppp/2p1p3/3pP3/3P4/2P5/PP3PPP/2B3K1 w - - 0 1",
+          "prompt": "Look at Black's bishop on d7 and Black's pawns.",
+          "question": "Is Black's bishop good or bad?",
+          "choices": [
+            "Bad: Black's pawns on c6, d5 and e6 are on its colour",
+            "Good: it stands near the centre"
+          ],
+          "answer": 0,
+          "explain": "Black's centre pawns sit on light squares, the same colour as the bishop, so they block it.",
+          "pattern": "good-bad-piece"
+        },
+        {
+          "id": "s2u11-l4-e3",
+          "type": "quiz",
+          "prompt": "Your pawns stand mostly on light squares.",
+          "question": "Which of your bishops will they get in the way of?",
+          "choices": [
+            "The one that moves on light squares",
+            "The one that moves on dark squares"
+          ],
+          "answer": 0,
+          "explain": "A bishop never changes colour. Pawns on its own colour block it; pawns on the other colour don't.",
+          "pattern": "good-bad-piece"
+        },
+        {
+          "id": "s2u11-l4-e4",
+          "type": "quiz",
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/3P1N1P/PPP2PP1/RNBQ1RK1 w - - 1 7",
+          "prompt": "Look at White's knights and bishops.",
+          "question": "Which is White's worst piece?",
+          "choices": [
+            "The knight on b1",
+            "The bishop on c4",
+            "The knight on f3"
+          ],
+          "answer": 0,
+          "explain": "The b1 knight hasn't moved and isn't helping. A good plan is to find a better square for your worst piece.",
+          "pattern": "good-bad-piece"
+        },
+        {
+          "id": "s2u11-l4-e5",
+          "type": "findMove",
+          "fen": "rnbq1rk1/ppp2pp1/3p1n1p/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b - - 1 7",
+          "prompt": "Black to move. Improve your worst piece.",
+          "solutions": [
+            "b8c6",
+            "b8d7"
+          ],
+          "hints": [
+            "Which black piece hasn't moved yet?"
+          ],
+          "wrong": {
+            "b8a6": "On a6 the knight sits on the edge, where it reaches fewer squares."
+          },
+          "explain": "Your knight on b8 was doing nothing. From c6 it now helps in the centre.",
+          "pattern": "good-bad-piece"
+        }
+      ]
+    },
+    {
+      "id": "s2u11-l5",
+      "title": "Active pieces review",
+      "goal": "Find the most active square for each piece on your own.",
+      "intro": "A mix from this unit: knights in the centre, rooks on open files, bishops on long diagonals.",
+      "exercises": [
+        {
+          "id": "s2u11-l5-e1",
+          "type": "quiz",
+          "fen": "4k3/8/8/8/8/8/8/1N2K3 w - - 0 1",
+          "prompt": "Your knight can go to a3 or c3.",
+          "question": "Which square is better for the knight?",
+          "choices": [
+            "c3",
+            "a3"
+          ],
+          "answer": 0,
+          "explain": "On c3 the knight is closer to the centre and reaches 8 squares. On a3 it reaches only 4.",
+          "pattern": "active-knight",
+          "highlights": [
+            {
+              "square": "a3",
+              "kind": "hint"
+            },
+            {
+              "square": "c3",
+              "kind": "hint"
+            }
+          ]
+        },
+        {
+          "id": "s2u11-l5-e2",
+          "type": "findMove",
+          "fen": "3r2k1/pp3ppp/2p5/8/8/7P/PP3PP1/4R1K1 w - - 0 1",
+          "prompt": "White to move. Make your rook active.",
+          "solutions": [
+            "e1e7"
+          ],
+          "hints": [
+            "The e-file is open. How far can the rook go?"
+          ],
+          "explain": "The rook uses the open file to reach the seventh row, where it attacks Black's pawns.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s2u11-l5-e3",
+          "type": "quiz",
+          "prompt": "Think about the rooks.",
+          "question": "What is an open file?",
+          "choices": [
+            "A column with no pawns on it",
+            "A column with no pieces at all",
+            "A row with no pawns"
+          ],
+          "answer": 0,
+          "explain": "Only pawns count. With no pawns on a column, a rook can travel along it freely.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s2u11-l5-e4",
+          "type": "quiz",
+          "prompt": "Your bishop is boxed in by your own pawns.",
+          "question": "What is this kind of bishop called?",
+          "choices": [
+            "A bad bishop",
+            "A good bishop",
+            "A long bishop"
+          ],
+          "answer": 0,
+          "explain": "A bishop blocked by its own pawns is called bad. Try to free it, trade it, or put your pawns on the other colour.",
+          "pattern": "good-bad-piece"
+        },
+        {
+          "id": "s2u11-l5-e5",
+          "type": "findMove",
+          "fen": "3r2k1/pp3pp1/7p/8/8/2P5/PP3PPP/4R1K1 b - - 0 1",
+          "prompt": "Black to move. Use the open file to attack White's pawns.",
+          "solutions": [
+            "d8d2"
+          ],
+          "hints": [
+            "How far can your rook travel down the open file?"
+          ],
+          "explain": "The rook reaches White's second row and attacks the pawn on b2.",
+          "pattern": "open-file"
+        }
+      ]
+    }
+  ]
+}
