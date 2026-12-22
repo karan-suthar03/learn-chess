@@ -220,7 +220,7 @@ class _Calendar extends StatelessWidget {
                           border: isToday ? Border.all(color: p.amber, width: 2) : null,
                         ),
                         child: active
-                            ? const Icon(Icons.check_rounded, size: 16, color: Colors.white)
+                            ? Icon(Icons.check_rounded, size: 16, color: p.paper)
                             : null,
                       );
                     }),

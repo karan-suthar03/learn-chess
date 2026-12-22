@@ -40,7 +40,7 @@ class _BigButtonState extends State<BigButton> {
     final base = widget.outlined ? p.surface : (widget.color ?? p.moss);
     final fg = widget.outlined
         ? (widget.textColor ?? p.ink)
-        : (widget.textColor ?? (ThemeData.estimateBrightnessForColor(base) == Brightness.dark ? Colors.white : p.ink));
+        : (widget.textColor ?? (ThemeData.estimateBrightnessForColor(base) == Brightness.dark ? Colors.white : const Color(0xFF1B1D1A)));
     final shadow = widget.outlined
         ? p.line
         : Color.lerp(base, Colors.black, 0.25)!;

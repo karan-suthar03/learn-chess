@@ -6,6 +6,7 @@ import '../app/theme.dart';
 import '../board/chess_board.dart';
 import '../chess/position.dart';
 import '../lessons/model.dart';
+import '../progress/progress.dart';
 import '../ui/widgets.dart';
 import 'play_screen.dart';
 import 'progress_screen.dart';
@@ -101,8 +102,20 @@ void openSettings(BuildContext context) => Navigator.of(context)
     .push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
 
 /// The learning path.
-class LearnTab extends StatelessWidget {
+class LearnTab extends StatefulWidget {
   const LearnTab({super.key});
+
+  @override
+  State<LearnTab> createState() => _LearnTabState();
+}
+
+class _LearnTabState extends State<LearnTab> {
+  /// Finished stages the learner chose to open again.
+  final Set<String> _opened = {};
+
+  /// A stage is folded away once every lesson in it is done.
+  bool _folded(Stage stage, Progress progress) =>
+      stage.units.expand((u) => u.lessons).every((l) => progress.isDone(l.id));
 
   @override
   Widget build(BuildContext context) {
@@ -136,13 +149,22 @@ class LearnTab extends StatelessWidget {
             SliverToBoxAdapter(
               child: Readable(
                 maxWidth: 640,
-                child: _StageHeader(stage: stage),
+                child: _StageHeader(
+                  stage: stage,
+                  folded: _folded(stage, progress) && !_opened.contains(stage.id),
+                  onToggle: _folded(stage, progress)
+                      ? () => setState(() => _opened.contains(stage.id)
+                          ? _opened.remove(stage.id)
+                          : _opened.add(stage.id))
+                      : null,
+                ),
               ),
             ),
-            for (final unit in stage.units)
-              SliverToBoxAdapter(
-                child: Readable(maxWidth: 640, child: _UnitPath(unit: unit)),
-              ),
+            if (!_folded(stage, progress) || _opened.contains(stage.id))
+              for (final unit in stage.units)
+                SliverToBoxAdapter(
+                  child: Readable(maxWidth: 640, child: _UnitPath(unit: unit)),
+                ),
           ],
           SliverToBoxAdapter(
             child: Readable(maxWidth: 640, child: _ComingNext()),
@@ -307,8 +329,10 @@ class _TodayCard extends StatelessWidget {
 }
 
 class _StageHeader extends StatelessWidget {
-  const _StageHeader({required this.stage});
+  const _StageHeader({required this.stage, this.folded = false, this.onToggle});
   final Stage stage;
+  final bool folded;
+  final VoidCallback? onToggle;
 
   @override
   Widget build(BuildContext context) {
@@ -336,6 +360,15 @@ class _StageHeader extends StatelessWidget {
               Text('$done / ${lessons.length}', style: context.text.labelMedium),
             ],
           ),
+          if (onToggle != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: onToggle,
+                icon: Icon(folded ? Icons.expand_more_rounded : Icons.expand_less_rounded),
+                label: Text(folded ? 'Finished. Show the lessons again' : 'Hide these lessons'),
+              ),
+            ),
         ],
       ),
     );
@@ -496,7 +529,7 @@ class _LessonNode extends StatelessWidget {
               ),
               child: Icon(icon,
                   size: size * 0.45,
-                  color: done || next ? Colors.white : p.inkFaint),
+                  color: done || next ? p.paper : p.inkFaint),
             ),
             const SizedBox(height: Gap.s),
             SizedBox(
@@ -622,7 +655,7 @@ class _ComingNext extends StatelessWidget {
             const SizedBox(width: Gap.m),
             Expanded(
               child: Text(
-                'More stages are on the way: safe play, tactics, endgames, and the long climb after that.',
+                'More stages are on the way: club play, deeper calculation, master endgames, and the long climb after that.',
                 style: context.text.bodyMedium!.copyWith(color: p.inkSoft),
               ),
             ),

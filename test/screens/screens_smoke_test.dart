@@ -10,6 +10,7 @@ import 'package:learn_chess/app/sound.dart';
 import 'package:learn_chess/lessons/model.dart';
 import 'package:learn_chess/main.dart';
 import 'package:learn_chess/progress/progress.dart';
+import 'package:learn_chess/puzzles/puzzle.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -53,9 +54,11 @@ Future<(Course, Progress)> boot({bool onboarded = false, void Function(Progress)
   return (course, progress);
 }
 
+PuzzleBank? bank;
+
 Widget wrap(Course c, Progress p) => RepaintBoundary(
       key: boundaryKey,
-      child: LearnChessApp(course: c, progress: p, sounds: Sounds()),
+      child: LearnChessApp(course: c, progress: p, sounds: Sounds(), puzzles: bank),
     );
 
 void main() {
@@ -114,6 +117,20 @@ void main() {
     await shot(tester, '$tag-06-play');
     await tester.tap(find.text('Progress').last);
     await shot(tester, '$tag-07-progress');
+  });
+
+  sizes('dark and later stages', (tester, tag) async {
+    final (c, p) = await tester.runAsync(() => boot(onboarded: true)) as (Course, Progress);
+    bank = await tester.runAsync(() => PuzzleBank.load(rootBundle));
+    p.settings.theme = ThemePref.dark;
+    for (final l in c.lessons.take(60)) {
+      p.completeLesson(l, stars: 3, accuracy: 1);
+    }
+    await tester.pumpWidget(wrap(c, p));
+    await shot(tester, '$tag-08-dark-home');
+    await tester.tap(find.text('CONTINUE').first);
+    await shot(tester, '$tag-09-dark-stage2-lesson');
+    bank = null;
   });
 }
 
