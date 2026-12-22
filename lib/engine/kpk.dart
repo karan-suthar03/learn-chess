@@ -6,6 +6,8 @@
 
 import 'dart:typed_data';
 
+import '../chess/position.dart';
+
 const int _unknown = 0, _draw = 1, _win = 2;
 
 Uint8List? _table;
@@ -176,4 +178,34 @@ bool kpkIsWin({
   if (r < 1 || r > 6) return false;
   final table = _table ??= _build();
   return table[_index(strongToMove ? 0 : 1, _pawnIndex(p), wk, bk)] == _win;
+}
+
+/// For a position with only two kings and one pawn: the side that wins with
+/// best play (the pawn's side), or null for a draw. Throws if [p] is not
+/// such a position; check with [isKpk] first.
+Side? kpkWinner(Position p) {
+  final pawn = p.board.indexWhere(
+    (x) => x != null && x.type == PieceType.pawn,
+  );
+  final strong = p.board[pawn]!.side;
+  final win = kpkIsWin(
+    strongKing: p.kingSquare(strong)!,
+    pawn: pawn,
+    weakKing: p.kingSquare(strong.opposite)!,
+    pawnIsWhite: strong == Side.white,
+    strongToMove: p.turn == strong,
+  );
+  return win ? strong : null;
+}
+
+/// Whether [p] has exactly two kings and one pawn.
+bool isKpk(Position p) {
+  var pieces = 0, pawns = 0, kings = 0;
+  for (final x in p.board) {
+    if (x == null) continue;
+    pieces++;
+    if (x.type == PieceType.pawn) pawns++;
+    if (x.type == PieceType.king) kings++;
+  }
+  return pieces == 3 && pawns == 1 && kings == 2;
 }

@@ -12,6 +12,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import '../chess/position.dart';
+import 'kpk.dart';
 import 'motifs.dart';
 import 'search.dart';
 
@@ -262,12 +263,32 @@ class DefenderBot implements Bot {
       exactRootScores: legal.length <= 12,
       history: history,
     );
-    final best = r.rootMoves.first.score;
-    final ties = r.rootMoves
+    var roots = r.rootMoves;
+    if (isKpk(p)) {
+      // King and pawn against king is known exactly: only keep the moves
+      // with the best true result, then let the search pick among them.
+      int value(Move m) {
+        final after = p.play(m);
+        if (after.isStalemate || after.hasInsufficientMaterial) return 0;
+        if (!isKpk(after)) {
+          // A promotion: it wins unless the new piece is taken at once.
+          final lost = after.legalMoves().any((x) => x.to == m.to);
+          return m.promotion != null && !lost ? 1 : 0;
+        }
+        final w = kpkWinner(after);
+        return w == null ? 0 : (w == p.turn ? 1 : -1);
+      }
+      final values = {for (final x in roots) x.move: value(x.move)};
+      final top = values.values.reduce(math.max);
+      roots = roots.where((x) => values[x.move] == top).toList();
+      if (roots.length == 1) return roots.first.move;
+    }
+    final best = roots.first.score;
+    final ties = roots
         .where((x) => x.exact && x.score == best)
         .map((x) => x.move)
         .toList();
-    if (ties.length <= 1) return r.bestMove!;
+    if (ties.length <= 1) return roots.first.move;
     // Ahead in material but no clear way through (a drawn ending, say):
     // keep asking questions, choosing the move that leaves the opponent the
     // most ways to go wrong.
@@ -294,7 +315,7 @@ class DefenderBot implements Bot {
         choice = m;
       }
     }
-    return choice ?? r.bestMove!;
+    return choice ?? roots.first.move;
   }
 
   /// Among equally good [moves], the one after which the most opponent

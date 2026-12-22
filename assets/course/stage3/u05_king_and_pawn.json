@@ -1,0 +1,586 @@
+{
+  "id": "s3u05",
+  "title": "King and pawn",
+  "subtitle": "Walk a pawn home against a lone king",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "s3u05-l1",
+      "title": "The king leads the way",
+      "goal": "Win with king and pawn by walking the king in front of the pawn.",
+      "intro": "With only a king and a pawn left, the pawn wants to become a queen. On its own it gets stopped, so your king has to clear the road.",
+      "exercises": [
+        {
+          "id": "s3u05-l1-e1",
+          "type": "show",
+          "fen": "8/8/4k3/8/4P3/8/8/4K3 w - - 0 1",
+          "prompt": "A pawn on its own gets stuck: the black king stands right in its path.",
+          "highlights": [
+            {
+              "square": "e6",
+              "kind": "bad"
+            },
+            {
+              "square": "e4",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "e4",
+              "e5",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s3u05-l1-e2",
+          "type": "show",
+          "fen": "8/8/8/4k3/8/8/2KP4/8 w - - 0 1",
+          "prompt": "So the king walks first, in front of its pawn, and pushes the enemy king aside. The pawn follows later.",
+          "arrows": [
+            [
+              "c2",
+              "c3",
+              "good"
+            ],
+            [
+              "c3",
+              "c4",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s3u05-l1-e3",
+          "type": "findMove",
+          "fen": "8/8/8/4k3/8/8/2KP4/8 w - - 0 1",
+          "prompt": "Walk your king forward, ahead of the pawn.",
+          "solutions": [
+            "c2c3"
+          ],
+          "hints": [
+            "Which king move goes up the board?",
+            "The pawn can wait. Only the king can push the black king back."
+          ],
+          "wrong": {
+            "d2d4": "The pawn runs ahead alone, and the black king simply blocks it.",
+            "d2d3": "The pawn moves before the king has made room. The black king blocks it.",
+            "c2d3": "On d3 the kings face each other and Black can hold that spot. Try a square to the side."
+          },
+          "explain": "From c3 the king heads for c4 and d4, in front of the pawn. Then the pawn can walk up behind it.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l1-e4",
+          "type": "findMove",
+          "fen": "8/8/2k5/8/1K6/2P5/8/8 w - - 0 1",
+          "prompt": "Pushing the pawn only draws here. Find the king move that wins.",
+          "solutions": [
+            "b4c4"
+          ],
+          "hints": [
+            "Put your king in front of the pawn, facing the black king."
+          ],
+          "wrong": {
+            "c3c4": "The pawn runs ahead of its king, and the black king blocks it."
+          },
+          "explain": "On c4 the king stands in front of its pawn and faces the black king, which now has to give way.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l1-e5",
+          "type": "quiz",
+          "fen": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
+          "prompt": "A king and a pawn against a lone king.",
+          "question": "Where does the stronger side's king belong?",
+          "choices": [
+            "In front of its pawn",
+            "Behind its pawn",
+            "Far away, out of danger"
+          ],
+          "answer": 0,
+          "explain": "In front of the pawn the king clears the way and keeps the enemy king off the pawn's road.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l1-e6",
+          "type": "playout",
+          "fen": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
+          "prompt": "Make a queen. Lead with the king.",
+          "goal": "promote",
+          "maxMoves": 20,
+          "hints": [
+            "Can your king get in front of the pawn, toward c5?",
+            "Push the pawn only when your king has made room."
+          ],
+          "explain": "The king led, the pawn followed. That is the whole plan of king and pawn endings.",
+          "pattern": "king-and-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s3u05-l2",
+      "title": "Key squares",
+      "goal": "Find the key squares that win the game for the king and pawn.",
+      "intro": "Every pawn has a few key squares. If your king reaches one of them, the pawn will become a queen, whoever is to move.",
+      "exercises": [
+        {
+          "id": "s3u05-l2-e1",
+          "type": "show",
+          "fen": "4k3/8/8/8/4P3/8/8/4K3 w - - 0 1",
+          "prompt": "For a pawn still in its own half, the key squares are the three squares two rows in front of it.",
+          "highlights": [
+            {
+              "square": "d6",
+              "kind": "good"
+            },
+            {
+              "square": "e6",
+              "kind": "good"
+            },
+            {
+              "square": "f6",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u05-l2-e2",
+          "type": "show",
+          "fen": "4k3/8/3K4/8/4P3/8/8/8 b - - 0 1",
+          "prompt": "The white king stands on d6, a key square. Whatever Black does, the pawn will get through.",
+          "highlights": [
+            {
+              "square": "d6",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u05-l2-e3",
+          "type": "tapSquare",
+          "fen": "7k/8/8/8/2P5/8/8/K7 w - - 0 1",
+          "prompt": "Tap the three key squares of the c4 pawn.",
+          "squares": [
+            "b6",
+            "c6",
+            "d6"
+          ],
+          "goal": "all",
+          "hints": [
+            "Count two rows up from the pawn.",
+            "Take that square and its two neighbours."
+          ],
+          "explain": "b6, c6 and d6. A white king on any of them wins the game.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s3u05-l2-e4",
+          "type": "tapSquare",
+          "fen": "4k3/8/8/8/8/5P2/8/1K6 w - - 0 1",
+          "prompt": "Tap the three key squares of the f3 pawn.",
+          "squares": [
+            "e5",
+            "f5",
+            "g5"
+          ],
+          "goal": "all",
+          "hints": [
+            "Two rows in front of the pawn, and the squares beside it."
+          ],
+          "explain": "e5, f5 and g5. Notice they are close: the king doesn't need to go far.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s3u05-l2-e5",
+          "type": "findMove",
+          "fen": "8/8/2k5/8/4K3/8/2P5/8 w - - 0 1",
+          "prompt": "Step onto a key square of your pawn.",
+          "solutions": [
+            "e4d4"
+          ],
+          "hints": [
+            "The key squares of the c2 pawn are on the 4th row. Which one can you reach?"
+          ],
+          "explain": "d4 is a key square of the c2 pawn, so White wins whatever Black does.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s3u05-l2-e6",
+          "type": "findMove",
+          "fen": "8/8/1k6/8/3K4/8/1P6/8 w - - 0 1",
+          "prompt": "Reach a key square of the b2 pawn.",
+          "solutions": [
+            "d4c4"
+          ],
+          "hints": [
+            "The key squares are a4, b4 and c4. Which one can your king reach now?"
+          ],
+          "explain": "c4 is a key square, so the pawn will promote. The black king came too late.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s3u05-l2-e7",
+          "type": "show",
+          "fen": "8/8/8/4P3/8/8/8/k3K3 w - - 0 1",
+          "prompt": "Once the pawn crosses the middle, the squares straight ahead count too: six key squares.",
+          "highlights": [
+            {
+              "square": "d6",
+              "kind": "good"
+            },
+            {
+              "square": "e6",
+              "kind": "good"
+            },
+            {
+              "square": "f6",
+              "kind": "good"
+            },
+            {
+              "square": "d7",
+              "kind": "good"
+            },
+            {
+              "square": "e7",
+              "kind": "good"
+            },
+            {
+              "square": "f7",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u05-l2-e8",
+          "type": "tapSquare",
+          "fen": "k7/8/8/3P4/8/8/8/7K w - - 0 1",
+          "prompt": "Tap all six key squares of the d5 pawn.",
+          "squares": [
+            "c6",
+            "d6",
+            "e6",
+            "c7",
+            "d7",
+            "e7"
+          ],
+          "goal": "all",
+          "hints": [
+            "The pawn is past the middle. Take the next two rows, one square on each side."
+          ],
+          "explain": "c6 to e7. With the pawn this far up, a king next to it in front is already enough.",
+          "pattern": "key-squares"
+        }
+      ]
+    },
+    {
+      "id": "s3u05-l3",
+      "title": "When it's a draw",
+      "goal": "Hold the draw by getting your king in front of the pawn.",
+      "intro": "Now you defend. If your king gets in front of the pawn and keeps the other king off the key squares, the game is a draw.",
+      "exercises": [
+        {
+          "id": "s3u05-l3-e1",
+          "type": "show",
+          "fen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
+          "prompt": "Black's king blocks the pawn's road and guards the key squares. White can't get through: a draw.",
+          "highlights": [
+            {
+              "square": "e6",
+              "kind": "good"
+            },
+            {
+              "square": "d5",
+              "kind": "focus"
+            },
+            {
+              "square": "e5",
+              "kind": "focus"
+            },
+            {
+              "square": "f5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u05-l3-e2",
+          "type": "findMove",
+          "fen": "8/8/3k4/8/3KP3/8/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Put your king in front of the pawn.",
+          "solutions": [
+            "d6e6"
+          ],
+          "hints": [
+            "Which square is on the pawn's road?"
+          ],
+          "wrong": {
+            "d6d7": "Too far back. White's king walks to e5 or d6.",
+            "d6c6": "That lets the white king reach d5 and then a key square."
+          },
+          "explain": "On e6 the king blocks the pawn and keeps the white king off d6, e6 and f6.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l3-e3",
+          "type": "findMove",
+          "fen": "8/2k5/4K3/2P5/8/8/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Stop the pawn before White's king takes over.",
+          "solutions": [
+            "c7c6"
+          ],
+          "hints": [
+            "The pawn is on c5. Where would your king block it?"
+          ],
+          "explain": "Standing on c6 blocks the pawn and attacks it. White has to spend a move guarding it.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l3-e4",
+          "type": "quiz",
+          "fen": "4k3/4P3/4K3/8/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "What happens now?",
+          "choices": [
+            "Black is checkmated",
+            "Stalemate: a draw",
+            "Black takes the pawn"
+          ],
+          "answer": 1,
+          "explain": "Black isn't in check but has no legal move. This is how the defender often holds king and pawn endings.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l3-e5",
+          "type": "quiz",
+          "fen": "4k3/8/4K3/4P3/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "Can Black still draw?",
+          "choices": [
+            "Yes, the king is in front",
+            "No, White's king is on a key square"
+          ],
+          "answer": 1,
+          "explain": "e6 is a key square of the e5 pawn. Black must give way, and the white king escorts the pawn home.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s3u05-l3-e6",
+          "type": "playout",
+          "fen": "8/8/4k3/8/8/5K2/4P3/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Hold the draw against the computer.",
+          "goal": "draw",
+          "maxMoves": 20,
+          "hints": [
+            "Stay in front of the pawn.",
+            "When the white king comes up, meet it face to face."
+          ],
+          "explain": "Your king stayed in front and never let the white king onto a key square. That is the defender's whole job.",
+          "pattern": "king-and-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s3u05-l4",
+      "title": "Rook pawns",
+      "goal": "Know why an a- or h-pawn often only draws.",
+      "intro": "A pawn on the a- or h-file is special. If the defending king reaches the corner in front of it, nothing can push it out.",
+      "exercises": [
+        {
+          "id": "s3u05-l4-e1",
+          "type": "show",
+          "fen": "k7/8/8/P7/8/1K6/8/8 w - - 0 1",
+          "prompt": "The black king sits in the corner, in front of the a-pawn. It can't be pushed aside, because there is no room on the far side.",
+          "highlights": [
+            {
+              "square": "a8",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u05-l4-e2",
+          "type": "quiz",
+          "fen": "k7/P7/1K6/8/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "What is this?",
+          "choices": [
+            "Checkmate",
+            "Stalemate: a draw",
+            "Black takes the pawn"
+          ],
+          "answer": 1,
+          "explain": "The king has no move and isn't in check. With a rook pawn the corner turns into a stalemate trap.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l4-e3",
+          "type": "quiz",
+          "fen": "1k6/8/1K6/P7/8/8/8/8 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Can White win?",
+          "choices": [
+            "Yes, by pushing the pawn",
+            "No, it's a draw"
+          ],
+          "answer": 1,
+          "explain": "The black king shuffles between a8 and b8. White can only stalemate it or let it take the pawn.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l4-e4",
+          "type": "findMove",
+          "fen": "8/3k4/1K6/P7/8/8/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Head for the corner.",
+          "solutions": [
+            "d7c8"
+          ],
+          "hints": [
+            "Which square brings you closest to a8 and b8?"
+          ],
+          "wrong": {
+            "d7d6": "That walks away from the corner, and White's king gets in front first."
+          },
+          "explain": "From c8 the king reaches b8 and the corner. White can't keep it out.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l4-e5",
+          "type": "findMove",
+          "fen": "8/8/4k3/1K6/P7/8/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Race toward the corner in front of the pawn.",
+          "solutions": [
+            "e6d7"
+          ],
+          "hints": [
+            "The corner is a8. Which step heads there and stays out of the white king's way?"
+          ],
+          "explain": "d7, then c8 and b8. Once the king is in the corner, the game is a draw.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l4-e6",
+          "type": "playout",
+          "fen": "8/8/8/5k2/3K4/8/P7/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Reach the corner and hold the draw.",
+          "goal": "draw",
+          "maxMoves": 20,
+          "hints": [
+            "The corner in front of the pawn is a8.",
+            "Don't let the white king get in between."
+          ],
+          "explain": "Once your king sat in the corner, White had no way to win.",
+          "pattern": "king-and-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s3u05-l5",
+      "title": "Review: king and pawn",
+      "goal": "Use the king, key squares and the corner in mixed positions.",
+      "exercises": [
+        {
+          "id": "s3u05-l5-e1",
+          "type": "show",
+          "fen": "8/8/8/4k3/8/8/4P3/4K3 w - - 0 1",
+          "prompt": "Three ideas: the king leads, aim for the key squares, and the defender wants to stand in front of the pawn."
+        },
+        {
+          "id": "s3u05-l5-e2",
+          "type": "tapSquare",
+          "fen": "8/8/1k6/8/8/8/5P2/5K2 w - - 0 1",
+          "prompt": "Tap the three key squares of the f2 pawn.",
+          "squares": [
+            "e4",
+            "f4",
+            "g4"
+          ],
+          "goal": "all",
+          "hints": [
+            "Two rows in front of the pawn, and both neighbours."
+          ],
+          "explain": "e4, f4 and g4. A king there wins, even with the pawn still at home.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s3u05-l5-e3",
+          "type": "findMove",
+          "fen": "8/8/8/2k5/8/1K6/2P5/8 w - - 0 1",
+          "prompt": "Find the king move that wins.",
+          "solutions": [
+            "b3c3"
+          ],
+          "hints": [
+            "Can the white king face the black king with Black to move?"
+          ],
+          "explain": "After c3 Black must step aside, and the white king reaches a key square on the 4th row.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l5-e4",
+          "type": "findMove",
+          "fen": "8/1k6/8/8/2K5/3P4/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Find the only move that holds.",
+          "solutions": [
+            "b7c6"
+          ],
+          "hints": [
+            "The key squares of the d3 pawn are c5, d5 and e5. How do you guard them?"
+          ],
+          "explain": "From c6 the king guards c5 and d5 and faces the white king. White can't get through.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l5-e5",
+          "type": "quiz",
+          "fen": "7k/8/6K1/7P/8/8/8/8 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Win or draw?",
+          "choices": [
+            "White wins",
+            "Draw"
+          ],
+          "answer": 1,
+          "explain": "An h-pawn with the black king in the corner is a draw. The best White can do is stalemate.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l5-e6",
+          "type": "playout",
+          "fen": "8/8/8/2k5/8/1K6/2P5/8 w - - 0 1",
+          "prompt": "Make a queen against the computer.",
+          "goal": "promote",
+          "maxMoves": 20,
+          "hints": [
+            "Face the black king with your king first.",
+            "Reach a key square, then push."
+          ],
+          "explain": "King first, key square, then the pawn walks in.",
+          "pattern": "king-and-pawn"
+        },
+        {
+          "id": "s3u05-l5-e7",
+          "type": "playout",
+          "fen": "8/2k5/8/8/2K5/4P3/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Hold the draw.",
+          "goal": "draw",
+          "maxMoves": 20,
+          "hints": [
+            "Keep your king in front of the pawn, facing the white king."
+          ],
+          "explain": "Your king kept the key squares covered, and the pawn never got through.",
+          "pattern": "king-and-pawn"
+        }
+      ]
+    }
+  ]
+}
