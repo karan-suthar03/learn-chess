@@ -46,6 +46,9 @@ const Map<String, String> _claims = {
   's3u05-l4-e3': 'draw',
   's3u05-l5-e2': 'keySquares',
   's3u05-l5-e5': 'draw',
+  's3u06-l1-e5': 'kingMove',
+  's3u06-l3-e5': 'draw',
+  's3u06-l4-e4': 'kingMove',
 };
 
 /// Playouts played through in the test (learner = engine search).
