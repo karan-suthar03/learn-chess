@@ -1,0 +1,471 @@
+{
+  "id": "s3u07",
+  "title": "The square of the pawn",
+  "subtitle": "Can the king catch it?",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "s3u07-l1",
+      "title": "Draw the square",
+      "goal": "Tell at a glance whether a king can catch a pawn.",
+      "intro": "A lone king chasing a pawn: will it get there in time? You don't need to count every move. Just draw a square.",
+      "exercises": [
+        {
+          "id": "s3u07-l1-e1",
+          "type": "show",
+          "fen": "8/8/8/7k/2P5/8/8/7K b - - 0 1",
+          "prompt": "Draw a square from the pawn up to its last row: c4, g4, g8 and c8. A king that can step inside it catches the pawn.",
+          "highlights": [
+            {
+              "square": "c4",
+              "kind": "focus"
+            },
+            {
+              "square": "g4",
+              "kind": "focus"
+            },
+            {
+              "square": "g8",
+              "kind": "focus"
+            },
+            {
+              "square": "c8",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "c4",
+              "g8"
+            ]
+          ]
+        },
+        {
+          "id": "s3u07-l1-e2",
+          "type": "show",
+          "fen": "8/8/8/7k/2P5/8/8/7K b - - 0 1",
+          "prompt": "Black to move: the king steps to g5, inside the square, and catches the pawn in time.",
+          "arrows": [
+            [
+              "h5",
+              "g5",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "c4",
+              "kind": "focus"
+            },
+            {
+              "square": "g4",
+              "kind": "focus"
+            },
+            {
+              "square": "g8",
+              "kind": "focus"
+            },
+            {
+              "square": "c8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u07-l1-e3",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/3P3k/8/8/K7 w - - 0 1",
+          "prompt": "Follow the diagonal from the d4 pawn toward the black king, up to the last row. Tap where it ends.",
+          "squares": [
+            "h8"
+          ],
+          "hints": [
+            "Go one square up and one to the right, again and again."
+          ],
+          "explain": "d4, e5, f6, g7, h8. So the square of the pawn is d4, h4, h8 and d8.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l1-e4",
+          "type": "quiz",
+          "fen": "8/8/8/7k/2P5/8/8/7K w - - 0 1",
+          "prompt": "Now it's White to move.",
+          "question": "Can the black king catch the pawn?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "After c5 the square shrinks to c5-f5-f8-c8. The king on h5 can't step into it any more.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l1-e5",
+          "type": "findMove",
+          "fen": "8/8/8/8/2P5/7k/8/7K b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Step into the square of the pawn.",
+          "solutions": [
+            "h3g4"
+          ],
+          "hints": [
+            "The square of the c4 pawn is c4, g4, g8 and c8."
+          ],
+          "explain": "g4 is a corner of the square. From there the king reaches the pawn in time.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l1-e6",
+          "type": "findMove",
+          "fen": "8/8/7k/8/2P5/8/8/7K w - - 0 1",
+          "prompt": "Is the king outside the square? Then run.",
+          "solutions": [
+            "c4c5"
+          ],
+          "hints": [
+            "A king move gives Black time. What does the pawn want to do?"
+          ],
+          "explain": "After c5 the square is c5-f5-f8-c8, and the king on h6 is outside it. The pawn promotes.",
+          "pattern": "rule-of-square"
+        }
+      ]
+    },
+    {
+      "id": "s3u07-l2",
+      "title": "The double step",
+      "goal": "Remember that a pawn on its first square can jump two.",
+      "intro": "A pawn that hasn't moved yet can jump two squares. That makes it one move faster, so the square has to grow.",
+      "exercises": [
+        {
+          "id": "s3u07-l2-e1",
+          "type": "show",
+          "fen": "8/8/8/7k/8/8/1P6/7K w - - 0 1",
+          "prompt": "A pawn on its starting row moves like one row higher. Draw its square from b3: b3, g3, g8 and b8.",
+          "highlights": [
+            {
+              "square": "b3",
+              "kind": "focus"
+            },
+            {
+              "square": "g3",
+              "kind": "focus"
+            },
+            {
+              "square": "g8",
+              "kind": "focus"
+            },
+            {
+              "square": "b8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u07-l2-e2",
+          "type": "findMove",
+          "fen": "8/8/8/7k/8/8/1P6/7K w - - 0 1",
+          "prompt": "Win the race to the last row.",
+          "solutions": [
+            "b2b4"
+          ],
+          "hints": [
+            "How far can a pawn move from its starting square?"
+          ],
+          "wrong": {
+            "b2b3": "One step lets the king reach the square. The pawn can jump two."
+          },
+          "explain": "b4 makes the square b4-f4-f8-b8, and the king on h5 is outside it.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l2-e3",
+          "type": "quiz",
+          "fen": "8/8/8/6k1/8/8/1P6/7K w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Can the black king catch the pawn?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "Even counting the double step, the square is b3-g3-g8-b8, and the king on g5 is inside it.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l2-e4",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/5P2/k6K w - - 0 1",
+          "prompt": "White to move.",
+          "question": "How many moves does the f2 pawn need to become a queen?",
+          "choices": [
+            "4",
+            "5",
+            "6"
+          ],
+          "answer": 1,
+          "explain": "f4 with the double step, then f5, f6, f7 and f8. Five moves.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l2-e5",
+          "type": "findMove",
+          "fen": "8/8/8/8/8/8/1P5k/7K b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Head for the square in time.",
+          "solutions": [
+            "h2g3"
+          ],
+          "hints": [
+            "The b2 pawn's square starts at b3 because of the double step."
+          ],
+          "wrong": {
+            "h2h3": "That isn't inside the square b3-g3-g8-b8. Step toward the pawn's file too."
+          },
+          "explain": "g3 is inside the square counted from b3, so the king will catch the pawn.",
+          "pattern": "rule-of-square"
+        }
+      ]
+    },
+    {
+      "id": "s3u07-l3",
+      "title": "Pawn races",
+      "goal": "Count moves to see who makes a queen first.",
+      "intro": "When both sides have a pawn running, count. The pawn that needs fewer moves gets there first. With equal counts, the side to move wins the race.",
+      "exercises": [
+        {
+          "id": "s3u07-l3-e1",
+          "type": "show",
+          "fen": "7k/8/8/1P6/6p1/8/8/K7 w - - 0 1",
+          "prompt": "White's pawn needs 3 moves, and so does Black's. White moves first, so White makes a queen first.",
+          "arrows": [
+            [
+              "b5",
+              "b8",
+              "good"
+            ],
+            [
+              "g4",
+              "g1",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s3u07-l3-e2",
+          "type": "findMove",
+          "fen": "7k/8/8/1P6/6p1/8/8/K7 w - - 0 1",
+          "prompt": "Win the race.",
+          "solutions": [
+            "b5b6"
+          ],
+          "hints": [
+            "Every move that isn't a pawn move hands Black a move in the race."
+          ],
+          "explain": "Counting moves pays: b6, b7 and b8 come one move before Black's pawn arrives.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l3-e3",
+          "type": "quiz",
+          "fen": "7k/8/8/1P6/8/6p1/8/K7 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Who makes a queen first?",
+          "choices": [
+            "White",
+            "Black",
+            "Both at the same time"
+          ],
+          "answer": 1,
+          "explain": "White needs 3 moves, Black only 2. Even moving first, White is one move too slow.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l3-e4",
+          "type": "quiz",
+          "prompt": "Both pawns need 4 moves to promote, and it's Black's turn.",
+          "question": "Who makes a queen first?",
+          "choices": [
+            "White",
+            "Black"
+          ],
+          "answer": 1,
+          "explain": "With equal counts, the side to move gets there first.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l3-e5",
+          "type": "quiz",
+          "fen": "7k/8/8/8/1P6/8/6p1/K7 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "How many moves does Black need to make a queen?",
+          "choices": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": 0,
+          "explain": "The g2 pawn is one step from g1. Always count the enemy pawn too, before you start your own race.",
+          "pattern": "rule-of-square"
+        }
+      ]
+    },
+    {
+      "id": "s3u07-l4",
+      "title": "Run or catch",
+      "goal": "Play pawn races and king chases against the computer.",
+      "exercises": [
+        {
+          "id": "s3u07-l4-e1",
+          "type": "show",
+          "fen": "8/8/8/8/2P5/7k/8/7K b - - 0 1",
+          "prompt": "Before each move, picture the square. The runner wants the king outside it; the king wants to step in.",
+          "highlights": [
+            {
+              "square": "c4",
+              "kind": "focus"
+            },
+            {
+              "square": "g4",
+              "kind": "focus"
+            },
+            {
+              "square": "g8",
+              "kind": "focus"
+            },
+            {
+              "square": "c8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u07-l4-e2",
+          "type": "playout",
+          "fen": "8/8/8/8/2P5/7k/8/7K b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Catch the pawn: hold the draw.",
+          "goal": "draw",
+          "maxMoves": 20,
+          "hints": [
+            "Step into the square first.",
+            "Then walk to the front of the pawn or take it."
+          ],
+          "explain": "Your king got into the square in time and stopped the pawn.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l4-e3",
+          "type": "playout",
+          "fen": "8/8/8/7k/8/8/1P6/7K w - - 0 1",
+          "prompt": "Make a queen before the king catches your pawn.",
+          "goal": "promote",
+          "maxMoves": 10,
+          "hints": [
+            "Use the double step."
+          ],
+          "explain": "The double step kept the pawn outside the king's reach.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l4-e4",
+          "type": "playout",
+          "fen": "7k/8/8/1P6/6p1/8/8/K7 w - - 0 1",
+          "prompt": "Win the pawn race and make a queen.",
+          "goal": "promote",
+          "maxMoves": 8,
+          "hints": [
+            "Count: who is faster if you push now?"
+          ],
+          "explain": "You counted, pushed every move, and arrived first.",
+          "pattern": "rule-of-square"
+        }
+      ]
+    },
+    {
+      "id": "s3u07-l5",
+      "title": "Review: the square",
+      "goal": "Use the square and move counting in mixed positions.",
+      "exercises": [
+        {
+          "id": "s3u07-l5-e1",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/2P4k/8/7K w - - 0 1",
+          "prompt": "Follow the diagonal from the c3 pawn toward the black king, up to the last row. Tap where it ends.",
+          "squares": [
+            "h8"
+          ],
+          "hints": [
+            "c3, d4, e5... keep going."
+          ],
+          "explain": "The square of the c3 pawn is c3, h3, h8 and c8.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l5-e2",
+          "type": "quiz",
+          "fen": "8/8/8/7k/8/8/1P6/7K b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "Can the black king catch the pawn?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "The square counted from b3 reaches the g-file. One step to g5 or g4 and the king is inside.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l5-e3",
+          "type": "findMove",
+          "fen": "8/8/8/7k/2P5/8/8/7K b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Catch the pawn.",
+          "solutions": [
+            "h5g6",
+            "h5g5",
+            "h5g4"
+          ],
+          "hints": [
+            "Which squares on the g-file are inside the square?"
+          ],
+          "wrong": {
+            "h5h4": "The h-file is outside the square of the c4 pawn.",
+            "h5h6": "The h-file is outside the square of the c4 pawn."
+          },
+          "explain": "Any step to the g-file puts the king inside the square, and it catches the pawn.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l5-e4",
+          "type": "findMove",
+          "fen": "8/8/8/8/8/k7/6P1/K7 w - - 0 1",
+          "prompt": "Find the move that wins.",
+          "solutions": [
+            "g2g4"
+          ],
+          "hints": [
+            "Is the black king inside the square if you only step once?"
+          ],
+          "wrong": {
+            "g2g3": "After one step the square reaches the c-file, and the king steps in."
+          },
+          "explain": "g4 makes the square d4-g4-g8-d8. The king on a3 can't reach it.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u07-l5-e5",
+          "type": "playout",
+          "fen": "8/8/8/7k/2P5/8/8/7K w - - 0 1",
+          "prompt": "Make a queen. Keep the king outside the square.",
+          "goal": "promote",
+          "maxMoves": 8,
+          "hints": [
+            "Does your king need to move at all?"
+          ],
+          "explain": "The pawn simply ran: the king was never inside the square.",
+          "pattern": "rule-of-square"
+        }
+      ]
+    }
+  ]
+}
