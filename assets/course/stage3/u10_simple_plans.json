@@ -1,0 +1,479 @@
+{
+  "id": "s3u10",
+  "title": "Simple plans",
+  "subtitle": "What to do when there is no tactic",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s3u10-l1",
+      "title": "Rooks love open files",
+      "goal": "Put your rooks on files with no pawns.",
+      "intro": "Not every position has a tactic. When nothing can be won right now, a simple plan helps. The first one: give your rooks open lines.",
+      "exercises": [
+        {
+          "id": "s3u10-l1-e1",
+          "type": "show",
+          "fen": "r4rk1/pp3ppp/2p1bn2/4p3/4P3/2N2B2/PPP2PPP/R4RK1 w - - 0 15",
+          "prompt": "No pawn stands anywhere on the d-file. A file with no pawns is called an open file.",
+          "highlights": [
+            {
+              "square": "d1",
+              "kind": "focus"
+            },
+            {
+              "square": "d2",
+              "kind": "focus"
+            },
+            {
+              "square": "d3",
+              "kind": "focus"
+            },
+            {
+              "square": "d4",
+              "kind": "focus"
+            },
+            {
+              "square": "d5",
+              "kind": "focus"
+            },
+            {
+              "square": "d6",
+              "kind": "focus"
+            },
+            {
+              "square": "d7",
+              "kind": "focus"
+            },
+            {
+              "square": "d8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u10-l1-e2",
+          "type": "quiz",
+          "fen": "r4rk1/pp3ppp/2p1bn2/4p3/4P3/2N2B2/PPP2PPP/R4RK1 w - - 0 15",
+          "prompt": "Look for a file with no pawns at all.",
+          "question": "Which file is open?",
+          "choices": [
+            "The c-file",
+            "The d-file",
+            "The e-file"
+          ],
+          "answer": 1,
+          "explain": "Black's pawn sits on c6 and both e-pawns block the e-file. Only the d-file is empty from end to end.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s3u10-l1-e3",
+          "type": "findMove",
+          "fen": "r4rk1/pp3ppp/2p1bn2/4p3/4P3/2N2B2/PPP2PPP/R4RK1 w - - 0 15",
+          "prompt": "Put a rook on the open file.",
+          "solutions": [
+            "f1d1",
+            "a1d1"
+          ],
+          "hints": [
+            "Which rooks can slide sideways along the first row?"
+          ],
+          "explain": "A rook on an open file sees all the way into Black's camp. Whoever takes the open file first usually keeps it.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s3u10-l1-e4",
+          "type": "show",
+          "fen": "r5k1/1R3ppp/p7/8/8/8/5PPP/6K1 w - - 0 30",
+          "prompt": "From an open file a rook can reach the enemy's second row. Pawns there can't run, and the king is boxed in.",
+          "highlights": [
+            {
+              "square": "f7",
+              "kind": "bad"
+            }
+          ],
+          "arrows": [
+            [
+              "b7",
+              "f7"
+            ]
+          ]
+        },
+        {
+          "id": "s3u10-l1-e5",
+          "type": "findMove",
+          "fen": "2r4k/pp3pp1/2n4p/2p1p3/4P3/2N5/PPP2PPP/3R2K1 w - - 0 20",
+          "prompt": "Your rook owns the open d-file. Use it to attack two pawns at once.",
+          "solutions": [
+            "d1d7"
+          ],
+          "hints": [
+            "Which row holds Black's unmoved pawns?",
+            "How far up the open file can your rook go safely?"
+          ],
+          "explain": "On d7 the rook hits b7 and f7. Black's pieces now have to stand guard, and your rook rules the second row.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s3u10-l1-e6",
+          "type": "findMove",
+          "fen": "r4rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R4RK1 b - - 0 14",
+          "prompt": "Black to move. Put a rook on the open file.",
+          "solutions": [
+            "a8c8",
+            "f8c8"
+          ],
+          "hints": [
+            "Find the file where neither side has a pawn."
+          ],
+          "explain": "No pawn stands on the c-file. A black rook there presses on White's knight and may later reach c2.",
+          "pattern": "open-file"
+        }
+      ]
+    },
+    {
+      "id": "s3u10-l2",
+      "title": "Attack a weak pawn",
+      "goal": "Spot a pawn no other pawn can protect, and gang up on it.",
+      "intro": "Some pawns can't be protected by other pawns. Pieces have to guard them, and that makes them good targets.",
+      "exercises": [
+        {
+          "id": "s3u10-l2-e1",
+          "type": "show",
+          "fen": "r4rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R4RK1 w - - 0 14",
+          "prompt": "With no white pawn on the c- or e-file, the d4 pawn is alone. It's isolated: no pawn can ever protect it.",
+          "highlights": [
+            {
+              "square": "d4",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s3u10-l2-e2",
+          "type": "quiz",
+          "fen": "4r1k1/pp3ppp/4bn2/3p4/8/2N1PB2/PP3PPP/3R2K1 w - - 0 20",
+          "prompt": "Look at Black's pawns and their neighbours.",
+          "question": "Which black pawn is isolated?",
+          "choices": [
+            "The a7 pawn",
+            "The d5 pawn",
+            "The g7 pawn"
+          ],
+          "answer": 1,
+          "explain": "Black has no pawn on the c- or e-file, so only pieces can ever guard d5.",
+          "pattern": "weak-pawn"
+        },
+        {
+          "id": "s3u10-l2-e3",
+          "type": "findMove",
+          "fen": "3r2k1/pp2bppp/2n1p3/8/3P4/5N2/PPB2PPP/3R2K1 b - - 0 20",
+          "prompt": "Black to move. White's d4 pawn is isolated. Attack it one more time.",
+          "solutions": [
+            "e7f6"
+          ],
+          "hints": [
+            "Count Black's attackers and White's defenders of d4.",
+            "Which black piece can aim at d4 in one move?"
+          ],
+          "explain": "Now three black pieces hit d4 and only two white pieces guard it. No pawn can come to help, so d4 will fall.",
+          "pattern": "weak-pawn"
+        },
+        {
+          "id": "s3u10-l2-e4",
+          "type": "quiz",
+          "prompt": "Think about why players aim at isolated pawns.",
+          "question": "What makes an isolated pawn weak?",
+          "choices": [
+            "No pawn can ever protect it",
+            "It can't move forward",
+            "It is worth less than other pawns"
+          ],
+          "answer": 0,
+          "explain": "Pawns are the cheapest guards. An isolated pawn has none nearby, so the defender must tie up pieces to hold it.",
+          "pattern": "weak-pawn"
+        },
+        {
+          "id": "s3u10-l2-e5",
+          "type": "findMove",
+          "fen": "1r1r2k1/p4ppp/2p1pn2/2p5/N7/4P3/PP3PPP/2R2RK1 w - - 0 22",
+          "prompt": "Black's c-pawns are stacked and can't protect each other. Win one.",
+          "solutions": [
+            "c1c5"
+          ],
+          "hints": [
+            "Which black pawn is attacked twice and defended by nothing?"
+          ],
+          "explain": "The c5 pawn had no pawn beside it to help, and your knight and rook were already aiming at it.",
+          "pattern": "weak-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s3u10-l3",
+      "title": "Improve your worst piece",
+      "goal": "Find the piece doing the least and give it a better square.",
+      "intro": "When you don't know what to do, look at each of your pieces. The one doing the least is the one to move.",
+      "exercises": [
+        {
+          "id": "s3u10-l3-e1",
+          "type": "show",
+          "fen": "2r3k1/pp3ppp/2n1pn2/3p4/3P4/4PN1N/PP3PPP/2R3K1 w - - 0 18",
+          "prompt": "Ask yourself: which piece does the least? Here it's the knight on h3, stuck on the edge.",
+          "highlights": [
+            {
+              "square": "h3",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s3u10-l3-e2",
+          "type": "findMove",
+          "fen": "2r3k1/pp3ppp/2n1pn2/3p4/3P4/4PN1N/PP3PPP/2R3K1 w - - 0 18",
+          "prompt": "Give the knight on h3 a better square.",
+          "solutions": [
+            "h3f4"
+          ],
+          "hints": [
+            "Which squares closer to the centre can the knight reach?"
+          ],
+          "explain": "On f4 the knight eyes d5, e6 and g6, close to the centre. On the edge it reached only a few squares.",
+          "pattern": "worst-piece"
+        },
+        {
+          "id": "s3u10-l3-e3",
+          "type": "quiz",
+          "fen": "r2q1rk1/pp2bppp/2n1pn2/3p4/3P4/N1PBPN2/PP3PPP/R2Q1RK1 w - - 0 11",
+          "prompt": "Look at each white piece in turn.",
+          "question": "Which white piece is doing the least?",
+          "choices": [
+            "The knight on a3",
+            "The bishop on d3",
+            "The knight on f3"
+          ],
+          "answer": 0,
+          "explain": "On a3 the knight touches only a few squares. The bishop and the other knight already aim at the centre and the king.",
+          "pattern": "worst-piece"
+        },
+        {
+          "id": "s3u10-l3-e4",
+          "type": "findMove",
+          "fen": "r2q1rk1/pp2bppp/2n1pn2/3p4/3P4/N1PBPN2/PP3PPP/R2Q1RK1 w - - 0 11",
+          "prompt": "Improve the knight on a3.",
+          "solutions": [
+            "a3c2",
+            "a3b5"
+          ],
+          "hints": [
+            "Which squares can the knight jump to from a3?"
+          ],
+          "explain": "From c2 the knight guards d4 and can head for b4 or e1-d3. From b5 it eyes c7 and d6. Either way it joins the game.",
+          "pattern": "worst-piece"
+        },
+        {
+          "id": "s3u10-l3-e5",
+          "type": "show",
+          "fen": "8/1p3kpp/p1p1n3/8/4P3/2P2N2/PP4PP/6K1 w - - 0 30",
+          "prompt": "With the queens gone, the king becomes a fighting piece. On g1 it does nothing.",
+          "highlights": [
+            {
+              "square": "g1",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s3u10-l3-e6",
+          "type": "findMove",
+          "fen": "8/1p3kpp/p1p1n3/8/4P3/2P2N2/PP4PP/6K1 w - - 0 30",
+          "prompt": "Improve your worst piece.",
+          "solutions": [
+            "g1f2",
+            "g1f1"
+          ],
+          "hints": [
+            "Which of your pieces hasn't moved and has nothing to do?"
+          ],
+          "explain": "The king heads for the centre, where it can protect your pawns and attack Black's. In endgames the king is strong.",
+          "pattern": "worst-piece"
+        }
+      ]
+    },
+    {
+      "id": "s3u10-l4",
+      "title": "Ahead? Trade, then push",
+      "goal": "When ahead, trade pieces. When you have a passed pawn, push it.",
+      "intro": "Two plans for when things go well: trade pieces when you're ahead, and push a pawn that nothing can block.",
+      "exercises": [
+        {
+          "id": "s3u10-l4-e1",
+          "type": "show",
+          "fen": "3q1rk1/pp3ppp/2p5/8/4N3/8/PPP2PPP/3Q1RK1 w - - 0 20",
+          "prompt": "White is a knight ahead. Each trade makes that extra knight count for more: Black has less to fight with.",
+          "highlights": [
+            {
+              "square": "e4",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u10-l4-e2",
+          "type": "findMove",
+          "fen": "3q1rk1/pp3ppp/2p5/8/4N3/8/PPP2PPP/3Q1RK1 w - - 0 20",
+          "prompt": "Offer the queen trade.",
+          "solutions": [
+            "d1d8"
+          ],
+          "hints": [
+            "Your queen and Black's face each other on the same file."
+          ],
+          "explain": "After Qxd8 Rxd8 the queens are gone. Black has little hope of an attack now, and your extra knight should decide.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s3u10-l4-e3",
+          "type": "quiz",
+          "prompt": "You are a rook ahead, and your opponent offers to trade queens.",
+          "question": "Should you trade?",
+          "choices": [
+            "Yes, trades help the side that is ahead",
+            "No, keep the queens to attack",
+            "It makes no difference"
+          ],
+          "answer": 0,
+          "explain": "With fewer pieces on the board, your extra rook matters even more, and your opponent has fewer tricks left.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s3u10-l4-e4",
+          "type": "show",
+          "fen": "6k1/5pp1/7p/1P6/8/3B4/3n1PPP/6K1 w - - 0 30",
+          "prompt": "No black pawn stands ahead of b5 on its file or the files beside it. It's a passed pawn: only pieces stop it.",
+          "highlights": [
+            {
+              "square": "b5",
+              "kind": "good"
+            }
+          ],
+          "arrows": [
+            [
+              "b5",
+              "b8"
+            ]
+          ]
+        },
+        {
+          "id": "s3u10-l4-e5",
+          "type": "quiz",
+          "fen": "8/5pk1/6p1/1p6/1P1P4/6P1/5K2/8 w - - 0 40",
+          "prompt": "A passed pawn has no enemy pawn ahead of it on its own file or the files beside it.",
+          "question": "Which white pawn is passed?",
+          "choices": [
+            "The b4 pawn",
+            "The d4 pawn",
+            "The g3 pawn"
+          ],
+          "answer": 1,
+          "explain": "No black pawn stands on the c-, d- or e-file, so nothing but pieces can stop d4. The b4 and g3 pawns face black pawns.",
+          "pattern": "passed-pawn"
+        },
+        {
+          "id": "s3u10-l4-e6",
+          "type": "findMove",
+          "fen": "6k1/5pp1/7p/1P6/8/3B4/3n1PPP/6K1 w - - 0 30",
+          "prompt": "White to move. Use your passed pawn.",
+          "solutions": [
+            "b5b6"
+          ],
+          "hints": [
+            "Which black piece could stop the pawn, and how far away is it?"
+          ],
+          "explain": "The bishop guards c4, so the knight can't get in front of the pawn in time. It runs all the way to b8.",
+          "pattern": "passed-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s3u10-l5",
+      "title": "Review: which plan fits?",
+      "goal": "Pick the right simple plan for the position.",
+      "exercises": [
+        {
+          "id": "s3u10-l5-e1",
+          "type": "quiz",
+          "fen": "r4rk1/pp3ppp/2n1b3/8/8/2N1B3/PPP2PPP/R4RK1 w - - 0 15",
+          "prompt": "There's no tactic here.",
+          "question": "Which plan fits best?",
+          "choices": [
+            "Put a rook on the open d-file",
+            "Push the h-pawn two squares",
+            "Move the king to h1"
+          ],
+          "answer": 0,
+          "explain": "The d-file has no pawns. A rook there will look straight into Black's camp, and Black wants that file too.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s3u10-l5-e2",
+          "type": "findMove",
+          "fen": "4r1k1/pp3ppp/4bn2/3p4/8/2N1PB2/PP3PPP/3R2K1 w - - 0 20",
+          "prompt": "White to move. Win the isolated pawn.",
+          "solutions": [
+            "c3d5",
+            "f3d5",
+            "d1d4"
+          ],
+          "hints": [
+            "Count attackers and defenders of d5."
+          ],
+          "explain": "Three white pieces attack d5 and only two black pieces defend it. After the trades, the pawn is yours.",
+          "pattern": "weak-pawn"
+        },
+        {
+          "id": "s3u10-l5-e3",
+          "type": "quiz",
+          "fen": "8/5pk1/6p1/P7/8/6P1/5PK1/8 w - - 0 40",
+          "prompt": "You are a pawn ahead, and your a-pawn is passed.",
+          "question": "Which plan fits best?",
+          "choices": [
+            "Push the a-pawn",
+            "Move the king to h4",
+            "Wait and shuffle the king"
+          ],
+          "answer": 0,
+          "explain": "Black's king is far from the a-pawn. Each step forward makes it harder to stop, so push it now.",
+          "pattern": "passed-pawn"
+        },
+        {
+          "id": "s3u10-l5-e4",
+          "type": "findMove",
+          "fen": "2r3k1/pp3ppp/4pn1n/3p4/3P4/2N1PN2/PP3PPP/2R3K1 b - - 0 18",
+          "prompt": "Black to move. Improve your worst piece.",
+          "solutions": [
+            "h6f5"
+          ],
+          "hints": [
+            "Which black piece reaches the fewest squares?"
+          ],
+          "explain": "The knight on h6 was stuck on the edge. From f5 it eyes d4, e3 and g3, close to the centre.",
+          "pattern": "worst-piece"
+        },
+        {
+          "id": "s3u10-l5-e5",
+          "type": "findMove",
+          "fen": "3q1rk1/ppp2ppp/8/4n3/8/2P5/PP3PPP/3Q1RK1 b - - 0 20",
+          "prompt": "Black to move. You're a knight ahead. Make the simplest plan move.",
+          "solutions": [
+            "d8d1"
+          ],
+          "hints": [
+            "When you're ahead, what should happen to the pieces?"
+          ],
+          "explain": "Trading queens takes away White's best attacker. With fewer pieces left, your extra knight should win.",
+          "pattern": "trade-when-ahead"
+        }
+      ]
+    }
+  ]
+}
