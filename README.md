@@ -29,3 +29,5 @@ GPL-3.0. See [LICENSE](LICENSE).
 - Chess piece images: "cburnett" set by Colin M.L. Burnett, as distributed by
   Lichess (GPL-compatible license).
 - Spaced repetition: [FSRS](https://github.com/open-spaced-repetition) (MIT).
+- Sound effects: synthesised for this project by `tool/make_sounds.py`
+  (no third-party audio; covered by the project's own license).
