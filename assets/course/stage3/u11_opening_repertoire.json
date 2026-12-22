@@ -333,7 +333,7 @@
           "type": "show",
           "fen": "r1bq1b1r/ppp2kpp/2n5/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R b KQ - 1 7",
           "orientation": "black",
-          "prompt": "After ...Nxd5 Nxf7 Kxf7 Qf3+, your king must walk to e6. This attack is called the Fried Liver.",
+          "prompt": "After ...Nxd5 Nxf7 Kxf7 Qf3+, your king must walk to e6 to guard the knight. This is the Fried Liver attack.",
           "highlights": [
             {
               "square": "f7",

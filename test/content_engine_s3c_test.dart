@@ -51,7 +51,8 @@ const _clearPlans = {
   's3u10-l1-e5': 50,
   's3u10-l2-e3': 50,
   's3u10-l4-e6': 150,
-  's3u13-l1-e3': 50,
+  's3u13-l1-e4': 150,
+  's3u13-l1-e11': 150,
 };
 
 SearchResult _search(Position p) =>
@@ -98,6 +99,161 @@ void main() {
         'g8f6',
         1);
   });
+
+  test('king and pawn claims hold (exact)', () {
+    final kpk = _Kpk();
+    // u13 opposition quiz: White to move only draws; Black to move loses.
+    expect(kpk.whiteWins('8/4k3/8/4K3/4P3/8/8/8 w - - 0 1'), isFalse);
+    expect(kpk.whiteWins('8/4k3/8/4K3/4P3/8/8/8 b - - 0 1'), isTrue);
+    // u13 square quiz: the king can't catch the a-pawn.
+    expect(kpk.whiteWins('8/8/8/5k2/P7/8/8/7K w - - 0 1'), isTrue);
+    // u13 playout: the king on a key square wins.
+    expect(kpk.whiteWins('8/4k3/8/4K3/8/4P3/8/8 w - - 0 1'), isTrue);
+  });
+}
+
+/// Exact king and pawn against king: solved by repeated passes until
+/// nothing changes. White has the pawn.
+class _Kpk {
+  _Kpk() {
+    _solve();
+  }
+
+  // Index: ((wk * 64 + bk) * 64 + pawn) * 2 + side (0 = White to move).
+  final _win = List<bool>.filled(64 * 64 * 64 * 2, false);
+
+  static int _idx(int wk, int bk, int p, int side) =>
+      ((wk * 64 + bk) * 64 + p) * 2 + side;
+
+  static bool _adj(int a, int b) =>
+      a != b && ((a >> 3) - (b >> 3)).abs() <= 1 && ((a & 7) - (b & 7)).abs() <= 1;
+
+  static bool _pawnHits(int p, int sq) =>
+      (sq >> 3) == (p >> 3) + 1 && ((sq & 7) - (p & 7)).abs() == 1;
+
+  static Iterable<int> _around(int sq) sync* {
+    for (var dr = -1; dr <= 1; dr++) {
+      for (var df = -1; df <= 1; df++) {
+        if (dr == 0 && df == 0) continue;
+        final r = (sq >> 3) + dr, f = (sq & 7) + df;
+        if (r >= 0 && r < 8 && f >= 0 && f < 8) yield r * 8 + f;
+      }
+    }
+  }
+
+  static bool _valid(int wk, int bk, int p, int side) {
+    if (wk == bk || wk == p || bk == p) return false;
+    if (p < 8 || p >= 56) return false;
+    if (_adj(wk, bk)) return false;
+    // The side not to move can't be in check.
+    if (side == 0 && _pawnHits(p, bk)) return false;
+    return true;
+  }
+
+  List<int> _blackMoves(int wk, int bk, int p) => [
+        for (final s in _around(bk))
+          if (!_adj(s, wk) && !_pawnHits(p, s) && s != wk) s,
+      ];
+
+  /// White to move: does some move win at once or lead to a known win?
+  bool _whiteWinsNow(int wk, int bk, int p) {
+    for (final s in _around(wk)) {
+      if (s == p || _adj(s, bk)) continue;
+      if (_win[_idx(s, bk, p, 1)]) return true;
+    }
+    final one = p + 8;
+    if (one != wk && one != bk) {
+      if (one >= 56) {
+        // Promotion: wins unless the queen is taken or it's stalemate.
+        final taken = _adj(bk, one) && !_adj(wk, one);
+        if (!taken && !_stalemateAfterQueen(wk, bk, one)) return true;
+      } else {
+        if (_win[_idx(wk, bk, one, 1)]) return true;
+        final two = p + 16;
+        if (p >> 3 == 1 && two != wk && two != bk) {
+          if (_win[_idx(wk, bk, two, 1)]) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  bool _stalemateAfterQueen(int wk, int bk, int q) {
+    bool hitsQ(int s) {
+      final dr = (s >> 3) - (q >> 3), df = (s & 7) - (q & 7);
+      if (s == q) return false;
+      if (dr != 0 && df != 0 && dr.abs() != df.abs()) return false;
+      final sr = dr.sign, sf = df.sign;
+      var r = (q >> 3) + sr, f = (q & 7) + sf;
+      while (r * 8 + f != s) {
+        if (r * 8 + f == wk || r * 8 + f == bk) return false;
+        r += sr;
+        f += sf;
+      }
+      return true;
+    }
+
+    if (hitsQ(bk)) return false;
+    for (final s in _around(bk)) {
+      if (_adj(s, wk)) continue;
+      if (s == q && !_adj(q, wk)) return false;
+      if (!hitsQ(s)) return false;
+    }
+    return true;
+  }
+
+  void _solve() {
+    var changed = true;
+    while (changed) {
+      changed = false;
+      for (var wk = 0; wk < 64; wk++) {
+        for (var bk = 0; bk < 64; bk++) {
+          for (var p = 8; p < 56; p++) {
+            for (var side = 0; side < 2; side++) {
+              final i = _idx(wk, bk, p, side);
+              if (_win[i] || !_valid(wk, bk, p, side)) continue;
+              bool w;
+              if (side == 0) {
+                w = _whiteWinsNow(wk, bk, p);
+              } else {
+                final moves = _blackMoves(wk, bk, p);
+                if (moves.isEmpty) {
+                  w = _pawnHits(p, bk); // mate wins, stalemate draws
+                } else {
+                  w = moves.every((s) =>
+                      !(s == p && !_adj(p, wk)) && _win[_idx(wk, s, p, 0)]);
+                }
+              }
+              if (w) {
+                _win[i] = true;
+                changed = true;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  bool whiteWins(String fen) {
+    final pos = Position.fromFen(fen);
+    int? wk, bk, p;
+    for (var sq = 0; sq < 64; sq++) {
+      final pc = pos.pieceAt(sq);
+      if (pc == null) continue;
+      if (pc.type == PieceType.king) {
+        if (pc.side == Side.white) {
+          wk = sq;
+        } else {
+          bk = sq;
+        }
+      } else {
+        expect(pc.type == PieceType.pawn && pc.side == Side.white, isTrue);
+        p = sq;
+      }
+    }
+    return _win[_idx(wk!, bk!, p!, pos.turn == Side.white ? 0 : 1)];
+  }
 }
 
 /// After [uci], the side that did not move mates in [n].

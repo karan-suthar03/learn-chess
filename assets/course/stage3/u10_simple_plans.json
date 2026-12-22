@@ -125,7 +125,7 @@
           "hints": [
             "Find the file where neither side has a pawn."
           ],
-          "explain": "No pawn stands on the c-file. A black rook there presses on White's knight and may later reach c2.",
+          "explain": "No pawn stands on the c-file. Once the knight on c6 moves, the rook looks straight down at c3 and c2.",
           "pattern": "open-file"
         }
       ]

@@ -1,0 +1,191 @@
+{
+  "id": "s3u13",
+  "title": "Stage check",
+  "subtitle": "Show what you've learned",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s3u13-l1",
+      "title": "Stage check",
+      "goal": "Show what you've learned in this stage.",
+      "intro": "A mix of everything from this stage: checking for danger, tactics, endgames and plans. No hints about the idea; look and decide.",
+      "checkpoint": true,
+      "exercises": [
+        {
+          "id": "s3u13-l1-e1",
+          "type": "quiz",
+          "fen": "4r1k1/1p1n1ppp/pq6/8/8/2N5/PPQ2PPP/3R2K1 w - - 0 22",
+          "prompt": "White would like to take the knight on d7.",
+          "question": "Is Rxd7 safe?",
+          "choices": [
+            "Yes, the knight is free",
+            "No, Black mates on e1",
+            "No, Black wins the queen"
+          ],
+          "answer": 1,
+          "explain": "After Rxd7 the back row is empty. ...Re1 is mate, because your own pawns box in the king.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u13-l1-e2",
+          "type": "findMove",
+          "fen": "2r3k1/pp3ppp/1b6/3N4/8/8/PPP2PPP/3R2K1 w - - 0 25",
+          "prompt": "White to move.",
+          "solutions": [
+            "d5e7"
+          ],
+          "hints": [
+            "Which knight check also hits a rook?"
+          ],
+          "explain": "Ne7+ checks the king and attacks the rook on c8. After the king moves, the rook is yours.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s3u13-l1-e3",
+          "type": "quiz",
+          "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Is this a win or a draw?",
+          "choices": [
+            "White wins",
+            "It's a draw"
+          ],
+          "answer": 1,
+          "explain": "The kings face each other with one square between, and White must move. Black keeps the opposition and holds the draw.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u13-l1-e4",
+          "type": "findMove",
+          "fen": "r5k1/ppq2ppp/8/4p3/3r4/5N2/PPP2PPP/R2Q2K1 w - - 0 20",
+          "prompt": "White to move.",
+          "solutions": [
+            "f3d4"
+          ],
+          "hints": [
+            "Two pieces can take the rook. What happens after the pawn takes back?"
+          ],
+          "wrong": {
+            "d1d4": "The e5 pawn takes your queen. A queen for a rook is a bad trade."
+          },
+          "explain": "Take with the knight: after ...exd4 you've given a knight for a rook. Qxd4 would lose the queen to the e5 pawn.",
+          "pattern": "counting-trades"
+        },
+        {
+          "id": "s3u13-l1-e5",
+          "type": "findMove",
+          "fen": "1r4k1/5pp1/7p/P7/8/8/5PPP/4R1K1 w - - 0 35",
+          "prompt": "Put your rook in the best place for your passed pawn.",
+          "solutions": [
+            "e1a1"
+          ],
+          "hints": [
+            "Should the rook stand in front of the pawn, beside it, or behind it?"
+          ],
+          "explain": "Behind the pawn, the rook pushes it forward. Each step the pawn takes gives the rook more room.",
+          "pattern": "rook-behind-pawn"
+        },
+        {
+          "id": "s3u13-l1-e6",
+          "type": "findMove",
+          "fen": "r1bqk2r/ppp2ppp/2n5/3n4/2BP4/5N2/PP1N1PPP/R2QK2R w KQkq - 0 10",
+          "prompt": "White to move. The e-file is open and your king is still in the middle. Make it safe.",
+          "solutions": [
+            "e1g1"
+          ],
+          "hints": [
+            "Which move moves the king and a rook at once?"
+          ],
+          "explain": "Castling takes the king off the open e-file and brings the rook toward the centre.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u13-l1-e7",
+          "type": "quiz",
+          "fen": "8/8/8/5k2/P7/8/8/7K w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Can Black's king catch the a-pawn?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "After a5, the pawn's square runs from a5 to d8. The king on f5 can't step into it, so the pawn promotes.",
+          "pattern": "rule-of-square"
+        },
+        {
+          "id": "s3u13-l1-e8",
+          "type": "findMove",
+          "fen": "5r1k/pp4pp/7N/3Q4/q7/8/PP3PPP/6K1 w - - 0 1",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "d5g8",
+            "f8g8",
+            "h6f7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which square can't the king take back on, because the knight guards it?"
+          ],
+          "explain": "Qg8+ forces ...Rxg8, and Nf7 is mate. The king is smothered by its own rook and pawns.",
+          "pattern": "mate-in-two"
+        },
+        {
+          "id": "s3u13-l1-e9",
+          "type": "quiz",
+          "fen": "2r2rk1/pp2bppp/2n1pn2/8/3P4/P1NB1N2/1P3PPP/2R2RK1 b - - 0 15",
+          "prompt": "Black to move. There's no tactic.",
+          "question": "Which plan fits best?",
+          "choices": [
+            "Pile up on the isolated d4 pawn",
+            "Push the g-pawn at White's king",
+            "Move the king to h8"
+          ],
+          "answer": 0,
+          "explain": "No pawn can ever guard d4. Rooks on the d-file and pieces aimed at d4 keep White tied to defending it.",
+          "pattern": "weak-pawn"
+        },
+        {
+          "id": "s3u13-l1-e10",
+          "type": "playout",
+          "fen": "8/8/2K5/8/8/8/4pk2/Q7 w - - 0 1",
+          "prompt": "Stop the pawn and win it. Use checks to force the king in front of it.",
+          "goal": "win",
+          "maxMoves": 30,
+          "hints": [
+            "Check from a safe distance so the king must block its own pawn."
+          ],
+          "explain": "Each time the king stands in front of its pawn, your king gets a free move closer. Then the pawn falls.",
+          "pattern": "queen-vs-pawn"
+        },
+        {
+          "id": "s3u13-l1-e11",
+          "type": "findMove",
+          "fen": "3r2k1/5pp1/7p/P7/8/6P1/5PKP/3R4 w - - 0 30",
+          "prompt": "White to move. You're a pawn ahead. Find the simplest way to win.",
+          "solutions": [
+            "d1d8"
+          ],
+          "hints": [
+            "Which trade leaves Black nothing to stop the a-pawn?"
+          ],
+          "explain": "After Rxd8+ only kings and pawns remain. Black's king is too far from your a-pawn, so it promotes.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s3u13-l1-e12",
+          "type": "playout",
+          "fen": "8/4k3/8/4K3/8/4P3/8/8 w - - 0 1",
+          "prompt": "Win this ending: make a queen.",
+          "goal": "promote",
+          "maxMoves": 25,
+          "hints": [
+            "Keep your king in front of the pawn, and use the opposition."
+          ],
+          "explain": "With your king in front of the pawn, you can push the black king aside and escort the pawn home.",
+          "pattern": "king-and-pawn"
+        }
+      ]
+    }
+  ]
+}
