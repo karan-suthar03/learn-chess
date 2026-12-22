@@ -1,0 +1,567 @@
+{
+  "id": "s3u11",
+  "title": "Your openings",
+  "subtitle": "A small repertoire, learned by ideas",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "s3u11-l1",
+      "title": "The Italian Game",
+      "goal": "Learn White's first three moves and why each one is played.",
+      "intro": "You don't need long memorised lines. A few moves, each with a clear reason, will carry you into a good game.",
+      "exercises": [
+        {
+          "id": "s3u11-l1-e1",
+          "type": "show",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "prompt": "This is the Italian Game. A centre pawn, a knight that hits e5, and a bishop aimed at f7.",
+          "arrows": [
+            [
+              "c4",
+              "f7"
+            ],
+            [
+              "f3",
+              "e5"
+            ]
+          ]
+        },
+        {
+          "id": "s3u11-l1-e2",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Play the Italian Game: pawn to e4, knight to f3, bishop to c4.",
+          "line": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "b8c6",
+            "f1c4"
+          ],
+          "hints": [
+            "Start with the pawn in front of your king."
+          ],
+          "explain": "Each move does a job: e4 takes the centre, Nf3 attacks e5, and Bc4 aims at f7.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l1-e3",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+          "prompt": "Black answered 1.e4 with 1...e5.",
+          "question": "Why is 2.Nf3 a good move?",
+          "choices": [
+            "It develops and attacks the e5 pawn",
+            "It gets ready to castle queenside",
+            "It protects the e4 pawn"
+          ],
+          "answer": 0,
+          "explain": "The knight comes out toward the centre and hits e5 at once, so Black must spend a move defending it.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l1-e4",
+          "type": "quiz",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "prompt": "Look where the bishop on c4 points.",
+          "question": "Why does the bishop go to c4?",
+          "choices": [
+            "It aims at f7, which only the king defends",
+            "It attacks the knight on c6",
+            "It guards the d2 pawn"
+          ],
+          "answer": 0,
+          "explain": "At the start, f7 is the weakest square in Black's camp. The bishop keeps an eye on it from far away.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l1-e5",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "prompt": "Finish the Italian Game setup with your third move.",
+          "solutions": [
+            "f1c4"
+          ],
+          "hints": [
+            "Which piece still blocks your kingside castling?"
+          ],
+          "wrong": {
+            "f1d3": "On d3 the bishop blocks your d-pawn. On c4 it's free and aims at f7."
+          },
+          "explain": "On c4 the bishop is active and aims at f7. Next you can castle and build your centre.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l1-e6",
+          "type": "findMove",
+          "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+          "prompt": "Black played 2...d6 instead. Keep following the same ideas.",
+          "solutions": [
+            "f1c4",
+            "d2d4",
+            "b1c3"
+          ],
+          "hints": [
+            "Centre, pieces, king safety."
+          ],
+          "explain": "Your plan doesn't change: develop, aim at the centre, castle. Opening ideas work even when the moves differ.",
+          "pattern": "italian-game"
+        }
+      ]
+    },
+    {
+      "id": "s3u11-l2",
+      "title": "Italian plans: c3, d4 and castling",
+      "goal": "Know what to do after the first three moves.",
+      "intro": "After 3.Bc4 the plan is simple: castle, play c3 and d4 to take the centre, and bring a rook to e1.",
+      "exercises": [
+        {
+          "id": "s3u11-l2-e1",
+          "type": "show",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "Black copied with ...Bc5. Your plan: castle, play c3, then push d4 for a big centre.",
+          "arrows": [
+            [
+              "c2",
+              "c3"
+            ],
+            [
+              "d2",
+              "d4",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s3u11-l2-e2",
+          "type": "findMove",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "Choose a move that fits the plan.",
+          "solutions": [
+            "c2c3",
+            "e1g1",
+            "d2d3"
+          ],
+          "hints": [
+            "Castle, prepare d4, or support e4."
+          ],
+          "explain": "Castling tucks your king away, c3 prepares d4, and d3 guards e4. Each one follows the Italian plan.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l2-e3",
+          "type": "quiz",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+          "prompt": "White played c3 last move.",
+          "question": "What is c3 for?",
+          "choices": [
+            "So the d-pawn can go to d4 with support",
+            "To attack Black's bishop",
+            "To stop Black from castling"
+          ],
+          "answer": 0,
+          "explain": "After c3, if Black takes a pawn on d4, the c3 pawn takes back. White keeps two pawns in the centre.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l2-e4",
+          "type": "findMove",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+          "prompt": "Black attacks e4. Carry out your plan in the centre.",
+          "solutions": [
+            "d2d4"
+          ],
+          "hints": [
+            "What did c3 prepare?"
+          ],
+          "explain": "d4 hits e5 and opens lines. If Black takes, cxd4 gives you two strong centre pawns.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l2-e5",
+          "type": "show",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq d3 0 5",
+          "prompt": "That's the point of c3: if Black takes on d4, the c-pawn takes back and White keeps a big centre.",
+          "arrows": [
+            [
+              "c3",
+              "d4",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s3u11-l2-e6",
+          "type": "show",
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQR1K1 b - - 2 7",
+          "prompt": "A calmer plan: castle, d3, c3, then Re1. The rook guards e4 and gets ready for d4 later.",
+          "highlights": [
+            {
+              "square": "e1",
+              "kind": "good"
+            }
+          ],
+          "arrows": [
+            [
+              "e1",
+              "e4"
+            ]
+          ]
+        },
+        {
+          "id": "s3u11-l2-e7",
+          "type": "findMove",
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 1 7",
+          "prompt": "Bring a rook behind your e4 pawn.",
+          "solutions": [
+            "f1e1"
+          ],
+          "hints": [
+            "Which rook can reach the e-file in one move?"
+          ],
+          "explain": "On e1 the rook guards e4. If the e-file opens later, the rook is already in place.",
+          "pattern": "italian-game"
+        }
+      ]
+    },
+    {
+      "id": "s3u11-l3",
+      "title": "Black against 1.e4",
+      "goal": "Answer 1.e4 with ...e5, ...Nc6 and ...Bc5, and keep f7 safe.",
+      "intro": "As Black you use the same ideas as White: a centre pawn, knights out, bishop to c5, castle.",
+      "exercises": [
+        {
+          "id": "s3u11-l3-e1",
+          "type": "show",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "orientation": "black",
+          "prompt": "Our answer to 1.e4: ...e5 takes a share of the centre, ...Nc6 guards it, and ...Bc5 aims at f2.",
+          "arrows": [
+            [
+              "c5",
+              "f2"
+            ]
+          ]
+        },
+        {
+          "id": "s3u11-l3-e2",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+          "prompt": "Black to move. Play ...e5, ...Nc6 and ...Bc5.",
+          "line": [
+            "e7e5",
+            "g1f3",
+            "b8c6",
+            "f1c4",
+            "f8c5"
+          ],
+          "hints": [
+            "Start with the pawn in front of your king."
+          ],
+          "explain": "You claimed the centre, guarded e5 and aimed your bishop at f2, White's weak spot. A healthy start.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l3-e3",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "prompt": "White's knight attacks your e5 pawn.",
+          "question": "Which defence also develops a piece?",
+          "choices": [
+            "...Nc6",
+            "...d6",
+            "...f6"
+          ],
+          "answer": 0,
+          "explain": "...Nc6 guards e5 and brings out a knight. ...d6 works but hems in a bishop, and ...f6 weakens your king.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l3-e4",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "prompt": "Black to move. White played the Italian. Bring out a kingside piece.",
+          "solutions": [
+            "f8c5",
+            "g8f6"
+          ],
+          "hints": [
+            "Which pieces stop you from castling?"
+          ],
+          "wrong": {
+            "d8f6": "Bringing the queen out early lets White chase it with pieces and gain time."
+          },
+          "explain": "Both moves develop toward the centre and prepare castling. Your bishop on c5 mirrors White's on c4.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l3-e5",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+          "prompt": "Black to move. Two white pieces attack f7. Stop the danger.",
+          "solutions": [
+            "d7d5"
+          ],
+          "hints": [
+            "Which white piece could you cut off from f7?"
+          ],
+          "wrong": {
+            "f8c5": "Nxf7 now forks your queen and rook. Deal with the attack on f7 first."
+          },
+          "explain": "...d5 blocks the bishop's path to f7, so only the knight attacks it. Now f7 is safe for the moment.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l3-e6",
+          "type": "show",
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+          "orientation": "black",
+          "prompt": "Careful here. Taking back with ...Nxd5 looks natural, but then Nxf7 can drag your king into the open.",
+          "highlights": [
+            {
+              "square": "d5",
+              "kind": "bad"
+            },
+            {
+              "square": "f7",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s3u11-l3-e7",
+          "type": "show",
+          "fen": "r1bq1b1r/ppp2kpp/2n5/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R b KQ - 1 7",
+          "orientation": "black",
+          "prompt": "After ...Nxd5 Nxf7 Kxf7 Qf3+, your king must walk to e6. This attack is called the Fried Liver.",
+          "highlights": [
+            {
+              "square": "f7",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s3u11-l3-e8",
+          "type": "findMove",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+          "prompt": "Black to move. Your bishop is attacked. Move it with check.",
+          "solutions": [
+            "c5b4"
+          ],
+          "hints": [
+            "Which bishop square gives check?"
+          ],
+          "explain": "...Bb4+ makes White answer the check before anything else, so you don't lose time retreating.",
+          "pattern": "italian-game"
+        }
+      ]
+    },
+    {
+      "id": "s3u11-l4",
+      "title": "Black against 1.d4",
+      "goal": "Set up the Queen's Gambit Declined: ...d5, ...e6, ...Nf6, ...Be7, castle.",
+      "intro": "Against 1.d4 you'll build a solid wall: pawns on d5 and e6, knight to f6, bishop to e7, castle.",
+      "exercises": [
+        {
+          "id": "s3u11-l4-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7",
+          "orientation": "black",
+          "prompt": "The Queen's Gambit Declined. Pawns on d5 and e6, knights out, bishop on e7, king safe.",
+          "highlights": [
+            {
+              "square": "d5",
+              "kind": "good"
+            },
+            {
+              "square": "e6",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u11-l4-e2",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
+          "prompt": "Black to move. Build the setup: ...d5, ...e6, ...Nf6, then ...Be7.",
+          "line": [
+            "d7d5",
+            "c2c4",
+            "e7e6",
+            "b1c3",
+            "g8f6",
+            "c1g5",
+            "f8e7"
+          ],
+          "hints": [
+            "Start with the pawn in front of your queen."
+          ],
+          "explain": "Your pawns hold d5, your knight guards it, and the bishop on e7 breaks the pin so you can castle next.",
+          "pattern": "qgd-setup"
+        },
+        {
+          "id": "s3u11-l4-e3",
+          "type": "quiz",
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3 0 2",
+          "prompt": "White offers the c4 pawn. This is the Queen's Gambit.",
+          "question": "Why does ...e6 suit our setup?",
+          "choices": [
+            "It keeps a pawn on d5 and frees the f8 bishop",
+            "It attacks the c4 pawn",
+            "It prepares ...e5 next move"
+          ],
+          "answer": 0,
+          "explain": "...e6 backs up d5 with a pawn, so White can't push you out of the centre. It also opens a path for the f8 bishop.",
+          "pattern": "qgd-setup"
+        },
+        {
+          "id": "s3u11-l4-e4",
+          "type": "findMove",
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "prompt": "Black to move. Bring out a kingside piece.",
+          "solutions": [
+            "g8f6",
+            "f8e7"
+          ],
+          "hints": [
+            "Which pieces stand between your king and its rook?"
+          ],
+          "explain": "Both moves develop and help you castle. The knight on f6 also guards d5 and e4.",
+          "pattern": "qgd-setup"
+        },
+        {
+          "id": "s3u11-l4-e5",
+          "type": "findMove",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "prompt": "Black to move. Your knight is pinned to your queen. Break the pin calmly.",
+          "solutions": [
+            "f8e7"
+          ],
+          "hints": [
+            "Which piece can step between the knight and the queen?"
+          ],
+          "explain": "With the bishop on e7, the knight is no longer pinned to the queen, and you're ready to castle.",
+          "pattern": "qgd-setup"
+        },
+        {
+          "id": "s3u11-l4-e6",
+          "type": "show",
+          "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+          "orientation": "black",
+          "prompt": "A trap to know. White has just taken on d5, hoping your knight on f6 is pinned to your queen.",
+          "highlights": [
+            {
+              "square": "d5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u11-l4-e7",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+          "prompt": "Black to move. Punish the greedy knight.",
+          "solutions": [
+            "f6d5"
+          ],
+          "hints": [
+            "Is the knight on f6 really pinned? What happens if White takes your queen?"
+          ],
+          "explain": "If Bxd8, then ...Bb4+ forces Qd2, and ...Bxd2+ Kxd2 Kxd8 leaves you a whole piece ahead.",
+          "pattern": "pin"
+        },
+        {
+          "id": "s3u11-l4-e8",
+          "type": "show",
+          "fen": "r1bk3r/pppn1ppp/8/3n4/3P4/8/PP1KPPPP/R4BNR w - - 0 10",
+          "orientation": "black",
+          "prompt": "The end of the trap: Black is a knight up. A knight pinned to a queen may still move if it wins more."
+        }
+      ]
+    },
+    {
+      "id": "s3u11-l5",
+      "title": "Review: your openings",
+      "goal": "Play your repertoire from memory of the ideas, not the moves.",
+      "exercises": [
+        {
+          "id": "s3u11-l5-e1",
+          "type": "findMove",
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR b KQkq - 0 5",
+          "prompt": "Black to move. Finish your Queen's Gambit Declined setup.",
+          "solutions": [
+            "e8g8",
+            "b8d7",
+            "h7h6"
+          ],
+          "hints": [
+            "Your king is still in the middle."
+          ],
+          "explain": "With the king castled and the d5 pawn held, your position is solid. The queenside knight comes to d7 next.",
+          "pattern": "qgd-setup"
+        },
+        {
+          "id": "s3u11-l5-e2",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "Black's knight attacks e4. Protect the pawn.",
+          "solutions": [
+            "d2d3",
+            "b1c3",
+            "d1e2"
+          ],
+          "hints": [
+            "A pawn or a knight can guard e4."
+          ],
+          "explain": "d3 and Nc3 both guard e4 calmly. Then you can castle and carry on with the plan.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l5-e3",
+          "type": "findMove",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+          "prompt": "Black to move. White prepares d4. Develop with an attack on e4.",
+          "solutions": [
+            "g8f6"
+          ],
+          "hints": [
+            "Which piece can attack e4 and develop at the same time?"
+          ],
+          "explain": "The knight comes out and hits e4 at once, so White has to think about defending it before pushing d4.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l5-e4",
+          "type": "quiz",
+          "prompt": "Think about the start of the game.",
+          "question": "Which squares are the weak spots near each king at the start?",
+          "choices": [
+            "f7 for Black and f2 for White",
+            "e5 and e4",
+            "The corner squares"
+          ],
+          "answer": 0,
+          "explain": "Only the king guards f7 and f2 at the start. That's why the Italian bishop aims there, and why you watch it.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s3u11-l5-e5",
+          "type": "findMove",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "White to move. Follow the Italian plan.",
+          "solutions": [
+            "c2c3",
+            "e1g1",
+            "d2d3"
+          ],
+          "hints": [
+            "Castle, prepare d4, or support e4."
+          ],
+          "explain": "Castle, prepare d4 with c3, or guard e4 with d3. Each fits the plan you learned.",
+          "pattern": "italian-game"
+        }
+      ]
+    }
+  ]
+}
