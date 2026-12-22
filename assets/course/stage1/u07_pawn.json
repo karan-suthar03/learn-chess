@@ -1,0 +1,469 @@
+{
+  "id": "u07",
+  "title": "The pawn",
+  "subtitle": "Small steps, big dreams",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "u07-l1",
+      "title": "Forward march",
+      "goal": "Move a pawn forward: one square, or two from its starting square.",
+      "intro": "Pawns are the small pieces in front. Each side has eight of them, and they only ever move forward.",
+      "exercises": [
+        {
+          "id": "u07-l1-e1",
+          "type": "show",
+          "fen": "8/8/8/8/8/8/4P3/8 w - - 0 1",
+          "view": "c1-g5",
+          "arrows": [
+            [
+              "e2",
+              "e3",
+              "good"
+            ],
+            [
+              "e2",
+              "e4",
+              "good"
+            ]
+          ],
+          "prompt": "A pawn moves straight forward one square. On its very first move, it may move two."
+        },
+        {
+          "id": "u07-l1-e2",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/4P3/8 w - - 0 1",
+          "view": "c1-g5",
+          "stars": [
+            "e4"
+          ],
+          "par": 1,
+          "prompt": "Move the pawn to the star in one move.",
+          "hints": [
+            "This pawn hasn't moved yet. How far may it go?"
+          ],
+          "explain": "From its starting square a pawn may move one or two squares. After that, only one at a time.",
+          "pattern": "pawn-moves"
+        },
+        {
+          "id": "u07-l1-e3",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/3P4/8/8 w - - 0 1",
+          "view": "b1-f5",
+          "squares": [
+            "d4"
+          ],
+          "goal": "all",
+          "prompt": "This pawn has already moved. Tap every square it can move to.",
+          "hints": [
+            "Is the two-square move still allowed?"
+          ],
+          "explain": "The two-square move is only for a pawn's first move. From d3 it can go one square, to d4.",
+          "pattern": "pawn-moves"
+        },
+        {
+          "id": "u07-l1-e4",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/4P3/8 w - - 0 1",
+          "view": "c1-g7",
+          "stars": [
+            "e6"
+          ],
+          "par": 3,
+          "prompt": "March the pawn to the star.",
+          "hints": [
+            "Use the first move well."
+          ],
+          "explain": "Two squares first, then one at a time: three moves to reach e6.",
+          "pattern": "pawn-moves"
+        },
+        {
+          "id": "u07-l1-e5",
+          "type": "show",
+          "fen": "8/3p4/8/8/8/8/8/8 w - - 0 1",
+          "view": "b4-f8",
+          "orientation": "white",
+          "arrows": [
+            [
+              "d7",
+              "d6",
+              "good"
+            ],
+            [
+              "d7",
+              "d5",
+              "good"
+            ]
+          ],
+          "prompt": "Black's pawns start on the seventh row and move down the board, toward White's side."
+        },
+        {
+          "id": "u07-l1-e6",
+          "type": "quiz",
+          "fen": "8/8/8/8/4P3/8/8/8 w - - 0 1",
+          "view": "c2-g6",
+          "question": "Can a pawn ever move backwards?",
+          "choices": [
+            "Yes, one square",
+            "No, never"
+          ],
+          "answer": 1,
+          "prompt": "A pawn on e4.",
+          "explain": "Pawns only move forward. A pawn move can never be undone, so it is worth a moment's thought.",
+          "pattern": "pawn-moves"
+        }
+      ]
+    },
+    {
+      "id": "u07-l2",
+      "title": "Pawns capture diagonally",
+      "goal": "Capture with a pawn, one square diagonally forward.",
+      "intro": "Pawns are the only pieces that capture differently from how they move. They move straight, but capture diagonally.",
+      "exercises": [
+        {
+          "id": "u07-l2-e1",
+          "type": "show",
+          "fen": "8/8/8/2nrb3/3P4/8/8/8 w - - 0 1",
+          "view": "b2-f6",
+          "highlights": [
+            {
+              "square": "d5",
+              "kind": "bad"
+            }
+          ],
+          "arrows": [
+            [
+              "d4",
+              "c5",
+              "good"
+            ],
+            [
+              "d4",
+              "e5",
+              "good"
+            ]
+          ],
+          "prompt": "The pawn can take on c5 or e5, one square diagonally forward. It can't take the rook in front."
+        },
+        {
+          "id": "u07-l2-e2",
+          "type": "capture",
+          "fen": "8/8/8/4n3/3P4/8/8/8 w - - 0 1",
+          "view": "b2-f6",
+          "par": 1,
+          "prompt": "Take the knight with the pawn.",
+          "explain": "The knight is one square diagonally forward, exactly where a pawn captures.",
+          "pattern": "pawn-capture"
+        },
+        {
+          "id": "u07-l2-e3",
+          "type": "tapSquare",
+          "fen": "8/8/8/3rnb2/4P3/8/8/8 w - - 0 1",
+          "view": "c2-g6",
+          "squares": [
+            "d5",
+            "f5"
+          ],
+          "goal": "all",
+          "prompt": "Tap every piece the pawn can capture.",
+          "hints": [
+            "Pawns capture diagonally. What about the piece straight ahead?"
+          ],
+          "explain": "d5 and f5 are diagonally forward, so both can be taken. The knight straight ahead is safe from this pawn.",
+          "pattern": "pawn-capture"
+        },
+        {
+          "id": "u07-l2-e4",
+          "type": "capture",
+          "fen": "8/8/8/8/3n4/2n5/1P6/8 w - - 0 1",
+          "view": "a1-e5",
+          "par": 2,
+          "prompt": "Take both knights.",
+          "hints": [
+            "After the first capture, where does the pawn stand?"
+          ],
+          "explain": "Each capture moves the pawn one column over, so one pawn can take a whole diagonal chain.",
+          "pattern": "pawn-capture"
+        },
+        {
+          "id": "u07-l2-e5",
+          "type": "findMove",
+          "fen": "4k3/8/8/3nr3/4P3/8/8/6K1 w - - 0 1",
+          "goal": "capture",
+          "solutions": [
+            "e4d5"
+          ],
+          "prompt": "Find the pawn capture.",
+          "hints": [
+            "Which piece sits diagonally in front of the pawn?"
+          ],
+          "explain": "The rook straight ahead blocks the pawn, but the knight on the diagonal can be taken.",
+          "pattern": "pawn-capture"
+        },
+        {
+          "id": "u07-l2-e6",
+          "type": "findMove",
+          "fen": "4k3/8/8/3p4/4B3/8/8/4K3 b - - 0 1",
+          "goal": "capture",
+          "solutions": [
+            "d5e4"
+          ],
+          "prompt": "You play Black now. Black's pawns capture diagonally forward too. Take the bishop.",
+          "hints": [
+            "Forward for Black means toward White's side."
+          ],
+          "explain": "Black's pawns move and capture toward White's side, so this pawn takes on e4.",
+          "pattern": "pawn-capture"
+        }
+      ]
+    },
+    {
+      "id": "u07-l3",
+      "title": "Blocked pawns",
+      "goal": "Tell when a pawn is blocked and can't move.",
+      "intro": "A pawn can't move onto a piece in front of it, and it can't capture straight ahead. So pawns often get stuck.",
+      "exercises": [
+        {
+          "id": "u07-l3-e1",
+          "type": "show",
+          "fen": "8/8/8/4p3/4P3/8/8/8 w - - 0 1",
+          "view": "c2-g7",
+          "highlights": [
+            {
+              "square": "e4",
+              "kind": "focus"
+            },
+            {
+              "square": "e5",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "These pawns face each other. Neither can move, because pawns never capture straight ahead."
+        },
+        {
+          "id": "u07-l3-e2",
+          "type": "quiz",
+          "fen": "8/8/8/4p3/4P3/8/8/8 w - - 0 1",
+          "view": "c2-g7",
+          "question": "Can the white pawn on e4 move?",
+          "choices": [
+            "Yes, it can take on e5",
+            "No, it is blocked"
+          ],
+          "answer": 1,
+          "prompt": "White to move.",
+          "explain": "The black pawn is straight in front, and pawns can't take straight ahead. Until something changes, it stays put.",
+          "pattern": "pawn-moves"
+        },
+        {
+          "id": "u07-l3-e3",
+          "type": "quiz",
+          "fen": "8/8/8/3pp3/4P3/8/8/8 w - - 0 1",
+          "view": "c2-g7",
+          "question": "Can the white pawn move now?",
+          "choices": [
+            "Yes, it can take on d5",
+            "No, it is still blocked"
+          ],
+          "answer": 0,
+          "prompt": "Now a second black pawn has arrived on d5.",
+          "explain": "It still can't go forward, but d5 is diagonally in front, so it can capture there.",
+          "pattern": "pawn-capture"
+        },
+        {
+          "id": "u07-l3-e4",
+          "type": "quiz",
+          "fen": "8/8/8/8/4n3/8/4P3/8 w - - 0 1",
+          "view": "c1-g5",
+          "question": "How far can the white pawn move?",
+          "choices": [
+            "Two squares, to e4",
+            "One square, to e3",
+            "It can't move"
+          ],
+          "answer": 1,
+          "prompt": "A black knight sits on e4.",
+          "explain": "e3 is empty, so one step is fine. It can't move two, because the knight stands on e4.",
+          "pattern": "pawn-moves"
+        },
+        {
+          "id": "u07-l3-e5",
+          "type": "tapSquare",
+          "fen": "8/8/8/3p1pp1/3P1P2/1P5N/7P/8 w - - 0 1",
+          "squares": [
+            "b3",
+            "f4"
+          ],
+          "goal": "all",
+          "prompt": "Tap every white pawn that can move.",
+          "hints": [
+            "For each pawn, check the square in front, then the two diagonal squares."
+          ],
+          "explain": "b3 is free and f4 can take on g5. The pawns on d4 and h2 have something in front and nothing to capture.",
+          "pattern": "pawn-moves"
+        }
+      ]
+    },
+    {
+      "id": "u07-l4",
+      "title": "A pawn becomes a queen",
+      "goal": "Promote a pawn by bringing it to the last row.",
+      "intro": "Pawns have a secret. A pawn that walks all the way to the last row turns into a new piece, almost always a queen.",
+      "exercises": [
+        {
+          "id": "u07-l4-e1",
+          "type": "show",
+          "fen": "8/4P3/8/8/8/8/8/8 w - - 0 1",
+          "view": "c5-g8",
+          "highlights": [
+            {
+              "square": "e8",
+              "kind": "good"
+            }
+          ],
+          "arrows": [
+            [
+              "e7",
+              "e8",
+              "good"
+            ]
+          ],
+          "prompt": "When a pawn reaches the last row, it turns into a new piece. Nearly always, players choose a queen."
+        },
+        {
+          "id": "u07-l4-e2",
+          "type": "findMove",
+          "fen": "8/3P4/8/8/2k5/8/8/K7 w - - 0 1",
+          "goal": "promote",
+          "solutions": [
+            "d7d8q"
+          ],
+          "prompt": "Push the pawn to the last row and make a queen.",
+          "hints": [
+            "The pawn is one step from the end."
+          ],
+          "explain": "A small pawn has become the strongest piece on the board. That is why pawns near the end are so dangerous.",
+          "pattern": "promotion"
+        },
+        {
+          "id": "u07-l4-e3",
+          "type": "findMove",
+          "fen": "6nr/6P1/2k5/8/8/8/8/K7 w - - 0 1",
+          "goal": "promote",
+          "solutions": [
+            "g7h8q"
+          ],
+          "prompt": "The square ahead is blocked. Find another way to promote.",
+          "hints": [
+            "Pawns can also capture onto the last row."
+          ],
+          "explain": "Taking the rook on h8 puts the pawn on the last row, so it captures and promotes in one move.",
+          "pattern": "promotion"
+        },
+        {
+          "id": "u07-l4-e4",
+          "type": "findMove",
+          "fen": "8/8/7K/8/8/5k2/1p6/8 b - - 0 1",
+          "goal": "promote",
+          "solutions": [
+            "b2b1q"
+          ],
+          "prompt": "Your turn as Black. Black's pawns promote on the first row. Make a queen.",
+          "hints": [
+            "Which row is the last one for Black?"
+          ],
+          "explain": "Each side promotes on the far side of the board: White on the eighth row, Black on the first.",
+          "pattern": "promotion"
+        },
+        {
+          "id": "u07-l4-e5",
+          "type": "quiz",
+          "question": "What does it usually become?",
+          "choices": [
+            "A queen",
+            "A king",
+            "It stays a pawn"
+          ],
+          "answer": 0,
+          "prompt": "A white pawn has just reached the eighth row.",
+          "explain": "A pawn can't become a king or stay a pawn. Nearly always it becomes a queen, the strongest piece.",
+          "pattern": "promotion"
+        },
+        {
+          "id": "u07-l4-e6",
+          "type": "playout",
+          "fen": "7k/8/8/8/8/8/P7/6K1 w - - 0 1",
+          "goal": "promote",
+          "maxMoves": 10,
+          "prompt": "Walk your pawn to the end and make a queen. The black king will try to stop it.",
+          "hints": [
+            "Which first move gets the pawn there fastest?"
+          ],
+          "explain": "The black king started too far away to catch the pawn. A pawn with a clear road is a real threat.",
+          "pattern": "promotion"
+        }
+      ]
+    },
+    {
+      "id": "u07-l5",
+      "title": "Pawn practice",
+      "goal": "Use pawn moves and captures together on your own.",
+      "exercises": [
+        {
+          "id": "u07-l5-e1",
+          "type": "capture",
+          "fen": "8/8/8/8/8/3n2b1/2P2P2/8 w - - 0 1",
+          "view": "a1-h5",
+          "par": 2,
+          "prompt": "Use both pawns to take every black piece.",
+          "explain": "Each pawn takes the piece diagonally in front of it. Two pawns, two captures.",
+          "pattern": "pawn-capture"
+        },
+        {
+          "id": "u07-l5-e2",
+          "type": "capture",
+          "fen": "8/8/8/8/4n3/8/3P4/8 w - - 0 1",
+          "view": "b1-f5",
+          "par": 2,
+          "prompt": "Take the knight. Think about how far to move first.",
+          "hints": [
+            "From which square could a pawn capture on e4?"
+          ],
+          "explain": "The pawn has to stand on d3 to capture on e4. A two-square move would go too far.",
+          "pattern": "pawn-capture"
+        },
+        {
+          "id": "u07-l5-e3",
+          "type": "tapSquare",
+          "fen": "8/5p2/6N1/8/8/8/8/8 b - - 0 1",
+          "view": "d3-h8",
+          "squares": [
+            "f6",
+            "f5",
+            "g6"
+          ],
+          "goal": "all",
+          "prompt": "Tap every square this black pawn can move to.",
+          "hints": [
+            "Check its first-move options, then its diagonal squares."
+          ],
+          "explain": "Like every pawn, it can step one or two squares from its start, and capture one square diagonally forward.",
+          "pattern": "pawn-moves"
+        },
+        {
+          "id": "u07-l5-e4",
+          "type": "capture",
+          "fen": "8/8/8/8/2r1n3/8/1P1P4/8 w - - 0 1",
+          "view": "a1-f5",
+          "par": 4,
+          "prompt": "Take both black pieces. Each pawn needs a step first.",
+          "hints": [
+            "Which squares does the knight attack? Which does the rook?"
+          ],
+          "explain": "b3 and d3 are safe squares, and from there the pawns can reach c4 and e4.",
+          "pattern": "pawn-capture"
+        }
+      ]
+    }
+  ]
+}

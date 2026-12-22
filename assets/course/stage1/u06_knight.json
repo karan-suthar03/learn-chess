@@ -1,0 +1,568 @@
+{
+  "id": "u06",
+  "title": "The knight",
+  "subtitle": "The piece that jumps",
+  "icon": "n",
+  "lessons": [
+    {
+      "id": "u06-l1",
+      "title": "The L-shape",
+      "goal": "Move the knight in its L-shape.",
+      "intro": "The knight looks like a horse, and it moves like no other piece: in the shape of the letter L.",
+      "exercises": [
+        {
+          "id": "u06-l1-e1",
+          "type": "show",
+          "fen": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+          "view": "b2-f6",
+          "arrows": [
+            [
+              "d4",
+              "b3"
+            ],
+            [
+              "d4",
+              "b5"
+            ],
+            [
+              "d4",
+              "c2"
+            ],
+            [
+              "d4",
+              "c6"
+            ],
+            [
+              "d4",
+              "e2"
+            ],
+            [
+              "d4",
+              "e6"
+            ],
+            [
+              "d4",
+              "f3"
+            ],
+            [
+              "d4",
+              "f5"
+            ]
+          ],
+          "prompt": "The knight moves in an L: two squares in a straight line, then one square to the side."
+        },
+        {
+          "id": "u06-l1-e2",
+          "type": "show",
+          "fen": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+          "view": "b2-f6",
+          "highlights": [
+            {
+              "square": "d5",
+              "kind": "hint"
+            },
+            {
+              "square": "d6",
+              "kind": "hint"
+            },
+            {
+              "square": "e6",
+              "kind": "good"
+            }
+          ],
+          "arrows": [
+            [
+              "d4",
+              "e6",
+              "good"
+            ]
+          ],
+          "prompt": "For example: two squares up, then one to the right. The knight lands on e6."
+        },
+        {
+          "id": "u06-l1-e3",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/1N6 w - - 0 1",
+          "view": "a1-d4",
+          "stars": [
+            "c3"
+          ],
+          "par": 1,
+          "prompt": "Jump the knight to the star.",
+          "hints": [
+            "Count two squares in a line, then one to the side."
+          ],
+          "explain": "b1 to c3 is two squares up and one across: a perfect L.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l1-e4",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+          "view": "b2-f6",
+          "squares": [
+            "b3",
+            "b5",
+            "c2",
+            "c6",
+            "e2",
+            "e6",
+            "f3",
+            "f5"
+          ],
+          "goal": "all",
+          "prompt": "Tap every square the knight can jump to.",
+          "hints": [
+            "Try each direction in turn: two squares up, down, left or right, then one to the side."
+          ],
+          "explain": "From the middle of the board a knight has eight landing squares, spread in a ring around it.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l1-e5",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/1N6 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "c3",
+            "e4"
+          ],
+          "par": 2,
+          "prompt": "Collect both stars.",
+          "hints": [
+            "Which star can the knight reach right now?"
+          ],
+          "explain": "Each jump is a fresh L. From c3, the knight is one jump away from e4.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l1-e6",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/N7 w - - 0 1",
+          "view": "a1-d4",
+          "question": "How many squares can this knight jump to?",
+          "choices": [
+            "2",
+            "4",
+            "8"
+          ],
+          "answer": 0,
+          "prompt": "A knight in the corner.",
+          "explain": "In the corner a knight has only two moves, b3 and c2. Knights are much stronger near the middle.",
+          "pattern": "knight-moves"
+        }
+      ]
+    },
+    {
+      "id": "u06-l2",
+      "title": "The knight jumps",
+      "goal": "Jump the knight over pieces in its way.",
+      "intro": "Every other piece is stopped by pieces in its path. The knight simply jumps over them.",
+      "exercises": [
+        {
+          "id": "u06-l2-e1",
+          "type": "show",
+          "fen": "8/8/8/8/8/8/PPPP4/1N6 w - - 0 1",
+          "view": "a1-d4",
+          "arrows": [
+            [
+              "b1",
+              "a3",
+              "good"
+            ],
+            [
+              "b1",
+              "c3",
+              "good"
+            ]
+          ],
+          "prompt": "The pawns don't stop the knight. It jumps straight over them to a3 or c3."
+        },
+        {
+          "id": "u06-l2-e2",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/PPPP4/1N6 w - - 0 1",
+          "view": "a1-d4",
+          "movable": "b1",
+          "stars": [
+            "c3"
+          ],
+          "par": 1,
+          "prompt": "Jump over the pawns to the star.",
+          "hints": [
+            "Only the landing square has to be empty."
+          ],
+          "explain": "A knight only cares about the square it lands on. Whatever is in between doesn't matter.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l2-e3",
+          "type": "collect",
+          "fen": "8/8/8/2PPP3/2PNP3/2PPP3/8/8 w - - 0 1",
+          "view": "a1-g7",
+          "movable": "d4",
+          "stars": [
+            "b5",
+            "f5"
+          ],
+          "par": 3,
+          "prompt": "The knight is boxed in by its own pawns. Collect the stars anyway.",
+          "hints": [
+            "Can the knight land on b5 straight away?"
+          ],
+          "explain": "Being surrounded never traps a knight, as long as its landing squares are free.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l2-e4",
+          "type": "quiz",
+          "question": "Which piece can jump over other pieces?",
+          "choices": [
+            "The rook",
+            "The bishop",
+            "The knight",
+            "The queen"
+          ],
+          "answer": 2,
+          "prompt": "Think about the pieces you know.",
+          "explain": "Only the knight jumps. Rooks, bishops and queens stop at the first piece in their way.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l2-e5",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/PPPPPPPP/1N6 w - - 0 1",
+          "view": "a1-h5",
+          "movable": "b1",
+          "stars": [
+            "c3",
+            "d5",
+            "f4"
+          ],
+          "par": 3,
+          "prompt": "Collect all three stars, jumping over the pawns.",
+          "hints": [
+            "Start with the closest star."
+          ],
+          "explain": "Three jumps, three stars. The wall of pawns is no obstacle for a knight.",
+          "pattern": "knight-moves"
+        }
+      ]
+    },
+    {
+      "id": "u06-l3",
+      "title": "Light, dark, light",
+      "goal": "Know that every knight jump changes the square's colour.",
+      "intro": "Here is a pattern that makes knights much easier: every jump lands on the opposite colour.",
+      "exercises": [
+        {
+          "id": "u06-l3-e1",
+          "type": "show",
+          "fen": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+          "view": "b2-f6",
+          "highlights": [
+            {
+              "square": "b3",
+              "kind": "good"
+            },
+            {
+              "square": "b5",
+              "kind": "good"
+            },
+            {
+              "square": "c2",
+              "kind": "good"
+            },
+            {
+              "square": "c6",
+              "kind": "good"
+            },
+            {
+              "square": "e2",
+              "kind": "good"
+            },
+            {
+              "square": "e6",
+              "kind": "good"
+            },
+            {
+              "square": "f3",
+              "kind": "good"
+            },
+            {
+              "square": "f5",
+              "kind": "good"
+            }
+          ],
+          "prompt": "The knight stands on a dark square. Every square it can jump to is light."
+        },
+        {
+          "id": "u06-l3-e2",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/1N6 w - - 0 1",
+          "view": "a1-d4",
+          "question": "What colour will it land on after one jump?",
+          "choices": [
+            "Light",
+            "Dark"
+          ],
+          "answer": 1,
+          "prompt": "This knight stands on a light square.",
+          "explain": "A knight always changes colour when it jumps: from light it lands on dark, from dark on light.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l3-e3",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/6N1 w - - 0 1",
+          "view": "e1-h4",
+          "question": "Can it reach g3 in one jump?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "highlights": [
+            {
+              "square": "g3",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "The knight is on g1, a dark square.",
+          "explain": "g3 is dark too. One jump always changes colour, so it can never land on g3 straight away.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l3-e4",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/6N1 w - - 0 1",
+          "view": "e1-h4",
+          "stars": [
+            "g3"
+          ],
+          "par": 2,
+          "prompt": "Get the knight to g3 anyway.",
+          "hints": [
+            "Jump to a light square first. Which one leads to g3?"
+          ],
+          "explain": "Reaching the same colour takes an even number of jumps. Two is the fewest here.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l3-e5",
+          "type": "collect",
+          "fen": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+          "view": "b2-f6",
+          "stars": [
+            "d5"
+          ],
+          "par": 3,
+          "prompt": "The star is right next to the knight. Reach it.",
+          "hints": [
+            "Jump away first, then work your way back."
+          ],
+          "explain": "Squares right beside a knight are surprisingly hard for it to reach. This one takes three jumps.",
+          "pattern": "knight-moves"
+        }
+      ]
+    },
+    {
+      "id": "u06-l4",
+      "title": "Knight routes",
+      "goal": "Plan knight routes on your own.",
+      "intro": "Knights reward planning. Before you jump, look one jump further ahead.",
+      "exercises": [
+        {
+          "id": "u06-l4-e1",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/1N6 w - - 0 1",
+          "view": "a1-f6",
+          "stars": [
+            "c3",
+            "d5",
+            "f6"
+          ],
+          "par": 3,
+          "prompt": "Collect all three stars.",
+          "hints": [
+            "Each star is one jump from the next."
+          ],
+          "explain": "When the stars line up one jump apart, the knight can hop along like stepping stones.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l4-e2",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/6N1 w - - 0 1",
+          "view": "e1-h6",
+          "stars": [
+            "f3",
+            "h4",
+            "g6"
+          ],
+          "par": 3,
+          "prompt": "Collect the stars.",
+          "explain": "Three jumps. Near the edge a knight has fewer choices, so it pays to look one jump ahead.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l4-e3",
+          "type": "collect",
+          "fen": "8/8/8/4b3/8/8/8/1N6 w - - 0 1",
+          "view": "a1-f6",
+          "stars": [
+            "e4"
+          ],
+          "par": 2,
+          "prompt": "Reach the star. Don't land where the bishop attacks.",
+          "hints": [
+            "There are two routes. Which middle square is safe?"
+          ],
+          "explain": "Both routes take two jumps, but c3 is on the bishop's diagonal. Only the route through d2 is safe.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l4-e4",
+          "type": "collect",
+          "fen": "8/8/8/8/8/7r/8/1N6 w - - 0 1",
+          "view": "a1-h5",
+          "stars": [
+            "c4",
+            "e5"
+          ],
+          "par": 3,
+          "prompt": "Collect both stars. The rook guards its whole row.",
+          "hints": [
+            "Which first jump keeps the knight off the rook's row?"
+          ],
+          "explain": "a3 and c3 sit on the rook's row, so the knight goes through d2 instead.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u06-l4-e5",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/N7 w - - 0 1",
+          "view": "a1-f6",
+          "stars": [
+            "e5"
+          ],
+          "par": 4,
+          "prompt": "Bring the knight from the corner to the star.",
+          "hints": [
+            "The star is a dark square, like a1. Will the number of jumps be odd or even?"
+          ],
+          "explain": "Four jumps. Knights are slow to leave the corner, one reason players bring them toward the middle early.",
+          "pattern": "knight-moves"
+        }
+      ]
+    },
+    {
+      "id": "u06-l5",
+      "title": "Knight captures and forks",
+      "goal": "Capture with the knight, and spot a knight attacking two pieces.",
+      "intro": "A knight captures the same way it moves: it lands on the enemy piece. Pieces it jumps over are left alone.",
+      "exercises": [
+        {
+          "id": "u06-l5-e1",
+          "type": "show",
+          "fen": "8/8/8/3r4/8/2N5/8/8 w - - 0 1",
+          "view": "a1-f6",
+          "arrows": [
+            [
+              "c3",
+              "d5",
+              "good"
+            ]
+          ],
+          "prompt": "The knight can take the rook by landing on its square."
+        },
+        {
+          "id": "u06-l5-e2",
+          "type": "capture",
+          "fen": "8/8/8/3r4/8/2N5/8/8 w - - 0 1",
+          "view": "a1-f6",
+          "par": 1,
+          "prompt": "Take the rook.",
+          "explain": "Rooks move in straight lines, so they can never attack a knight that is an L away.",
+          "pattern": "knight-capture"
+        },
+        {
+          "id": "u06-l5-e3",
+          "type": "capture",
+          "fen": "8/8/8/8/4r3/2b5/8/1N6 w - - 0 1",
+          "view": "a1-f6",
+          "par": 2,
+          "prompt": "Take both black pieces.",
+          "hints": [
+            "Which piece can the knight take right now?"
+          ],
+          "explain": "Taking the bishop puts the knight on c3, just one jump from the rook on e4.",
+          "pattern": "knight-capture"
+        },
+        {
+          "id": "u06-l5-e4",
+          "type": "capture",
+          "fen": "8/8/2r5/4b3/8/3N4/8/8 w - - 0 1",
+          "view": "a1-f7",
+          "par": 2,
+          "prompt": "Take both black pieces.",
+          "hints": [
+            "After one capture, where does the knight stand?"
+          ],
+          "explain": "Taking the bishop puts the knight right where it attacks the rook. One capture sets up the next.",
+          "pattern": "knight-capture"
+        },
+        {
+          "id": "u06-l5-e5",
+          "type": "show",
+          "fen": "8/r7/3b4/1N6/8/8/8/8 w - - 0 1",
+          "view": "a1-e8",
+          "arrows": [
+            [
+              "b5",
+              "a7",
+              "good"
+            ],
+            [
+              "b5",
+              "d6",
+              "good"
+            ]
+          ],
+          "prompt": "This knight attacks two pieces at once. That's called a fork."
+        },
+        {
+          "id": "u06-l5-e6",
+          "type": "capture",
+          "fen": "8/r7/3b4/1N6/8/8/8/8 w - - 0 1",
+          "view": "a1-e8",
+          "par": 3,
+          "prompt": "Take both forked pieces.",
+          "hints": [
+            "Start with either piece. Which squares are safe on the way back?"
+          ],
+          "explain": "In a real game Black could save only one piece, and the knight would take the other.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "u06-l5-e7",
+          "type": "findMove",
+          "fen": "7k/2r5/8/6b1/3N4/8/8/1K6 w - - 0 1",
+          "solutions": [
+            "d4e6"
+          ],
+          "prompt": "Find the knight jump that attacks both black pieces.",
+          "hints": [
+            "Look for a square one L away from both the rook and the bishop."
+          ],
+          "wrong": {
+            "d4b5": "From b5 the knight attacks the rook, but not the bishop.",
+            "d4f3": "From f3 the knight attacks the bishop, but not the rook."
+          },
+          "explain": "From e6 the knight attacks the rook and the bishop at once. Black gets one move, so both can't simply run away.",
+          "pattern": "knight-fork"
+        }
+      ]
+    }
+  ]
+}
