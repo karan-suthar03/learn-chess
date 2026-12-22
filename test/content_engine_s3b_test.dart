@@ -339,11 +339,7 @@ Future<void> _simulatePlayout(Exercise e) async {
       expect(h, isNot(HoldResult.lost), reason: '${e.id} after ${before.san(m)}');
       if (h == HoldResult.held) return;
     } else {
-      final done = switch (e.goal) {
-        'promote' => m.promotion != null,
-        'mate' => p.isCheckmate,
-        _ => !hasEnemyPieces(p, learner) || p.isCheckmate,
-      };
+      final done = playoutGoalMet(e.goal!, before, m, learner);
       if (done) return;
       expect(p.legalMoves(), isNotEmpty, reason: '${e.id}: game ended');
     }

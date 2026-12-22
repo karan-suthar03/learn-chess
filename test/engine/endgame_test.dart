@@ -89,6 +89,25 @@ void main() {
     expect(q.isLegal(m), isTrue);
   });
 
+  test('playout goals', () {
+    // A queen the lone king takes back at once doesn't count.
+    final p = Position.fromFen('8/3kP3/8/8/8/8/8/K7 w - - 0 1');
+    expect(playoutGoalMet('promote', p, Move.parseUci('e7e8q'), Side.white),
+        isFalse);
+    final q = Position.fromFen('8/4P3/3K4/8/8/8/8/k7 w - - 0 1');
+    expect(playoutGoalMet('promote', q, Move.parseUci('e7e8q'), Side.white),
+        isTrue);
+    final r = Position.fromFen('8/3kPK2/8/8/8/8/8/8 w - - 0 1');
+    expect(playoutGoalMet('promote', r, Move.parseUci('e7e8q'), Side.white),
+        isTrue, reason: 'defended by the king');
+    // "win" counts checkmate too.
+    final m = Position.fromFen('k7/8/1K6/8/8/8/6p1/7Q w - - 0 1');
+    expect(playoutGoalMet('win', m, Move.parseUci('h1a1'), Side.white),
+        isFalse);
+    expect(playoutGoalMet('win', m, Move.parseUci('h1h8'), Side.white),
+        isTrue);
+  });
+
   group('drawGoalResult', () {
     final start = Position.fromFen('8/8/8/8/8/4k3/4P3/4K3 b - - 0 1');
     HoldResult judge(String fen, {int moves = 1, int max = 20}) =>

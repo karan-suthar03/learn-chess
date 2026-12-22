@@ -294,13 +294,14 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Future<void> _onPlayout(Move m) async {
     final e = _ex;
+    final before = _pos;
     _playRealMove(m);
     _movesUsed++;
     final hold = e.goal == 'draw';
     if (hold) {
       _playoutHistory.add(_pos);
       if (_judgeHold()) return;
-    } else if (_playoutGoalMet(m)) {
+    } else if (playoutGoalMet(e.goal ?? '', before, m, _learner)) {
       _succeed();
       return;
     }
@@ -371,19 +372,6 @@ class _LessonScreenState extends State<LessonScreen> {
         );
         return true;
       case HoldResult.ongoing:
-        return false;
-    }
-  }
-
-  bool _playoutGoalMet(Move m) {
-    switch (_ex.goal) {
-      case 'mate':
-        return _pos.isCheckmate;
-      case 'promote':
-        return m.promotion != null;
-      case 'win':
-        return !hasEnemyPieces(_pos, _learner);
-      default:
         return false;
     }
   }

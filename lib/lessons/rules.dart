@@ -186,6 +186,35 @@ int starsFor(int moves, int par) {
   return 1;
 }
 
+/// Whether [m], played in [before], promotes a pawn that the opponent can't
+/// simply take back (the new piece is safe, or defended).
+bool isSafePromotion(Position before, Move m) {
+  if (m.promotion == null) return false;
+  final after = before.play(m);
+  final takers = after.legalMoves().where((x) => x.to == m.to).toList();
+  if (takers.isEmpty) return true;
+  // Defended: taking it would cost the taker (only a lone king is likely
+  // to try, and it can't take a defended piece).
+  return after.isAttacked(m.to, before.turn) &&
+      takers.every((x) => after.pieceAt(x.from)!.type == PieceType.king);
+}
+
+/// Whether a playout goal ("mate", "promote", "win") is reached after the
+/// learner's move [m] from [before]. "win" also counts checkmate.
+bool playoutGoalMet(String goal, Position before, Move m, Side learner) {
+  final after = before.play(m);
+  switch (goal) {
+    case 'mate':
+      return after.isCheckmate;
+    case 'promote':
+      return isSafePromotion(before, m);
+    case 'win':
+      return !hasEnemyPieces(after, learner) || after.isCheckmate;
+    default:
+      return false;
+  }
+}
+
 /// Where a playout with goal "draw" stands.
 enum HoldResult { ongoing, held, lost }
 
