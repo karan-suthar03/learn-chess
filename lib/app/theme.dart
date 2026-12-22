@@ -240,7 +240,6 @@ ThemeData buildTheme(Brightness brightness) {
     dividerTheme: DividerThemeData(color: p.line, thickness: 1, space: 1),
     pageTransitionsTheme: const PageTransitionsTheme(builders: {
       TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
       TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
       TargetPlatform.macOS: FadeForwardsPageTransitionsBuilder(),
       TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
