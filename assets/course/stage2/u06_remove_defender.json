@@ -294,7 +294,7 @@
           "id": "s2u06-l4-e1",
           "type": "show",
           "fen": "r1b2rk1/ppppqppp/2n5/1B2n3/8/5N2/PPP2PPP/R1BQR1K1 w - - 0 1",
-          "prompt": "The knight on e5 is attacked twice, by your knight and rook. It is guarded twice, by the knight on c6 and the queen.",
+          "prompt": "The knight on e5 is attacked twice, by your knight and rook, and guarded twice, by a knight and the queen.",
           "arrows": [
             [
               "f3",

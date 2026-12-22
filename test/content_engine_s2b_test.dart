@@ -32,7 +32,7 @@ const int _replySlack = 40;
 const int _finalAdvantage = 150;
 
 SearchResult _search(Position p) =>
-    search(p, maxDepth: 6, nodeLimit: 250000, exactRootScores: true);
+    search(p, maxDepth: 6, nodeLimit: 120000, exactRootScores: true);
 
 String _fmt(int s) => isMateScore(s) ? 'M${mateInMoves(s)}' : '$s';
 

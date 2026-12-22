@@ -155,7 +155,7 @@
             "Which pawn move opens a square next to your king?"
           ],
           "wrong": {
-            "c7e5": "The bishop on b4 guards e1, so the rook check there is still mate. Your king needs a square."
+            "c7e5": "That blocks the file for a moment, but the rook simply takes your bishop. Give your king air instead."
           },
           "explain": "After a pawn step, the king has a square to run to. A check on e1 is then just a check.",
           "pattern": "luft"
@@ -313,7 +313,7 @@
           "id": "s2u07-l4-e1",
           "type": "show",
           "fen": "4r1k1/3q1ppp/p7/1p6/8/1P6/P3QPPP/4R1K1 w - - 0 1",
-          "prompt": "Black's rook on e8 is guarded by the queen. Your queen takes it anyway: after the queen takes back, your rook mates on e8.",
+          "prompt": "Your queen takes the rook on e8. When Black's queen takes back, your rook mates on e8.",
           "arrows": [
             [
               "e2",

@@ -1,0 +1,526 @@
+{
+  "id": "s2u08",
+  "title": "Mate in two",
+  "subtitle": "Two moves to checkmate",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "s2u08-l1",
+      "title": "Check, then mate",
+      "goal": "Find a check that leads to mate on the next move.",
+      "intro": "In a mate in two, you move, your opponent replies, and your next move is mate. A check first often works, because it leaves few replies.",
+      "exercises": [
+        {
+          "id": "s2u08-l1-e1",
+          "type": "show",
+          "fen": "r5k1/pp3pp1/1qb5/7Q/8/3B4/PPP2PPP/4R1K1 w - - 0 1",
+          "prompt": "Your queen checks on h7, guarded by the bishop. The king must go to f8, and then the queen mates on h8.",
+          "arrows": [
+            [
+              "h5",
+              "h7",
+              "good"
+            ],
+            [
+              "h7",
+              "h8",
+              "good"
+            ],
+            [
+              "e1",
+              "e8"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "f8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s2u08-l1-e2",
+          "type": "findMove",
+          "fen": "r5k1/pp3pp1/1qb5/7Q/8/3B4/PPP2PPP/4R1K1 w - - 0 1",
+          "prompt": "Mate in two. Start with a check.",
+          "line": [
+            "h5h7",
+            "g8f8",
+            "h7h8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which check leaves the king just one square?"
+          ],
+          "explain": "The bishop guards h7, so the king must run to f8. Then the queen mates on h8, while your rook covers e7 and e8.",
+          "pattern": "mate-in-two"
+        },
+        {
+          "id": "s2u08-l1-e3",
+          "type": "findMove",
+          "fen": "6k1/pp3ppp/6R1/6Q1/8/3r4/PP3PPP/6K1 w - - 0 1",
+          "prompt": "Mate in two. Your rook and queen work together.",
+          "line": [
+            "g6g7",
+            "g8f8",
+            "g7g8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "The queen on g5 backs up your rook on the g-file."
+          ],
+          "helper": {
+            "fen": "6k1/5pRp/8/6Q1/8/8/8/6K1 b - - 0 1",
+            "text": "A rook on g7, guarded by the queen, already checks the king and takes away its squares."
+          },
+          "explain": "The rook takes on g7 with check, guarded by the queen. Wherever the king goes, the next check is mate.",
+          "pattern": "mate-in-two"
+        },
+        {
+          "id": "s2u08-l1-e4",
+          "type": "quiz",
+          "prompt": "Think about the first move of a mate in two.",
+          "question": "Why is a check often a good first move?",
+          "choices": [
+            "It leaves the opponent very few replies",
+            "Checks always win the queen",
+            "A king can never escape a check"
+          ],
+          "answer": 0,
+          "explain": "After a check, your opponent must deal with it. With few replies to look at, it's easier to see the mate that follows.",
+          "pattern": "mate-in-two"
+        },
+        {
+          "id": "s2u08-l1-e5",
+          "type": "findMove",
+          "fen": "4r1k1/ppp2ppp/3b4/8/7q/1QB5/PP3PP1/R5K1 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Mate in two.",
+          "line": [
+            "h4h2",
+            "g1f1",
+            "h2h1"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which check leaves the king just one square?"
+          ],
+          "explain": "The queen checks on h2, guarded by the bishop. The king must go to f1, and the queen mates on h1.",
+          "pattern": "mate-in-two"
+        }
+      ]
+    },
+    {
+      "id": "s2u08-l2",
+      "title": "A quiet move, then mate",
+      "goal": "Find a quiet first move that leads to mate.",
+      "intro": "Sometimes the first move isn't a check. A quiet move sets up a threat so strong that no defence works.",
+      "exercises": [
+        {
+          "id": "s2u08-l2-e1",
+          "type": "show",
+          "fen": "6k1/1p3ppp/b6B/7Q/1n6/8/PP3PPP/6K1 w - - 0 1",
+          "prompt": "Your queen goes to g5. It isn't check, but it threatens to take on g7 with mate, and Black can't stop it.",
+          "arrows": [
+            [
+              "h5",
+              "g5",
+              "good"
+            ],
+            [
+              "g5",
+              "g7",
+              "bad"
+            ],
+            [
+              "h6",
+              "g7",
+              "bad"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "g7",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s2u08-l2-e2",
+          "type": "findMove",
+          "fen": "6k1/1p3ppp/b6B/7Q/1n6/8/PP3PPP/6K1 w - - 0 1",
+          "prompt": "Mate in two. The first move is not a check.",
+          "line": [
+            "h5g5",
+            "g7g6",
+            "g5d8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which square near the king is attacked by your bishop?"
+          ],
+          "explain": "The queen threatens mate on g7. If Black pushes g6 to block, the queen mates on d8 instead, because the bishop covers g7.",
+          "pattern": "mate-in-two"
+        },
+        {
+          "id": "s2u08-l2-e3",
+          "type": "findMove",
+          "fen": "3B2k1/1p3ppp/b7/8/1n6/6Q1/PP3PPP/6K1 w - - 0 1",
+          "prompt": "Mate in two. Bring a second attacker first.",
+          "line": [
+            "d8f6",
+            "g7g6",
+            "g3b8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which piece can add a second attack on g7?"
+          ],
+          "helper": {
+            "fen": "6k1/5ppp/5B2/8/8/6Q1/8/6K1 w - - 0 1",
+            "text": "With the bishop on f6, the queen threatens to take on g7 with mate."
+          },
+          "explain": "The bishop on f6 joins the queen against g7. Pushing g6 stops that, but then the queen mates on b8 along the back row.",
+          "pattern": "mate-in-two"
+        },
+        {
+          "id": "s2u08-l2-e4",
+          "type": "quiz",
+          "prompt": "Think about quiet moves.",
+          "question": "Why can a quiet move be stronger than a check?",
+          "choices": [
+            "It makes a threat that can't be stopped",
+            "Quiet moves never lose material",
+            "It makes the game a draw"
+          ],
+          "answer": 0,
+          "explain": "A check can let the king slip away. A quiet move with an unstoppable threat keeps the net closed.",
+          "pattern": "mate-in-two"
+        },
+        {
+          "id": "s2u08-l2-e5",
+          "type": "findMove",
+          "fen": "6k1/pp3ppp/8/1N6/7q/B6b/1P3PPP/6K1 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Mate in two.",
+          "line": [
+            "h4g4",
+            "g2g3",
+            "g4d1"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which square near the king is attacked by your bishop?"
+          ],
+          "explain": "The queen threatens mate on g2. If White pushes g3, the queen mates on d1 instead, because the bishop covers g2.",
+          "pattern": "mate-in-two"
+        }
+      ]
+    },
+    {
+      "id": "s2u08-l3",
+      "title": "Mate in two with few pieces",
+      "goal": "Mate a lone king in two with a queen or two rooks.",
+      "intro": "With a queen and king, or two rooks, against a lone king, look for a mate in two: one move to close the net, one to mate.",
+      "exercises": [
+        {
+          "id": "s2u08-l3-e1",
+          "type": "show",
+          "fen": "3k4/Q7/8/2K5/8/8/8/8 w - - 0 1",
+          "prompt": "Your king steps to d6. The black king can only go to c8 or e8, and the queen mates either way.",
+          "arrows": [
+            [
+              "c5",
+              "d6",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "c8",
+              "kind": "focus"
+            },
+            {
+              "square": "e8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s2u08-l3-e2",
+          "type": "findMove",
+          "fen": "3k4/Q7/8/2K5/8/8/8/8 w - - 0 1",
+          "prompt": "Mate in two.",
+          "line": [
+            "c5d6",
+            "d8e8",
+            "a7e7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Bring your king closer first."
+          ],
+          "explain": "From d6 your king guards c7, d7 and e7. Wherever the black king goes, the queen mates right next to it.",
+          "pattern": "queen-king-mate"
+        },
+        {
+          "id": "s2u08-l3-e3",
+          "type": "findMove",
+          "fen": "4K3/7k/8/8/8/8/8/4Q3 w - - 0 1",
+          "prompt": "Mate in two.",
+          "line": [
+            "e8f7",
+            "h7h6",
+            "e1h4"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which squares around the black king can your king take away?"
+          ],
+          "explain": "Your king on f7 takes g6, g7 and g8. The black king has two squares left on the edge, and the queen mates on either.",
+          "pattern": "queen-king-mate"
+        },
+        {
+          "id": "s2u08-l3-e4",
+          "type": "findMove",
+          "fen": "6R1/k7/5R2/8/8/8/K7/8 w - - 0 1",
+          "prompt": "Mate in two with the rooks.",
+          "line": [
+            "g8g7",
+            "a7b8",
+            "f6f8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Push the king back one row with a check."
+          ],
+          "explain": "One rook checks on the 7th row and pushes the king to the edge. The other rook then mates on the 8th row.",
+          "pattern": "two-rook-mate"
+        },
+        {
+          "id": "s2u08-l3-e5",
+          "type": "findMove",
+          "fen": "8/1K6/8/R7/8/1R6/4k3/8 w - - 0 1",
+          "prompt": "Mate in two with the rooks.",
+          "line": [
+            "a5a2",
+            "e2e1",
+            "b3b1"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which rook can check on the 2nd row?"
+          ],
+          "explain": "The rook on a2 checks and drives the king to the first row. The other rook then mates along that row.",
+          "pattern": "two-rook-mate"
+        },
+        {
+          "id": "s2u08-l3-e6",
+          "type": "playout",
+          "fen": "8/8/8/6k1/8/8/8/RR4K1 w - - 0 1",
+          "prompt": "Mate the king with your two rooks.",
+          "goal": "mate",
+          "maxMoves": 12,
+          "hints": [
+            "Rooks work best from far away, where the king can't attack them."
+          ],
+          "explain": "Check with one rook, guard the next row with the other, and climb until the king reaches the edge.",
+          "pattern": "two-rook-mate"
+        }
+      ]
+    },
+    {
+      "id": "s2u08-l4",
+      "title": "The smothered mate",
+      "goal": "Mate a king that is boxed in by its own pieces.",
+      "intro": "A smothered mate happens when a king is boxed in by its own pieces and a knight checks it. A knight's check can't be blocked.",
+      "exercises": [
+        {
+          "id": "s2u08-l4-e1",
+          "type": "show",
+          "fen": "r5rk/pp4pp/8/6N1/8/8/PP3PPP/6K1 w - - 0 1",
+          "prompt": "The king is surrounded by its own rook and pawns. Your knight checks from f7, and it's mate.",
+          "arrows": [
+            [
+              "g5",
+              "f7",
+              "good"
+            ],
+            [
+              "f7",
+              "h8",
+              "bad"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "h8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s2u08-l4-e2",
+          "type": "findMove",
+          "fen": "r5rk/pp4pp/8/6N1/8/8/PP3PPP/6K1 w - - 0 1",
+          "prompt": "Checkmate in one.",
+          "goal": "mate",
+          "hints": [
+            "Which piece can check a king that has no free squares?"
+          ],
+          "explain": "The knight checks the king, and every square around it is filled by Black's own pieces.",
+          "pattern": "smothered-mate"
+        },
+        {
+          "id": "s2u08-l4-e3",
+          "type": "findMove",
+          "fen": "r6k/pp4pp/1q5N/8/2Q5/8/PP3PPP/6K1 w - - 0 1",
+          "prompt": "Mate in two. Make Black block in their own king.",
+          "line": [
+            "c4g8",
+            "a8g8",
+            "h6f7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which check forces a black piece onto g8?"
+          ],
+          "wrong": {
+            "h6f7": "That's check, but the king steps to g8. Box it in first."
+          },
+          "helper": {
+            "fen": "r5rk/pp4pp/8/6N1/8/8/PP3PPP/6K1 w - - 0 1",
+            "text": "This is the picture you want: the king walled in by its own pieces, and a knight ready to check."
+          },
+          "explain": "Your knight guards g8, so the king can't take the queen. The rook must take her, boxing in its own king, and the knight mates on f7.",
+          "pattern": "smothered-mate"
+        },
+        {
+          "id": "s2u08-l4-e4",
+          "type": "quiz",
+          "prompt": "Think about the knight's check.",
+          "question": "Why can't a knight's check be blocked?",
+          "choices": [
+            "It jumps, so there's no line to block",
+            "Knights are worth more than bishops",
+            "Kings can't move next to knights"
+          ],
+          "answer": 0,
+          "explain": "Rooks, bishops and queens check along lines that can be blocked. A knight jumps straight to its square.",
+          "pattern": "smothered-mate"
+        },
+        {
+          "id": "s2u08-l4-e5",
+          "type": "findMove",
+          "fen": "6k1/pp3ppp/8/2q5/8/1Q5n/PP4PP/R6K b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Mate in two.",
+          "line": [
+            "c5g1",
+            "a1g1",
+            "h3f2"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which check forces a white piece onto g1?"
+          ],
+          "explain": "The queen checks on g1, guarded by your knight. The rook must take, walling in its own king, and the knight mates on f2.",
+          "pattern": "smothered-mate"
+        }
+      ]
+    },
+    {
+      "id": "s2u08-l5",
+      "title": "Mate in two review",
+      "goal": "Solve mates in two on your own.",
+      "intro": "A mix of mates in two. Look at checks first, then quiet moves that make a threat Black can't stop.",
+      "exercises": [
+        {
+          "id": "s2u08-l5-e1",
+          "type": "findMove",
+          "fen": "1k5r/1pp3pp/5bq1/Q7/8/4B3/PPP2PPP/1K1R4 w - - 0 1",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "a5a7",
+            "b8c8",
+            "a7a8"
+          ],
+          "goal": "mate",
+          "explain": "The queen checks on a7, guarded by the bishop. The king must step to c8, and the queen mates on a8.",
+          "pattern": "mate-in-two"
+        },
+        {
+          "id": "s2u08-l5-e2",
+          "type": "findMove",
+          "fen": "6k1/pp3ppp/6q1/1N6/8/B7/1P3PPP/3b2K1 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Mate in two.",
+          "line": [
+            "d1f3",
+            "g2g3",
+            "g6b1"
+          ],
+          "goal": "mate",
+          "explain": "The bishop joins the queen against g2. If White pushes g3, the queen mates along the first row.",
+          "pattern": "mate-in-two"
+        },
+        {
+          "id": "s2u08-l5-e3",
+          "type": "findMove",
+          "fen": "3K4/k7/8/8/8/8/8/3Q4 w - - 0 1",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "d8c7",
+            "a7a6",
+            "d1a4"
+          ],
+          "goal": "mate",
+          "explain": "Your king takes away the squares next to the black king, and the queen mates on the edge next move.",
+          "pattern": "queen-king-mate"
+        },
+        {
+          "id": "s2u08-l5-e4",
+          "type": "findMove",
+          "fen": "k6r/pp4pp/N5q1/8/5Q2/8/PPP3PP/1K6 w - - 0 1",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "f4b8",
+            "h8b8",
+            "a6c7"
+          ],
+          "goal": "mate",
+          "explain": "The queen check on b8 can't be answered by the king, so the rook takes. The knight then mates on c7.",
+          "pattern": "smothered-mate"
+        },
+        {
+          "id": "s2u08-l5-e5",
+          "type": "findMove",
+          "fen": "8/k7/8/8/8/5r2/K7/6r1 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Mate in two.",
+          "line": [
+            "g1g2",
+            "a2b1",
+            "f3f1"
+          ],
+          "goal": "mate",
+          "explain": "One rook checks and pushes the king to the edge, and the other rook mates along the edge row.",
+          "pattern": "two-rook-mate"
+        },
+        {
+          "id": "s2u08-l5-e6",
+          "type": "playout",
+          "fen": "8/8/8/8/1k6/8/2K5/3Q4 w - - 0 1",
+          "prompt": "Checkmate the king with your queen and king.",
+          "goal": "mate",
+          "maxMoves": 8,
+          "hints": [
+            "Watch out for stalemate: always leave the king a square until you mate."
+          ],
+          "explain": "Keep the king boxed with the queen, bring your king close, then mate on the edge.",
+          "pattern": "queen-king-mate"
+        }
+      ]
+    }
+  ]
+}
