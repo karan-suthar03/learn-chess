@@ -139,8 +139,8 @@ The learner taps a square. `squares` lists the correct squares; with
 
 The learner plays a position against the computer until `goal` is reached:
 `"mate"` (checkmate the opponent), `"promote"` (make a queen that can't
-simply be taken back), `"win"` (capture all enemy pieces except the king,
-or checkmate), or `"draw"` (defend and hold the draw). `maxMoves` = learner moves allowed (be generous: 2x a good
+simply be taken back, or checkmate), `"win"` (capture all enemy pieces
+except the king, or checkmate), or `"draw"` (defend and hold the draw). `maxMoves` = learner moves allowed (be generous: 2x a good
 player's count). The computer defends as well as it can. Both kings must be
 present.
 

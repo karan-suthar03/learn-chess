@@ -184,9 +184,7 @@ bool kpkIsWin({
 /// best play (the pawn's side), or null for a draw. Throws if [p] is not
 /// such a position; check with [isKpk] first.
 Side? kpkWinner(Position p) {
-  final pawn = p.board.indexWhere(
-    (x) => x != null && x.type == PieceType.pawn,
-  );
+  final pawn = p.board.indexWhere((x) => x != null && x.type == PieceType.pawn);
   final strong = p.board[pawn]!.side;
   final win = kpkIsWin(
     strongKing: p.kingSquare(strong)!,

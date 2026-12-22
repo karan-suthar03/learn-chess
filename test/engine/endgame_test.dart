@@ -43,7 +43,8 @@ void main() {
     for (final f in wins) {
       expect(_kpkWin(Position.fromFen(f)), isTrue, reason: f);
       final s = search(Position.fromFen(f), maxDepth: 8).score;
-      final strongToMove = Position.fromFen(f).turn ==
+      final strongToMove =
+          Position.fromFen(f).turn ==
           (f.contains('P') ? Side.white : Side.black);
       expect(strongToMove ? s : -s, greaterThan(300), reason: f);
     }
@@ -57,7 +58,9 @@ void main() {
   });
 
   test('DefenderBot converts a won king and pawn ending', () async {
-    final bot = DefenderBot(endgameTimeLimit: const Duration(milliseconds: 250));
+    final bot = DefenderBot(
+      endgameTimeLimit: const Duration(milliseconds: 250),
+    );
     var p = Position.fromFen('8/8/8/4k3/8/3K4/3P4/8 w - - 0 1');
     expect(_kpkWin(p), isTrue);
     var promoted = false;
@@ -71,7 +74,9 @@ void main() {
   });
 
   test('DefenderBot holds a drawn king and pawn ending', () async {
-    final bot = DefenderBot(endgameTimeLimit: const Duration(milliseconds: 250));
+    final bot = DefenderBot(
+      endgameTimeLimit: const Duration(milliseconds: 250),
+    );
     var p = Position.fromFen('8/8/8/8/4k3/8/4P3/4K3 w - - 0 1');
     expect(_kpkWin(p), isFalse);
     for (var i = 0; i < 24 && _isKpk(p); i++) {
@@ -92,20 +97,28 @@ void main() {
   test('playout goals', () {
     // A queen the lone king takes back at once doesn't count.
     final p = Position.fromFen('8/3kP3/8/8/8/8/8/K7 w - - 0 1');
-    expect(playoutGoalMet('promote', p, Move.parseUci('e7e8q'), Side.white),
-        isFalse);
+    expect(
+      playoutGoalMet('promote', p, Move.parseUci('e7e8q'), Side.white),
+      isFalse,
+    );
     final q = Position.fromFen('8/4P3/3K4/8/8/8/8/k7 w - - 0 1');
-    expect(playoutGoalMet('promote', q, Move.parseUci('e7e8q'), Side.white),
-        isTrue);
+    expect(
+      playoutGoalMet('promote', q, Move.parseUci('e7e8q'), Side.white),
+      isTrue,
+    );
     final r = Position.fromFen('8/3kPK2/8/8/8/8/8/8 w - - 0 1');
-    expect(playoutGoalMet('promote', r, Move.parseUci('e7e8q'), Side.white),
-        isTrue, reason: 'defended by the king');
+    expect(
+      playoutGoalMet('promote', r, Move.parseUci('e7e8q'), Side.white),
+      isTrue,
+      reason: 'defended by the king',
+    );
     // "win" counts checkmate too.
     final m = Position.fromFen('k7/8/1K6/8/8/8/6p1/7Q w - - 0 1');
-    expect(playoutGoalMet('win', m, Move.parseUci('h1a1'), Side.white),
-        isFalse);
-    expect(playoutGoalMet('win', m, Move.parseUci('h1h8'), Side.white),
-        isTrue);
+    expect(
+      playoutGoalMet('win', m, Move.parseUci('h1a1'), Side.white),
+      isFalse,
+    );
+    expect(playoutGoalMet('win', m, Move.parseUci('h1h8'), Side.white), isTrue);
   });
 
   group('drawGoalResult', () {
@@ -126,15 +139,22 @@ void main() {
       expect(judge('4k3/4P3/4K3/8/8/8/8/8 b - - 0 1'), HoldResult.held);
     });
     test('a promotion that is not won back loses', () {
-      expect(judge('2Q5/8/8/8/k7/8/8/4K3 b - - 0 1'), HoldResult.ongoing,
-          reason: 'only judged after the learner moves');
+      expect(
+        judge('2Q5/8/8/8/k7/8/8/4K3 b - - 0 1'),
+        HoldResult.ongoing,
+        reason: 'only judged after the learner moves',
+      );
       expect(judge('2Q5/8/8/8/8/k7/8/4K3 w - - 0 1'), HoldResult.lost);
     });
     test('surviving the moves holds; checkmate loses', () {
-      expect(judge('8/8/8/8/4k3/8/4P3/4K3 w - - 0 1', moves: 20),
-          HoldResult.held);
-      expect(judge('8/8/8/8/4k3/8/4P3/4K3 w - - 0 1', moves: 5),
-          HoldResult.ongoing);
+      expect(
+        judge('8/8/8/8/4k3/8/4P3/4K3 w - - 0 1', moves: 20),
+        HoldResult.held,
+      );
+      expect(
+        judge('8/8/8/8/4k3/8/4P3/4K3 w - - 0 1', moves: 5),
+        HoldResult.ongoing,
+      );
       expect(
         drawGoalResult(
           start: Position.fromFen('k7/8/8/8/8/8/8/K6Q b - - 0 1'),

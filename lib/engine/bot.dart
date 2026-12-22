@@ -278,6 +278,7 @@ class DefenderBot implements Bot {
         final w = kpkWinner(after);
         return w == null ? 0 : (w == p.turn ? 1 : -1);
       }
+
       final values = {for (final x in roots) x.move: value(x.move)};
       final top = values.values.reduce(math.max);
       roots = roots.where((x) => values[x.move] == top).toList();

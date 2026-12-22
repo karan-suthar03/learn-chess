@@ -1,0 +1,446 @@
+{
+  "id": "s3u09",
+  "title": "Rook endings: first steps",
+  "subtitle": "Behind the pawn, a wall, and long-range checks",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s3u09-l1",
+      "title": "Behind the passed pawn",
+      "goal": "Put your rook behind a passed pawn, your own or the enemy's.",
+      "intro": "A passed pawn has no enemy pawns in its way. The best place for a rook is behind it: from there it pushes your pawn or chases theirs.",
+      "exercises": [
+        {
+          "id": "s3u09-l1-e1",
+          "type": "show",
+          "fen": "6k1/8/8/P7/8/8/5PPP/R5K1 w - - 0 1",
+          "prompt": "White's rook stands behind the passed a-pawn. Every step the pawn takes gives the rook more room.",
+          "arrows": [
+            [
+              "a1",
+              "a5",
+              "good"
+            ],
+            [
+              "a5",
+              "a8",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s3u09-l1-e2",
+          "type": "show",
+          "fen": "3R4/8/8/8/6k1/8/3p4/K7 b - - 0 1",
+          "prompt": "Behind an enemy pawn, the rook watches every square in front of it, all the way to the last row.",
+          "arrows": [
+            [
+              "d8",
+              "d2",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "d1",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u09-l1-e3",
+          "type": "findMove",
+          "fen": "7R/8/8/8/6k1/8/3p4/K7 w - - 0 1",
+          "prompt": "Stop the pawn: put your rook behind it.",
+          "solutions": [
+            "h8d8"
+          ],
+          "hints": [
+            "Which file is the pawn on?"
+          ],
+          "wrong": {
+            "h8h1": "The black king walks over to e2 and the pawn promotes with its help."
+          },
+          "explain": "From d8 the rook attacks the pawn and guards d1. If it promotes, the rook takes the new queen.",
+          "pattern": "rook-behind-pawn"
+        },
+        {
+          "id": "s3u09-l1-e4",
+          "type": "findMove",
+          "fen": "8/7R/8/8/8/4k3/1p6/7K w - - 0 1",
+          "prompt": "The b-pawn is about to promote. Stop it.",
+          "solutions": [
+            "h7b7"
+          ],
+          "hints": [
+            "Get behind the pawn."
+          ],
+          "explain": "Rb7 attacks the pawn from behind and guards b1. The pawn is lost.",
+          "pattern": "rook-behind-pawn"
+        },
+        {
+          "id": "s3u09-l1-e5",
+          "type": "quiz",
+          "prompt": "Your opponent has a passed pawn.",
+          "question": "Where does your rook usually stand best against it?",
+          "choices": [
+            "Behind the pawn",
+            "In front of the pawn",
+            "Next to the pawn"
+          ],
+          "answer": 0,
+          "explain": "Behind the pawn the rook keeps watching every square the pawn must cross, and it stays free to move.",
+          "pattern": "rook-behind-pawn"
+        },
+        {
+          "id": "s3u09-l1-e6",
+          "type": "playout",
+          "fen": "8/7R/8/8/8/4k3/1p6/7K w - - 0 1",
+          "prompt": "Win the pawn.",
+          "goal": "win",
+          "maxMoves": 6,
+          "hints": [
+            "Get behind the pawn first."
+          ],
+          "explain": "Behind the pawn, the rook had it covered all the way.",
+          "pattern": "rook-behind-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s3u09-l2",
+      "title": "Cut off the king",
+      "goal": "Use your rook as a wall that keeps the enemy king away.",
+      "intro": "A rook controls a whole file or row. Put it between the enemy king and your pawn, and the king can't cross.",
+      "exercises": [
+        {
+          "id": "s3u09-l2-e1",
+          "type": "show",
+          "fen": "4k3/8/8/8/8/8/1P6/1K1R4 w - - 0 1",
+          "prompt": "The rook on d1 is a wall. The black king can't cross the d-file, so it never reaches the pawn.",
+          "highlights": [
+            {
+              "square": "d1",
+              "kind": "focus"
+            },
+            {
+              "square": "d2",
+              "kind": "focus"
+            },
+            {
+              "square": "d3",
+              "kind": "focus"
+            },
+            {
+              "square": "d4",
+              "kind": "focus"
+            },
+            {
+              "square": "d5",
+              "kind": "focus"
+            },
+            {
+              "square": "d6",
+              "kind": "focus"
+            },
+            {
+              "square": "d7",
+              "kind": "focus"
+            },
+            {
+              "square": "d8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u09-l2-e2",
+          "type": "tapSquare",
+          "fen": "4k3/8/8/8/8/8/1P6/1K5R w - - 0 1",
+          "prompt": "Build a wall: tap where your rook goes on the first row to keep the king away from your pawn.",
+          "squares": [
+            "d1",
+            "c1"
+          ],
+          "hints": [
+            "The wall must stand between the black king and the b-pawn."
+          ],
+          "explain": "On the d-file the rook keeps the king on the far side, and the pawn walks home with its king.",
+          "pattern": "cut-off-king"
+        },
+        {
+          "id": "s3u09-l2-e3",
+          "type": "quiz",
+          "fen": "4k3/8/8/8/8/8/1P6/1K1R4 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "Can the black king reach the pawn?",
+          "choices": [
+            "Yes, in a few moves",
+            "No, the rook blocks the d-file"
+          ],
+          "answer": 1,
+          "explain": "Every square on the d-file is guarded, so the king can never get across.",
+          "pattern": "cut-off-king"
+        },
+        {
+          "id": "s3u09-l2-e4",
+          "type": "playout",
+          "fen": "4k3/8/8/8/8/8/1P6/1K1R4 w - - 0 1",
+          "prompt": "Make a queen. Keep the wall.",
+          "goal": "promote",
+          "maxMoves": 15,
+          "hints": [
+            "Leave the rook where it is.",
+            "Walk the king and the pawn up together."
+          ],
+          "explain": "The wall held, and your king and pawn walked home without trouble.",
+          "pattern": "cut-off-king"
+        }
+      ]
+    },
+    {
+      "id": "s3u09-l3",
+      "title": "Rook against pawn",
+      "goal": "Stop a pawn that is close to promoting.",
+      "intro": "A rook usually beats a lone pawn, but only if it gets to work at once. Get behind the pawn, or guard the square where it promotes.",
+      "exercises": [
+        {
+          "id": "s3u09-l3-e1",
+          "type": "show",
+          "fen": "R7/8/8/8/1k6/8/4p3/7K w - - 0 1",
+          "prompt": "The pawn is one step from e1. The rook gets behind it, on the e-file, and watches every square in front of it.",
+          "arrows": [
+            [
+              "a8",
+              "e8",
+              "good"
+            ],
+            [
+              "e8",
+              "e1",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s3u09-l3-e2",
+          "type": "findMove",
+          "fen": "R7/8/8/8/1k6/8/4p3/7K w - - 0 1",
+          "prompt": "Stop the pawn.",
+          "solutions": [
+            "a8e8"
+          ],
+          "hints": [
+            "Which file is the pawn on?"
+          ],
+          "wrong": {
+            "a8b8": "A check, but the pawn promotes next move.",
+            "a8a1": "That guards e1 for now, but the black king can come over to help. Behind the pawn is safer."
+          },
+          "explain": "Behind the pawn the rook watches e1. If the pawn promotes, the new queen is taken at once.",
+          "pattern": "rook-vs-pawn"
+        },
+        {
+          "id": "s3u09-l3-e3",
+          "type": "findMove",
+          "fen": "8/R7/8/8/8/3k4/6p1/K7 w - - 0 1",
+          "prompt": "The g-pawn is one step from promoting. Stop it.",
+          "solutions": [
+            "a7g7"
+          ],
+          "hints": [
+            "Get behind the pawn."
+          ],
+          "wrong": {
+            "a7a3": "A check, but the king steps aside and the pawn still promotes."
+          },
+          "explain": "From g7 the rook guards g1, so the pawn can't promote safely.",
+          "pattern": "rook-vs-pawn"
+        },
+        {
+          "id": "s3u09-l3-e4",
+          "type": "playout",
+          "fen": "8/R7/8/8/8/3k4/6p1/K7 w - - 0 1",
+          "prompt": "Win the pawn.",
+          "goal": "win",
+          "maxMoves": 6,
+          "hints": [
+            "Behind the pawn, then take it."
+          ],
+          "explain": "Behind the pawn, the rook won it.",
+          "pattern": "rook-vs-pawn"
+        },
+        {
+          "id": "s3u09-l3-e5",
+          "type": "playout",
+          "fen": "7R/8/8/8/6k1/8/3p4/K7 w - - 0 1",
+          "prompt": "Win the pawn.",
+          "goal": "win",
+          "maxMoves": 6,
+          "hints": [
+            "Which file does the pawn run on?"
+          ],
+          "explain": "The rook got behind the pawn in time.",
+          "pattern": "rook-vs-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s3u09-l4",
+      "title": "The active rook",
+      "goal": "Use the rook's long reach to check and win material.",
+      "intro": "A rook is strongest when it is active: checking, attacking and reaching far. A rook that only defends is a weak rook.",
+      "exercises": [
+        {
+          "id": "s3u09-l4-e1",
+          "type": "show",
+          "fen": "7R/8/8/3k4/8/7K/8/3r4 w - - 0 1",
+          "prompt": "The black king and rook stand on the same file. A check from d8 drives the king away, and the rook behind it falls.",
+          "arrows": [
+            [
+              "h8",
+              "d8",
+              "good"
+            ],
+            [
+              "d8",
+              "d1",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s3u09-l4-e2",
+          "type": "findMove",
+          "fen": "7R/8/8/3k4/8/7K/8/3r4 w - - 0 1",
+          "prompt": "Win the black rook.",
+          "solutions": [
+            "h8d8"
+          ],
+          "hints": [
+            "Look for a check along the file of the king and the rook."
+          ],
+          "explain": "Rd8+ is a skewer: the king must step aside, and then Rxd1 wins the rook.",
+          "pattern": "active-rook"
+        },
+        {
+          "id": "s3u09-l4-e3",
+          "type": "findMove",
+          "fen": "R7/8/8/4k3/8/K7/8/4r3 w - - 0 1",
+          "prompt": "Find the check that wins the rook.",
+          "solutions": [
+            "a8e8"
+          ],
+          "hints": [
+            "The king and the rook share a file."
+          ],
+          "explain": "Re8+ forces the king off the e-file, and the rook behind it is lost.",
+          "pattern": "active-rook"
+        },
+        {
+          "id": "s3u09-l4-e4",
+          "type": "quiz",
+          "prompt": "In rook endings…",
+          "question": "Which rook is usually better?",
+          "choices": [
+            "One that attacks and checks",
+            "One that only guards a pawn from behind its own pieces"
+          ],
+          "answer": 0,
+          "explain": "An active rook ties the enemy down. A passive one waits while the other side makes progress.",
+          "pattern": "active-rook"
+        },
+        {
+          "id": "s3u09-l4-e5",
+          "type": "findMove",
+          "fen": "8/8/8/8/2k5/r7/8/R5K1 w - - 0 1",
+          "prompt": "Win the black rook.",
+          "solutions": [
+            "a1a3"
+          ],
+          "hints": [
+            "Is the black rook guarded?"
+          ],
+          "explain": "Nothing guards the rook on a3, so the simple capture wins it.",
+          "pattern": "active-rook"
+        }
+      ]
+    },
+    {
+      "id": "s3u09-l5",
+      "title": "Review: rook endings",
+      "goal": "Stop pawns, build walls and use the rook's long reach.",
+      "exercises": [
+        {
+          "id": "s3u09-l5-e1",
+          "type": "findMove",
+          "fen": "7R/8/8/8/2k5/8/5p2/K7 w - - 0 1",
+          "prompt": "Stop the pawn.",
+          "solutions": [
+            "h8f8"
+          ],
+          "hints": [
+            "Get behind the pawn."
+          ],
+          "explain": "Rf8 gets behind the pawn and guards f1, all the way down the file.",
+          "pattern": "rook-behind-pawn"
+        },
+        {
+          "id": "s3u09-l5-e2",
+          "type": "findMove",
+          "fen": "2R5/8/8/8/k7/8/8/2r3K1 w - - 0 1",
+          "prompt": "Win the black rook.",
+          "solutions": [
+            "c8c1"
+          ],
+          "hints": [
+            "Is the rook on c1 guarded?"
+          ],
+          "explain": "The checking rook was loose. Before anything clever, look for free pieces.",
+          "pattern": "active-rook"
+        },
+        {
+          "id": "s3u09-l5-e3",
+          "type": "quiz",
+          "fen": "4k3/8/8/8/8/8/1P6/1K1R4 b - - 0 1",
+          "prompt": "White's rook stands on d1.",
+          "question": "What is it doing?",
+          "choices": [
+            "Cutting the black king off from the pawn",
+            "Getting ready to check",
+            "Guarding the white king"
+          ],
+          "answer": 0,
+          "explain": "The rook is a wall on the d-file. The black king can't cross to stop the pawn.",
+          "pattern": "cut-off-king"
+        },
+        {
+          "id": "s3u09-l5-e4",
+          "type": "playout",
+          "fen": "R7/8/8/8/1k6/8/4p3/7K w - - 0 1",
+          "prompt": "Win the pawn.",
+          "goal": "win",
+          "maxMoves": 6,
+          "hints": [
+            "Get behind the pawn."
+          ],
+          "explain": "The rook stopped the pawn before it could become a queen.",
+          "pattern": "rook-vs-pawn"
+        },
+        {
+          "id": "s3u09-l5-e5",
+          "type": "playout",
+          "fen": "5k2/8/8/8/8/8/6P1/4R1K1 w - - 0 1",
+          "prompt": "Make a queen. Keep the black king cut off.",
+          "goal": "promote",
+          "maxMoves": 15,
+          "hints": [
+            "The rook on e1 is a wall. Keep it there."
+          ],
+          "explain": "With the king shut out, the pawn walked home.",
+          "pattern": "cut-off-king"
+        }
+      ]
+    }
+  ]
+}

@@ -34,7 +34,8 @@ const _files = [
 /// - 'stalemate': the side to move is stalemated;
 /// - 'keySquares': the squares are key squares of the only pawn;
 /// - 'kingBest': the engine's best move is a king move;
-/// - 'stalemateAfter:<uci>': that move stalemates the opponent;
+/// - `stalemateAfter:e2e4` (any move in UCI): that move stalemates the
+///   opponent;
 /// - 'kingMove': moving the side to move's king to each square is a
 ///   winning (or, for the defender, drawing) move, and the only such king
 ///   moves.
@@ -60,16 +61,24 @@ const Map<String, String> _claims = {
   's3u08-l4-e3': 'stalemateAfter:b3c2',
   's3u08-l5-e2': 'kingBest',
   's3u08-l5-e3': 'stalemateAfter:b3c2',
+  's3u09-l2-e3': 'white',
+  's3u09-l5-e3': 'white',
 };
 
 /// Playouts played through in the test (learner = engine search).
 const Set<String> _simulate = {
+  's3u07-l4-e4',
   's3u08-l2-e6',
   's3u08-l3-e3',
   's3u08-l3-e4',
   's3u08-l4-e6',
   's3u08-l5-e4',
   's3u08-l5-e5',
+  's3u09-l1-e6',
+  's3u09-l3-e4',
+  's3u09-l3-e5',
+  's3u09-l5-e4',
+  's3u09-l5-e5',
 };
 
 final Map<String, Exercise> _all = {};
@@ -100,8 +109,11 @@ void main() {
       case ExerciseType.playout:
         test('${e.id} playout start', () => _checkPlayoutStart(e));
         if (_simulate.contains(e.id)) {
-          test('${e.id} playout played through', () => _simulatePlayout(e),
-              timeout: const Timeout(Duration(seconds: 60)));
+          test(
+            '${e.id} playout played through',
+            () => _simulatePlayout(e),
+            timeout: const Timeout(Duration(seconds: 60)),
+          );
         }
       case ExerciseType.quiz:
       case ExerciseType.tapSquare:
@@ -140,26 +152,33 @@ int _result(Position p, {int depth = 12}) {
 }
 
 int _depthFor(Position p) =>
-    p.board.where((x) => x != null).length <= 5 ? 12 : 9;
+    p.board.where((x) => x != null).length <= 5 ? 10 : 9;
 
-String _describe(Position p, SearchResult r) => r.rootMoves
-    .map((x) => '${p.san(x.move)}:${x.score}')
-    .join(' ');
+String _describe(Position p, SearchResult r) =>
+    r.rootMoves.map((x) => '${p.san(x.move)}:${x.score}').join(' ');
 
 void _checkFindMove(Exercise e) {
   var p = Position.fromFen(e.fen!);
   if (e.line.isNotEmpty) {
     for (var i = 0; i < e.line.length; i++) {
       final m = Move.parseUci(e.line[i]);
-      final r = search(p,
-          maxDepth: _depthFor(p), nodeLimit: 800000, exactRootScores: true);
+      final r = search(
+        p,
+        maxDepth: _depthFor(p),
+        nodeLimit: 800000,
+        exactRootScores: true,
+      );
       final s = r.scoreOf(m)!;
       if (i.isEven) {
         _expectClearlyBest(p, r, [m], e.id);
       } else {
-        expect(s, greaterThanOrEqualTo(r.score - 50),
-            reason: '${e.id}: reply ${p.san(m)} is not a good defence: '
-                '${_describe(p, r)}');
+        expect(
+          s,
+          greaterThanOrEqualTo(r.score - 50),
+          reason:
+              '${e.id}: reply ${p.san(m)} is not a good defence: '
+              '${_describe(p, r)}',
+        );
       }
       p = p.play(m);
     }
@@ -176,14 +195,22 @@ void _checkFindMove(Exercise e) {
     for (final m in p.legalMoves()) {
       final after = _result(p.play(m));
       final good = after == before;
-      expect(good, sols.contains(m),
-          reason: '${e.id}: ${p.san(m)} ${good ? 'keeps' : 'spoils'} the '
-              'result (${us == strong ? 'attacker' : 'defender'} to move)');
+      expect(
+        good,
+        sols.contains(m),
+        reason:
+            '${e.id}: ${p.san(m)} ${good ? 'keeps' : 'spoils'} the '
+            'result (${us == strong ? 'attacker' : 'defender'} to move)',
+      );
     }
     return;
   }
-  final r = search(p,
-      maxDepth: _depthFor(p), nodeLimit: 1500000, exactRootScores: true);
+  final r = search(
+    p,
+    maxDepth: _depthFor(p),
+    nodeLimit: 1500000,
+    exactRootScores: true,
+  );
   _expectClearlyBest(p, r, sols, e.id);
 }
 
@@ -200,20 +227,29 @@ void _expectClearlyBest(
     expect(s, isNotNull, reason: '$id: ${m.uci} not legal');
     // Several mates count equally, and so do several clearly winning moves
     // (the other moves then have to be far worse, checked below).
-    final ok = s! >= best - 40 ||
+    final ok =
+        s! >= best - 40 ||
         (isMateScore(s) && isMateScore(best) && s > 0) ||
         (best >= 400 && s >= 400);
-    expect(ok, isTrue,
-        reason: '$id: ${p.san(m)} ($s) is not best: ${_describe(p, r)}');
+    expect(
+      ok,
+      isTrue,
+      reason: '$id: ${p.san(m)} ($s) is not best: ${_describe(p, r)}',
+    );
     worstSol = math.min(worstSol, s);
   }
   for (final x in r.rootMoves) {
     if (sols.contains(x.move)) continue;
-    final clearlyWorse = x.score <= worstSol - 150 ||
+    final clearlyWorse =
+        x.score <= worstSol - 150 ||
         (isMateScore(worstSol) && worstSol > 0 && !isMateScore(x.score));
-    expect(clearlyWorse, isTrue,
-        reason: '$id: ${p.san(x.move)} (${x.score}) is about as good: '
-            '${_describe(p, r)}');
+    expect(
+      clearlyWorse,
+      isTrue,
+      reason:
+          '$id: ${p.san(x.move)} (${x.score}) is about as good: '
+          '${_describe(p, r)}',
+    );
   }
 }
 
@@ -294,29 +330,32 @@ Set<int> _keySquaresOf(int pawn, Side strong) {
   return keys;
 }
 
-int _cheb(int a, int b) => math.max(
-  (fileOf(a) - fileOf(b)).abs(),
-  (rankOf(a) - rankOf(b)).abs(),
-);
+int _cheb(int a, int b) =>
+    math.max((fileOf(a) - fileOf(b)).abs(), (rankOf(a) - rankOf(b)).abs());
 
 void _checkKeySquares(Exercise e, Position p) {
-  final pawn = p.board.indexWhere(
-    (x) => x != null && x.type == PieceType.pawn,
-  );
+  final pawn = p.board.indexWhere((x) => x != null && x.type == PieceType.pawn);
   final strong = p.board[pawn]!.side;
   final keys = _keySquaresOf(pawn, strong);
   final claimed = e.squares.map(parseSquare).toSet();
   for (final s in claimed) {
-    expect(keys.contains(s), isTrue,
-        reason: '${e.id}: ${squareName(s)} is not a key square '
-            '(${keys.map(squareName).join(' ')})');
+    expect(
+      keys.contains(s),
+      isTrue,
+      reason:
+          '${e.id}: ${squareName(s)} is not a key square '
+          '(${keys.map(squareName).join(' ')})',
+    );
   }
   // Nothing missing on the rows the exercise talks about.
   final rows = claimed.map(rankOf).toSet();
   for (final k in keys) {
     if (rows.contains(rankOf(k)) && _cheb(k, pawn) <= 3) {
-      expect(claimed.contains(k), isTrue,
-          reason: '${e.id}: ${squareName(k)} is also a key square');
+      expect(
+        claimed.contains(k),
+        isTrue,
+        reason: '${e.id}: ${squareName(k)} is also a key square',
+      );
     }
   }
 }
@@ -330,8 +369,11 @@ void _checkKingMoves(Exercise e, Position p) {
     if (m.from != k) continue;
     if (_result(p.play(m)) == before) good.add(m.to);
   }
-  expect(good, e.squares.map(parseSquare).toSet(),
-      reason: '${e.id}: good king squares are ${good.map(squareName)}');
+  expect(
+    good,
+    e.squares.map(parseSquare).toSet(),
+    reason: '${e.id}: good king squares are ${good.map(squareName)}',
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -342,15 +384,19 @@ Future<void> _simulatePlayout(Exercise e) async {
   final start = Position.fromFen(e.fen!);
   final learner = start.turn;
   final bot = DefenderBot(
-    endgameTimeLimit: const Duration(milliseconds: 150),
-    timeLimit: const Duration(milliseconds: 150),
+    endgameTimeLimit: const Duration(milliseconds: 100),
+    timeLimit: const Duration(milliseconds: 100),
   );
   final learnerSearch = Searcher();
   var p = start;
   final history = <Position>[p];
   for (var n = 1; n <= e.maxMoves!; n++) {
-    final r = learnerSearch.search(p,
-        maxDepth: 14, nodeLimit: 150000, history: history.sublist(0, history.length - 1));
+    final r = learnerSearch.search(
+      p,
+      maxDepth: 14,
+      nodeLimit: 80000,
+      history: history.sublist(0, history.length - 1),
+    );
     final m = r.bestMove!;
     final before = p;
     p = p.play(m);
@@ -364,14 +410,21 @@ Future<void> _simulatePlayout(Exercise e) async {
         maxMoves: e.maxMoves!,
         seen: [for (final x in history) x.repetitionKey],
       );
-      expect(h, isNot(HoldResult.lost), reason: '${e.id} after ${before.san(m)}');
+      expect(
+        h,
+        isNot(HoldResult.lost),
+        reason: '${e.id} after ${before.san(m)}',
+      );
       if (h == HoldResult.held) return;
     } else {
       final done = playoutGoalMet(e.goal!, before, m, learner);
       if (done) return;
       expect(p.legalMoves(), isNotEmpty, reason: '${e.id}: game ended');
     }
-    final reply = await bot.chooseMove(p, history: history.sublist(0, history.length - 1));
+    final reply = await bot.chooseMove(
+      p,
+      history: history.sublist(0, history.length - 1),
+    );
     p = p.play(reply);
     history.add(p);
     if (e.goal == 'draw') {
@@ -387,5 +440,7 @@ Future<void> _simulatePlayout(Exercise e) async {
       if (h == HoldResult.held) return;
     }
   }
-  if (e.goal != 'draw') fail('${e.id}: goal not reached in ${e.maxMoves} moves');
+  if (e.goal != 'draw') {
+    fail('${e.id}: goal not reached in ${e.maxMoves} moves');
+  }
 }

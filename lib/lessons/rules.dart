@@ -200,14 +200,15 @@ bool isSafePromotion(Position before, Move m) {
 }
 
 /// Whether a playout goal ("mate", "promote", "win") is reached after the
-/// learner's move [m] from [before]. "win" also counts checkmate.
+/// learner's move [m] from [before]. "promote" and "win" also count
+/// checkmate (it ends the game, and it beats either goal).
 bool playoutGoalMet(String goal, Position before, Move m, Side learner) {
   final after = before.play(m);
   switch (goal) {
     case 'mate':
       return after.isCheckmate;
     case 'promote':
-      return isSafePromotion(before, m);
+      return isSafePromotion(before, m) || after.isCheckmate;
     case 'win':
       return !hasEnemyPieces(after, learner) || after.isCheckmate;
     default:
