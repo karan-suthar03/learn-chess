@@ -24,7 +24,9 @@ Future<void> loadFonts() async {
   }
   await load('Nunito', 'assets/fonts/Nunito.ttf');
   await load('Fraunces', 'assets/fonts/Fraunces.ttf');
-  final icons = File('/opt/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  final root = Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter';
+  final icons = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (!icons.existsSync()) return;
   final loader = FontLoader('MaterialIcons')
     ..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));
   await loader.load();
@@ -64,7 +66,8 @@ Widget wrap(Course c, Progress p) => RepaintBoundary(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
-    if (outDir != null) Directory(outDir!).createSync(recursive: true);
+    if (outDir == null) return; // Fonts only matter for saved pictures.
+    Directory(outDir!).createSync(recursive: true);
     await loadFonts();
   });
 
