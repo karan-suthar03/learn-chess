@@ -113,10 +113,24 @@ List<String> detectThemes(Position start, List<Move> moves) {
   }
 
   // Pin: (a) the solver takes a piece that stayed pinned while the
-  // opponent moved, or (b) the solver takes a piece whose only defenders
-  // are pinned to their king.
+  // opponent moved, (b) the solver takes a piece whose only defenders
+  // are pinned to their king, or (c) a solver move pins a piece and the
+  // solver takes that piece next move (where it stands, or where it went).
   var pin = false;
+  for (final i in solverIdx) {
+    final j = i + 2;
+    if (j > last || !captureAt(j)) continue;
+    for (final t in lineTacticsFrom(pos[i + 1], moves[i].to)) {
+      if (t.motif != Motif.pin) continue;
+      if (moves[j].to == t.front ||
+          (moves[i + 1].from == t.front && moves[j].to == moves[i + 1].to)) {
+        pin = true;
+      }
+    }
+    if (pin) break;
+  }
   for (final j in solverIdx) {
+    if (pin) break;
     if (!captureAt(j)) continue;
     final target = moves[j].to;
     if (j >= 2) {

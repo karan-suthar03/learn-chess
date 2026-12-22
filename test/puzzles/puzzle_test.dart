@@ -206,6 +206,13 @@ void main() {
         detectThemes(fork.position, fork.solution),
         containsAll(['fork', 'knightFork', 'advantage', 'endgame']),
       );
+      // Re1 pins the queen to its king; it takes the rook and is taken.
+      final pinStart = Position.fromFen('4k3/8/8/4q3/8/8/5K2/R7 w - - 0 1');
+      final pinLine = [
+        for (final u in ['a1e1', 'e5e1', 'f2e1']) Move.parseUci(u),
+      ];
+      expect(detectThemes(pinStart, pinLine), contains('pin'));
+      expect(detectThemes(pinStart, pinLine), isNot(contains('fork')));
     });
 
     test('estimateRating is monotone in the main features', () {

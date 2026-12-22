@@ -7,7 +7,7 @@
 //
 //  1. Play many games between bots of mixed strength (GentleBot at various
 //     ratings and noisy fixed-depth search players) from varied openings.
-//  2. After each move, a quick search looks for a swing: the side to move
+//  2. After each move, a quick depth-3 search looks for a swing: the side to move
 //     now has a winning tactic (+250 or a short mate) that it did not have
 //     before the opponent's move.
 //  3. The candidate is verified with deeper searches. Every solver move must
@@ -210,7 +210,7 @@ Move _weighted(math.Random rng, Map<Move, int> w) {
 
 int _quickEval(Searcher s, Position p) {
   if (p.legalMoves().isEmpty) return p.inCheck() ? -mateValue : 0;
-  return s.search(p, maxDepth: 4, nodeLimit: 150000).score;
+  return s.search(p, maxDepth: 3, nodeLimit: 100000).score;
 }
 
 Future<void> _playGame(
@@ -359,24 +359,29 @@ List<Move>? _buildLine(Position prev, Position start) {
 }
 
 /// The check that test/puzzles/puzzle_pack_test.dart repeats: a depth-4
-/// search with exact root scores picks the first move, by a margin.
-bool _depth4Check(Position start, Move expected, bool mateInOne) {
+/// search with exact root scores. Returns its best move if that move mates
+/// at once, or wins (>= +200, or a mate that no other move has) by at
+/// least 150 centipawns over every other move; otherwise null.
+Move? _depth4Best(Position start) {
   final r = search(start, maxDepth: 4, exactRootScores: true, nodeLimit: 1000000);
   final rm = r.rootMoves;
-  if (rm.isEmpty || r.depth < 4) return false;
+  if (rm.isEmpty || r.depth < 4) return null;
   final best = rm.first;
-  if (mateInOne) return start.play(best.move).isCheckmate;
-  if (best.move != expected) return false;
-  if (rm.length == 1) return true;
+  if (start.play(best.move).isCheckmate) return best.move;
+  if (rm.length == 1) return best.move;
   final second = rm[1].score;
   if (isMateScore(best.score) && best.score > 0) {
-    return !(isMateScore(second) && second > 0);
+    return isMateScore(second) && second > 0 ? null : best.move;
   }
-  return best.score >= 200 && second <= best.score - 150;
+  return best.score >= 200 && second <= best.score - 150 ? best.move : null;
 }
 
 Map<String, Object?>? _tryPuzzle(Position prev, Move lastMove, Position start) {
   if (start.legalMoves().length < 2) return null;
+  // Cheap check first: the depth-4 search must already see a clear best.
+  final d4 = _depth4Best(start);
+  if (d4 == null) return null;
+
   final moves = _buildLine(prev, start);
   if (moves == null) return null;
   final first = moves.first;
@@ -392,10 +397,10 @@ Map<String, Object?>? _tryPuzzle(Position prev, Move lastMove, Position start) {
     return null;
   }
 
-  if (!_depth4Check(start, first, mateInOne)) return null;
+  if (mateInOne ? !start.play(d4).isCheckmate : d4 != first) return null;
 
   // A deeper look must agree.
-  final r6 = search(start, maxDepth: 6, nodeLimit: 2000000);
+  final r6 = search(start, maxDepth: 6, nodeLimit: 1200000);
   final r6Best = r6.bestMove;
   if (r6Best == null) return null;
   if (mateInOne) {
