@@ -189,10 +189,12 @@ class _OpponentCard extends StatelessWidget {
                     child: Text('A GOOD MATCH FOR YOU',
                         style: context.text.labelSmall!.copyWith(color: p.moss)),
                   ),
-                Row(
+                Wrap(
+                  spacing: Gap.s,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(o.name, style: context.text.titleLarge),
-                    const SizedBox(width: Gap.s),
                     Pill(o.label),
                   ],
                 ),

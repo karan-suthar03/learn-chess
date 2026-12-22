@@ -155,12 +155,18 @@ class _BigStat extends StatelessWidget {
           children: [
             Icon(icon, color: color, size: 32),
             const SizedBox(width: Gap.m),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(value, style: context.text.headlineMedium),
-                Text(label, style: context.text.bodySmall),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(value, style: context.text.headlineMedium),
+                  ),
+                  Text(label, style: context.text.bodySmall),
+                ],
+              ),
             ),
           ],
         ),
