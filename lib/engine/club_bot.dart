@@ -56,10 +56,11 @@ class ClubBot implements Bot {
   /// one). Set by the game screen so the bot sees repetitions as draws.
   List<Position> history = const [];
 
-  /// 0 at 800, 1 at 2000.
-  double get _t =>
-      ((rating - clubBotMinRating) / (clubBotMaxRating - clubBotMinRating))
-          .clamp(0.0, 1.0);
+  /// Internal strength: about -0.16 at 800, 0 near 980, 0.94 at 2000.
+  /// The offset and slope come from the calibration in docs/BOTS.md: they
+  /// map the nominal rating onto the knob settings that played at that
+  /// level relative to GentleBot 800.
+  double get _t => ((rating - 978) / 1087).clamp(-0.2, 1.0);
 
   // --- Strength knobs (see docs/BOTS.md for how they were calibrated). ----
 
@@ -67,24 +68,25 @@ class ClubBot implements Bot {
   int get exactDepth => _t < 0.3 ? 2 : 3;
 
   /// Node budget of the deeper search.
-  int get deepNodes => (4000 * math.pow(45, math.pow(_t, 1.15))).round();
+  int get deepNodes =>
+      (4000 * math.pow(42, _t.sign * math.pow(_t.abs(), 1.07))).round();
 
   /// Depth cap of the deeper search.
-  int get deepDepth => 3 + (_t * 7).round();
+  int get deepDepth => 3 + (_t * 7).round().clamp(0, 7);
 
   /// Softmax temperature in centipawns.
-  double get temperature => 3 + 29 * (1 - _t) * (1 - _t);
+  double get temperature => 4 + 30 * math.pow(1 - _t, 1.75).toDouble();
 
   /// Chance per move of a slip (a shallow, "natural-looking" choice).
-  double get slipChance => 0.005 + 0.145 * (1 - _t) * (1 - _t);
+  double get slipChance => 0.0075 + 0.1425 * math.pow(1 - _t, 1.75);
 
   /// How many of the best-looking moves it seriously considers.
-  int get candidateCount => (6 - 3 * _t).round();
+  int get candidateCount => (6 - 3 * _t).round().clamp(3, 6);
 
   /// Weight of the "moves people like" bonus.
-  double get _styleWeight => 1.0 - 0.7 * _t;
+  double get _styleWeight => (1.0 - 0.7 * _t).clamp(0.3, 1.0);
 
-  int get _bookPlies => 8 + (_t * 6).round();
+  int get _bookPlies => 8 + (_t * 6).round().clamp(0, 6);
 
   @override
   Future<Move> chooseMove(Position p) async {
