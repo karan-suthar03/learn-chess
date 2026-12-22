@@ -8,6 +8,7 @@ import '../app/theme.dart';
 import '../board/chess_board.dart';
 import '../chess/position.dart';
 import '../engine/bot.dart';
+import '../engine/club_bot.dart';
 import '../engine/coach.dart' as coach;
 import '../progress/glicko2.dart';
 import '../progress/progress.dart';
@@ -35,7 +36,33 @@ const opponents = [
       'Rarely gives pieces away. Spots simple mates.', PieceType.rook),
   Opponent('Cedar', 800, 'Tricky',
       'Plays solid moves and punishes loose pieces.', PieceType.queen),
+  // From here on the opponents are ClubBot (see docs/BOTS.md).
+  Opponent('Maple', 1000, 'Patient',
+      'Develops calmly and waits for you to slip.', PieceType.knight),
+  Opponent('Birch', 1200, 'Sharp',
+      'Spots forks and pins. Keeps an eye on its king.', PieceType.bishop),
+  Opponent('Oak', 1400, 'Solid',
+      'Hard to knock over. Trades when it is ahead.', PieceType.rook),
+  Opponent('Pine', 1600, 'Strong',
+      'Plans a few moves ahead and finishes endgames.', PieceType.queen),
+  Opponent('Redwood', 1800, 'Deep',
+      'Rarely misses a tactic. Squeezes small edges.', PieceType.queen),
+  Opponent('Summit', 2000, 'Expert',
+      'Plays like a strong club player. A long-term goal.', PieceType.king),
 ];
+
+/// Whether [o] is open to play now: everyone at or below the learner's
+/// game rating, plus the next two above it. Higher ones show as "Later".
+bool opponentOpen(Opponent o, Progress progress) {
+  final me = progress.gameRating.rating;
+  var above = 0;
+  for (final x in opponents) {
+    if (x.rating <= me) continue;
+    above++;
+    if (x == o) return above <= 2;
+  }
+  return true;
+}
 
 Opponent recommendedOpponent(Progress progress) {
   if (progress.games.isEmpty) return opponents.first;
@@ -93,7 +120,10 @@ class PlayTab extends StatelessWidget {
                   if (o != rec)
                     Padding(
                       padding: const EdgeInsets.only(bottom: Gap.m),
-                      child: _OpponentCard(opponent: o),
+                      child: _OpponentCard(
+                        opponent: o,
+                        later: !opponentOpen(o, progress),
+                      ),
                     ),
                 if (progress.games.isNotEmpty) ...[
                   const SizedBox(height: Gap.l),
@@ -112,17 +142,24 @@ class PlayTab extends StatelessWidget {
 }
 
 class _OpponentCard extends StatelessWidget {
-  const _OpponentCard({required this.opponent, this.recommended = false});
+  const _OpponentCard({
+    required this.opponent,
+    this.recommended = false,
+    this.later = false,
+  });
   final Opponent opponent;
   final bool recommended;
+
+  /// Shown, but a bit further along the path than the learner is now.
+  final bool later;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
     final o = opponent;
-    return Panel(
+    final card = Panel(
       borderColor: recommended ? p.moss.withValues(alpha: 0.5) : null,
-      onTap: () => startGame(context, o),
+      onTap: () => later ? _showLater(context, o) : startGame(context, o),
       child: Row(
         children: [
           Container(
@@ -158,11 +195,60 @@ class _OpponentCard extends StatelessWidget {
               ],
             ),
           ),
-          Icon(Icons.chevron_right_rounded, color: p.inkFaint),
+          if (later)
+            Text('Later',
+                style: context.text.labelMedium!.copyWith(color: p.inkFaint))
+          else
+            Icon(Icons.chevron_right_rounded, color: p.inkFaint),
         ],
       ),
     );
+    return later ? Opacity(opacity: 0.6, child: card) : card;
   }
+}
+
+/// A calm note for an opponent that is further along the path.
+Future<void> _showLater(BuildContext context, Opponent o) async {
+  final me = context.app.progress.gameRating.rating.round();
+  final play = await showModalBottomSheet<bool>(
+    context: context,
+    showDragHandle: true,
+    backgroundColor: context.palette.surface,
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(Gap.xl, 0, Gap.xl, Gap.xl),
+        child: Readable(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${o.name} is for later', style: ctx.text.headlineMedium),
+              const SizedBox(height: Gap.s),
+              Text(
+                '${o.name} plays at about ${o.rating}, and your games put you '
+                'near $me for now. Wins against the players just above you '
+                'will bring ${o.name} closer.',
+                style: ctx.text.bodyMedium!.copyWith(color: ctx.palette.inkSoft),
+              ),
+              const SizedBox(height: Gap.xl),
+              BigButton(
+                label: 'Okay',
+                onPressed: () => Navigator.pop(ctx, false),
+              ),
+              const SizedBox(height: Gap.m),
+              Center(
+                child: TextButton(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: const Text('Play anyway'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+  if (play == true && context.mounted) await startGame(context, o);
 }
 
 class _GameTile extends StatelessWidget {
@@ -283,7 +369,7 @@ class GameScreen extends StatefulWidget {
 class _GameScreenState extends State<GameScreen> {
   final List<Position> _history = [Position.initial()];
   final List<Move> _moves = [];
-  late final GentleBot _bot = GentleBot(rating: widget.opponent.rating);
+  late final Bot _bot = botForRating(widget.opponent.rating);
   final Stopwatch _clock = Stopwatch()..start();
   bool _thinking = false;
   bool _over = false;
@@ -418,7 +504,12 @@ class _GameScreenState extends State<GameScreen> {
     if (_over) return;
     setState(() => _thinking = true);
     final started = DateTime.now();
-    final m = await _bot.chooseMove(_pos);
+    final bot = _bot;
+    if (bot is ClubBot) {
+      // Earlier positions, so the bot sees repetitions as draws.
+      bot.history = _history.sublist(0, _history.length - 1);
+    }
+    final m = await bot.chooseMove(_pos);
     // A natural pause, so the reply doesn't feel instant.
     final elapsed = DateTime.now().difference(started);
     final pause = Duration(milliseconds: 450 + math.Random().nextInt(500));
