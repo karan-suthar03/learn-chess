@@ -1,0 +1,485 @@
+{
+  "id": "s2u02",
+  "title": "Double attack",
+  "subtitle": "One move, two threats",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "s2u02-l1",
+      "title": "Two targets at once",
+      "goal": "Make one move that attacks two enemy pieces.",
+      "intro": "A double attack is one move that attacks two things at once. Your opponent gets only one move, so usually only one of them can be saved.",
+      "exercises": [
+        {
+          "id": "s2u02-l1-e1",
+          "type": "show",
+          "fen": "8/5ppk/7p/n6b/8/8/3R1PPP/6K1 w - - 0 1",
+          "prompt": "Rd5 would attack the knight on a5 and the bishop on h5 at the same time.",
+          "arrows": [
+            [
+              "d2",
+              "d5",
+              "good"
+            ],
+            [
+              "d5",
+              "a5",
+              "bad"
+            ],
+            [
+              "d5",
+              "h5",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u02-l1-e2",
+          "type": "findMove",
+          "fen": "8/5ppk/7p/n6b/8/8/3R1PPP/6K1 w - - 0 1",
+          "prompt": "Find the rook move that attacks both black pieces.",
+          "solutions": [
+            "d2d5"
+          ],
+          "hints": [
+            "Both black pieces stand on the same row."
+          ],
+          "explain": "From d5 the rook hits both pieces along the row. Black can save one, and you take the other.",
+          "pattern": "double-attack"
+        },
+        {
+          "id": "s2u02-l1-e3",
+          "type": "quiz",
+          "prompt": "Black has two pieces attacked at once.",
+          "question": "Why does a double attack usually win something?",
+          "choices": [
+            "Black can save only one piece per move",
+            "Attacked pieces aren't allowed to move",
+            "It always comes with check"
+          ],
+          "answer": 0,
+          "explain": "Each side makes one move per turn. If two pieces are in danger, one move rarely saves both.",
+          "pattern": "double-attack"
+        },
+        {
+          "id": "s2u02-l1-e4",
+          "type": "tapSquare",
+          "fen": "7k/6pp/8/2n5/8/5b2/6PP/1Q4K1 w - - 0 1",
+          "prompt": "Tap the square where your queen would attack both black pieces.",
+          "squares": [
+            "f5"
+          ],
+          "hints": [
+            "Look for a square on a line with the knight and on a line with the bishop."
+          ],
+          "explain": "From f5 the queen hits the bishop straight down the f-file and the knight along the row.",
+          "pattern": "double-attack"
+        },
+        {
+          "id": "s2u02-l1-e5",
+          "type": "findMove",
+          "fen": "rnbqk2r/pp3ppp/4p3/8/3PP3/b4N2/P4PPP/R1BQKB1R w KQkq - 1 9",
+          "prompt": "White to move. Black's bishop on a3 is loose. Win it.",
+          "solutions": [
+            "d1a4"
+          ],
+          "hints": [
+            "Can you attack the bishop and something even more important in one move?"
+          ],
+          "wrong": {
+            "c1a3": "Black answers Qa5+, checking your king and hitting the bishop on a3, and wins it back."
+          },
+          "explain": "Qa4+ checks the king and attacks the bishop. Black must deal with the check, and then you take the bishop.",
+          "pattern": "double-attack"
+        }
+      ]
+    },
+    {
+      "id": "s2u02-l2",
+      "title": "Pawn forks",
+      "goal": "Use a pawn to attack two pieces at once.",
+      "intro": "A pawn attacks the two squares diagonally in front of it. If two enemy pieces stand there, that's a pawn fork, and a pawn is cheap to give.",
+      "exercises": [
+        {
+          "id": "s2u02-l2-e1",
+          "type": "show",
+          "fen": "r1bqk2r/pp1p1ppp/2pb1n2/8/2BpP3/8/PPPP1PPP/RNBQR1K1 w kq - 4 8",
+          "prompt": "If your e-pawn steps to e5, it attacks the bishop on d6 and the knight on f6 at once.",
+          "arrows": [
+            [
+              "e4",
+              "e5",
+              "good"
+            ],
+            [
+              "e5",
+              "d6",
+              "bad"
+            ],
+            [
+              "e5",
+              "f6",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u02-l2-e2",
+          "type": "findMove",
+          "fen": "r1bqk2r/pp1p1ppp/2pb1n2/8/2BpP3/8/PPPP1PPP/RNBQR1K1 w kq - 4 8",
+          "prompt": "Push a pawn to attack two black pieces.",
+          "solutions": [
+            "e4e5"
+          ],
+          "hints": [
+            "Which pawn could step between the bishop and the knight?"
+          ],
+          "explain": "The pawn on e5 hits d6 and f6. Black saves one piece, and your pawn takes the other.",
+          "pattern": "pawn-fork"
+        },
+        {
+          "id": "s2u02-l2-e3",
+          "type": "tapSquare",
+          "fen": "r1bqk2r/pp1p1ppp/2pb1n2/4P3/2Bp4/8/PPPP1PPP/RNBQR1K1 b kq - 0 8",
+          "orientation": "white",
+          "prompt": "Your pawn is on e5. Tap both pieces it attacks.",
+          "squares": [
+            "d6",
+            "f6"
+          ],
+          "goal": "all",
+          "hints": [
+            "A pawn captures one square diagonally forward."
+          ],
+          "explain": "A white pawn attacks diagonally up the board: from e5 that's d6 and f6.",
+          "pattern": "pawn-fork"
+        },
+        {
+          "id": "s2u02-l2-e4",
+          "type": "findMove",
+          "fen": "r2qk1nr/ppp1bppp/2npb3/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+          "prompt": "White to move. Find the pawn fork.",
+          "solutions": [
+            "d4d5"
+          ],
+          "hints": [
+            "Look at the knight on c6 and the bishop on e6. Which square touches both?"
+          ],
+          "explain": "d5 attacks the knight and the bishop. Black can't save both, so you win a piece for a pawn.",
+          "pattern": "pawn-fork"
+        },
+        {
+          "id": "s2u02-l2-e5",
+          "type": "findMove",
+          "fen": "r1bqk2r/pp3ppp/2nb1n2/2ppp3/3P4/2P1PNB1/PP1N1PPP/R2QKB1R w KQkq - 0 8",
+          "prompt": "White to move. Win a piece.",
+          "solutions": [
+            "d4e5"
+          ],
+          "hints": [
+            "A capture can also be a fork."
+          ],
+          "explain": "dxe5 takes a pawn and lands between the bishop on d6 and the knight on f6. One of them falls next move.",
+          "pattern": "pawn-fork"
+        },
+        {
+          "id": "s2u02-l2-e6",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+          "prompt": "You're Black. White just took your knight on e4. Get the piece back.",
+          "solutions": [
+            "d7d5"
+          ],
+          "hints": [
+            "Find a pawn move that attacks the knight and the bishop together."
+          ],
+          "wrong": {
+            "f7f5": "That hits the knight, but it can simply move away. Attack two pieces at once."
+          },
+          "explain": "d5 forks the bishop on c4 and the knight on e4. Whichever one White saves, you win the other back.",
+          "pattern": "pawn-fork"
+        }
+      ]
+    },
+    {
+      "id": "s2u02-l3",
+      "title": "Queen double attacks",
+      "goal": "Use the queen to attack the king and a loose piece together.",
+      "intro": "The queen moves in every direction, so she's the best piece at double attacks. A queen check that also hits a loose piece is a classic way to win material.",
+      "exercises": [
+        {
+          "id": "s2u02-l3-e1",
+          "type": "show",
+          "fen": "r1bqk2r/ppp2ppp/5n2/3P4/1nBP4/5N2/PP1N1PPP/R2QK2R w KQkq - 1 10",
+          "prompt": "Qa4+ checks the king along the diagonal and attacks the knight on b4 along the row.",
+          "arrows": [
+            [
+              "d1",
+              "a4",
+              "good"
+            ],
+            [
+              "a4",
+              "e8",
+              "bad"
+            ],
+            [
+              "a4",
+              "b4",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u02-l3-e2",
+          "type": "findMove",
+          "fen": "r1bqk2r/ppp2ppp/5n2/3P4/1nBP4/5N2/PP1N1PPP/R2QK2R w KQkq - 1 10",
+          "prompt": "Check the king and attack the loose knight at the same time.",
+          "solutions": [
+            "d1a4"
+          ],
+          "hints": [
+            "Which square sees both e8 and b4?"
+          ],
+          "explain": "Black has to answer the check first. Then your queen takes the knight on b4.",
+          "pattern": "queen-fork"
+        },
+        {
+          "id": "s2u02-l3-e3",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pp1ppppp/2n5/1B6/3pP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4",
+          "prompt": "You're Black. White's bishop on b5 has no guard. Win it.",
+          "solutions": [
+            "d8a5"
+          ],
+          "hints": [
+            "A check that also attacks b5 would do it."
+          ],
+          "explain": "Qa5+ checks the king and hits the bishop. After White blocks the check, you take on b5.",
+          "pattern": "queen-fork"
+        },
+        {
+          "id": "s2u02-l3-e4",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pp1p1ppp/4p3/4N3/3pP3/8/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+          "prompt": "You're Black. White's knight on e5 is loose. Win it.",
+          "solutions": [
+            "d8a5"
+          ],
+          "hints": [
+            "Your queen can check the king and look at e5 from the same square."
+          ],
+          "explain": "From a5 the queen checks along the diagonal and attacks e5 along the row. White can't do both jobs.",
+          "pattern": "queen-fork"
+        },
+        {
+          "id": "s2u02-l3-e5",
+          "type": "findMove",
+          "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/1PN5/P1P2PPP/R1BQKBNR b KQkq - 0 5",
+          "prompt": "You're Black. Find the capture that also gives check and attacks a rook.",
+          "solutions": [
+            "a5c3"
+          ],
+          "hints": [
+            "What does your queen see on c3?"
+          ],
+          "explain": "Qxc3+ wins the knight with check, and the queen now also attacks the rook on a1.",
+          "pattern": "queen-fork"
+        },
+        {
+          "id": "s2u02-l3-e6",
+          "type": "findMove",
+          "fen": "rnbqk1nr/p1p2ppp/1p6/8/1bBpP3/5N2/PP1N1PPP/R1BQK2R w KQkq - 0 7",
+          "prompt": "White to move.",
+          "solutions": [
+            "d1a4"
+          ],
+          "hints": [
+            "Is every black piece guarded?"
+          ],
+          "explain": "The bishop on b4 has no guard. Qa4+ checks the king and attacks it, so you win the bishop.",
+          "pattern": "queen-fork"
+        }
+      ]
+    },
+    {
+      "id": "s2u02-l4",
+      "title": "A threat plus an attack",
+      "goal": "Combine a threat of checkmate with an attack on a piece.",
+      "intro": "A double attack doesn't have to hit two pieces. A threat of checkmate counts as a target too, and it's one your opponent can never ignore.",
+      "exercises": [
+        {
+          "id": "s2u02-l4-e1",
+          "type": "show",
+          "fen": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+          "prompt": "You're Black. Qg5 would attack the knight on e5 and the pawn on g2, with Qxg2 coming next.",
+          "arrows": [
+            [
+              "d8",
+              "g5",
+              "good"
+            ],
+            [
+              "g5",
+              "e5",
+              "bad"
+            ],
+            [
+              "g5",
+              "g2",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u02-l4-e2",
+          "type": "quiz",
+          "fen": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+          "prompt": "You're Black, thinking about Qg5.",
+          "question": "What makes Qg5 strong here?",
+          "choices": [
+            "It attacks the knight and the g2 pawn together",
+            "It gives check",
+            "It traps White's queen"
+          ],
+          "answer": 0,
+          "explain": "Qg5 hits e5 and g2 at once. Saving the knight lets you take on g2 and attack the rook on h1.",
+          "pattern": "mate-threat-attack"
+        },
+        {
+          "id": "s2u02-l4-e3",
+          "type": "findMove",
+          "fen": "6k1/pp3ppp/3p4/n7/8/8/PP3PPP/3Q2K1 w - - 0 1",
+          "prompt": "Find the queen move that threatens checkmate and attacks the knight.",
+          "solutions": [
+            "d1e1"
+          ],
+          "hints": [
+            "Black's king has no escape square on the back row.",
+            "Which queen move eyes both e8 and a5?"
+          ],
+          "wrong": {
+            "d1d2": "That attacks the knight, but the knight simply moves away. Add a second threat."
+          },
+          "helper": {
+            "fen": "6k1/5ppp/8/8/8/8/8/4Q1K1 w - - 0 1",
+            "view": "a1-h8",
+            "text": "With no escape square for the king, a queen landing on e8 would be checkmate."
+          },
+          "explain": "Qe1 threatens Qe8, checkmate, and attacks the knight on a5. Black must stop the mate, so the knight falls.",
+          "pattern": "mate-threat-attack"
+        },
+        {
+          "id": "s2u02-l4-e4",
+          "type": "quiz",
+          "fen": "r1b1kbnr/ppppqppp/2n5/4P3/5B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 4 4",
+          "prompt": "You're Black. Qb4+ checks the white king.",
+          "question": "What else does the queen attack from b4?",
+          "choices": [
+            "The b2 pawn",
+            "The bishop on f4",
+            "Both b2 and the bishop on f4"
+          ],
+          "answer": 2,
+          "hints": [
+            "Follow the queen's column and row from b4."
+          ],
+          "explain": "From b4 the queen checks along the diagonal, looks down the b-file at b2 and along the row at f4. White can't cover everything.",
+          "pattern": "queen-fork"
+        },
+        {
+          "id": "s2u02-l4-e5",
+          "type": "findMove",
+          "fen": "3q2k1/pp3ppp/8/8/N7/3P4/PP3PPP/6K1 b - - 0 1",
+          "prompt": "You're Black. Threaten mate and win a piece.",
+          "solutions": [
+            "d8e8"
+          ],
+          "hints": [
+            "White's king has no escape square on the back row."
+          ],
+          "explain": "Qe8 threatens Qe1, checkmate, and attacks the knight on a4. White can only deal with one of them.",
+          "pattern": "mate-threat-attack"
+        }
+      ]
+    },
+    {
+      "id": "s2u02-l5",
+      "title": "Review: double attacks",
+      "goal": "Spot double attacks by queen, rook and pawn.",
+      "intro": "A mix of everything from this unit. No hints about the idea this time: look at the board and decide.",
+      "exercises": [
+        {
+          "id": "s2u02-l5-e1",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pp1p1ppp/4p3/1B6/3pP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4",
+          "prompt": "You're Black. Your move.",
+          "solutions": [
+            "d8a5"
+          ],
+          "hints": [
+            "Is every white piece guarded?"
+          ],
+          "explain": "Qa5+ checks the king and attacks the loose bishop on b5. After the check is blocked, the bishop falls.",
+          "pattern": "queen-fork"
+        },
+        {
+          "id": "s2u02-l5-e2",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp3ppp/3bpn2/2ppn3/3P4/2PBPNB1/PP1N1PPP/R2QK2R w KQ - 7 9",
+          "prompt": "White to move.",
+          "solutions": [
+            "d4e5"
+          ],
+          "hints": [
+            "A capture can attack two things at once."
+          ],
+          "explain": "dxe5 wins the knight and the pawn now attacks the bishop on d6 and the knight on f6 as well.",
+          "pattern": "pawn-fork"
+        },
+        {
+          "id": "s2u02-l5-e3",
+          "type": "findMove",
+          "fen": "6k1/3r1ppp/8/8/N6B/7P/5PPK/8 b - - 0 1",
+          "prompt": "You're Black. Your move.",
+          "solutions": [
+            "d7d4"
+          ],
+          "hints": [
+            "Both white pieces stand on the same row."
+          ],
+          "explain": "Rd4 attacks the knight and the bishop along the fourth row. White saves one and you take the other.",
+          "pattern": "double-attack"
+        },
+        {
+          "id": "s2u02-l5-e4",
+          "type": "quiz",
+          "prompt": "You've found a move that attacks two enemy pieces.",
+          "question": "What should you check before you play it?",
+          "choices": [
+            "That the attacking piece can't simply be taken",
+            "Nothing, double attacks always work",
+            "That it gives check"
+          ],
+          "answer": 0,
+          "explain": "A double attack only works if your piece is safe on its new square. Otherwise your opponent just takes it.",
+          "pattern": "safety-check"
+        },
+        {
+          "id": "s2u02-l5-e5",
+          "type": "findMove",
+          "fen": "rnbqr1k1/pppp1ppp/8/2bPp3/8/2PB1N2/PP1P1PPP/R1BQK2R b KQ - 4 8",
+          "prompt": "You're Black. Your move.",
+          "solutions": [
+            "e5e4"
+          ],
+          "hints": [
+            "Which white pieces stand side by side?"
+          ],
+          "explain": "e4 forks the bishop and the knight. A cheap pawn hitting two pieces almost always wins one.",
+          "pattern": "pawn-fork"
+        }
+      ]
+    }
+  ]
+}
