@@ -1,0 +1,446 @@
+{
+  "id": "u05",
+  "title": "The king",
+  "subtitle": "One careful step at a time",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "u05-l1",
+      "title": "How the king moves",
+      "goal": "Move the king one square in any direction.",
+      "intro": "The king is the most important piece on the board, and one of the slowest. It moves just one square at a time.",
+      "exercises": [
+        {
+          "id": "u05-l1-e1",
+          "type": "show",
+          "fen": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+          "view": "b2-f6",
+          "arrows": [
+            [
+              "d4",
+              "c5"
+            ],
+            [
+              "d4",
+              "d5"
+            ],
+            [
+              "d4",
+              "e5"
+            ],
+            [
+              "d4",
+              "e4"
+            ],
+            [
+              "d4",
+              "e3"
+            ],
+            [
+              "d4",
+              "d3"
+            ],
+            [
+              "d4",
+              "c3"
+            ],
+            [
+              "d4",
+              "c4"
+            ]
+          ],
+          "prompt": "The king moves one square in any direction: up, down, sideways or diagonally."
+        },
+        {
+          "id": "u05-l1-e2",
+          "type": "collect",
+          "fen": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+          "view": "b2-f6",
+          "stars": [
+            "e5"
+          ],
+          "par": 1,
+          "prompt": "Move the king to the star.",
+          "hints": [
+            "The king can step diagonally too."
+          ],
+          "explain": "One diagonal step. Diagonal moves are just as legal for the king as straight ones.",
+          "pattern": "king-moves"
+        },
+        {
+          "id": "u05-l1-e3",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+          "view": "b2-f6",
+          "squares": [
+            "c3",
+            "d3",
+            "e3",
+            "c4",
+            "e4",
+            "c5",
+            "d5",
+            "e5"
+          ],
+          "goal": "all",
+          "prompt": "Tap every square the king can move to.",
+          "hints": [
+            "Count the squares touching the king, corners included."
+          ],
+          "explain": "In the middle of the board, eight squares touch the king, and it can step to any of them.",
+          "pattern": "king-moves"
+        },
+        {
+          "id": "u05-l1-e4",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/K7 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "d4"
+          ],
+          "par": 3,
+          "prompt": "The king walks one step at a time. Reach the star.",
+          "hints": [
+            "Which direction brings the king closer with every step?"
+          ],
+          "explain": "A diagonal step counts as one move, the same as a straight one, so heading diagonally saves time.",
+          "pattern": "king-moves"
+        },
+        {
+          "id": "u05-l1-e5",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/2K5 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "a3",
+            "c5",
+            "e3"
+          ],
+          "par": 6,
+          "prompt": "Collect every star in as few moves as you can.",
+          "hints": [
+            "Try starting with one of the stars on the third row."
+          ],
+          "explain": "Six steps is the fewest. In the order a3, c5, e3 (or the reverse), each star is two steps from the next.",
+          "pattern": "king-moves"
+        },
+        {
+          "id": "u05-l1-e6",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/K7 w - - 0 1",
+          "view": "a1-d4",
+          "question": "How many squares can this king move to?",
+          "choices": [
+            "3",
+            "5",
+            "8"
+          ],
+          "answer": 0,
+          "prompt": "A king in the corner.",
+          "explain": "In the corner only three squares touch the king. On an edge it has five, and in the middle eight.",
+          "pattern": "king-moves"
+        }
+      ]
+    },
+    {
+      "id": "u05-l2",
+      "title": "The king stays safe",
+      "goal": "Move the king only to squares no enemy piece attacks.",
+      "intro": "The king is never captured. The rules protect it: the king may never step onto a square an enemy piece attacks.",
+      "exercises": [
+        {
+          "id": "u05-l2-e1",
+          "type": "show",
+          "fen": "8/8/8/b7/8/8/8/2K5 w - - 0 1",
+          "view": "a1-e5",
+          "highlights": [
+            {
+              "square": "b4",
+              "kind": "bad"
+            },
+            {
+              "square": "c3",
+              "kind": "bad"
+            },
+            {
+              "square": "d2",
+              "kind": "bad"
+            },
+            {
+              "square": "e1",
+              "kind": "bad"
+            }
+          ],
+          "arrows": [
+            [
+              "a5",
+              "e1",
+              "bad"
+            ]
+          ],
+          "prompt": "The bishop attacks every square on this diagonal. The king may never step onto any of them."
+        },
+        {
+          "id": "u05-l2-e2",
+          "type": "quiz",
+          "fen": "8/8/8/b7/8/8/8/2K5 w - - 0 1",
+          "view": "a1-e5",
+          "question": "Is that allowed?",
+          "choices": [
+            "Yes",
+            "No, the bishop attacks d2"
+          ],
+          "answer": 1,
+          "prompt": "The king would like to step to d2.",
+          "explain": "A king may never move onto an attacked square. That rule is why the king is never captured.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "u05-l2-e3",
+          "type": "collect",
+          "fen": "8/8/8/b7/8/8/8/2K5 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "e3"
+          ],
+          "par": 3,
+          "prompt": "Reach the star without stepping onto the bishop's diagonal.",
+          "hints": [
+            "The quickest path lands on the diagonal. Is there a safe way past it?"
+          ],
+          "explain": "The direct path lands on the diagonal. One extra step lets the king slip past it on safe squares.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "u05-l2-e4",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/r7/4K3/8/8 w - - 0 1",
+          "view": "a1-h5",
+          "squares": [
+            "d2",
+            "e2",
+            "f2",
+            "d3",
+            "f3"
+          ],
+          "goal": "all",
+          "arrows": [
+            [
+              "a4",
+              "h4",
+              "bad"
+            ]
+          ],
+          "prompt": "The rook guards its whole row. Tap every square the king can safely step to.",
+          "hints": [
+            "Which of the king's squares sit on the rook's row?"
+          ],
+          "explain": "A rook's row works like a wall. The king can't step onto any square of it.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "u05-l2-e5",
+          "type": "collect",
+          "fen": "8/8/8/8/7q/8/8/2K5 w - - 0 1",
+          "view": "a1-h5",
+          "stars": [
+            "e2",
+            "g1"
+          ],
+          "par": 4,
+          "prompt": "Collect both stars. The queen attacks rows, columns and diagonals.",
+          "hints": [
+            "Before each step, ask: does the queen reach that square?"
+          ],
+          "explain": "The queen guards many squares at once, but never all of them. There is always a safe path to look for.",
+          "pattern": "king-safety"
+        }
+      ]
+    },
+    {
+      "id": "u05-l3",
+      "title": "Kings keep their distance",
+      "goal": "Keep the two kings from ever standing side by side.",
+      "intro": "Two kings can never stand next to each other. Each would be stepping onto a square the other attacks.",
+      "exercises": [
+        {
+          "id": "u05-l3-e1",
+          "type": "show",
+          "fen": "8/8/8/3k4/8/3K4/8/8 w - - 0 1",
+          "view": "b1-f6",
+          "highlights": [
+            {
+              "square": "c4",
+              "kind": "bad"
+            },
+            {
+              "square": "d4",
+              "kind": "bad"
+            },
+            {
+              "square": "e4",
+              "kind": "bad"
+            }
+          ],
+          "prompt": "Kings may never stand side by side. Neither king can step onto c4, d4 or e4."
+        },
+        {
+          "id": "u05-l3-e2",
+          "type": "tapSquare",
+          "fen": "8/8/8/4k3/8/4K3/8/8 w - - 0 1",
+          "view": "c1-g6",
+          "squares": [
+            "d2",
+            "e2",
+            "f2",
+            "d3",
+            "f3"
+          ],
+          "goal": "all",
+          "prompt": "Tap every square the white king can move to.",
+          "hints": [
+            "Which squares touch the black king?"
+          ],
+          "explain": "d4, e4 and f4 touch the black king, so the white king can't use them.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "u05-l3-e3",
+          "type": "quiz",
+          "fen": "8/8/8/8/3K1k2/8/8/8 w - - 0 1",
+          "view": "b2-h6",
+          "question": "Which squares can neither king step onto?",
+          "choices": [
+            "e3, e4 and e5",
+            "d5 and f5",
+            "Only e4"
+          ],
+          "answer": 0,
+          "prompt": "Two kings, one square apart.",
+          "explain": "e3, e4 and e5 touch both kings. Whichever king stepped there would stand next to the other.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "u05-l3-e4",
+          "type": "collect",
+          "fen": "8/8/8/4k3/8/2K5/8/8 w - - 0 1",
+          "view": "a1-f6",
+          "stars": [
+            "e3",
+            "c5"
+          ],
+          "par": 5,
+          "prompt": "Collect both stars. Stay out of the black king's reach.",
+          "hints": [
+            "Which squares around the black king are off limits?"
+          ],
+          "explain": "The black king guards every square around it, so the white king has to go around them.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "u05-l3-e5",
+          "type": "collect",
+          "fen": "8/8/8/8/2K1k3/8/8/8 w - - 0 1",
+          "view": "b1-h7",
+          "stars": [
+            "g4"
+          ],
+          "par": 6,
+          "prompt": "The black king stands in the way. Get past it to the star.",
+          "hints": [
+            "Is the road above or below the black king open?"
+          ],
+          "explain": "The squares around the black king form a block. Walking around them takes two extra steps.",
+          "pattern": "king-safety"
+        }
+      ]
+    },
+    {
+      "id": "u05-l4",
+      "title": "King practice",
+      "goal": "Move the king safely on your own, and capture with it.",
+      "intro": "The king can capture too, the same way it moves. It just can't take a piece that another enemy piece guards.",
+      "exercises": [
+        {
+          "id": "u05-l4-e1",
+          "type": "findMove",
+          "fen": "7k/8/8/8/8/8/3r4/4K3 w - - 0 1",
+          "goal": "capture",
+          "solutions": [
+            "e1d2"
+          ],
+          "prompt": "The king captures by stepping onto a piece. Take the rook.",
+          "hints": [
+            "The rook is right next to your king."
+          ],
+          "explain": "Nothing guards the rook, so the king can take it safely.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "u05-l4-e2",
+          "type": "quiz",
+          "fen": "7k/8/8/8/1b6/8/3r4/4K3 w - - 0 1",
+          "question": "Can the king take the rook?",
+          "choices": [
+            "Yes",
+            "No, the bishop guards d2"
+          ],
+          "answer": 1,
+          "prompt": "Same rook, but now there is a black bishop on b4.",
+          "explain": "After taking, the king would stand where the bishop attacks. That is never allowed, so the rook is safe.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "u05-l4-e3",
+          "type": "tapSquare",
+          "fen": "8/8/7b/r7/4K3/8/8/8 w - - 0 1",
+          "squares": [
+            "d3",
+            "f3",
+            "d4"
+          ],
+          "goal": "all",
+          "prompt": "Tap every square the king can safely step to.",
+          "hints": [
+            "Check the rook's row first, then the bishop's diagonal."
+          ],
+          "explain": "The rook covers the row above the king, and the bishop covers e3 and f4. Three squares are left.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "u05-l4-e4",
+          "type": "collect",
+          "fen": "8/8/8/q7/8/8/8/6K1 w - - 0 1",
+          "view": "a1-h5",
+          "stars": [
+            "c2",
+            "d4"
+          ],
+          "par": 5,
+          "prompt": "Collect both stars. The order you choose matters.",
+          "hints": [
+            "Which star should you visit first?"
+          ],
+          "explain": "Going to d4 first takes five steps in all. Starting with c2 means walking back to d4 afterwards, which takes six.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "u05-l4-e5",
+          "type": "collect",
+          "fen": "8/8/4k3/4b3/8/8/K7/8 w - - 0 1",
+          "view": "a1-h7",
+          "stars": [
+            "g4"
+          ],
+          "par": 6,
+          "prompt": "Reach the star. The bishop's long diagonal is in the way.",
+          "hints": [
+            "Look for two safe squares on either side of the diagonal that touch each other."
+          ],
+          "explain": "A king can slip across a diagonal by stepping diagonally between two of its squares. Bishops leave gaps like that.",
+          "pattern": "king-safety"
+        }
+      ]
+    }
+  ]
+}
