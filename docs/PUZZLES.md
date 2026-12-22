@@ -84,11 +84,11 @@ move when the expected move checkmates.
 | `hangingPiece` | `hanging-piece` | one move that takes an undefended (or simply lost) piece |
 | `fork` | `double-attack` | a solver move attacks two worthwhile targets (`forkFrom`) and the same piece takes one next move |
 | `knightFork` | `knight-fork` | a fork by a knight (filed under knight-fork only) |
-| `pin` | `pin` | the solver takes a piece that stayed pinned, or a piece whose only defenders are pinned to their king |
+| `pin` | `pin` | a solver move pins a piece and then takes it, or takes a piece that stayed pinned, or one whose only defenders are pinned to their king |
 | `skewer` | `skewer` | a slider attacks a valuable piece in front of another (`lineTacticsFrom`) and then takes the one behind |
 | `discoveredAttack` | `discovered-attack` | a solver piece moves off a line and uncovers a check, or an attack the slider then cashes in |
 | `doubleCheck` | `double-check` | a solver move gives check with two pieces |
-| `capturingDefender` | `remove-defender` | the solver takes a piece, it is not taken back, and the solver then takes what it guarded |
+| `capturingDefender` | `remove-defender` | the solver takes a piece that guarded another one, then takes that one, now unguarded (a pawn only with mate) |
 | `promotion` | `promotion` | a solver move promotes |
 | `mate`, `advantage`, `oneMove`, `opening`, `middlegame`, `endgame` | (none) | general tags; endgame = at most 6 pieces other than kings and pawns, opening = move 12 or earlier |
 
