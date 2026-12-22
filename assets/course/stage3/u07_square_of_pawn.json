@@ -14,7 +14,7 @@
           "id": "s3u07-l1-e1",
           "type": "show",
           "fen": "8/8/8/7k/2P5/8/8/7K b - - 0 1",
-          "prompt": "Draw a square from the pawn up to its last row: c4, g4, g8 and c8. A king that can step inside it catches the pawn.",
+          "prompt": "Draw a square from the pawn to its last row: c4, g4, g8, c8. A king that steps inside catches the pawn.",
           "highlights": [
             {
               "square": "c4",
@@ -209,19 +209,20 @@
         {
           "id": "s3u07-l2-e5",
           "type": "findMove",
-          "fen": "8/8/8/8/8/8/1P5k/7K b - - 0 1",
+          "fen": "8/8/8/8/8/7k/1P6/7K b - - 0 1",
           "orientation": "black",
           "prompt": "You are Black. Head for the square in time.",
           "solutions": [
-            "h2g3"
+            "h3g4",
+            "h3g3"
           ],
           "hints": [
             "The b2 pawn's square starts at b3 because of the double step."
           ],
           "wrong": {
-            "h2h3": "That isn't inside the square b3-g3-g8-b8. Step toward the pawn's file too."
+            "h3h4": "The h-file is outside the square b3-g3-g8-b8. Step onto the g-file."
           },
-          "explain": "g3 is inside the square counted from b3, so the king will catch the pawn.",
+          "explain": "The square counted from b3 reaches the g-file, so g3 or g4 puts the king inside it in time.",
           "pattern": "rule-of-square"
         }
       ]

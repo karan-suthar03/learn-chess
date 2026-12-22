@@ -66,7 +66,7 @@
           "wrong": {
             "d2d4": "The pawn runs ahead alone, and the black king simply blocks it.",
             "d2d3": "The pawn moves before the king has made room. The black king blocks it.",
-            "c2d3": "On d3 the kings face each other and Black can hold that spot. Try a square to the side."
+            "c2d3": "After Kd3 Black answers Kd5, facing your king, and you can't get past. Try c3."
           },
           "explain": "From c3 the king heads for c4 and d4, in front of the pawn. Then the pawn can walk up behind it.",
           "pattern": "king-and-pawn"
@@ -317,8 +317,8 @@
             "Which square is on the pawn's road?"
           ],
           "wrong": {
-            "d6d7": "Too far back. White's king walks to e5 or d6.",
-            "d6c6": "That lets the white king reach d5 and then a key square."
+            "d6d7": "Too far back. White's king walks to d5 and then onto a key square.",
+            "d6c6": "That lets the white king reach e5 and then a key square."
           },
           "explain": "On e6 the king blocks the pawn and keeps the white king off d6, e6 and f6.",
           "pattern": "king-and-pawn"
@@ -335,7 +335,7 @@
           "hints": [
             "The pawn is on c5. Where would your king block it?"
           ],
-          "explain": "Standing on c6 blocks the pawn and attacks it. White has to spend a move guarding it.",
+          "explain": "On c6 the king blocks the pawn and attacks it. White has no good way to keep it.",
           "pattern": "king-and-pawn"
         },
         {
@@ -394,7 +394,7 @@
           "id": "s3u05-l4-e1",
           "type": "show",
           "fen": "k7/8/8/P7/8/1K6/8/8 w - - 0 1",
-          "prompt": "The black king sits in the corner, in front of the a-pawn. It can't be pushed aside, because there is no room on the far side.",
+          "prompt": "The black king sits in the corner in front of the a-pawn. There is no room on the far side to push it out.",
           "highlights": [
             {
               "square": "a8",

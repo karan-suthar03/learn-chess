@@ -51,19 +51,20 @@
         {
           "id": "s3u08-l1-e3",
           "type": "findMove",
-          "fen": "K7/8/8/8/8/8/3p4/2k1Q3 w - - 0 1",
+          "fen": "K7/8/8/8/8/8/3pQ3/2k5 w - - 0 1",
           "prompt": "The king hides on c1. Keep the pawn from promoting.",
           "solutions": [
-            "e1e3"
+            "e2e3",
+            "e2c4"
           ],
           "hints": [
-            "Can the queen stand on a line through the pawn and the king?"
+            "Look for a check, or a square on the diagonal through the pawn and the king."
           ],
           "wrong": {
-            "e1d2": "The king takes back on d2 and only the kings are left: a draw.",
-            "e1d1": "The king takes the queen."
+            "e2d2": "The king takes back on d2 and only the kings are left: a draw.",
+            "e2d1": "The king takes the queen."
           },
-          "explain": "Qe3 pins the pawn: if it moved, the queen would be checking the king on c1. So it can't promote.",
+          "explain": "Qe3 pins the pawn: if it moved, the queen would be checking the king on c1. Qc4+ works too, with a check.",
           "pattern": "queen-vs-pawn"
         },
         {
@@ -112,7 +113,7 @@
           "id": "s3u08-l2-e1",
           "type": "show",
           "fen": "K7/8/8/1Q6/8/8/2kp4/8 w - - 0 1",
-          "prompt": "The queen comes closer with checks and threats, like walking down a staircase, until the king must block its own pawn on d1.",
+          "prompt": "Check by check the queen comes closer, like down a staircase, until the king must block its pawn on d1.",
           "arrows": [
             [
               "b5",
@@ -154,7 +155,7 @@
           "id": "s3u08-l2-e3",
           "type": "show",
           "fen": "K7/8/8/8/8/4Q3/3p4/3k4 w - - 0 1",
-          "prompt": "Now the king stands on d1, in front of its pawn. The pawn is stuck, so White has a free move: the king steps closer.",
+          "prompt": "The king now stands on d1, blocking its own pawn. White has a free move: the king steps closer.",
           "arrows": [
             [
               "a8",

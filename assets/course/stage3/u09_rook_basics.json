@@ -295,7 +295,7 @@
           "id": "s3u09-l4-e1",
           "type": "show",
           "fen": "7R/8/8/3k4/8/7K/8/3r4 w - - 0 1",
-          "prompt": "The black king and rook stand on the same file. A check from d8 drives the king away, and the rook behind it falls.",
+          "prompt": "King and rook share the d-file. A check from d8 drives the king away, and the rook behind it falls.",
           "arrows": [
             [
               "h8",

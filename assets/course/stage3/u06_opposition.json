@@ -34,7 +34,7 @@
           "id": "s3u06-l1-e2",
           "type": "show",
           "fen": "8/8/8/4k3/8/4K3/8/8 w - - 0 1",
-          "prompt": "White must move, so the white king has to step back or aside. We say Black has the opposition: the side NOT to move holds it.",
+          "prompt": "White must move, so the white king has to give way. Black holds the opposition: the side NOT to move.",
           "highlights": [
             {
               "square": "e5",
@@ -247,7 +247,7 @@
           "hints": [
             "The white king wants to reach e4. How do you stop it?"
           ],
-          "explain": "Kf5 faces the white king and keeps it away from the key squares c4, d4 and e4.",
+          "explain": "Kf5 faces the white king. It can't reach the key squares c4, d4 and e4 now.",
           "pattern": "opposition"
         },
         {
@@ -434,7 +434,7 @@
           "hints": [
             "Face the white king."
           ],
-          "explain": "Ke7 keeps the opposition, so the white king can't get in front of its pawn in time.",
+          "explain": "Ke7 takes the opposition. When the white king heads for the pawn, Black follows and guards the key squares.",
           "pattern": "opposition"
         },
         {

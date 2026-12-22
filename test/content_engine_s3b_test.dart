@@ -102,6 +102,27 @@ void main() {
     }
   });
 
+  test('every position is legal', () {
+    for (final e in _all.values) {
+      for (final fen in [e.fen, e.helper?.fen]) {
+        if (fen == null) continue;
+        final p = Position.fromFen(fen);
+        final wk = p.kingSquare(Side.white), bk = p.kingSquare(Side.black);
+        if (wk == null || bk == null) continue;
+        expect(_cheb(wk, bk), greaterThan(1), reason: '${e.id}: kings touch');
+        expect(p.inCheck(p.turn.opposite), isFalse,
+            reason: '${e.id}: the side not to move is in check');
+        for (var sq = 0; sq < 64; sq++) {
+          final pc = p.pieceAt(sq);
+          if (pc != null && pc.type == PieceType.pawn) {
+            expect(rankOf(sq), inInclusiveRange(1, 6),
+                reason: '${e.id}: pawn on the first or last row');
+          }
+        }
+      }
+    }
+  });
+
   for (final e in _all.values) {
     switch (e.type) {
       case ExerciseType.findMove:
