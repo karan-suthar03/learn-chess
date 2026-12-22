@@ -151,7 +151,9 @@ class _Gentle implements _Player {
 }
 
 /// Fixed-depth search with softmax noise: sound at short range, blind to
-/// deeper tactics, which is what produces good puzzles.
+/// deeper tactics, which is what produces good puzzles. Depth 1 and 2 pick
+/// by softmax over exact root scores; depth 3 plays the search's best move
+/// but now and then a depth-2 softmax pick instead.
 class _SearchPlayer implements _Player {
   _SearchPlayer(this.depth, this.temperature, this.rng);
   final int depth;
@@ -163,11 +165,15 @@ class _SearchPlayer implements _Player {
   Future<Move> choose(Position p) async {
     final legal = p.legalMoves();
     if (legal.length == 1) return legal.first;
+    if (depth >= 3 && rng.nextDouble() > 0.15) {
+      final r = searcher.search(p, maxDepth: depth, nodeLimit: 150000);
+      return r.bestMove!;
+    }
     final r = searcher.search(
       p,
-      maxDepth: depth,
+      maxDepth: math.min(depth, 2),
       exactRootScores: true,
-      nodeLimit: 200000,
+      nodeLimit: 100000,
     );
     final scores = [
       for (final m in r.rootMoves) m.score.clamp(-3000, 3000).toDouble(),
