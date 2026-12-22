@@ -338,28 +338,28 @@ class RatingFeatures {
 /// Puzzle rating estimate, 400..2000. See docs/PUZZLES.md.
 ///
 ///   500
-///   + mate puzzle:  250 per extra move to mate (mate in 1 adds nothing)
-///     other:        50 + 220 per extra solver move
-///   + 60 per search depth beyond 1 needed to find the first move
-///   + first move quiet (no capture, no check) 200; check without capture 60
-///   + sacrifice on the first move 180
+///   + mate puzzle:  300 per extra move to mate (mate in 1 adds nothing)
+///     other:        50 + 260 per extra solver move
+///   + 70 per search depth beyond 1 needed to find the first move
+///   + first move quiet (no capture, no check) 250; check without capture 60
+///   + sacrifice on the first move 200
 ///   + 10 per tempting check or capture elsewhere (at most 100)
 ///   + 4 per piece beyond 10 on the board (at most 80)
 ///   - 120 for a one-move capture of a piece left for free
 int estimateRating(RatingFeatures f) {
   var r = 500;
   if (f.mateIn != null) {
-    r += 250 * (f.mateIn! - 1);
+    r += 300 * (f.mateIn! - 1);
   } else {
-    r += 50 + 220 * (f.solverMoves - 1);
+    r += 50 + 260 * (f.solverMoves - 1);
   }
-  r += 60 * (f.findDepth - 1);
+  r += 70 * (f.findDepth - 1);
   if (!f.firstIsCapture && !f.firstIsCheck) {
-    r += 200;
+    r += 250;
   } else if (f.firstIsCheck && !f.firstIsCapture) {
     r += 60;
   }
-  if (f.firstIsSacrifice) r += 180;
+  if (f.firstIsSacrifice) r += 200;
   r += math.min(100, 10 * f.forcingAlternatives);
   r += math.min(80, math.max(0, 4 * (f.pieceCount - 10)));
   if (f.freeCapture) r -= 120;

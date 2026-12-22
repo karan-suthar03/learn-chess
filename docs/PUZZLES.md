@@ -98,12 +98,12 @@ move when the expected move checkmates.
 
 ```
 500
-+ mate puzzle: 250 per extra move to mate (mate in 1 adds nothing)
-  otherwise:   50 + 220 per extra solver move
-+ 60 per search depth beyond 1 that the engine needs before it plays the
++ mate puzzle: 300 per extra move to mate (mate in 1 adds nothing)
+  otherwise:   50 + 260 per extra solver move
++ 70 per search depth beyond 1 that the engine needs before it plays the
   first move with a winning score (depths 1..5 tried, 6 if none)
-+ first move quiet (no capture, no check): 200; check without capture: 60
-+ first move is a sacrifice (static exchange loses 2 pawns or more): 180
++ first move quiet (no capture, no check): 250; check without capture: 60
++ first move is a sacrifice (static exchange loses 2 pawns or more): 200
 + 10 per other check or capture the solver could be tempted by (max 100)
 + 4 per piece on the board beyond 10 (max 80)
 - 120 for a one-move capture of a piece left for free (hangingPiece)
