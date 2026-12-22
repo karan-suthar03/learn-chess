@@ -1,0 +1,444 @@
+{
+  "id": "s3u12",
+  "title": "Learn from your games",
+  "subtitle": "Find the turning point and keep the lesson",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "s3u12-l1",
+      "title": "Find the turning point",
+      "goal": "After a game, find the move where things went wrong.",
+      "intro": "Every game teaches something. After you play, look for the moment the game turned: the move after which one side was suddenly better.",
+      "exercises": [
+        {
+          "id": "s3u12-l1-e1",
+          "type": "show",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "orientation": "black",
+          "prompt": "A short game: 1.e4 e5 2.Bc4 Nc6 3.Qh5. Black played 3...Nf6 here and lost at once. This was the turning point.",
+          "arrows": [
+            [
+              "h5",
+              "f7",
+              "bad"
+            ],
+            [
+              "c4",
+              "f7",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s3u12-l1-e2",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "prompt": "Black to move. What should Black have played here?",
+          "solutions": [
+            "g7g6",
+            "d8e7",
+            "d8f6"
+          ],
+          "hints": [
+            "What do the queen and the bishop both aim at?"
+          ],
+          "wrong": {
+            "g8f6": "The knight attacks the queen, but Qxf7 is checkmate first. Look at the threat before your own idea."
+          },
+          "explain": "The queen and bishop both hit f7. ...g6 blocks the queen and ...Qe7 or ...Qf6 guards f7. Any of them stops the mate.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s3u12-l1-e3",
+          "type": "quiz",
+          "prompt": "You were fine, then after one move you were losing.",
+          "question": "Where should you look first?",
+          "choices": [
+            "At that move and the move just before it",
+            "At the first move of the game",
+            "At the very last move"
+          ],
+          "answer": 0,
+          "explain": "Big swings come from one or two moves. Look at the move that lost, and at what your opponent did just before it.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s3u12-l1-e4",
+          "type": "show",
+          "fen": "r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w KQkq - 0 6",
+          "prompt": "Another game: 1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2. White's next move decided the game.",
+          "highlights": [
+            {
+              "square": "b2",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u12-l1-e5",
+          "type": "findMove",
+          "fen": "r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w KQkq - 0 6",
+          "prompt": "What should White play here?",
+          "solutions": [
+            "b1c3"
+          ],
+          "hints": [
+            "Which of your pieces is attacked, and which move develops while protecting it?"
+          ],
+          "wrong": {
+            "d2c3": "Bc3 runs into ...Bb4, and after Qd2 Bxc3 Qxc3 the queen lands on c1 with mate."
+          },
+          "explain": "Nc3 develops and lets your queen guard the rook on a1. Black's queen is far from home and may soon be chased.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s3u12-l1-e6",
+          "type": "show",
+          "fen": "r1b1k1nr/pppp1ppp/2n5/4P3/8/2Q2N2/P1P1PPPP/RNq1KB1R w KQkq - 1 9",
+          "prompt": "The game ended 6.Bc3? Bb4 7.Qd2 Bxc3 8.Qxc3 Qc1 mate. One careless move turned a good position into a loss.",
+          "highlights": [
+            {
+              "square": "c1",
+              "kind": "bad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3u12-l2",
+      "title": "Ask: what did I miss?",
+      "goal": "At the turning point, check the opponent's threats first.",
+      "intro": "At the turning point, ask three questions: what did their last move threaten? What did I leave unguarded? What could I have attacked?",
+      "exercises": [
+        {
+          "id": "s3u12-l2-e1",
+          "type": "show",
+          "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/2B1P1n1/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 1 6",
+          "prompt": "In this game Black's last move was ...Ng4. White played 6.h3, thinking only about the knight.",
+          "arrows": [
+            [
+              "g4",
+              "f2",
+              "bad"
+            ],
+            [
+              "c5",
+              "f2",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s3u12-l2-e2",
+          "type": "quiz",
+          "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/2B1P1n1/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 1 6",
+          "prompt": "Ask the first question.",
+          "question": "What did ...Ng4 threaten?",
+          "choices": [
+            "...Nxf2, hitting the queen and rook",
+            "...Nxe4, winning a pawn",
+            "...Qh4 with mate"
+          ],
+          "answer": 0,
+          "explain": "The knight and the bishop on c5 both hit f2. After ...Nxf2 the king can't take back, and the queen and rook are forked.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s3u12-l2-e3",
+          "type": "findMove",
+          "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/2B1P1n1/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 1 6",
+          "prompt": "What should White have played instead of 6.h3?",
+          "solutions": [
+            "e1g1"
+          ],
+          "hints": [
+            "How can you add a defender to f2 and make your king safe at the same time?"
+          ],
+          "wrong": {
+            "h2h3": "This is what happened in the game: ...Nxf2 forks your queen and rook, and the bishop on c5 stops Kxf2."
+          },
+          "explain": "After castling, the rook on f1 guards f2 as well as the king. Two defenders against two attackers holds.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s3u12-l2-e4",
+          "type": "show",
+          "fen": "r1b1kbnr/pppp1ppp/2n5/8/3NP2q/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+          "prompt": "Another game: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Qh4. The queen hits e4 and f2 at once.",
+          "arrows": [
+            [
+              "h4",
+              "e4",
+              "bad"
+            ],
+            [
+              "h4",
+              "f2",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s3u12-l2-e5",
+          "type": "findMove",
+          "fen": "r1b1kbnr/pppp1ppp/2n5/8/3NP2q/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+          "prompt": "What should White play here?",
+          "solutions": [
+            "b1c3",
+            "d1d3"
+          ],
+          "hints": [
+            "Which pawn is attacked, and which piece can guard it while developing?"
+          ],
+          "wrong": {
+            "f1e2": "That guards nothing that's attacked: ...Qxe4 takes the centre pawn for free."
+          },
+          "explain": "Nc3 develops and guards e4. The queen on d3 would guard e4 too. Either way, both threats are covered.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s3u12-l2-e6",
+          "type": "quiz",
+          "prompt": "Think about the two games in this lesson.",
+          "question": "Which question would have saved White in both?",
+          "choices": [
+            "What does their last move threaten?",
+            "Which piece is worth the most?",
+            "How soon can I castle queenside?"
+          ],
+          "answer": 0,
+          "explain": "Both times a threat was already on the board. One look at the opponent's last move would have shown it.",
+          "pattern": "review-own-game"
+        }
+      ]
+    },
+    {
+      "id": "s3u12-l3",
+      "title": "Missed chances",
+      "goal": "Spot wins you could have had, not only your mistakes.",
+      "intro": "Reviewing isn't only about mistakes. Look for moments where your opponent slipped and you didn't notice.",
+      "exercises": [
+        {
+          "id": "s3u12-l3-e1",
+          "type": "show",
+          "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+          "prompt": "A game: 1.e4 e5 2.Nf3 d6 3.Bc4 Bg4 4.Nc3 g6. Here 5.Nxe5 wins a pawn, and sets a trap.",
+          "arrows": [
+            [
+              "f3",
+              "e5"
+            ]
+          ]
+        },
+        {
+          "id": "s3u12-l3-e2",
+          "type": "findMove",
+          "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+          "prompt": "After 5.Nxe5, Black grabbed your queen. Mate in two.",
+          "line": [
+            "c4f7",
+            "e8e7",
+            "c3d5"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Start with a check.",
+            "Where can the king go after the check?"
+          ],
+          "explain": "Bxf7+ forces the king to e7, and Nd5 is mate. The knight on e5 and the bishop cover every escape.",
+          "pattern": "mate-in-two"
+        },
+        {
+          "id": "s3u12-l3-e3",
+          "type": "findMove",
+          "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
+          "prompt": "A game: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4 4.Qe2 Nf6. Black's last move was a mistake. Punish it.",
+          "solutions": [
+            "e5c6"
+          ],
+          "hints": [
+            "Your queen and Black's king share a file. What if the knight moves?"
+          ],
+          "explain": "Nc6+ uncovers a check from your queen, and the knight hits Black's queen. Black must answer the check, then you take the queen.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s3u12-l3-e4",
+          "type": "findMove",
+          "fen": "r4rk1/pb1q1p1p/1p4p1/2p5/4N3/1P3B2/PB2QPPP/4R1K1 w - - 0 18",
+          "prompt": "In the game White played a quiet move here. Find what was missed.",
+          "solutions": [
+            "e4f6"
+          ],
+          "hints": [
+            "Which square lets your knight check the king and hit another piece?"
+          ],
+          "explain": "Nf6+ checks the king and attacks the queen on d7. The king must move, and the queen falls.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s3u12-l3-e5",
+          "type": "findMove",
+          "fen": "2r3k1/2q2ppp/p7/1p6/8/1P6/P3QPPP/4R1K1 w - - 0 25",
+          "prompt": "White played h3 here. Find the win White missed.",
+          "line": [
+            "e2e8",
+            "c8e8",
+            "e1e8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Black's king has no escape square on the second row."
+          ],
+          "explain": "Qe8+ forces ...Rxe8, then Rxe8 is mate. Black's own pawns block the king's escape.",
+          "pattern": "back-rank-mate"
+        }
+      ]
+    },
+    {
+      "id": "s3u12-l4",
+      "title": "Turn mistakes into lessons",
+      "goal": "Turn each mistake into a short rule for your next game.",
+      "intro": "A mistake is only wasted if you learn nothing from it. Write each one down as a short rule you can use next game.",
+      "exercises": [
+        {
+          "id": "s3u12-l4-e1",
+          "type": "quiz",
+          "prompt": "You lost your queen to a knight fork you didn't see.",
+          "question": "Which rule would help most next time?",
+          "choices": [
+            "Before moving, check every square their knights can reach",
+            "Never move your queen",
+            "Always trade knights early"
+          ],
+          "answer": 0,
+          "explain": "A rule should fix the cause. Checking the squares a knight can jump to would have shown the fork in time.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s3u12-l4-e2",
+          "type": "findMove",
+          "fen": "r5k1/4b1pp/5p2/8/2n5/8/5PPP/3Q2K1 w - - 0 25",
+          "prompt": "Your rule: look at every check first. One check here wins.",
+          "solutions": [
+            "d1d5"
+          ],
+          "hints": [
+            "Which queen checks also attack something else?"
+          ],
+          "explain": "Qd5+ checks the king and attacks the rook on a8 and the knight on c4. After the king moves, you take the rook.",
+          "pattern": "double-attack"
+        },
+        {
+          "id": "s3u12-l4-e3",
+          "type": "quiz",
+          "prompt": "Your notes say you keep losing pieces while chasing your own plan.",
+          "question": "Which habit fixes this?",
+          "choices": [
+            "Ask what their last move threatens, every move",
+            "Play faster to save time",
+            "Only move pawns in the opening"
+          ],
+          "answer": 0,
+          "explain": "One question before each move catches most threats. Make it a habit and the same mistake stops coming back.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u12-l4-e4",
+          "type": "quiz",
+          "prompt": "You missed a mate in two that began with a queen sacrifice.",
+          "question": "What should your new rule say?",
+          "choices": [
+            "Look at every check, even ones that give up material",
+            "Never give up your queen",
+            "Only look at captures"
+          ],
+          "answer": 0,
+          "explain": "Mates often start with a surprising check. If you look at every check first, you'll see them even when they cost material.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s3u12-l4-e5",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+          "prompt": "Black to move. White just took your knight. Win the piece back.",
+          "solutions": [
+            "d7d5"
+          ],
+          "hints": [
+            "Can one pawn attack two white pieces?"
+          ],
+          "explain": "...d5 attacks the bishop and the knight at once. One of them will be lost, so you get your piece back.",
+          "pattern": "double-attack"
+        }
+      ]
+    },
+    {
+      "id": "s3u12-l5",
+      "title": "Review: learn from games",
+      "goal": "Find the turning point and the better move.",
+      "exercises": [
+        {
+          "id": "s3u12-l5-e1",
+          "type": "quiz",
+          "prompt": "You just lost a game.",
+          "question": "What is the first step of your review?",
+          "choices": [
+            "Find the moment the game turned",
+            "Start another game at once",
+            "Count how many moves it lasted"
+          ],
+          "answer": 0,
+          "explain": "Find where the game turned, ask what you missed, then turn it into a rule. That's the whole method.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s3u12-l5-e2",
+          "type": "findMove",
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p1N1/2B1P3/2N5/PPPP1PPP/R1BQK2R b KQkq - 1 6",
+          "prompt": "Black to move. White's knight and bishop both aim at f7. Make the safe move.",
+          "solutions": [
+            "e8g8"
+          ],
+          "hints": [
+            "Add a defender to f7 and tuck your king away."
+          ],
+          "wrong": {
+            "h7h6": "...h6 ignores the threat: Nxf7 forks your queen and rook."
+          },
+          "explain": "Castling brings the rook to f8, so f7 now has two defenders. Your king is safe as well.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s3u12-l5-e3",
+          "type": "findMove",
+          "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
+          "prompt": "White to move. Did Black leave something open? Check the checks.",
+          "solutions": [
+            "e5c6"
+          ],
+          "hints": [
+            "What happens if the knight on e5 moves?"
+          ],
+          "explain": "Nc6+ is a discovered check from the queen, and the knight attacks Black's queen. A check first, then the prize.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s3u12-l5-e4",
+          "type": "findMove",
+          "fen": "r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w KQkq - 0 6",
+          "prompt": "White to move. Avoid the game's mistake this time.",
+          "solutions": [
+            "b1c3"
+          ],
+          "hints": [
+            "Which move develops a piece and keeps everything protected?"
+          ],
+          "explain": "Nc3 develops and lets the queen guard a1. Bc3 would have lost to ...Bb4 and a mate on c1.",
+          "pattern": "review-own-game"
+        }
+      ]
+    }
+  ]
+}

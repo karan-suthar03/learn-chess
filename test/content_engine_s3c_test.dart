@@ -128,7 +128,10 @@ void _checkFindMove(Map<String, dynamic> ex) {
     final best = r.rootMoves.first.score;
     for (final w in wrong.keys) {
       final s = r.scoreOf(Move.parseUci(w))!;
-      expect(best - s, greaterThanOrEqualTo(plan ? 40 : _tacticMargin),
+      // A game's real mistake must be a real mistake; other wrong moves in
+      // plans only need to be clearly worse than the best.
+      final need = pattern == 'review-own-game' || !plan ? _tacticMargin : 40;
+      expect(best - s, greaterThanOrEqualTo(need),
           reason: '$id: wrong move $w is not clearly worse ($s). $top');
     }
     return;
