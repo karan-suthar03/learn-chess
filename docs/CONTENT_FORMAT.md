@@ -138,7 +138,20 @@ The learner taps a square. `squares` lists the correct squares; with
 ### playout
 
 The learner plays a position against the computer until `goal` is reached:
-`"mate"` (checkmate the opponent), `"promote"` (make a queen), or `"win"`
-(capture all enemy pieces except the king). `maxMoves` = learner moves
-allowed (be generous: 2x a good player's count). The computer defends as
-well as it can. Both kings must be present.
+`"mate"` (checkmate the opponent), `"promote"` (make a queen that can't
+simply be taken back, or checkmate), `"win"` (capture all enemy pieces
+except the king, or checkmate), or `"draw"` (defend and hold the draw). `maxMoves` = learner moves allowed (be generous: 2x a good
+player's count). The computer defends as well as it can. Both kings must be
+present.
+
+With `"draw"` the roles turn round: the learner defends and the computer
+plays to win, searching deeply and choosing moves that give the learner
+chances to go wrong. The learner succeeds on stalemate, too little material
+to mate (e.g. the pawn is taken and only kings remain), a position repeated
+three times, or by surviving `maxMoves` learner moves. They fail if they
+are checkmated, or if after one of their moves the computer is further
+ahead in material than at the start (it promoted, or won something that was
+not won back). Set `maxMoves` long enough that a learner who goes wrong
+really loses within it (about 20 for king and pawn against king). The start
+position must be a true draw with correct defence (`lib/lessons/rules.dart`,
+`drawGoalResult`).

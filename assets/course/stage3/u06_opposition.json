@@ -1,0 +1,484 @@
+{
+  "id": "s3u06",
+  "title": "The opposition",
+  "subtitle": "Kings face to face",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s3u06-l1",
+      "title": "Kings face to face",
+      "goal": "Spot the opposition and know who holds it.",
+      "intro": "Kings can never stand next to each other. When they face each other with one square between, the one who must move has to give way.",
+      "exercises": [
+        {
+          "id": "s3u06-l1-e1",
+          "type": "show",
+          "fen": "8/8/8/4k3/8/4K3/8/8 w - - 0 1",
+          "prompt": "The kings face each other on the e-file with one square between. This is called the opposition.",
+          "highlights": [
+            {
+              "square": "e4",
+              "kind": "bad"
+            },
+            {
+              "square": "d4",
+              "kind": "bad"
+            },
+            {
+              "square": "f4",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s3u06-l1-e2",
+          "type": "show",
+          "fen": "8/8/8/4k3/8/4K3/8/8 w - - 0 1",
+          "prompt": "White must move, so the white king has to give way. Black holds the opposition: the side NOT to move.",
+          "highlights": [
+            {
+              "square": "e5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u06-l1-e3",
+          "type": "quiz",
+          "fen": "8/8/3k4/8/3K4/8/8/8 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "Who has the opposition?",
+          "choices": [
+            "White",
+            "Black"
+          ],
+          "answer": 0,
+          "explain": "Black must move and give way, so White holds the opposition.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l1-e4",
+          "type": "quiz",
+          "fen": "8/8/2k5/8/2K5/8/8/8 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Who has the opposition?",
+          "choices": [
+            "White",
+            "Black"
+          ],
+          "answer": 1,
+          "explain": "White has to move, so Black holds the opposition.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l1-e5",
+          "type": "tapSquare",
+          "fen": "8/3k4/8/4K3/8/2P5/8/8 w - - 0 1",
+          "prompt": "Take the opposition: tap the square where your king faces the black king.",
+          "squares": [
+            "d5"
+          ],
+          "hints": [
+            "Face the king on its own file, with one square between."
+          ],
+          "explain": "On d5 the white king faces the king on d7, and Black must give way.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l1-e6",
+          "type": "findMove",
+          "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+          "prompt": "Take the opposition.",
+          "solutions": [
+            "d5e5"
+          ],
+          "hints": [
+            "Which square faces the black king with one square between?"
+          ],
+          "explain": "Ke5 faces the king on e7. Black must step aside and the white king moves up.",
+          "pattern": "opposition"
+        }
+      ]
+    },
+    {
+      "id": "s3u06-l2",
+      "title": "The opposition wins",
+      "goal": "Use the opposition to bring your king to a key square.",
+      "intro": "With the opposition, your king forces the defender to step aside. Then your king walks past onto a key square.",
+      "exercises": [
+        {
+          "id": "s3u06-l2-e1",
+          "type": "show",
+          "fen": "8/8/4k3/8/4K3/4P3/8/8 b - - 0 1",
+          "prompt": "White has the opposition. Black must step aside, and the white king moves up to a key square: d5, e5 or f5.",
+          "highlights": [
+            {
+              "square": "d5",
+              "kind": "good"
+            },
+            {
+              "square": "e5",
+              "kind": "good"
+            },
+            {
+              "square": "f5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u06-l2-e2",
+          "type": "findMove",
+          "fen": "8/8/8/2k5/8/1K6/4P3/8 w - - 0 1",
+          "prompt": "Take the opposition, and the key squares come next.",
+          "solutions": [
+            "b3c3"
+          ],
+          "hints": [
+            "Face the black king on its own file."
+          ],
+          "explain": "After Kc3 Black must give way, and the white king reaches d4, a key square.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l2-e3",
+          "type": "findMove",
+          "fen": "8/8/5k2/8/8/6K1/3P4/8 w - - 0 1",
+          "prompt": "Find the king move that wins.",
+          "solutions": [
+            "g3f4"
+          ],
+          "hints": [
+            "Can you face the black king?"
+          ],
+          "explain": "Kf4 takes the opposition. Black must step aside and White's king reaches e4, a key square of the d2 pawn.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l2-e4",
+          "type": "findMove",
+          "fen": "8/3k4/8/2K5/3P4/8/8/8 w - - 0 1",
+          "prompt": "Find the move that wins.",
+          "solutions": [
+            "c5d5"
+          ],
+          "hints": [
+            "Face the black king, in front of your pawn."
+          ],
+          "wrong": {
+            "d4d5": "The pawn moves before the king has made room, and Black keeps guarding the squares in front of it."
+          },
+          "explain": "Kd5 takes the opposition. When Black steps aside, the white king walks onto d6 or c6 or e6.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l2-e5",
+          "type": "playout",
+          "fen": "8/8/3k4/8/8/2K1P3/8/8 w - - 0 1",
+          "prompt": "Make a queen. Use the opposition.",
+          "goal": "promote",
+          "maxMoves": 20,
+          "hints": [
+            "Face the black king on its own file.",
+            "Once Black steps aside, go forward to a key square."
+          ],
+          "explain": "The opposition pushed the black king aside, and the pawn walked through.",
+          "pattern": "opposition"
+        }
+      ]
+    },
+    {
+      "id": "s3u06-l3",
+      "title": "The opposition draws",
+      "goal": "Defend king and pawn endings by keeping the opposition.",
+      "intro": "The defender uses the same idea. Keep facing the white king, and it can never reach a key square.",
+      "exercises": [
+        {
+          "id": "s3u06-l3-e1",
+          "type": "show",
+          "fen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
+          "prompt": "Same kings, but now White must move. Black holds the opposition, and the white king can't get past.",
+          "highlights": [
+            {
+              "square": "e6",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u06-l3-e2",
+          "type": "findMove",
+          "fen": "8/4k3/8/8/4K3/4P3/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Take the opposition.",
+          "solutions": [
+            "e7e6"
+          ],
+          "hints": [
+            "Face the white king on its own file."
+          ],
+          "explain": "Ke6 faces the white king. It can't reach d5, e5 or f5 now.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l3-e3",
+          "type": "findMove",
+          "fen": "8/3k4/8/4K3/4P3/8/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. The white king came close. Face it.",
+          "solutions": [
+            "d7e7"
+          ],
+          "hints": [
+            "Which square is on the same file as the white king?"
+          ],
+          "explain": "Ke7 keeps the opposition. The white king can't step onto d6, e6 or f6.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l3-e4",
+          "type": "findMove",
+          "fen": "8/8/6k1/8/8/5K2/3P4/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Find the only move that holds.",
+          "solutions": [
+            "g6f5"
+          ],
+          "hints": [
+            "The white king wants to reach e4. How do you stop it?"
+          ],
+          "explain": "Kf5 faces the white king. It can't reach the key squares c4, d4 and e4 now.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l3-e5",
+          "type": "quiz",
+          "fen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Win or draw?",
+          "choices": [
+            "White wins",
+            "Draw"
+          ],
+          "answer": 1,
+          "explain": "Black has the opposition. If the white king steps aside, Black steps the same way and stays in front.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l3-e6",
+          "type": "playout",
+          "fen": "8/8/4k3/8/3K4/4P3/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Hold the draw with the opposition.",
+          "goal": "draw",
+          "maxMoves": 20,
+          "hints": [
+            "Face the white king whenever you can.",
+            "When the pawn moves up, stay right in front of it."
+          ],
+          "explain": "You kept facing the white king, so it never reached a key square.",
+          "pattern": "opposition"
+        }
+      ]
+    },
+    {
+      "id": "s3u06-l4",
+      "title": "Going around",
+      "goal": "Step to the side to reach a key square past the defending king.",
+      "intro": "Sometimes the defending king blocks the way straight ahead. Then a step to the side, toward a key square, gets you past. This is called outflanking.",
+      "exercises": [
+        {
+          "id": "s3u06-l4-e1",
+          "type": "show",
+          "fen": "8/8/4k3/8/5K2/8/3P4/8 w - - 0 1",
+          "prompt": "The black king blocks the road ahead. White steps sideways to e4, a key square of the d2 pawn.",
+          "arrows": [
+            [
+              "f4",
+              "e4",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "c4",
+              "kind": "good"
+            },
+            {
+              "square": "d4",
+              "kind": "good"
+            },
+            {
+              "square": "e4",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u06-l4-e2",
+          "type": "findMove",
+          "fen": "8/8/4k3/8/5K2/8/3P4/8 w - - 0 1",
+          "prompt": "Go around: step to the side onto a key square.",
+          "solutions": [
+            "f4e4"
+          ],
+          "hints": [
+            "The key squares of the d2 pawn are c4, d4 and e4."
+          ],
+          "wrong": {
+            "f4g5": "Going up the board doesn't help: the key squares are on the 4th row."
+          },
+          "explain": "e4 is a key square, so the pawn will promote whatever Black does.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l4-e3",
+          "type": "findMove",
+          "fen": "8/8/8/4k3/8/5K2/3P4/8 w - - 0 1",
+          "prompt": "Step to the side and take the opposition.",
+          "solutions": [
+            "f3e3"
+          ],
+          "hints": [
+            "Which square faces the black king?"
+          ],
+          "explain": "Ke3 faces the black king. Black must give way and White reaches a key square.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l4-e4",
+          "type": "tapSquare",
+          "fen": "8/1k6/8/3K4/8/1P6/8/8 w - - 0 1",
+          "prompt": "Tap the square that wins: your king steps to the side, onto a key square of the b3 pawn.",
+          "squares": [
+            "c5"
+          ],
+          "hints": [
+            "The key squares of the b3 pawn are a5, b5 and c5."
+          ],
+          "explain": "c5 is a key square, and the black king can't push the white king away from it.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s3u06-l4-e5",
+          "type": "findMove",
+          "fen": "8/8/2k5/8/1K6/8/2P5/8 w - - 0 1",
+          "prompt": "Find the winning king move.",
+          "solutions": [
+            "b4c4"
+          ],
+          "hints": [
+            "Look for a key square of the c2 pawn next to your king."
+          ],
+          "explain": "c4 is a key square and it faces the black king too. Black must give way.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l4-e6",
+          "type": "playout",
+          "fen": "8/2k5/8/4K3/8/2P5/8/8 w - - 0 1",
+          "prompt": "Make a queen. Go around the black king when you need to.",
+          "goal": "promote",
+          "maxMoves": 20,
+          "hints": [
+            "The key squares of the c3 pawn are b5, c5 and d5.",
+            "Use the opposition, then step past."
+          ],
+          "explain": "Opposition and a step to the side: that's how the king gets past.",
+          "pattern": "opposition"
+        }
+      ]
+    },
+    {
+      "id": "s3u06-l5",
+      "title": "Review: the opposition",
+      "goal": "Win and hold king and pawn endings with the opposition.",
+      "exercises": [
+        {
+          "id": "s3u06-l5-e1",
+          "type": "quiz",
+          "fen": "8/8/8/2k5/8/2K5/8/8 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "Who has the opposition?",
+          "choices": [
+            "White",
+            "Black"
+          ],
+          "answer": 0,
+          "explain": "Black has to move, so White holds the opposition.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l5-e2",
+          "type": "findMove",
+          "fen": "2k5/8/1K6/4P3/8/8/8/8 w - - 0 1",
+          "prompt": "Find the king move that wins.",
+          "solutions": [
+            "b6c6"
+          ],
+          "hints": [
+            "Can your king face the black king?"
+          ],
+          "explain": "Kc6 takes the opposition. Black must give way and the king heads for d7.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l5-e3",
+          "type": "findMove",
+          "fen": "8/5k2/8/4K3/2P5/8/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Find the move that holds.",
+          "solutions": [
+            "f7e7"
+          ],
+          "hints": [
+            "Face the white king."
+          ],
+          "explain": "Ke7 takes the opposition. When the white king heads for the pawn, Black follows and guards the key squares.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l5-e4",
+          "type": "findMove",
+          "fen": "8/8/3k4/8/4K3/8/3P4/8 w - - 0 1",
+          "prompt": "Find the king move that wins.",
+          "solutions": [
+            "e4d4"
+          ],
+          "hints": [
+            "The key squares of the d2 pawn are c4, d4 and e4."
+          ],
+          "explain": "Kd4 is a key square and faces the black king as well.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l5-e5",
+          "type": "playout",
+          "fen": "8/3k4/8/4K3/8/2P5/8/8 w - - 0 1",
+          "prompt": "Make a queen against the computer.",
+          "goal": "promote",
+          "maxMoves": 20,
+          "hints": [
+            "Take the opposition first."
+          ],
+          "explain": "You used the opposition to win the race to the key squares.",
+          "pattern": "opposition"
+        },
+        {
+          "id": "s3u06-l5-e6",
+          "type": "playout",
+          "fen": "8/8/6k1/8/8/5K2/2P5/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "You are Black. Hold the draw.",
+          "goal": "draw",
+          "maxMoves": 20,
+          "hints": [
+            "Face the white king, then get in front of the pawn."
+          ],
+          "explain": "You faced the white king at the right moments and kept the pawn from getting through.",
+          "pattern": "opposition"
+        }
+      ]
+    }
+  ]
+}

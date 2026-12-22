@@ -6,6 +6,7 @@
 import 'dart:typed_data';
 
 import 'board.dart';
+import 'kpk.dart';
 
 const List<int> _mgValue = [0, 100, 320, 330, 500, 900, 0];
 const List<int> _egValue = [0, 120, 300, 320, 520, 920, 0];
@@ -123,6 +124,7 @@ int evaluate(EngineBoard b) {
   var pawnsW = 0, pawnsB = 0, bishopsW = 0, bishopsB = 0;
   var knightsW = 0, knightsB = 0, heavyW = 0, heavyB = 0;
   final pf = _pawnFiles..fillRange(0, 16, 0);
+  var lastPawn = -1;
 
   for (var s = 0; s < 64; s++) {
     final p = sq[s];
@@ -136,6 +138,7 @@ int evaluate(EngineBoard b) {
         mg += _pawnMg[idx];
         eg += _pawnEg[idx];
         pf[(white ? 0 : 8) + (s & 7)]++;
+        lastPawn = s;
         if (white) {
           pawnsW++;
         } else {
@@ -208,6 +211,12 @@ int evaluate(EngineBoard b) {
 
   // Insufficient material: no pawns and at most a minor piece each.
   if (pawnsW == 0 && pawnsB == 0 && matW <= 330 && matB <= 330) return 0;
+
+  // King and pawn against king: known exactly.
+  final kpkBonus = matW == 0 && matB == 0 && pawnsW + pawnsB == 1
+      ? _kpk(b, lastPawn, pawnsW == 1)
+      : null;
+  if (kpkBonus == 0) return 0;
 
   // Pawn structure and rooks on open files.
   for (var s = 0; s < 64; s++) {
@@ -292,7 +301,25 @@ int evaluate(EngineBoard b) {
     score ~/= 8;
   }
 
+  score += kpkBonus ?? 0;
   return (b.side == 0 ? score : -score) + 10; // small tempo bonus
+}
+
+/// For king and pawn against king: 0 if drawn, else a bonus (from White's
+/// view) that sets wins clearly apart from draws. Null without both kings.
+int? _kpk(EngineBoard b, int pawn, bool white) {
+  final us = white ? 0 : 1;
+  final strongK = b.kingSq[us], weakK = b.kingSq[us ^ 1];
+  if (strongK < 0 || weakK < 0) return null;
+  final win = kpkIsWin(
+    strongKing: strongK,
+    pawn: pawn,
+    weakKing: weakK,
+    pawnIsWhite: white,
+    strongToMove: b.side == us,
+  );
+  if (!win) return 0;
+  return white ? 400 : -400;
 }
 
 bool _canMate(int mat, int heavy, int bishops, int knights, int pawns) {

@@ -185,3 +185,74 @@ int starsFor(int moves, int par) {
   if (moves <= par + 2) return 2;
   return 1;
 }
+
+/// Whether [m], played in [before], promotes a pawn that the opponent can't
+/// simply take back (the new piece is safe, or defended).
+bool isSafePromotion(Position before, Move m) {
+  if (m.promotion == null) return false;
+  final after = before.play(m);
+  final takers = after.legalMoves().where((x) => x.to == m.to).toList();
+  if (takers.isEmpty) return true;
+  // Defended: taking it would cost the taker (only a lone king is likely
+  // to try, and it can't take a defended piece).
+  return after.isAttacked(m.to, before.turn) &&
+      takers.every((x) => after.pieceAt(x.from)!.type == PieceType.king);
+}
+
+/// Whether a playout goal ("mate", "promote", "win") is reached after the
+/// learner's move [m] from [before]. "promote" and "win" also count
+/// checkmate (it ends the game, and it beats either goal).
+bool playoutGoalMet(String goal, Position before, Move m, Side learner) {
+  final after = before.play(m);
+  switch (goal) {
+    case 'mate':
+      return after.isCheckmate;
+    case 'promote':
+      return isSafePromotion(before, m) || after.isCheckmate;
+    case 'win':
+      return !hasEnemyPieces(after, learner) || after.isCheckmate;
+    default:
+      return false;
+  }
+}
+
+/// Where a playout with goal "draw" stands.
+enum HoldResult { ongoing, held, lost }
+
+/// Material lead of [side]'s opponent, in pawn units.
+int _opponentLead(Position p, Side side) =>
+    p.material(side.opposite) - p.material(side);
+
+/// Judges a playout with goal `"draw"`: the learner defends and the
+/// computer plays to win. Call it after every move (the learner's and the
+/// computer's). [start] is the exercise position, [learnerMoves] the
+/// learner moves played so far, and [seen] the repetition keys of every
+/// position reached (including [now]).
+///
+/// Held: stalemate, too little material to mate, a position repeated three
+/// times, checkmating the computer, or reaching [maxMoves] learner moves
+/// without losing. Lost: the learner is checkmated, or after a learner
+/// move the computer is further ahead in material than at the start (it
+/// promoted a pawn or won something that wasn't won back).
+HoldResult drawGoalResult({
+  required Position start,
+  required Position now,
+  required Side learner,
+  required int learnerMoves,
+  required int maxMoves,
+  List<String> seen = const [],
+}) {
+  if (now.isCheckmate) {
+    return now.turn == learner ? HoldResult.lost : HoldResult.held;
+  }
+  if (now.isStalemate || now.hasInsufficientMaterial) return HoldResult.held;
+  final key = now.repetitionKey;
+  if (seen.where((k) => k == key).length >= 3) return HoldResult.held;
+  if (now.turn != learner) {
+    if (_opponentLead(now, learner) > _opponentLead(start, learner)) {
+      return HoldResult.lost;
+    }
+    if (learnerMoves >= maxMoves) return HoldResult.held;
+  }
+  return HoldResult.ongoing;
+}
