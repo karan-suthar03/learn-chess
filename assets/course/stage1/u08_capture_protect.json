@@ -1,0 +1,528 @@
+{
+  "id": "u08",
+  "title": "Capture and protect",
+  "subtitle": "Win free pieces, keep your own",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "u08-l1",
+      "title": "Free pieces",
+      "goal": "Spot an enemy piece that nobody guards, and take it.",
+      "intro": "A piece with no guard is free: you can take it and nothing takes back. Spotting free pieces wins more games than anything else at the start.",
+      "exercises": [
+        {
+          "id": "u08-l1-e1",
+          "type": "show",
+          "fen": "6k1/5ppp/8/4n3/8/8/1B3PPP/6K1 w - - 0 1",
+          "prompt": "Nothing guards the black knight on e5. Your bishop can take it, and Black can't take back.",
+          "arrows": [
+            [
+              "b2",
+              "e5",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "e5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "u08-l1-e2",
+          "type": "findMove",
+          "fen": "6k1/5ppp/3b4/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "prompt": "Take the black piece that has no guard.",
+          "solutions": [
+            "d1d6"
+          ],
+          "hints": [
+            "Can any black piece reach d6 after you land there?"
+          ],
+          "explain": "No black piece guards d6, so your rook wins the bishop for free.",
+          "pattern": "hanging-piece"
+        },
+        {
+          "id": "u08-l1-e3",
+          "type": "quiz",
+          "fen": "6k1/5ppp/4p3/3n4/6b1/8/5PPP/3Q2K1 w - - 0 1",
+          "prompt": "Your queen attacks two black pieces.",
+          "question": "Which one is free to take?",
+          "choices": [
+            "The knight on d5",
+            "The bishop on g4",
+            "Both are free"
+          ],
+          "answer": 1,
+          "hints": [
+            "Look for a black pawn standing guard."
+          ],
+          "explain": "The pawn on e6 guards the knight. Nothing guards the bishop, and taking it also removes the piece attacking your queen.",
+          "pattern": "hanging-piece"
+        },
+        {
+          "id": "u08-l1-e4",
+          "type": "findMove",
+          "fen": "6k1/pp3ppp/2b5/4n3/8/8/PB3PPP/2R3K1 w - - 0 1",
+          "prompt": "One black piece is free. Find it and take it.",
+          "solutions": [
+            "b2e5"
+          ],
+          "hints": [
+            "For each black piece, ask: if I take it, can Black take back?"
+          ],
+          "wrong": {
+            "c1c6": "The pawn on b7 and the knight both guard c6. You'd lose your rook for a bishop."
+          },
+          "explain": "Nothing guards the knight on e5, so your bishop takes it for free.",
+          "pattern": "hanging-piece"
+        },
+        {
+          "id": "u08-l1-e5",
+          "type": "findMove",
+          "fen": "6k1/5ppp/4b3/n7/8/8/5PPP/4Q1K1 w - - 0 1",
+          "prompt": "Your queen can reach two black pieces. Take the free one.",
+          "solutions": [
+            "e1a5"
+          ],
+          "hints": [
+            "Which black pawn is standing next to one of them?"
+          ],
+          "wrong": {
+            "e1e6": "The pawn on f7 guards e6. It would take your queen."
+          },
+          "explain": "The knight on a5 has no guard, so your queen takes it safely.",
+          "pattern": "hanging-piece"
+        },
+        {
+          "id": "u08-l1-e6",
+          "type": "findMove",
+          "fen": "6k1/pp3p1p/8/8/6p1/4n2b/PP1K4/7R w - - 0 1",
+          "prompt": "Take the free black piece.",
+          "solutions": [
+            "d2e3"
+          ],
+          "hints": [
+            "Don't forget your king. It can capture too."
+          ],
+          "wrong": {
+            "h1h3": "The pawn on g4 guards h3. You'd lose your rook for a bishop."
+          },
+          "explain": "No black piece guards e3, so your king can take the knight safely.",
+          "pattern": "hanging-piece"
+        },
+        {
+          "id": "u08-l1-e7",
+          "type": "findMove",
+          "fen": "4q1k1/5ppp/8/1B6/P3N3/8/5PPP/6K1 b - - 0 1",
+          "prompt": "Now you play Black. Take the free white piece.",
+          "solutions": [
+            "e8e4"
+          ],
+          "hints": [
+            "Which white piece has no guard?"
+          ],
+          "wrong": {
+            "e8b5": "The pawn on a4 guards b5. Your queen would be taken."
+          },
+          "explain": "Nothing guards the knight on e4. Taking it also moves your queen out of the bishop's attack.",
+          "pattern": "hanging-piece"
+        }
+      ]
+    },
+    {
+      "id": "u08-l2",
+      "title": "Guarded pieces",
+      "goal": "Know when a capture is a bad trade, and capture with your smallest piece.",
+      "intro": "A guarded piece has a defender behind it. If you take it, the defender takes back. Before you capture, ask which of your pieces you can afford to lose.",
+      "exercises": [
+        {
+          "id": "u08-l2-e1",
+          "type": "show",
+          "fen": "6k1/5ppp/4p3/3n4/8/8/5PPP/3Q2K1 w - - 0 1",
+          "prompt": "The pawn on e6 guards the knight. If your queen takes the knight, the pawn takes your queen.",
+          "arrows": [
+            [
+              "d1",
+              "d5",
+              "bad"
+            ],
+            [
+              "e6",
+              "d5",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "u08-l2-e2",
+          "type": "quiz",
+          "fen": "6k1/5p1p/6p1/5b2/8/8/6PP/5RK1 w - - 0 1",
+          "prompt": "Your rook attacks the bishop on f5.",
+          "question": "Is the bishop guarded?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "hints": [
+            "Which black piece could take on f5?"
+          ],
+          "explain": "The pawn on g6 guards f5. If your rook takes, the pawn takes back and you lose a rook for a bishop.",
+          "pattern": "defended-piece"
+        },
+        {
+          "id": "u08-l2-e3",
+          "type": "quiz",
+          "fen": "6k1/1p3ppp/2n5/8/8/5Q2/5PPP/6K1 w - - 0 1",
+          "prompt": "Your queen can take the knight on c6.",
+          "question": "Should it?",
+          "choices": [
+            "Yes, the knight is free",
+            "No, the b7 pawn takes back"
+          ],
+          "answer": 1,
+          "explain": "The pawn on b7 guards c6. Your queen is your strongest piece, so never give it up for a knight.",
+          "pattern": "defended-piece"
+        },
+        {
+          "id": "u08-l2-e4",
+          "type": "findMove",
+          "fen": "6k1/5ppp/4p3/3n4/2P5/8/5PPP/3Q2K1 w - - 0 1",
+          "prompt": "Two of your pieces can take the knight. Pick the right one.",
+          "solutions": [
+            "c4d5"
+          ],
+          "hints": [
+            "If Black takes back, which of your pieces would you rather lose?"
+          ],
+          "wrong": {
+            "d1d5": "The pawn on e6 takes back and wins your queen for a knight."
+          },
+          "explain": "Take with your smallest piece. If the e6 pawn takes back, you've swapped a pawn for a knight, a good deal.",
+          "pattern": "defended-piece"
+        },
+        {
+          "id": "u08-l2-e5",
+          "type": "findMove",
+          "fen": "6k1/pp3ppp/4p3/b2n4/8/8/3Q1PPP/6K1 w - - 0 1",
+          "prompt": "Your queen can take two pieces. Which capture is safe?",
+          "solutions": [
+            "d2a5"
+          ],
+          "hints": [
+            "Which of the two has a pawn standing guard?"
+          ],
+          "wrong": {
+            "d2d5": "The pawn on e6 guards d5 and would take your queen."
+          },
+          "explain": "The bishop on a5 has no guard. Taking it is free, and it was attacking your queen.",
+          "pattern": "defended-piece"
+        },
+        {
+          "id": "u08-l2-e6",
+          "type": "findMove",
+          "fen": "6k1/5ppp/4p3/3q4/8/2N5/5PPP/4R1K1 w - - 0 1",
+          "prompt": "The black queen is guarded. Find the capture that still wins.",
+          "solutions": [
+            "c3d5"
+          ],
+          "hints": [
+            "Compare what you give with what you get."
+          ],
+          "wrong": {
+            "e1e6": "The pawn on f7 takes back, and you've given a rook for a pawn."
+          },
+          "explain": "If the pawn takes back, you've given a knight for a queen. Taking a guarded piece is fine when it's worth more than yours.",
+          "pattern": "defended-piece"
+        },
+        {
+          "id": "u08-l2-e7",
+          "type": "findMove",
+          "fen": "3q2k1/pp3ppp/2n5/8/3R4/2P5/5PPP/6K1 b - - 0 1",
+          "prompt": "You're Black. Find the best capture.",
+          "solutions": [
+            "c6d4"
+          ],
+          "hints": [
+            "Two of your pieces can take on d4. Which one would you rather lose?"
+          ],
+          "wrong": {
+            "d8d4": "The pawn on c3 takes back, and your queen is gone for a rook."
+          },
+          "explain": "The pawn takes back, but you've traded a knight for a rook, and your queen stays safe.",
+          "pattern": "defended-piece"
+        }
+      ]
+    },
+    {
+      "id": "u08-l3",
+      "title": "Protect your pieces",
+      "goal": "When a piece is attacked, move it to safety or give it a guard.",
+      "intro": "When one of your pieces is attacked, you have two calm answers: move it to a safe square, or guard it so that taking it costs Black something.",
+      "exercises": [
+        {
+          "id": "u08-l3-e1",
+          "type": "show",
+          "fen": "6k1/3b1ppp/8/8/N7/8/5PPP/6K1 w - - 0 1",
+          "prompt": "The bishop attacks your knight. One answer is to move the knight to a square nothing attacks.",
+          "arrows": [
+            [
+              "d7",
+              "a4",
+              "bad"
+            ],
+            [
+              "a4",
+              "c3",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "u08-l3-e2",
+          "type": "findMove",
+          "fen": "6k1/p2b1ppp/3p4/8/N7/8/5PPP/6K1 w - - 0 1",
+          "prompt": "Your knight is attacked. Move it to a safe square.",
+          "solutions": [
+            "a4c3",
+            "a4b2"
+          ],
+          "hints": [
+            "Check each square the knight can jump to. Does a black pawn guard it?"
+          ],
+          "wrong": {
+            "a4b6": "The pawn on a7 can take it there.",
+            "a4c5": "The pawn on d6 can take it there."
+          },
+          "explain": "On c3 or b2 nothing can take the knight. Before you move a piece, check that its new square is safe.",
+          "pattern": "protect-piece"
+        },
+        {
+          "id": "u08-l3-e3",
+          "type": "findMove",
+          "fen": "r5k1/2p2ppp/1p6/8/N2p4/8/1P3PPP/6K1 w - - 0 1",
+          "prompt": "Your knight is attacked and has no safe square. Guard it instead.",
+          "solutions": [
+            "b2b3"
+          ],
+          "hints": [
+            "Which of your pawns could guard a4 in one step?"
+          ],
+          "wrong": {
+            "a4c5": "The pawn on b6 takes it there.",
+            "a4c3": "The pawn on d4 takes it there.",
+            "a4b6": "Taking the b6 pawn is a trap: the c7 pawn takes your knight."
+          },
+          "explain": "Now if the rook takes your knight, your pawn takes the rook. Black won't want to give a rook for a knight.",
+          "pattern": "protect-piece"
+        },
+        {
+          "id": "u08-l3-e4",
+          "type": "quiz",
+          "fen": "6k1/5ppp/8/8/3Pp3/5N2/5PPP/6K1 w - - 0 1",
+          "prompt": "Black's pawn attacks your knight. Your g2 pawn guards it.",
+          "question": "Is that guard enough here?",
+          "choices": [
+            "Yes, the knight is protected",
+            "No, move the knight away"
+          ],
+          "answer": 1,
+          "explain": "If the pawn takes and you take back, you've lost a knight for a pawn. When a pawn attacks a piece, move the piece.",
+          "pattern": "protect-piece"
+        },
+        {
+          "id": "u08-l3-e5",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/8/3Pp3/5N2/5PPP/6K1 w - - 0 1",
+          "prompt": "Now save the knight. Move it to a safe square.",
+          "solutions": [
+            "f3g5",
+            "f3h4",
+            "f3e1",
+            "f3d2",
+            "f3e5"
+          ],
+          "hints": [
+            "Which of the knight's squares can no black piece reach?"
+          ],
+          "explain": "Any square the pawn can't reach is fine. On e5 the knight is even guarded by your d4 pawn.",
+          "pattern": "protect-piece"
+        },
+        {
+          "id": "u08-l3-e6",
+          "type": "findMove",
+          "fen": "6k1/1pn2ppp/8/1B6/8/8/P4PPP/4R1K1 w - - 0 1",
+          "prompt": "The knight attacks your bishop. Save it, any way you like.",
+          "solutions": [
+            "b5a4",
+            "b5c4",
+            "b5d3",
+            "b5e2",
+            "b5f1",
+            "b5d7",
+            "b5e8",
+            "a2a4",
+            "e1b1",
+            "e1e5"
+          ],
+          "hints": [
+            "Moving it works, and so does guarding it. Just make sure nothing can take it for free."
+          ],
+          "wrong": {
+            "b5c6": "The pawn on b7 takes the bishop there.",
+            "b5a6": "The knight or the b7 pawn takes it there."
+          },
+          "explain": "Moving the bishop and guarding it both work. With a guard, if the knight takes, you take back and the trade is even.",
+          "pattern": "protect-piece"
+        }
+      ]
+    },
+    {
+      "id": "u08-l4",
+      "title": "Is it safe?",
+      "goal": "Before every move, check what your opponent could take next.",
+      "intro": "Strong players ask one question before every move: after I play this, what can my opponent capture? It takes a second and saves whole games.",
+      "exercises": [
+        {
+          "id": "u08-l4-e1",
+          "type": "show",
+          "fen": "6k1/5ppp/4p3/8/8/2N5/5PPP/6K1 w - - 0 1",
+          "prompt": "Before you move, look at where your piece will land. On d5 the knight would be taken by the pawn on e6.",
+          "arrows": [
+            [
+              "c3",
+              "d5",
+              "bad"
+            ],
+            [
+              "e6",
+              "d5",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "u08-l4-e2",
+          "type": "quiz",
+          "fen": "2b3k1/1p3pp1/7p/8/8/4P3/5PPP/3Q2K1 w - - 0 1",
+          "prompt": "You're thinking about moving your queen to g4.",
+          "arrows": [
+            [
+              "d1",
+              "g4"
+            ]
+          ],
+          "question": "Is g4 safe?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "hints": [
+            "Follow every diagonal and line that ends on g4."
+          ],
+          "explain": "The bishop on c8 sees all the way to g4. Pieces that move far can strike from across the board.",
+          "pattern": "safety-check"
+        },
+        {
+          "id": "u08-l4-e3",
+          "type": "quiz",
+          "fen": "2b3k1/p4ppp/8/8/3P4/5N2/5PPP/6K1 w - - 0 1",
+          "prompt": "You're thinking about moving your knight to e5.",
+          "arrows": [
+            [
+              "f3",
+              "e5"
+            ]
+          ],
+          "question": "Is e5 safe?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "No black piece can reach e5, and your d4 pawn guards it anyway. That's a safe square.",
+          "pattern": "safety-check"
+        },
+        {
+          "id": "u08-l4-e4",
+          "type": "tapSquare",
+          "fen": "3r2k1/5ppp/8/8/1b6/2NB4/P4PPP/4R1K1 w - - 0 1",
+          "prompt": "Tap every white piece Black could take for free right now.",
+          "squares": [
+            "c3",
+            "d3"
+          ],
+          "goal": "all",
+          "hints": [
+            "For each white piece, look for a black attacker and a white guard."
+          ],
+          "explain": "The knight and the bishop are attacked and unguarded. Spotting this before Black does lets you fix it.",
+          "pattern": "safety-check"
+        },
+        {
+          "id": "u08-l4-e5",
+          "type": "findMove",
+          "fen": "1r4k1/1p3ppp/8/p2Q4/8/8/5PPP/6K1 w - - 0 1",
+          "prompt": "Your queen can take three pawns, but only one capture is safe. Find it.",
+          "solutions": [
+            "d5a5"
+          ],
+          "hints": [
+            "For each pawn, ask what could take your queen afterwards."
+          ],
+          "wrong": {
+            "d5b7": "The rook on b8 guards b7 and would take your queen.",
+            "d5f7": "The king guards f7. Kings can capture too."
+          },
+          "explain": "Nothing guards a5, so your queen wins that pawn safely.",
+          "pattern": "safety-check"
+        },
+        {
+          "id": "u08-l4-e6",
+          "type": "quiz",
+          "fen": "6k1/p4ppp/5b2/8/R2N4/8/5PPP/6K1 w - - 0 1",
+          "prompt": "Your rook can take the pawn on a7.",
+          "arrows": [
+            [
+              "a4",
+              "a7"
+            ]
+          ],
+          "question": "Is that a good idea?",
+          "choices": [
+            "Yes, the pawn is free",
+            "No, it leaves the knight unguarded"
+          ],
+          "answer": 1,
+          "explain": "Your rook is the knight's only guard. If it leaves, the bishop takes the knight. Safety means all your pieces, not just the one you move.",
+          "pattern": "safety-check"
+        },
+        {
+          "id": "u08-l4-e7",
+          "type": "findMove",
+          "fen": "6k1/pp2p1p1/7p/5p2/1b2N3/8/P4PPP/6K1 w - - 0 1",
+          "prompt": "The pawn on f5 attacks your knight. Find the one square where it's truly safe.",
+          "solutions": [
+            "e4g3"
+          ],
+          "hints": [
+            "Check what attacks each landing square: the pawns, and the bishop too."
+          ],
+          "wrong": {
+            "e4c3": "The bishop on b4 can take it there.",
+            "e4d2": "The bishop on b4 can take it there.",
+            "e4c5": "The bishop on b4 can take it there.",
+            "e4d6": "The pawn on e7 and the bishop both guard d6.",
+            "e4f6": "The pawns on e7 and g7 guard f6.",
+            "e4g5": "The pawn on h6 can take it there."
+          },
+          "explain": "Only g3 is out of reach of every black piece. Checking each square like this is the habit that stops you losing pieces.",
+          "pattern": "safety-check"
+        }
+      ]
+    }
+  ]
+}

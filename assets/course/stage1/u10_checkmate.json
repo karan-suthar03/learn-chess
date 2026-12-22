@@ -1,0 +1,586 @@
+{
+  "id": "u10",
+  "title": "Checkmate",
+  "subtitle": "The goal of the game",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "u10-l1",
+      "title": "What is checkmate?",
+      "goal": "Tell checkmate apart from an ordinary check.",
+      "intro": "Checkmate is a check with no way out: the king can't move, the check can't be blocked, and the attacker can't be taken. Checkmate wins the game.",
+      "exercises": [
+        {
+          "id": "u10-l1-e1",
+          "type": "show",
+          "fen": "3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "The rook checks the king. Its own pawns box it in, and nothing can block or take the rook. That's checkmate.",
+          "arrows": [
+            [
+              "d8",
+              "g8",
+              "bad"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "g8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "u10-l1-e2",
+          "type": "quiz",
+          "fen": "3R2k1/5pp1/7p/8/8/8/5PPP/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "The rook checks the black king again.",
+          "question": "Is it checkmate?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "hints": [
+            "Look at every square next to the king."
+          ],
+          "explain": "The pawn has moved to h6, so h7 is empty and the king can step there. A king with an escape square is not mated.",
+          "pattern": "spot-mate"
+        },
+        {
+          "id": "u10-l1-e3",
+          "type": "quiz",
+          "fen": "r2R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Here Black still has a rook on a8.",
+          "question": "Is it checkmate?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "hints": [
+            "Can anything take the checking rook?"
+          ],
+          "explain": "The rook on a8 can take the checking rook. If the attacker can be taken, it isn't checkmate.",
+          "pattern": "spot-mate"
+        },
+        {
+          "id": "u10-l1-e4",
+          "type": "quiz",
+          "fen": "3R2k1/5ppp/8/2b5/8/8/5PPP/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Now Black has a bishop on c5.",
+          "question": "Is it checkmate?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "hints": [
+            "Can anything step between the rook and the king?"
+          ],
+          "explain": "The bishop can step to f8 and block the check. If the check can be blocked, it isn't checkmate.",
+          "pattern": "spot-mate"
+        },
+        {
+          "id": "u10-l1-e5",
+          "type": "quiz",
+          "fen": "6k1/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+          "orientation": "white",
+          "prompt": "The white queen checks from g7.",
+          "question": "Is it checkmate?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "hints": [
+            "Can the black king take the queen?"
+          ],
+          "explain": "Your king guards the queen, so the black king can't take it, and the queen covers every square around it. That's checkmate.",
+          "pattern": "spot-mate"
+        },
+        {
+          "id": "u10-l1-e6",
+          "type": "quiz",
+          "fen": "6k1/6Q1/8/8/8/8/8/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "The queen checks from g7 again, but your king is far away.",
+          "question": "Is it checkmate?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "Nothing guards the queen, so the black king simply takes it.",
+          "pattern": "spot-mate"
+        }
+      ]
+    },
+    {
+      "id": "u10-l2",
+      "title": "Mate with the queen",
+      "goal": "Deliver checkmate with a queen that another piece guards.",
+      "intro": "A queen right next to the enemy king, guarded by one of your pieces, is often checkmate. The king can't take it, and the queen covers the squares around it.",
+      "exercises": [
+        {
+          "id": "u10-l2-e1",
+          "type": "show",
+          "fen": "6k1/8/6K1/4Q3/8/8/8/8 w - - 0 1",
+          "prompt": "The queen can move to g7, right next to the black king. Your king guards it there, so that's checkmate.",
+          "arrows": [
+            [
+              "e5",
+              "g7",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "g7",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "u10-l2-e2",
+          "type": "findMove",
+          "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+          "prompt": "Checkmate in one move.",
+          "goal": "mate",
+          "hints": [
+            "Put the queen next to the black king, on a square your king guards."
+          ],
+          "wrong": {
+            "g1g6": "Black isn't in check but has no legal move. That's stalemate, a draw."
+          },
+          "explain": "On g7 the queen attacks every square around the king, and your king guards it.",
+          "pattern": "queen-mate-pattern"
+        },
+        {
+          "id": "u10-l2-e3",
+          "type": "findMove",
+          "fen": "3k4/8/3K4/8/8/7Q/8/8 w - - 0 1",
+          "prompt": "Checkmate in one move.",
+          "goal": "mate",
+          "hints": [
+            "Which square next to the black king does your king guard?"
+          ],
+          "wrong": {
+            "h3e6": "Black isn't in check but has no legal move. That's stalemate, a draw."
+          },
+          "explain": "On d7 your king guards the queen and it covers every escape. The queen on h8 would be mate too, along the top row.",
+          "pattern": "queen-mate-pattern"
+        },
+        {
+          "id": "u10-l2-e4",
+          "type": "findMove",
+          "fen": "8/8/8/k1K5/8/8/8/5Q2 w - - 0 1",
+          "prompt": "Checkmate in one. This time the king is on the side of the board.",
+          "goal": "mate",
+          "hints": [
+            "Look for a square next to the black king that your king also touches."
+          ],
+          "wrong": {
+            "f1c4": "Black isn't in check but has no legal move. That's stalemate, a draw."
+          },
+          "explain": "On b5 your king guards the queen, and it takes away every square around the black king. The queen on a1 is mate too.",
+          "pattern": "queen-mate-pattern"
+        },
+        {
+          "id": "u10-l2-e5",
+          "type": "findMove",
+          "fen": "6k1/5p1p/5PpQ/8/8/8/5PPP/6K1 w - - 0 1",
+          "prompt": "Checkmate in one. Your pawn can be the guard.",
+          "goal": "mate",
+          "hints": [
+            "Which square next to the king does your f6 pawn guard?"
+          ],
+          "wrong": {
+            "h6h7": "Check, but nothing guards h7, so the king takes your queen."
+          },
+          "explain": "The pawn on f6 guards g7, so the king can't take your queen there, and every escape is covered.",
+          "pattern": "queen-mate-pattern"
+        },
+        {
+          "id": "u10-l2-e6",
+          "type": "findMove",
+          "fen": "2b2rk1/5ppp/8/7Q/8/3B4/5PPP/6K1 w - - 0 1",
+          "prompt": "Checkmate in one. Your bishop can be the guard.",
+          "goal": "mate",
+          "hints": [
+            "Follow the bishop's diagonal toward the black king."
+          ],
+          "explain": "The bishop guards h7, so the king can't take your queen, and its own rook blocks f8.",
+          "pattern": "queen-mate-pattern"
+        },
+        {
+          "id": "u10-l2-e7",
+          "type": "findMove",
+          "fen": "6k1/5ppp/3b4/8/7q/8/5PPP/5RK1 b - - 0 1",
+          "prompt": "You're Black. Checkmate in one.",
+          "goal": "mate",
+          "hints": [
+            "Your queen and your bishop can both reach one square next to the king."
+          ],
+          "wrong": {
+            "h4f2": "Check, but the rook or the king takes your queen."
+          },
+          "explain": "Your queen takes on h2, guarded by the bishop. The king can't take it, and its own rook blocks f1.",
+          "pattern": "queen-mate-pattern"
+        }
+      ]
+    },
+    {
+      "id": "u10-l3",
+      "title": "Back-rank mate",
+      "goal": "Checkmate a king trapped behind its own pawns.",
+      "intro": "A king behind three pawns is safe from many attacks, but it can't step forward. A rook or queen on its back row can be checkmate.",
+      "exercises": [
+        {
+          "id": "u10-l3-e1",
+          "type": "show",
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "prompt": "The black king is boxed in by its own pawns. A rook on the back row would give check with no way out.",
+          "arrows": [
+            [
+              "d1",
+              "d8",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "u10-l3-e2",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+          "prompt": "Checkmate in one move.",
+          "goal": "mate",
+          "hints": [
+            "Which row can't the black king leave?"
+          ],
+          "explain": "The rook attacks the whole back row, and the king's own pawns stop it from stepping forward.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "u10-l3-e3",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/8/8/1Q6/5PPP/6K1 w - - 0 1",
+          "prompt": "Checkmate in one with the queen.",
+          "goal": "mate",
+          "hints": [
+            "The queen moves like a rook too."
+          ],
+          "wrong": {
+            "b3f7": "Check, but the king simply takes your queen."
+          },
+          "explain": "The queen on b8 works just like a rook on the back row.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "u10-l3-e4",
+          "type": "findMove",
+          "fen": "6k1/r4ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "prompt": "Checkmate in one. Can Black's rook help?",
+          "goal": "mate",
+          "hints": [
+            "Could the rook on a7 get between your rook and the king?"
+          ],
+          "explain": "The black rook can't reach e8 or f8 to block, and it can't take your rook. It's checkmate.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "u10-l3-e5",
+          "type": "findMove",
+          "fen": "3r2k1/5ppp/8/8/8/1Q6/5PPP/3R2K1 w - - 0 1",
+          "prompt": "Checkmate in one. Black's rook is guarding the back row.",
+          "goal": "mate",
+          "hints": [
+            "Can you remove the guard and give check at the same time?"
+          ],
+          "wrong": {
+            "b3b8": "The rook on d8 takes your queen.",
+            "b3f7": "Check, but the king simply takes your queen."
+          },
+          "explain": "Taking the rook on d8 gives check, and nothing is left to defend the back row.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "u10-l3-e6",
+          "type": "findMove",
+          "fen": "4r1k1/5ppp/8/8/8/8/RB3PPP/6K1 b - - 0 1",
+          "prompt": "You're Black. The white king has the same problem. Checkmate in one.",
+          "goal": "mate",
+          "hints": [
+            "Which row is the white king stuck on?"
+          ],
+          "explain": "Your rook attacks the whole bottom row, and White's own pawns trap the king.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "u10-l3-e7",
+          "type": "quiz",
+          "fen": "3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Black was checkmated on the back row.",
+          "question": "What would have saved Black?",
+          "choices": [
+            "Moving a pawn in front of the king one step earlier",
+            "Moving the king into the corner earlier",
+            "Nothing could have helped"
+          ],
+          "answer": 0,
+          "explain": "With a pawn moved, say to h6, the king could step to h7. Giving your own king a little air is a good habit.",
+          "pattern": "back-rank-mate"
+        }
+      ]
+    },
+    {
+      "id": "u10-l4",
+      "title": "Stalemate",
+      "goal": "Spot stalemate, and avoid it when you're winning.",
+      "intro": "If the player to move is not in check but has no legal move, the game ends in a draw. It's called stalemate, and it can rescue the losing side.",
+      "exercises": [
+        {
+          "id": "u10-l4-e1",
+          "type": "show",
+          "fen": "7k/8/6Q1/8/8/8/8/5K2 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Black is not in check, but the king has no safe square and Black has no other piece. That's stalemate: a draw.",
+          "highlights": [
+            {
+              "square": "g8",
+              "kind": "bad"
+            },
+            {
+              "square": "g7",
+              "kind": "bad"
+            },
+            {
+              "square": "h7",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "u10-l4-e2",
+          "type": "quiz",
+          "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Black to move.",
+          "question": "Checkmate, stalemate or neither?",
+          "choices": [
+            "Checkmate",
+            "Stalemate",
+            "Neither"
+          ],
+          "answer": 1,
+          "hints": [
+            "First ask: is the black king in check?"
+          ],
+          "explain": "Black isn't in check but has no legal move, so it's a draw.",
+          "pattern": "stalemate"
+        },
+        {
+          "id": "u10-l4-e3",
+          "type": "quiz",
+          "fen": "k7/1Q6/1K6/8/8/8/8/8 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Black to move.",
+          "question": "Checkmate, stalemate or neither?",
+          "choices": [
+            "Checkmate",
+            "Stalemate",
+            "Neither"
+          ],
+          "answer": 0,
+          "explain": "The queen gives check, your king guards it, and every square is covered. That's checkmate.",
+          "pattern": "stalemate"
+        },
+        {
+          "id": "u10-l4-e4",
+          "type": "quiz",
+          "fen": "7k/5Q2/6K1/8/p7/8/8/8 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Black to move. Black still has a pawn.",
+          "question": "Checkmate, stalemate or neither?",
+          "choices": [
+            "Checkmate",
+            "Stalemate",
+            "Neither"
+          ],
+          "answer": 2,
+          "explain": "The king can't move, but the pawn can. With a legal move left, it isn't stalemate.",
+          "pattern": "stalemate"
+        },
+        {
+          "id": "u10-l4-e5",
+          "type": "quiz",
+          "fen": "7k/5Q2/8/8/8/8/8/KQ6 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Black to move. White has two queens.",
+          "question": "Checkmate, stalemate or neither?",
+          "choices": [
+            "Checkmate",
+            "Stalemate",
+            "Neither"
+          ],
+          "answer": 1,
+          "explain": "Two queens, and still only a draw. Before each move, check that Black will have a legal move, unless your move is mate.",
+          "pattern": "stalemate"
+        },
+        {
+          "id": "u10-l4-e6",
+          "type": "findMove",
+          "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+          "prompt": "Deliver checkmate, and don't stalemate.",
+          "goal": "mate",
+          "hints": [
+            "A mate must give check. Which queen moves give check?"
+          ],
+          "wrong": {
+            "f1f7": "Black isn't in check but has no legal move. That's stalemate, a draw.",
+            "f1c4": "Black isn't in check but has no legal move. That's stalemate, a draw."
+          },
+          "explain": "The queen on f8 checks along the back row, and your king covers g7 and h7. Check with no escape is mate.",
+          "pattern": "stalemate"
+        },
+        {
+          "id": "u10-l4-e7",
+          "type": "findMove",
+          "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+          "prompt": "Checkmate in one. Watch out for stalemate.",
+          "goal": "mate",
+          "hints": [
+            "Your king already covers a7 and b7. What's left?"
+          ],
+          "wrong": {
+            "c1c7": "Black isn't in check but has no legal move. That's stalemate, a draw.",
+            "c1f4": "Black isn't in check but has no legal move. That's stalemate, a draw."
+          },
+          "explain": "The queen on c8 gives check, and your king covers a7 and b7. The queen on c7 would have been stalemate.",
+          "pattern": "stalemate"
+        },
+        {
+          "id": "u10-l4-e8",
+          "type": "findMove",
+          "fen": "k7/2K5/8/8/8/8/8/1R6 w - - 0 1",
+          "prompt": "Checkmate with the rook. Watch out for stalemate.",
+          "goal": "mate",
+          "hints": [
+            "Your king covers b7 and b8. Which rook move gives check?"
+          ],
+          "wrong": {
+            "b1b7": "Black isn't in check but has no legal move. That's stalemate, a draw."
+          },
+          "explain": "The rook checks along the a-column, and your king covers b7 and b8. That's checkmate.",
+          "pattern": "stalemate"
+        }
+      ]
+    },
+    {
+      "id": "u10-l5",
+      "title": "Mate in one",
+      "goal": "Find checkmate in one move on your own.",
+      "intro": "Each puzzle has a checkmate in one move. Look at every check first, then ask whether the king has a way out.",
+      "exercises": [
+        {
+          "id": "u10-l5-e1",
+          "type": "findMove",
+          "fen": "7k/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+          "prompt": "Checkmate in one.",
+          "goal": "mate",
+          "hints": [
+            "One rook already guards a whole row."
+          ],
+          "explain": "The rook on a7 cuts off the seventh row, and the other rook checks on the eighth. Two rooks working together mate easily.",
+          "pattern": "mate-in-one"
+        },
+        {
+          "id": "u10-l5-e2",
+          "type": "findMove",
+          "fen": "k7/8/1K6/8/8/8/8/7R w - - 0 1",
+          "prompt": "Checkmate in one.",
+          "goal": "mate",
+          "hints": [
+            "Which squares does your king already guard?"
+          ],
+          "explain": "Your king covers a7 and b7, and the rook checks along the whole top row.",
+          "pattern": "mate-in-one"
+        },
+        {
+          "id": "u10-l5-e3",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/8/8/8/1q3PPP/6K1 b - - 0 1",
+          "prompt": "You're Black. Checkmate in one.",
+          "goal": "mate",
+          "hints": [
+            "The white king is stuck behind its pawns."
+          ],
+          "wrong": {
+            "b2f2": "Check, but the king simply takes your queen."
+          },
+          "explain": "Your queen checks along the bottom row, and the king's own pawns trap it. a1, b1 and c1 all work.",
+          "pattern": "mate-in-one"
+        },
+        {
+          "id": "u10-l5-e4",
+          "type": "findMove",
+          "fen": "8/8/8/8/8/1K6/7Q/k7 w - - 0 1",
+          "prompt": "Checkmate in one. Don't stalemate.",
+          "goal": "mate",
+          "hints": [
+            "Find a square next to the black king that your king guards."
+          ],
+          "wrong": {
+            "h2c2": "Black isn't in check but has no legal move. That's stalemate, a draw.",
+            "h2h7": "Black isn't in check but has no legal move. That's stalemate, a draw."
+          },
+          "explain": "On b2 or a2 your king guards the queen. Checks along the bottom row on g1 or h1 are mate too.",
+          "pattern": "mate-in-one"
+        },
+        {
+          "id": "u10-l5-e5",
+          "type": "findMove",
+          "fen": "6k1/5p1p/6p1/5N2/8/8/1Q3PPP/6K1 w - - 0 1",
+          "prompt": "Checkmate in one.",
+          "goal": "mate",
+          "hints": [
+            "Your knight guards a square right next to the king."
+          ],
+          "explain": "The knight guards g7, so the queen there can't be taken. The queen on b8 is also mate, along the back row.",
+          "pattern": "mate-in-one"
+        },
+        {
+          "id": "u10-l5-e6",
+          "type": "findMove",
+          "fen": "7k/6pp/8/6N1/8/3Q4/5PPP/6K1 w - - 0 1",
+          "prompt": "Checkmate in one.",
+          "goal": "mate",
+          "hints": [
+            "Which square next to the king does your knight guard?"
+          ],
+          "wrong": {
+            "g5f7": "Check, but the king steps to g8."
+          },
+          "explain": "The knight guards h7, so the king can't take your queen there. The queen on d8 is mate too.",
+          "pattern": "mate-in-one"
+        },
+        {
+          "id": "u10-l5-e7",
+          "type": "findMove",
+          "fen": "6rk/6pp/8/6N1/8/8/6PP/6K1 w - - 0 1",
+          "prompt": "Checkmate in one with a single knight.",
+          "goal": "mate",
+          "hints": [
+            "The black king is surrounded by its own pieces."
+          ],
+          "explain": "The knight checks from f7, and the king's own rook and pawns leave it nowhere to go. This is called a smothered mate.",
+          "pattern": "mate-in-one"
+        }
+      ]
+    }
+  ]
+}
