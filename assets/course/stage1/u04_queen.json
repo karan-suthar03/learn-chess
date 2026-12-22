@@ -1,0 +1,393 @@
+{
+  "id": "u04",
+  "title": "The queen",
+  "subtitle": "A rook and a bishop in one",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "u04-l1",
+      "title": "How the queen moves",
+      "goal": "Move the queen in straight and diagonal lines.",
+      "intro": "The queen wears a crown with many points. She moves like a rook and a bishop combined.",
+      "exercises": [
+        {
+          "id": "u04-l1-e1",
+          "type": "show",
+          "fen": "8/8/8/8/3Q4/8/8/8 w - - 0 1",
+          "arrows": [
+            [
+              "d4",
+              "d8"
+            ],
+            [
+              "d4",
+              "h8"
+            ],
+            [
+              "d4",
+              "h4"
+            ],
+            [
+              "d4",
+              "g1"
+            ],
+            [
+              "d4",
+              "d1"
+            ],
+            [
+              "d4",
+              "a1"
+            ],
+            [
+              "d4",
+              "a4"
+            ],
+            [
+              "d4",
+              "a7"
+            ]
+          ],
+          "prompt": "The queen moves in any straight or diagonal line, as far as she likes."
+        },
+        {
+          "id": "u04-l1-e2",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/3Q4 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "a4"
+          ],
+          "par": 1,
+          "prompt": "Move the queen to the star.",
+          "hints": [
+            "Can the queen move like a bishop?"
+          ],
+          "explain": "That was a bishop-style move. The queen can move like a rook too.",
+          "pattern": "queen-moves"
+        },
+        {
+          "id": "u04-l1-e3",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/3Q4 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "a1",
+            "e5"
+          ],
+          "par": 2,
+          "prompt": "Collect both stars.",
+          "hints": [
+            "Which star is on one of the queen's lines right now?"
+          ],
+          "explain": "One straight move, then one diagonal move. The queen mixes both freely.",
+          "pattern": "queen-moves"
+        },
+        {
+          "id": "u04-l1-e4",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/3Q4 w - - 0 1",
+          "view": "a1-e5",
+          "highlights": [
+            {
+              "square": "e3",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "Look at the highlighted square.",
+          "question": "Can the queen reach it in one move?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "e3 is not on any straight or diagonal line from d1, so the queen needs two moves to get there.",
+          "pattern": "queen-moves"
+        },
+        {
+          "id": "u04-l1-e5",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/3Q4 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "c2",
+            "c5",
+            "e3"
+          ],
+          "par": 3,
+          "prompt": "Collect every star in as few moves as you can.",
+          "hints": [
+            "Which star is just one step away?"
+          ],
+          "explain": "Each star took one move. Straight or diagonal, the queen goes wherever the line is open.",
+          "pattern": "queen-moves"
+        },
+        {
+          "id": "u04-l1-e6",
+          "type": "quiz",
+          "fen": "8/8/8/8/3Q4/8/8/8 w - - 0 1",
+          "prompt": "Count the squares this queen can reach.",
+          "question": "How many squares can she move to?",
+          "choices": [
+            "14",
+            "21",
+            "27"
+          ],
+          "answer": 2,
+          "explain": "14 rook-style moves plus 13 bishop-style moves make 27. No other piece reaches so many squares.",
+          "pattern": "queen-moves"
+        }
+      ]
+    },
+    {
+      "id": "u04-l2",
+      "title": "The queen captures",
+      "goal": "Take enemy pieces with the queen in the right order.",
+      "intro": "The queen captures the way she moves: along any straight or diagonal line.",
+      "exercises": [
+        {
+          "id": "u04-l2-e1",
+          "type": "show",
+          "fen": "8/8/8/8/8/1p6/8/3Q4 w - - 0 1",
+          "view": "a1-e5",
+          "arrows": [
+            [
+              "d1",
+              "b3",
+              "good"
+            ]
+          ],
+          "prompt": "The queen can take the black pawn by moving onto its square, just like a bishop would."
+        },
+        {
+          "id": "u04-l2-e2",
+          "type": "capture",
+          "fen": "8/8/8/8/p3p3/8/8/3Q4 w - - 0 1",
+          "view": "a1-e5",
+          "par": 2,
+          "prompt": "Take both black pawns.",
+          "hints": [
+            "Which pawn is on one of the queen's lines?"
+          ],
+          "explain": "A diagonal capture, then a straight one. The queen switches between them whenever she likes.",
+          "pattern": "queen-capture"
+        },
+        {
+          "id": "u04-l2-e3",
+          "type": "capture",
+          "fen": "8/8/8/8/r2p4/8/8/3Q4 w - - 0 1",
+          "view": "a1-e5",
+          "par": 2,
+          "prompt": "Take both black pieces.",
+          "hints": [
+            "Is either piece guarded?"
+          ],
+          "wrong": {
+            "d1d4": "The rook guards d4 along the row. It would take your queen."
+          },
+          "explain": "The rook guarded the pawn along the row. Take the guard first and the pawn is free.",
+          "pattern": "queen-capture"
+        },
+        {
+          "id": "u04-l2-e4",
+          "type": "quiz",
+          "fen": "8/r7/8/5p2/3Q2p1/8/1pp5/8 w - - 0 1",
+          "prompt": "Check each black piece. Is it on one of the queen's lines?",
+          "question": "How many black pieces can the queen take right now?",
+          "choices": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "answer": 1,
+          "explain": "a7, b2 and g4 sit on the queen's lines. c2 and f5 don't: neither is on a straight or diagonal line from d4.",
+          "pattern": "queen-capture"
+        },
+        {
+          "id": "u04-l2-e5",
+          "type": "capture",
+          "fen": "8/8/5r2/8/3p4/2p5/8/Q7 w - - 0 1",
+          "view": "a1-f6",
+          "par": 4,
+          "prompt": "Take all three black pieces.",
+          "hints": [
+            "One pawn guards the other. Which should go first?"
+          ],
+          "explain": "The d4 pawn guarded c3, so d4 went first. After that, every piece could be taken safely.",
+          "pattern": "queen-capture"
+        }
+      ]
+    },
+    {
+      "id": "u04-l3",
+      "title": "Queen practice",
+      "goal": "Find quick, safe queen routes on your own.",
+      "intro": "Time to use the queen on a full board. Look at what each enemy piece attacks before you move.",
+      "exercises": [
+        {
+          "id": "u04-l3-e1",
+          "type": "collect",
+          "fen": "8/5r2/8/5r2/8/8/8/3Q4 w - - 0 1",
+          "stars": [
+            "c3",
+            "h8",
+            "c8"
+          ],
+          "par": 4,
+          "prompt": "Collect the stars. Never stop where a rook could take your queen.",
+          "hints": [
+            "The queen may pass over squares the rooks attack. Where must she never stop?"
+          ],
+          "explain": "The queen can travel through attacked squares, as long as she doesn't stop on one. The rooks guard each other, so taking either would lose her.",
+          "pattern": "safe-squares"
+        },
+        {
+          "id": "u04-l3-e2",
+          "type": "capture",
+          "fen": "r7/1p6/2p5/8/8/8/8/7Q w - - 0 1",
+          "par": 4,
+          "prompt": "Take all three black pieces.",
+          "hints": [
+            "c6 blocks the long diagonal, and something guards it. What?"
+          ],
+          "explain": "b7 guarded c6, and c6 blocked the way to the rook. Taking them in the right order opened the path.",
+          "pattern": "queen-capture"
+        },
+        {
+          "id": "u04-l3-e3",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/Q7 w - - 0 1",
+          "prompt": "Think about the queen on an empty board.",
+          "question": "What is the most moves she ever needs to reach a square?",
+          "choices": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": 1,
+          "explain": "If a square isn't on one of her lines, a straight move and then a diagonal move (or the other way) always gets her there.",
+          "pattern": "queen-moves"
+        },
+        {
+          "id": "u04-l3-e4",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/Q7 w - - 0 1",
+          "stars": [
+            "h8",
+            "b8",
+            "b3",
+            "f7"
+          ],
+          "par": 4,
+          "prompt": "Collect every star in as few moves as you can.",
+          "hints": [
+            "Only one star is on the queen's lines right now. Which one?"
+          ],
+          "explain": "Four stars in four moves: every move landed on a star. Finding the order first made that possible.",
+          "pattern": "queen-moves"
+        }
+      ]
+    },
+    {
+      "id": "u04-l4",
+      "title": "Don't lose your queen",
+      "goal": "Capture with the queen only where she can't be taken back.",
+      "intro": "After the king, the queen is your most valuable piece. Losing her for a pawn can cost you the whole game.",
+      "exercises": [
+        {
+          "id": "u04-l4-e1",
+          "type": "show",
+          "fen": "8/8/8/8/3p4/4p3/8/4Q3 w - - 0 1",
+          "view": "a1-e5",
+          "arrows": [
+            [
+              "e1",
+              "e3",
+              "bad"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "d4",
+              "kind": "bad"
+            }
+          ],
+          "prompt": "Taking on e3 is a mistake: the d4 pawn guards it and would take your queen back."
+        },
+        {
+          "id": "u04-l4-e2",
+          "type": "quiz",
+          "prompt": "Think about what each piece can do.",
+          "question": "Which piece is worth the most, not counting the king?",
+          "choices": [
+            "The rook",
+            "The bishop",
+            "The queen"
+          ],
+          "answer": 2,
+          "explain": "Players count the queen as worth about 9 pawns, a rook 5 and a bishop 3. She does the work of a rook and a bishop together.",
+          "pattern": "piece-values"
+        },
+        {
+          "id": "u04-l4-e3",
+          "type": "capture",
+          "fen": "8/8/8/8/3p4/4p3/8/4Q3 w - - 0 1",
+          "view": "a1-e5",
+          "par": 3,
+          "prompt": "Take both pawns. Never put your queen where a pawn can take her.",
+          "hints": [
+            "Which pawn has no guard? How can the queen reach it?"
+          ],
+          "wrong": {
+            "e1e3": "The d4 pawn guards e3. It would take your queen."
+          },
+          "explain": "With d4 gone, nothing guarded e3. Your queen stayed safe the whole time.",
+          "pattern": "queen-capture"
+        },
+        {
+          "id": "u04-l4-e4",
+          "type": "quiz",
+          "fen": "8/8/4p3/3p4/p7/8/8/3Q4 w - - 0 1",
+          "view": "a1-f6",
+          "prompt": "The queen can take on a4 or on d5.",
+          "question": "Which capture is safe?",
+          "choices": [
+            "Take on a4",
+            "Take on d5"
+          ],
+          "answer": 0,
+          "explain": "The e6 pawn guards d5, so taking there loses the queen for a pawn. Nothing guards a4.",
+          "pattern": "safe-squares"
+        },
+        {
+          "id": "u04-l4-e5",
+          "type": "capture",
+          "fen": "8/8/2b5/8/4p3/8/8/7Q w - - 0 1",
+          "par": 3,
+          "prompt": "Take both black pieces without losing your queen.",
+          "hints": [
+            "What does the bishop guard?"
+          ],
+          "wrong": {
+            "h1e4": "The bishop on c6 guards e4. It would take your queen."
+          },
+          "explain": "A queen for a pawn is a terrible trade. Taking the bishop first left the pawn with no guard.",
+          "pattern": "queen-capture"
+        },
+        {
+          "id": "u04-l4-e6",
+          "type": "capture",
+          "fen": "8/5p2/1r4p1/8/8/8/8/3Q4 w - - 0 1",
+          "par": 5,
+          "prompt": "Take all three black pieces. Keep your queen safe on every move.",
+          "hints": [
+            "One pawn has two guards. Which one, and what should wait until last?"
+          ],
+          "explain": "g6 had two guards, the f7 pawn and the rook. Removing both first made g6 safe. Asking what each piece guards keeps your queen alive.",
+          "pattern": "queen-capture"
+        }
+      ]
+    }
+  ]
+}

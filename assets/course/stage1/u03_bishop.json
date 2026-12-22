@@ -1,0 +1,348 @@
+{
+  "id": "u03",
+  "title": "The bishop",
+  "subtitle": "Diagonals, one colour forever",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "u03-l1",
+      "title": "How the bishop moves",
+      "goal": "Move a bishop along diagonals.",
+      "intro": "The bishop has a pointed hat with a slit in it. It moves on slanting lines, called diagonals.",
+      "exercises": [
+        {
+          "id": "u03-l1-e1",
+          "type": "show",
+          "fen": "8/8/8/8/3B4/8/8/8 w - - 0 1",
+          "arrows": [
+            [
+              "d4",
+              "h8"
+            ],
+            [
+              "d4",
+              "a7"
+            ],
+            [
+              "d4",
+              "a1"
+            ],
+            [
+              "d4",
+              "g1"
+            ]
+          ],
+          "prompt": "The bishop moves diagonally, in any of four slanting directions, as far as it likes."
+        },
+        {
+          "id": "u03-l1-e2",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/2B5 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "e3"
+          ],
+          "par": 1,
+          "prompt": "Move the bishop to the star.",
+          "hints": [
+            "Which slanting line passes through the star?"
+          ],
+          "explain": "One move along the diagonal. A bishop can stop on any square of its line.",
+          "pattern": "bishop-moves"
+        },
+        {
+          "id": "u03-l1-e3",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/2B5 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "a3",
+            "c5"
+          ],
+          "par": 2,
+          "prompt": "Collect both stars.",
+          "hints": [
+            "Which star can you reach first?"
+          ],
+          "explain": "A bishop changes direction between moves, so it zigzags across the board.",
+          "pattern": "bishop-moves"
+        },
+        {
+          "id": "u03-l1-e4",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/2B5 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "e1"
+          ],
+          "par": 2,
+          "prompt": "The star is on the same row. Get the bishop there.",
+          "hints": [
+            "A bishop never moves straight. Can you get there in two slanting moves?"
+          ],
+          "explain": "To reach a square on its own row, a bishop goes up one diagonal and back down another.",
+          "pattern": "bishop-moves"
+        },
+        {
+          "id": "u03-l1-e5",
+          "type": "show",
+          "fen": "8/8/8/8/8/8/8/2B5 w - - 0 1",
+          "view": "a1-e5",
+          "highlights": [
+            {
+              "square": "c1",
+              "kind": "focus"
+            },
+            {
+              "square": "a3",
+              "kind": "focus"
+            },
+            {
+              "square": "b2",
+              "kind": "focus"
+            },
+            {
+              "square": "d2",
+              "kind": "focus"
+            },
+            {
+              "square": "e3",
+              "kind": "focus"
+            },
+            {
+              "square": "c3",
+              "kind": "focus"
+            },
+            {
+              "square": "e1",
+              "kind": "focus"
+            },
+            {
+              "square": "a1",
+              "kind": "focus"
+            },
+            {
+              "square": "b4",
+              "kind": "focus"
+            },
+            {
+              "square": "d4",
+              "kind": "focus"
+            },
+            {
+              "square": "a5",
+              "kind": "focus"
+            },
+            {
+              "square": "c5",
+              "kind": "focus"
+            },
+            {
+              "square": "e5",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "This bishop is on a dark square. Every diagonal step stays on dark squares, so it can never leave them."
+        },
+        {
+          "id": "u03-l1-e6",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/5B2 w - - 0 1",
+          "highlights": [
+            {
+              "square": "d4",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "This bishop stands on a light square.",
+          "question": "Can it ever reach the highlighted dark square?",
+          "choices": [
+            "Yes, in one move",
+            "Yes, in two moves",
+            "Never"
+          ],
+          "answer": 2,
+          "explain": "Diagonal steps never change colour. A bishop that starts on a light square stays on light squares all game.",
+          "pattern": "light-dark-squares"
+        },
+        {
+          "id": "u03-l1-e7",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/2B5 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "a1",
+            "e1",
+            "e5"
+          ],
+          "par": 5,
+          "prompt": "Collect every star in as few moves as you can.",
+          "hints": [
+            "Two of the stars share a diagonal. Which two?"
+          ],
+          "explain": "a1 and e5 share a long diagonal, so it pays to collect them one after the other.",
+          "pattern": "bishop-moves"
+        }
+      ]
+    },
+    {
+      "id": "u03-l2",
+      "title": "Bishops capture",
+      "goal": "Take enemy pieces with a bishop, without landing where it can be taken.",
+      "intro": "A bishop captures the way it moves: it lands on an enemy piece on one of its diagonals.",
+      "exercises": [
+        {
+          "id": "u03-l2-e1",
+          "type": "show",
+          "fen": "8/8/8/8/5p2/8/8/2B5 w - - 0 1",
+          "view": "a1-f6",
+          "arrows": [
+            [
+              "c1",
+              "f4",
+              "good"
+            ]
+          ],
+          "prompt": "The bishop can take the black pawn by moving onto its square."
+        },
+        {
+          "id": "u03-l2-e2",
+          "type": "capture",
+          "fen": "8/8/8/8/8/4p3/8/2B5 w - - 0 1",
+          "view": "a1-e5",
+          "par": 1,
+          "prompt": "Take the black pawn.",
+          "explain": "The pawn leaves the board and the bishop stands on its square.",
+          "pattern": "bishop-capture"
+        },
+        {
+          "id": "u03-l2-e3",
+          "type": "capture",
+          "fen": "8/8/8/2p5/8/p7/8/2B5 w - - 0 1",
+          "view": "a1-e5",
+          "par": 2,
+          "prompt": "Take both black pawns.",
+          "hints": [
+            "Which pawn can you reach right away?"
+          ],
+          "explain": "After the first capture, the bishop sits on a new diagonal that leads straight to the second pawn.",
+          "pattern": "bishop-capture"
+        },
+        {
+          "id": "u03-l2-e4",
+          "type": "capture",
+          "fen": "8/8/8/8/8/r3p3/8/2B5 w - - 0 1",
+          "view": "a1-e5",
+          "par": 3,
+          "prompt": "Take both black pieces. Watch what the rook guards.",
+          "hints": [
+            "If you take the pawn first, could the rook take your bishop?"
+          ],
+          "explain": "The rook guarded the pawn along the row. Once the rook was gone, nothing protected the pawn.",
+          "pattern": "bishop-capture"
+        },
+        {
+          "id": "u03-l2-e5",
+          "type": "capture",
+          "fen": "8/8/8/8/5p2/4p3/8/2B5 w - - 0 1",
+          "view": "a1-f6",
+          "par": 4,
+          "prompt": "Take both pawns without landing where a pawn can take you.",
+          "hints": [
+            "Black pawns capture diagonally downwards. Which pawn guards the other?"
+          ],
+          "explain": "The f4 pawn guards e3, so e3 has to wait. Take the guard first, then the pawn it was protecting.",
+          "pattern": "bishop-capture"
+        }
+      ]
+    },
+    {
+      "id": "u03-l3",
+      "title": "Bishop practice",
+      "goal": "Plan bishop routes and captures on your own.",
+      "intro": "Each side has two bishops: one for the light squares, one for the dark squares.",
+      "exercises": [
+        {
+          "id": "u03-l3-e1",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "highlights": [
+            {
+              "square": "c1",
+              "kind": "focus"
+            },
+            {
+              "square": "f1",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "White's two bishops start on c1 and f1.",
+          "question": "How are they different?",
+          "choices": [
+            "One moves on light squares, one on dark",
+            "One moves further than the other",
+            "There is no difference"
+          ],
+          "answer": 0,
+          "explain": "c1 is dark and f1 is light. Each bishop covers half the board, and together they can reach every square.",
+          "pattern": "light-dark-squares"
+        },
+        {
+          "id": "u03-l3-e2",
+          "type": "quiz",
+          "fen": "8/8/8/8/3B4/8/8/8 w - - 0 1",
+          "prompt": "Count the squares this bishop can reach.",
+          "question": "How many squares can it move to?",
+          "choices": [
+            "7",
+            "13",
+            "14"
+          ],
+          "answer": 1,
+          "explain": "13 from the centre. From a corner a bishop reaches only 7, so bishops are stronger in the middle of the board.",
+          "pattern": "bishop-moves"
+        },
+        {
+          "id": "u03-l3-e3",
+          "type": "collect",
+          "fen": "8/8/4r3/8/8/8/8/2B5 w - - 0 1",
+          "stars": [
+            "a3",
+            "g7"
+          ],
+          "par": 3,
+          "prompt": "Collect both stars. Never stop on a square the rook attacks.",
+          "hints": [
+            "The rook attacks its whole row and column. Which squares does that rule out?"
+          ],
+          "explain": "Looking at what an enemy piece attacks before you land is one of the most useful habits in chess.",
+          "pattern": "safe-squares"
+        },
+        {
+          "id": "u03-l3-e4",
+          "type": "capture",
+          "fen": "8/8/8/3p4/2p5/7r/8/5B2 w - - 0 1",
+          "par": 4,
+          "prompt": "Take all three black pieces.",
+          "hints": [
+            "One pawn is protected. Which one, and by what?"
+          ],
+          "explain": "The d5 pawn guarded c4, so c4 had to come last. Ordering captures well keeps your pieces safe.",
+          "pattern": "bishop-capture"
+        },
+        {
+          "id": "u03-l3-e5",
+          "type": "capture",
+          "fen": "8/8/r6p/6p1/8/8/8/2B2B2 w - - 0 1",
+          "par": 5,
+          "prompt": "Take every black piece with your two bishops.",
+          "hints": [
+            "Each bishop can only reach its own colour. Which bishop handles which piece?"
+          ],
+          "explain": "The rook guarded h6 and h6 guarded g5. Taking them in that order, rook, h6, then g5, kept both bishops safe.",
+          "pattern": "bishop-capture"
+        }
+      ]
+    }
+  ]
+}

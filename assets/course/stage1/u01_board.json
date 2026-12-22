@@ -1,0 +1,624 @@
+{
+  "id": "u01",
+  "title": "The board",
+  "subtitle": "64 squares, each with a name",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "u01-l1",
+      "title": "The chessboard",
+      "goal": "Know the board's 64 squares and set it up the right way round.",
+      "intro": "Chess is played on a square board. Before meeting the pieces, let's get to know where they live.",
+      "exercises": [
+        {
+          "id": "u01-l1-e1",
+          "type": "show",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "prompt": "A chessboard has 64 squares: 8 rows of 8. Light and dark squares take turns."
+        },
+        {
+          "id": "u01-l1-e2",
+          "type": "show",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "highlights": [
+            {
+              "square": "h1",
+              "kind": "good"
+            }
+          ],
+          "prompt": "Always set the board with a light square in the bottom-right corner. Say it as: light on the right."
+        },
+        {
+          "id": "u01-l1-e3",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "h1"
+          ],
+          "prompt": "Tap the light square in the bottom-right corner.",
+          "hints": [
+            "Look at the corner nearest your right hand."
+          ],
+          "explain": "Light on the right. If that corner is dark, the board is turned the wrong way.",
+          "pattern": "light-dark-squares"
+        },
+        {
+          "id": "u01-l1-e4",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "highlights": [
+            {
+              "square": "a1",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "Look at the bottom-left corner.",
+          "question": "What colour is the highlighted square?",
+          "choices": [
+            "Light",
+            "Dark"
+          ],
+          "answer": 1,
+          "explain": "The bottom-left corner is dark. The corners come in pairs: bottom-left and top-right are dark, the other two are light.",
+          "pattern": "light-dark-squares"
+        },
+        {
+          "id": "u01-l1-e5",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "h1",
+            "a8"
+          ],
+          "goal": "all",
+          "prompt": "Tap both light corner squares.",
+          "hints": [
+            "One of them is the light-on-the-right corner. Where is its partner?"
+          ],
+          "explain": "The two light corners sit diagonally opposite each other, and so do the two dark ones.",
+          "pattern": "light-dark-squares"
+        },
+        {
+          "id": "u01-l1-e6",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "highlights": [
+            {
+              "square": "e4",
+              "kind": "focus"
+            },
+            {
+              "square": "f5",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "These two squares touch only at a corner.",
+          "question": "Are they the same colour?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "Squares that touch corner to corner always share a colour. So every slanting line on the board is all one colour.",
+          "pattern": "light-dark-squares"
+        },
+        {
+          "id": "u01-l1-e7",
+          "type": "quiz",
+          "prompt": "One last check.",
+          "question": "How many squares does a chessboard have?",
+          "choices": [
+            "36",
+            "64",
+            "100"
+          ],
+          "answer": 1,
+          "explain": "8 rows of 8 squares make 64. Half are light and half are dark.",
+          "pattern": "light-dark-squares"
+        }
+      ]
+    },
+    {
+      "id": "u01-l2",
+      "title": "Files and ranks",
+      "goal": "Find any file (column) and any rank (row) on the board.",
+      "intro": "Columns are called files and are named with letters, a to h. Rows are called ranks and are numbered 1 to 8.",
+      "exercises": [
+        {
+          "id": "u01-l2-e1",
+          "type": "show",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "arrows": [
+            [
+              "e1",
+              "e8"
+            ]
+          ],
+          "prompt": "A column is called a file. Files are named a to h, from White's left to White's right. This is the e-file."
+        },
+        {
+          "id": "u01-l2-e2",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "a5",
+            "a6",
+            "a7",
+            "a8"
+          ],
+          "prompt": "Tap any square on the a-file.",
+          "hints": [
+            "The a-file is the column on the far left."
+          ],
+          "explain": "The a-file is on White's left edge. The h-file is on the right edge.",
+          "pattern": "board-coordinates"
+        },
+        {
+          "id": "u01-l2-e3",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "d1",
+            "d2",
+            "d3",
+            "d4",
+            "d5",
+            "d6",
+            "d7",
+            "d8"
+          ],
+          "prompt": "Tap any square on the d-file.",
+          "hints": [
+            "Count the columns from the left: a, b, c, d."
+          ],
+          "explain": "d is the fourth letter, so the d-file is the fourth column from the left.",
+          "pattern": "board-coordinates"
+        },
+        {
+          "id": "u01-l2-e4",
+          "type": "show",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "arrows": [
+            [
+              "a1",
+              "h1"
+            ]
+          ],
+          "prompt": "A row is called a rank. Ranks are numbered 1 to 8, starting from White's side. This is the 1st rank."
+        },
+        {
+          "id": "u01-l2-e5",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "a8",
+            "b8",
+            "c8",
+            "d8",
+            "e8",
+            "f8",
+            "g8",
+            "h8"
+          ],
+          "prompt": "Tap any square on the 8th rank.",
+          "hints": [
+            "Rank 1 is nearest White. Where is the rank furthest away?"
+          ],
+          "explain": "The 8th rank is the far edge, where Black's pieces start.",
+          "pattern": "board-coordinates"
+        },
+        {
+          "id": "u01-l2-e6",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "a4",
+            "b4",
+            "c4",
+            "d4",
+            "e4",
+            "f4",
+            "g4",
+            "h4"
+          ],
+          "prompt": "Tap any square on the 4th rank.",
+          "hints": [
+            "Count the rows up from the bottom."
+          ],
+          "explain": "The 4th rank is just below the middle of the board. Ranks 4 and 5 make up the middle rows.",
+          "pattern": "board-coordinates"
+        },
+        {
+          "id": "u01-l2-e7",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "highlights": [
+            {
+              "square": "f1",
+              "kind": "focus"
+            },
+            {
+              "square": "f2",
+              "kind": "focus"
+            },
+            {
+              "square": "f3",
+              "kind": "focus"
+            },
+            {
+              "square": "f4",
+              "kind": "focus"
+            },
+            {
+              "square": "f5",
+              "kind": "focus"
+            },
+            {
+              "square": "f6",
+              "kind": "focus"
+            },
+            {
+              "square": "f7",
+              "kind": "focus"
+            },
+            {
+              "square": "f8",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "Look at the highlighted line.",
+          "question": "Is it a file or a rank?",
+          "choices": [
+            "A file",
+            "A rank"
+          ],
+          "answer": 0,
+          "explain": "It runs up and down, so it's a file: the f-file. Files go up and down, ranks go side to side.",
+          "pattern": "board-coordinates"
+        },
+        {
+          "id": "u01-l2-e8",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "g1",
+            "g2",
+            "g3",
+            "g4",
+            "g5",
+            "g6",
+            "g7",
+            "g8"
+          ],
+          "prompt": "Tap any square on the g-file.",
+          "hints": [
+            "Is g nearer the start or the end of a to h?"
+          ],
+          "explain": "g is the second-to-last letter, so the g-file is next to the right edge.",
+          "pattern": "board-coordinates"
+        }
+      ]
+    },
+    {
+      "id": "u01-l3",
+      "title": "Naming squares",
+      "goal": "Name any square by its file and rank, like e4.",
+      "intro": "Every square has a name: its file letter, then its rank number. Where the e-file meets the 4th rank is e4.",
+      "exercises": [
+        {
+          "id": "u01-l3-e1",
+          "type": "show",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "highlights": [
+            {
+              "square": "e4",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "e1",
+              "e4"
+            ],
+            [
+              "a4",
+              "e4"
+            ]
+          ],
+          "prompt": "Find the file, then the rank. The square where they cross is e4."
+        },
+        {
+          "id": "u01-l3-e2",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "a1"
+          ],
+          "prompt": "Tap a1.",
+          "hints": [
+            "Find the a-file first, then rank 1."
+          ],
+          "explain": "a1 is White's bottom-left corner. It's a dark square.",
+          "pattern": "board-coordinates"
+        },
+        {
+          "id": "u01-l3-e3",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "h8"
+          ],
+          "prompt": "Tap h8.",
+          "hints": [
+            "h is the last file and 8 is the last rank."
+          ],
+          "explain": "h8 is the corner furthest from a1, on the other side of the board.",
+          "pattern": "board-coordinates"
+        },
+        {
+          "id": "u01-l3-e4",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "e4"
+          ],
+          "prompt": "Tap e4.",
+          "hints": [
+            "Find the e-file, then count up four squares."
+          ],
+          "explain": "e4 is one of the four centre squares. Players often start the game by moving a pawn there.",
+          "pattern": "board-coordinates"
+        },
+        {
+          "id": "u01-l3-e5",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "d4",
+            "e4",
+            "d5",
+            "e5"
+          ],
+          "goal": "all",
+          "prompt": "Tap all four centre squares.",
+          "hints": [
+            "They are on the d- and e-files, on ranks 4 and 5."
+          ],
+          "explain": "d4, e4, d5 and e5 are the centre. Most pieces reach more squares from there than from the edge.",
+          "pattern": "board-coordinates"
+        },
+        {
+          "id": "u01-l3-e6",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "highlights": [
+            {
+              "square": "c6",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "Name the highlighted square.",
+          "question": "What is the name of the highlighted square?",
+          "choices": [
+            "c3",
+            "c6",
+            "f3",
+            "f6"
+          ],
+          "answer": 1,
+          "explain": "Third file from the left is c, sixth rank up is 6: c6. The letter always comes first.",
+          "pattern": "board-coordinates"
+        },
+        {
+          "id": "u01-l3-e7",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "highlights": [
+            {
+              "square": "g3",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "Name the highlighted square.",
+          "question": "What is the name of the highlighted square?",
+          "choices": [
+            "g3",
+            "c7",
+            "b3",
+            "g6"
+          ],
+          "answer": 0,
+          "explain": "The g-file, third rank: g3. Letter first, then number.",
+          "pattern": "board-coordinates"
+        },
+        {
+          "id": "u01-l3-e8",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 b - - 0 1",
+          "orientation": "black",
+          "squares": [
+            "e4"
+          ],
+          "prompt": "Now the board is turned round, as Black sees it. Tap e4.",
+          "hints": [
+            "From Black's side, the a-file is on your right and rank 1 is at the top."
+          ],
+          "explain": "Squares keep their names when the board turns. e4 is still where the e-file meets the 4th rank.",
+          "pattern": "board-coordinates"
+        }
+      ]
+    },
+    {
+      "id": "u01-l4",
+      "title": "Where the pieces start",
+      "goal": "Set up the pieces for a new game.",
+      "intro": "Every game starts from the same set-up. White's pieces fill ranks 1 and 2. Black's fill ranks 7 and 8.",
+      "exercises": [
+        {
+          "id": "u01-l4-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "This is how every game begins. White sits at the bottom and always moves first."
+        },
+        {
+          "id": "u01-l4-e2",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "highlights": [
+            {
+              "square": "a1",
+              "kind": "focus"
+            },
+            {
+              "square": "b1",
+              "kind": "focus"
+            },
+            {
+              "square": "c1",
+              "kind": "focus"
+            },
+            {
+              "square": "d1",
+              "kind": "focus"
+            },
+            {
+              "square": "e1",
+              "kind": "focus"
+            },
+            {
+              "square": "f1",
+              "kind": "focus"
+            },
+            {
+              "square": "g1",
+              "kind": "focus"
+            },
+            {
+              "square": "h1",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "Pawns stand in front. Behind them, from the left: rook, knight, bishop, queen, king, bishop, knight, rook."
+        },
+        {
+          "id": "u01-l4-e3",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "highlights": [
+            {
+              "square": "a1",
+              "kind": "focus"
+            },
+            {
+              "square": "h1",
+              "kind": "focus"
+            },
+            {
+              "square": "a8",
+              "kind": "focus"
+            },
+            {
+              "square": "h8",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "Look at the four corners.",
+          "question": "Which pieces start in the corners?",
+          "choices": [
+            "Rooks",
+            "Knights",
+            "Bishops"
+          ],
+          "answer": 0,
+          "explain": "Rooks start in the corners, knights next to them, then bishops. Black's pieces mirror White's.",
+          "pattern": "starting-position"
+        },
+        {
+          "id": "u01-l4-e4",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "highlights": [
+            {
+              "square": "d1",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "Look at the highlighted square.",
+          "question": "Which piece starts on d1?",
+          "choices": [
+            "The king",
+            "The queen",
+            "A bishop"
+          ],
+          "answer": 1,
+          "explain": "The white queen starts on d1. The king stands beside her on e1.",
+          "pattern": "starting-position"
+        },
+        {
+          "id": "u01-l4-e5",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "highlights": [
+            {
+              "square": "d1",
+              "kind": "focus"
+            },
+            {
+              "square": "d8",
+              "kind": "focus"
+            }
+          ],
+          "prompt": "The queen starts on her own colour: the white queen on a light square, the black queen on a dark one."
+        },
+        {
+          "id": "u01-l4-e6",
+          "type": "tapSquare",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "squares": [
+            "e1"
+          ],
+          "prompt": "Tap the square where the white king starts.",
+          "hints": [
+            "The king stands next to the queen."
+          ],
+          "explain": "The white king starts on e1 and the black king on e8, facing each other along the e-file.",
+          "pattern": "starting-position"
+        },
+        {
+          "id": "u01-l4-e7",
+          "type": "tapSquare",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "squares": [
+            "b1",
+            "g1"
+          ],
+          "goal": "all",
+          "prompt": "Tap both squares where the white knights start.",
+          "hints": [
+            "The knights stand right next to the rooks."
+          ],
+          "explain": "The white knights start on b1 and g1, one square in from each corner.",
+          "pattern": "starting-position"
+        },
+        {
+          "id": "u01-l4-e8",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "squares": [
+            "d1"
+          ],
+          "prompt": "The board is empty now. Tap the square where the white queen starts.",
+          "hints": [
+            "The queen starts on her own colour."
+          ],
+          "explain": "d1, a light square for the white queen. Remembering \"queen on her colour\" means you'll never mix up the king and queen.",
+          "pattern": "starting-position"
+        }
+      ]
+    }
+  ]
+}
