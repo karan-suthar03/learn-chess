@@ -1,0 +1,519 @@
+{
+  "id": "s2u05",
+  "title": "The skewer",
+  "subtitle": "Attack through a big piece",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "s2u05-l1",
+      "title": "The rook skewer",
+      "goal": "Win the piece standing behind the king with a rook check.",
+      "intro": "A skewer attacks a valuable piece that has to move away. Once it steps aside, you take the piece that stood behind it.",
+      "exercises": [
+        {
+          "id": "s2u05-l1-e1",
+          "type": "show",
+          "fen": "8/2k4q/1pp3p1/8/8/4B1P1/5PKP/R7 w - - 0 1",
+          "prompt": "Your rook can check on a7. The king has to step off the row, and then the rook takes the queen behind it.",
+          "arrows": [
+            [
+              "a1",
+              "a7",
+              "good"
+            ],
+            [
+              "a7",
+              "h7"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "c7",
+              "kind": "focus"
+            },
+            {
+              "square": "h7",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s2u05-l1-e2",
+          "type": "findMove",
+          "fen": "4r3/5p2/6p1/p3k2p/8/6P1/P4P1P/1R4K1 w - - 0 1",
+          "prompt": "The king and the rook stand on the same file. Skewer them.",
+          "line": [
+            "b1e1",
+            "e5d5",
+            "e1e8"
+          ],
+          "hints": [
+            "Which check lines up the king and the rook?"
+          ],
+          "wrong": {
+            "b1b5": "That's check, but only a pawn stands behind the king on that row."
+          },
+          "explain": "The check forces the king off the e-file. Nothing guards the rook on e8, so it falls.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l1-e3",
+          "type": "tapSquare",
+          "fen": "8/R2k3r/2p3p1/8/5P2/5KP1/8/8 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Your rook has just checked along the 7th row. Tap the piece it will win.",
+          "squares": [
+            "h7"
+          ],
+          "hints": [
+            "Look along the row, past the king."
+          ],
+          "arrows": [
+            [
+              "a7",
+              "h7",
+              "bad"
+            ]
+          ],
+          "explain": "The king must leave the 7th row. Then the rook can take the rook on h7, which nothing guards.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l1-e4",
+          "type": "findMove",
+          "fen": "8/3k3r/2p3p1/8/5P2/5KP1/8/R7 w - - 0 1",
+          "prompt": "Win the rook on h7.",
+          "line": [
+            "a1a7",
+            "d7d6",
+            "a7h7"
+          ],
+          "hints": [
+            "Can your rook reach the 7th row with check?"
+          ],
+          "explain": "From a7 the rook checks along the row. The king steps away and the rook on h7 is left alone.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l1-e5",
+          "type": "findMove",
+          "fen": "8/5p2/r4k2/8/6P1/7R/5PK1/8 w - - 0 1",
+          "prompt": "Two checks are possible. Pick the one that wins material.",
+          "line": [
+            "h3h6",
+            "f6g7",
+            "h6a6"
+          ],
+          "hints": [
+            "Which piece stands on the same row as the king?"
+          ],
+          "wrong": {
+            "h3f3": "That's check, but only a pawn is behind the king on the f-file."
+          },
+          "explain": "On h6 the rook checks along the 6th row, with the rook on a6 behind the king.",
+          "pattern": "skewer"
+        }
+      ]
+    },
+    {
+      "id": "s2u05-l2",
+      "title": "The bishop skewer",
+      "goal": "Skewer along a diagonal with a bishop.",
+      "intro": "Bishops skewer along diagonals. Look for the king and a big piece on the same diagonal, with an empty square for your bishop to check from.",
+      "exercises": [
+        {
+          "id": "s2u05-l2-e1",
+          "type": "show",
+          "fen": "r7/5p1p/6p1/3k4/8/8/P4PPP/3B2K1 w - - 0 1",
+          "prompt": "The king on d5 and the rook on a8 share a diagonal. A bishop check from f3 skewers them.",
+          "arrows": [
+            [
+              "d1",
+              "f3",
+              "good"
+            ],
+            [
+              "f3",
+              "a8"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "d5",
+              "kind": "focus"
+            },
+            {
+              "square": "a8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s2u05-l2-e2",
+          "type": "findMove",
+          "fen": "r7/5p1p/6p1/3k4/8/8/P4PPP/3B2K1 w - - 0 1",
+          "prompt": "Play the skewer you just saw.",
+          "line": [
+            "d1f3",
+            "d5d4",
+            "f3a8"
+          ],
+          "hints": [
+            "Find the diagonal that runs from the king to the rook."
+          ],
+          "explain": "The bishop checks from f3. The king must leave the long diagonal, and the rook in the corner is lost.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l2-e3",
+          "type": "findMove",
+          "fen": "8/5pqp/6p1/8/3k4/8/P5PP/2B4K w - - 0 1",
+          "prompt": "The black queen hides behind the king. Win her.",
+          "line": [
+            "c1b2",
+            "d4d5",
+            "b2g7"
+          ],
+          "hints": [
+            "Which diagonal holds both the king and the queen?"
+          ],
+          "explain": "From b2 the bishop checks along the long diagonal. The king steps aside and the queen on g7 falls.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l2-e4",
+          "type": "findMove",
+          "fen": "8/8/7B/p3k3/1p5P/6P1/5K2/r7 w - - 0 1",
+          "prompt": "Black's rook has reached your back row. Win it with a skewer.",
+          "line": [
+            "h6g7",
+            "e5e4",
+            "g7a1"
+          ],
+          "hints": [
+            "The bishop's diagonal from g7 runs all the way to a1."
+          ],
+          "wrong": {
+            "h6f4": "That's check, but nothing is behind the king on that diagonal."
+          },
+          "explain": "On g7 the bishop checks the king, and the rook on a1 stands on the same diagonal behind it.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l2-e5",
+          "type": "quiz",
+          "prompt": "Think about skewers.",
+          "question": "Why does the skewer work best with a check?",
+          "choices": [
+            "The king must move, so the piece behind is lost",
+            "Checks are always good moves",
+            "The king can't move at all"
+          ],
+          "answer": 0,
+          "explain": "A king in check must get out of check. Black has no time to save the piece behind it.",
+          "pattern": "skewer"
+        }
+      ]
+    },
+    {
+      "id": "s2u05-l3",
+      "title": "The queen skewer",
+      "goal": "Use the queen's rows, files and diagonals to skewer.",
+      "intro": "The queen moves like a rook and a bishop together, so she can skewer along any line. Check every line through the enemy king.",
+      "exercises": [
+        {
+          "id": "s2u05-l3-e1",
+          "type": "show",
+          "fen": "8/5p2/3k2p1/8/8/P7/7q/1Q2K3 w - - 0 1",
+          "prompt": "The king on d6 and the queen on h2 share a diagonal. Your queen checks from b8 and wins the queen behind.",
+          "arrows": [
+            [
+              "b1",
+              "b8",
+              "good"
+            ],
+            [
+              "b8",
+              "h2"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "d6",
+              "kind": "focus"
+            },
+            {
+              "square": "h2",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s2u05-l3-e2",
+          "type": "findMove",
+          "fen": "8/5p2/3k2p1/8/8/P7/7q/1Q2K3 w - - 0 1",
+          "prompt": "Win the black queen.",
+          "line": [
+            "b1b8",
+            "d6e7",
+            "b8h2"
+          ],
+          "hints": [
+            "Your queen can reach the far corner of that diagonal."
+          ],
+          "explain": "From b8 your queen checks along the diagonal. Once the king moves, the queen on h2 has no cover.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l3-e3",
+          "type": "findMove",
+          "fen": "8/5p2/8/5k2/7Q/6P1/5PK1/1q6 w - - 0 1",
+          "prompt": "Find the queen check that wins Black's queen.",
+          "line": [
+            "h4h7",
+            "f5e6",
+            "h7b1"
+          ],
+          "hints": [
+            "Look at the diagonal from the king to the black queen."
+          ],
+          "wrong": {
+            "h4h5": "That's check along the row, but nothing stands behind the king there."
+          },
+          "explain": "On h7 your queen checks along the diagonal that ends at b1. The king steps away and the queen falls.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l3-e4",
+          "type": "findMove",
+          "fen": "2Q5/8/3p1k2/p5pp/3r4/8/6PP/6K1 w - - 0 1",
+          "prompt": "The rook on d4 shares a diagonal with the king. Skewer them.",
+          "line": [
+            "c8h8",
+            "f6e6",
+            "h8d4"
+          ],
+          "hints": [
+            "Which corner square looks down that diagonal?"
+          ],
+          "wrong": {
+            "c8d8": "That's check, but the pawn on d6 shields the rook behind it."
+          },
+          "explain": "From h8 your queen checks along the diagonal. The king steps aside and the rook on d4 falls.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l3-e5",
+          "type": "findMove",
+          "fen": "4n3/5p2/3k3r/6p1/8/6P1/1P4KP/Q7 w - - 0 1",
+          "prompt": "Your queen has several checks. Find the one that wins material.",
+          "line": [
+            "a1a6",
+            "d6e5",
+            "a6h6"
+          ],
+          "hints": [
+            "Which black piece is on the same row as the king?"
+          ],
+          "wrong": {
+            "a1a3": "That's check, but nothing stands behind the king on that diagonal."
+          },
+          "explain": "On a6 the queen checks along the 6th row, and the rook on h6 is right behind the king.",
+          "pattern": "skewer"
+        }
+      ]
+    },
+    {
+      "id": "s2u05-l4",
+      "title": "Skewer or pin?",
+      "goal": "Tell a skewer from a pin.",
+      "intro": "A pin and a skewer both attack two pieces on one line. In a pin, the front piece is worth less. In a skewer, the front piece is worth more.",
+      "exercises": [
+        {
+          "id": "s2u05-l4-e1",
+          "type": "show",
+          "fen": "r3k2r/ppp2ppp/2n5/1B6/8/8/PPP2PPP/R3K2R w - - 0 1",
+          "prompt": "This is a pin: the knight can't move, because the king behind it would be in check.",
+          "arrows": [
+            [
+              "b5",
+              "e8",
+              "bad"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "c6",
+              "kind": "focus"
+            },
+            {
+              "square": "e8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s2u05-l4-e2",
+          "type": "quiz",
+          "fen": "r3k2r/ppp2ppp/2n5/1B6/8/8/PPP2PPP/R3K2R w - - 0 1",
+          "prompt": "The bishop attacks the knight, with the king behind.",
+          "question": "Pin or skewer?",
+          "choices": [
+            "Pin",
+            "Skewer"
+          ],
+          "answer": 0,
+          "explain": "The piece in front is the weaker one, and it can't move away. That's a pin.",
+          "pattern": "skewer-vs-pin"
+        },
+        {
+          "id": "s2u05-l4-e3",
+          "type": "quiz",
+          "fen": "r5k1/5ppp/8/q7/8/2N5/5PPP/R5K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Your rook has just attacked the queen on a5. A rook stands behind her.",
+          "question": "Pin or skewer?",
+          "choices": [
+            "Pin",
+            "Skewer"
+          ],
+          "answer": 1,
+          "arrows": [
+            [
+              "a1",
+              "a8",
+              "bad"
+            ]
+          ],
+          "explain": "The front piece is the more valuable one. The queen must move, and the rook behind her is exposed.",
+          "pattern": "skewer-vs-pin"
+        },
+        {
+          "id": "s2u05-l4-e4",
+          "type": "findMove",
+          "fen": "r5k1/p1pn1ppp/2q5/8/8/3B4/PPPQ1PPP/4R1K1 w - - 0 1",
+          "prompt": "A skewer doesn't need a king. Attack the queen and win what's behind her.",
+          "solutions": [
+            "d3e4"
+          ],
+          "hints": [
+            "Which piece stands on the same diagonal as the queen, further back?"
+          ],
+          "explain": "On e4 the bishop attacks the queen, and the rook on a8 stands behind her. Your rook guards the bishop.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l4-e5",
+          "type": "quiz",
+          "prompt": "A bishop attacks a queen, and the king stands behind her.",
+          "question": "Pin or skewer?",
+          "choices": [
+            "Pin",
+            "Skewer"
+          ],
+          "answer": 0,
+          "explain": "The king is behind, so the queen may not move off the line at all. A queen pinned to her king is often lost.",
+          "pattern": "skewer-vs-pin"
+        },
+        {
+          "id": "s2u05-l4-e6",
+          "type": "quiz",
+          "prompt": "Compare the two ideas.",
+          "question": "In a skewer, which piece is worth more?",
+          "choices": [
+            "The piece in front",
+            "The piece behind"
+          ],
+          "answer": 0,
+          "explain": "The big piece in front runs away, and you take the smaller piece behind it.",
+          "pattern": "skewer-vs-pin"
+        }
+      ]
+    },
+    {
+      "id": "s2u05-l5",
+      "title": "Skewer review",
+      "goal": "Find skewers on your own.",
+      "intro": "A mix of skewers. Look for two enemy pieces on one line, with the more valuable one in front.",
+      "exercises": [
+        {
+          "id": "s2u05-l5-e1",
+          "type": "findMove",
+          "fen": "R7/1p3pp1/p7/2k5/8/5N1P/5PPK/2q5 w - - 0 1",
+          "prompt": "White to move. Win material.",
+          "line": [
+            "a8c8",
+            "c5d6",
+            "c8c1"
+          ],
+          "hints": [
+            "Which file holds both the king and the queen?"
+          ],
+          "explain": "The rook checks from c8. When the king leaves the c-file, the queen on c1 has no cover.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l5-e2",
+          "type": "quiz",
+          "prompt": "The king stands in front, the queen behind, both on one line.",
+          "question": "Pin or skewer?",
+          "choices": [
+            "Pin",
+            "Skewer"
+          ],
+          "answer": 1,
+          "explain": "The king in front must move out of check, so the queen behind is lost. That's a skewer.",
+          "pattern": "skewer-vs-pin"
+        },
+        {
+          "id": "s2u05-l5-e3",
+          "type": "findMove",
+          "fen": "8/8/7B/p3k3/1p5P/6P1/5K2/r7 w - - 0 1",
+          "prompt": "White to move. Win material.",
+          "line": [
+            "h6g7",
+            "e5e4",
+            "g7a1"
+          ],
+          "hints": [
+            "Look at the long diagonal."
+          ],
+          "explain": "From g7 the bishop checks along the long diagonal, and the rook on a1 is behind the king.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l5-e4",
+          "type": "findMove",
+          "fen": "8/5p2/8/5k2/7Q/6P1/5PK1/1q6 w - - 0 1",
+          "prompt": "White to move. Win material.",
+          "line": [
+            "h4h7",
+            "f5e6",
+            "h7b1"
+          ],
+          "hints": [
+            "Find the line from the king to the black queen."
+          ],
+          "explain": "A check on h7 lines up the king and the queen on b1. The king steps away and the queen falls.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u05-l5-e5",
+          "type": "findMove",
+          "fen": "4r3/5p2/6p1/p3k2p/8/6P1/P4P1P/1R4K1 w - - 0 1",
+          "prompt": "White to move. Win material.",
+          "line": [
+            "b1e1",
+            "e5d5",
+            "e1e8"
+          ],
+          "hints": [
+            "Which file holds the king and a rook?"
+          ],
+          "explain": "The rook checks from e1. The king must leave the file, and the rook on e8 is lost.",
+          "pattern": "skewer"
+        }
+      ]
+    }
+  ]
+}
