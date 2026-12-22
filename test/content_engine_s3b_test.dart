@@ -33,6 +33,8 @@ const _files = [
 /// - 'white' / 'black' / 'draw': the result of the exercise position;
 /// - 'stalemate': the side to move is stalemated;
 /// - 'keySquares': the squares are key squares of the only pawn;
+/// - 'kingBest': the engine's best move is a king move;
+/// - 'stalemateAfter:<uci>': that move stalemates the opponent;
 /// - 'kingMove': moving the side to move's king to each square is a
 ///   winning (or, for the defender, drawing) move, and the only such king
 ///   moves.
@@ -53,10 +55,22 @@ const Map<String, String> _claims = {
   's3u07-l2-e3': 'draw',
   's3u07-l3-e3': 'black',
   's3u07-l5-e2': 'draw',
+  's3u08-l2-e4': 'kingBest',
+  's3u08-l4-e2': 'stalemate',
+  's3u08-l4-e3': 'stalemateAfter:b3c2',
+  's3u08-l5-e2': 'kingBest',
+  's3u08-l5-e3': 'stalemateAfter:b3c2',
 };
 
 /// Playouts played through in the test (learner = engine search).
-const Set<String> _simulate = {};
+const Set<String> _simulate = {
+  's3u08-l2-e6',
+  's3u08-l3-e3',
+  's3u08-l3-e4',
+  's3u08-l4-e6',
+  's3u08-l5-e4',
+  's3u08-l5-e5',
+};
 
 final Map<String, Exercise> _all = {};
 
@@ -184,8 +198,11 @@ void _expectClearlyBest(
   for (final m in sols) {
     final s = r.scoreOf(m);
     expect(s, isNotNull, reason: '$id: ${m.uci} not legal');
-    // Several mates count equally.
-    final ok = s! >= best - 40 || (isMateScore(s) && isMateScore(best) && s > 0);
+    // Several mates count equally, and so do several clearly winning moves
+    // (the other moves then have to be far worse, checked below).
+    final ok = s! >= best - 40 ||
+        (isMateScore(s) && isMateScore(best) && s > 0) ||
+        (best >= 400 && s >= 400);
     expect(ok, isTrue,
         reason: '$id: ${p.san(m)} ($s) is not best: ${_describe(p, r)}');
     worstSol = math.min(worstSol, s);
@@ -203,9 +220,11 @@ void _expectClearlyBest(
 void _checkPlayoutStart(Exercise e) {
   final p = Position.fromFen(e.fen!);
   final learner = p.turn;
+  if (e.goal == 'draw' && _simulate.contains(e.id) && !_isKpk(p)) return;
   final res = _result(p, depth: 10);
   final learnerView = learner == Side.white ? res : -res;
   if (e.goal == 'draw') {
+    if (_simulate.contains(e.id) && !_isKpk(p)) return; // checked by play
     expect(learnerView, 0, reason: '${e.id}: start should be a draw');
   } else {
     expect(learnerView, 1, reason: '${e.id}: start should be won');
@@ -227,8 +246,17 @@ void _checkClaim(Exercise e, String claim) {
       _checkKeySquares(e, p);
     case 'kingMove':
       _checkKingMoves(e, p);
+    case 'kingBest':
+      final r = search(p, maxDepth: 9, nodeLimit: 600000);
+      expect(r.bestMove!.from, p.kingSquare(p.turn), reason: '${e.id}: $r');
     default:
-      fail('unknown claim $claim');
+      if (claim.startsWith('stalemateAfter:')) {
+        final m = Move.parseUci(claim.substring(15));
+        expect(p.isLegal(m), isTrue, reason: e.id);
+        expect(p.play(m).isStalemate, isTrue, reason: e.id);
+      } else {
+        fail('unknown claim $claim');
+      }
   }
 }
 
