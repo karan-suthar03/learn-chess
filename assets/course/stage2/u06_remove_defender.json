@@ -1,0 +1,467 @@
+{
+  "id": "s2u06",
+  "title": "Remove the defender",
+  "subtitle": "Take away the guard",
+  "icon": "n",
+  "lessons": [
+    {
+      "id": "s2u06-l1",
+      "title": "Capture the defender",
+      "goal": "Take the piece that guards your target.",
+      "intro": "A piece that guards another is its defender. Take the defender, and the piece it guarded is often left with no protection.",
+      "exercises": [
+        {
+          "id": "s2u06-l1-e1",
+          "type": "show",
+          "fen": "4r1k1/pp3ppp/5n2/3b2B1/8/7P/PP3PP1/R2R2K1 w - - 0 1",
+          "prompt": "Your rook attacks the bishop on d5, but the knight on f6 guards it. Your bishop can take that guard.",
+          "arrows": [
+            [
+              "d1",
+              "d5",
+              "good"
+            ],
+            [
+              "g5",
+              "f6",
+              "good"
+            ],
+            [
+              "f6",
+              "d5",
+              "bad"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "f6",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s2u06-l1-e2",
+          "type": "tapSquare",
+          "fen": "4r1k1/pp3ppp/5n2/3b2B1/8/7P/PP3PP1/R2R2K1 w - - 0 1",
+          "prompt": "Tap the black piece that guards the bishop on d5.",
+          "squares": [
+            "f6"
+          ],
+          "hints": [
+            "Which black piece could take back on d5?"
+          ],
+          "explain": "The knight on f6 guards d5. As long as it stays, taking the bishop costs you your rook.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s2u06-l1-e3",
+          "type": "findMove",
+          "fen": "4r1k1/pp3ppp/5n2/3b2B1/8/7P/PP3PP1/R2R2K1 w - - 0 1",
+          "prompt": "Take the guard of the bishop on d5.",
+          "solutions": [
+            "g5f6"
+          ],
+          "hints": [
+            "Which black piece guards d5, and which of your pieces attacks it?"
+          ],
+          "wrong": {
+            "d1d5": "The knight takes back on d5, and you've given a rook for a bishop."
+          },
+          "explain": "If Black takes back on f6, nothing guards the bishop and your rook takes it. If not, you're simply a knight up.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s2u06-l1-e4",
+          "type": "findMove",
+          "fen": "r2q1rk1/pp3ppp/3p1n2/6B1/7Q/3B4/PPP2PPP/R5K1 w - - 0 1",
+          "prompt": "Only the knight on f6 guards h7. Take it away.",
+          "solutions": [
+            "g5f6"
+          ],
+          "hints": [
+            "Your queen and bishop both aim at h7. What stops them?"
+          ],
+          "wrong": {
+            "d3h7": "The knight takes your bishop. Remove the guard first.",
+            "h4h7": "The knight takes your queen. Remove the guard first."
+          },
+          "explain": "With the knight gone, your queen takes on h7 with checkmate, because the bishop guards her. Taking back on f6 doesn't help Black.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s2u06-l1-e5",
+          "type": "quiz",
+          "prompt": "Think about defenders.",
+          "question": "Why take the defender first?",
+          "choices": [
+            "It leaves the piece it guarded unprotected",
+            "It always wins the queen",
+            "It always gives check"
+          ],
+          "answer": 0,
+          "explain": "Once the guard is gone, the piece it protected can be taken for free.",
+          "pattern": "remove-defender"
+        }
+      ]
+    },
+    {
+      "id": "s2u06-l2",
+      "title": "Chase the defender",
+      "goal": "Attack a defender so it has to leave its post.",
+      "intro": "You don't always have to take a defender. Attack it with something smaller, and it has to run away from its job.",
+      "exercises": [
+        {
+          "id": "s2u06-l2-e1",
+          "type": "show",
+          "fen": "3q1rk1/pp3ppp/5n2/8/4P2Q/3B4/PPP2PPP/R5K1 w - - 0 1",
+          "prompt": "The knight on f6 guards h7. A pawn on e5 attacks it. Once it moves, your queen mates on h7.",
+          "arrows": [
+            [
+              "e4",
+              "e5",
+              "good"
+            ],
+            [
+              "h4",
+              "h7",
+              "good"
+            ],
+            [
+              "d3",
+              "h7"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "f6",
+              "kind": "focus"
+            },
+            {
+              "square": "h7",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s2u06-l2-e2",
+          "type": "findMove",
+          "fen": "3q1rk1/pp3ppp/5n2/8/4P2Q/3B4/PPP2PPP/R5K1 w - - 0 1",
+          "prompt": "Chase away the knight that guards h7.",
+          "solutions": [
+            "e4e5"
+          ],
+          "hints": [
+            "Which pawn can attack the knight?"
+          ],
+          "wrong": {
+            "h4h7": "The knight takes your queen. Chase it away first."
+          },
+          "explain": "The pawn attacks the knight and also opens your bishop's diagonal. When the knight leaves, your queen mates on h7.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s2u06-l2-e3",
+          "type": "findMove",
+          "fen": "4r1k1/pp3ppp/5n2/3b4/6P1/P6P/1PP1BP2/3R1K2 w - - 0 1",
+          "prompt": "Your rook attacks the bishop on d5. Chase away its only guard.",
+          "solutions": [
+            "g4g5"
+          ],
+          "hints": [
+            "Which of your pawns can attack the knight on f6?"
+          ],
+          "wrong": {
+            "d1d5": "The knight takes back on d5, and you've lost your rook for a bishop."
+          },
+          "explain": "The pawn attacks the knight. If the knight moves, the bishop on d5 falls. If the bishop moves, you take the knight.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s2u06-l2-e4",
+          "type": "quiz",
+          "prompt": "A pawn attacks a knight that guards another piece.",
+          "question": "Why is that so strong?",
+          "choices": [
+            "The knight is worth more, so it must move",
+            "Pawns can never be taken",
+            "The knight is pinned"
+          ],
+          "answer": 0,
+          "explain": "A knight is worth three pawns. It has to step away, and its guard duty ends.",
+          "pattern": "remove-defender"
+        }
+      ]
+    },
+    {
+      "id": "s2u06-l3",
+      "title": "Too many jobs",
+      "goal": "Spot a defender that guards two things at once.",
+      "intro": "Sometimes one defender has two jobs. It can only do one at a time, so the other job is left undone.",
+      "exercises": [
+        {
+          "id": "s2u06-l3-e1",
+          "type": "show",
+          "fen": "3r2k1/pp3ppp/n7/3b4/8/8/PPP2PPP/3RR1K1 w - - 0 1",
+          "prompt": "The rook on d8 guards the bishop on d5. It also guards the back row against your rook. Two jobs at once.",
+          "arrows": [
+            [
+              "d8",
+              "d5"
+            ],
+            [
+              "e1",
+              "e8",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "d8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s2u06-l3-e2",
+          "type": "tapSquare",
+          "fen": "3r2k1/pp3ppp/n7/3b4/8/8/PPP2PPP/3RR1K1 w - - 0 1",
+          "prompt": "Tap the black piece that has two jobs.",
+          "squares": [
+            "d8"
+          ],
+          "hints": [
+            "Which piece guards d5? What else is it watching?"
+          ],
+          "explain": "The rook on d8 guards the bishop and also stops your rook from mating on e8.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s2u06-l3-e3",
+          "type": "findMove",
+          "fen": "3r2k1/pp3ppp/n7/3b4/8/8/PPP2PPP/3RR1K1 w - - 0 1",
+          "prompt": "Win the bishop on d5.",
+          "solutions": [
+            "d1d5"
+          ],
+          "hints": [
+            "What happens if the rook on d8 leaves its row?"
+          ],
+          "wrong": {
+            "e1e8": "The rook on d8 simply takes your rook."
+          },
+          "explain": "If the rook takes back on d5, it leaves the back row and your rook mates on e8. So Black just loses the bishop.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s2u06-l3-e4",
+          "type": "findMove",
+          "fen": "5rk1/p1pq1ppp/2n5/1B6/6b1/5N1P/PPP2PP1/R1Q3K1 w - - 0 1",
+          "prompt": "Black's queen guards both the bishop on g4 and the knight on c6. Win one of them.",
+          "solutions": [
+            "h3g4",
+            "b5c6",
+            "f3e5"
+          ],
+          "hints": [
+            "Count what the queen on d7 is guarding."
+          ],
+          "explain": "The queen can't guard both. Take one piece, and if she takes back, the other one is left alone.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s2u06-l3-e5",
+          "type": "quiz",
+          "prompt": "Think about the rook on d8 from before.",
+          "question": "What makes a defender overloaded?",
+          "choices": [
+            "It has two jobs and can only do one",
+            "It is attacked by a pawn",
+            "It is worth less than the piece it guards"
+          ],
+          "answer": 0,
+          "explain": "An overloaded defender is stretched between two tasks. Make it do one, and the other falls.",
+          "pattern": "overloaded-defender"
+        }
+      ]
+    },
+    {
+      "id": "s2u06-l4",
+      "title": "Count before and after",
+      "goal": "Count attackers and defenders, then change the count.",
+      "intro": "Before you take, count. With more attackers than defenders, you win the piece. Removing one defender can change the count.",
+      "exercises": [
+        {
+          "id": "s2u06-l4-e1",
+          "type": "show",
+          "fen": "r1b2rk1/ppppqppp/2n5/1B2n3/8/5N2/PPP2PPP/R1BQR1K1 w - - 0 1",
+          "prompt": "The knight on e5 is attacked twice, by your knight and rook. It is guarded twice, by the knight on c6 and the queen.",
+          "arrows": [
+            [
+              "f3",
+              "e5",
+              "good"
+            ],
+            [
+              "e1",
+              "e5",
+              "good"
+            ],
+            [
+              "c6",
+              "e5",
+              "bad"
+            ],
+            [
+              "e7",
+              "e5",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u06-l4-e2",
+          "type": "tapSquare",
+          "fen": "r1b2rk1/ppppqppp/2n5/1B2n3/8/5N2/PPP2PPP/R1BQR1K1 w - - 0 1",
+          "prompt": "Tap every black piece that guards the knight on e5.",
+          "squares": [
+            "c6",
+            "e7"
+          ],
+          "goal": "all",
+          "hints": [
+            "Look along the e-file, and for knights nearby."
+          ],
+          "explain": "The knight on c6 and the queen on e7 both guard e5.",
+          "pattern": "count-attackers"
+        },
+        {
+          "id": "s2u06-l4-e3",
+          "type": "quiz",
+          "fen": "r1b2rk1/ppppqppp/2n5/1B2n3/8/5N2/PPP2PPP/R1BQR1K1 w - - 0 1",
+          "prompt": "Two attackers against two defenders.",
+          "question": "Can you win the knight on e5 right now?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "After all the trades on e5 you'd come out even. You need one more attacker or one less defender.",
+          "pattern": "count-attackers"
+        },
+        {
+          "id": "s2u06-l4-e4",
+          "type": "findMove",
+          "fen": "r1b2rk1/ppppqppp/2n5/1B2n3/8/5N2/PPP2PPP/R1BQR1K1 w - - 0 1",
+          "prompt": "Take away one defender of e5.",
+          "solutions": [
+            "b5c6"
+          ],
+          "hints": [
+            "Which defender of e5 can one of your pieces take?"
+          ],
+          "wrong": {
+            "f3e5": "The knight on c6 takes back, and the count was even. You've only traded."
+          },
+          "explain": "Your bishop takes the knight on c6. Now e5 has two attackers and one defender, so it falls next move.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s2u06-l4-e5",
+          "type": "quiz",
+          "fen": "r1b2rk1/ppp1qppp/2p5/4n3/8/5N2/PPP2PPP/R1BQR1K1 w - - 0 1",
+          "prompt": "Black took back on c6 with the pawn.",
+          "question": "How many black pieces guard e5 now?",
+          "choices": [
+            "None",
+            "One",
+            "Two"
+          ],
+          "answer": 1,
+          "explain": "Only the queen guards e5 now, against your knight and rook. Two beats one.",
+          "pattern": "count-attackers"
+        }
+      ]
+    },
+    {
+      "id": "s2u06-l5",
+      "title": "Defender review",
+      "goal": "Find and remove defenders on your own.",
+      "intro": "A mix from this unit. Ask what each enemy piece is guarding, and whether you can take, chase or overload it.",
+      "exercises": [
+        {
+          "id": "s2u06-l5-e1",
+          "type": "findMove",
+          "fen": "r5k1/ppp2ppp/3b4/7q/6b1/3P1N2/PP3PPP/R2Q1RK1 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Find the strongest move.",
+          "solutions": [
+            "g4f3"
+          ],
+          "hints": [
+            "What stops your queen from landing on h2?"
+          ],
+          "explain": "Taking the knight on f3 removes the only guard of h2. Your queen then mates there with the bishop's help.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s2u06-l5-e2",
+          "type": "findMove",
+          "fen": "r1q3k1/ppp2pp1/5n1p/6B1/1b6/2N5/P1PQ1PPP/5RK1 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. White's queen guards two pieces. Win one of them.",
+          "solutions": [
+            "h6g5",
+            "b4c3",
+            "f6e4"
+          ],
+          "hints": [
+            "What is the queen on d2 guarding?"
+          ],
+          "explain": "The queen on d2 guards both the bishop on g5 and the knight on c3. Take one, and the other is left without a guard.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s2u06-l5-e3",
+          "type": "findMove",
+          "fen": "1kr1q3/ppp3pp/2n5/8/Q2P4/4B3/PPP2PPP/1K5R w - - 0 1",
+          "prompt": "White to move. Find the strongest move.",
+          "solutions": [
+            "d4d5"
+          ],
+          "hints": [
+            "Which black piece keeps your queen out of a7?"
+          ],
+          "explain": "The pawn chases the knight that guards a7 and opens your bishop's line. Then your queen mates on a7.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s2u06-l5-e4",
+          "type": "quiz",
+          "prompt": "A knight is attacked by two of your pieces and guarded by one.",
+          "question": "What happens if you take it?",
+          "choices": [
+            "You win it",
+            "You lose material",
+            "It's an even trade"
+          ],
+          "answer": 0,
+          "explain": "With more attackers than defenders, the last capture is yours, so you come out a piece ahead.",
+          "pattern": "count-attackers"
+        },
+        {
+          "id": "s2u06-l5-e5",
+          "type": "tapSquare",
+          "fen": "1kr2b1r/pppqpppp/5n2/3n2B1/8/2N5/PPP2PPP/1K1RQB1R w - - 0 1",
+          "prompt": "Tap every black piece that guards the knight on d5.",
+          "squares": [
+            "f6",
+            "d7"
+          ],
+          "goal": "all",
+          "explain": "The knight on f6 and the queen on d7 both guard d5.",
+          "pattern": "count-attackers"
+        }
+      ]
+    }
+  ]
+}
