@@ -1,5 +1,5 @@
 name: learn_chess
-description: "A new Flutter project."
+description: "A calm chess course from your first move toward master level."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -24,3 +24,13 @@ flutter:
   uses-material-design: true
   assets:
     - assets/sounds/
+    - assets/pieces/
+    - assets/course/
+    - assets/course/stage1/
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito.ttf
+    - family: Fraunces
+      fonts:
+        - asset: assets/fonts/Fraunces.ttf

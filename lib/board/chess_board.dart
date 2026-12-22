@@ -67,6 +67,7 @@ class ChessBoard extends StatefulWidget {
     this.interactive = true,
     this.animateLastMove = true,
     this.highlightPiece,
+    this.onSquareTap,
   });
 
   final Position position;
@@ -89,6 +90,9 @@ class ChessBoard extends StatefulWidget {
 
   /// A square whose piece gently pulses (used by hints).
   final int? highlightPiece;
+
+  /// When set, taps report squares instead of selecting pieces.
+  final ValueChanged<int>? onSquareTap;
 
   @override
   State<ChessBoard> createState() => _ChessBoardState();
@@ -158,6 +162,10 @@ class _ChessBoardState extends State<ChessBoard>
   // Interaction -------------------------------------------------------------
 
   void _tapSquare(int sq) {
+    if (widget.onSquareTap != null) {
+      widget.onSquareTap!(sq);
+      return;
+    }
     if (!widget.interactive) return;
     final sel = _selected;
     if (sel != null) {
@@ -719,7 +727,7 @@ class _ArrowPainter extends CustomPainter {
       final head = cell * 0.36;
       final end = e - u * cell * 0.18;
       final shaftEnd = end - u * head * 0.8;
-      final start = s + u * cell * 0.2;
+      final start = s + u * cell * 0.42;
       canvas.drawLine(
           start,
           shaftEnd,
