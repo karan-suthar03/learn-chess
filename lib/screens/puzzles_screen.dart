@@ -15,6 +15,8 @@ import 'puzzle_screen.dart';
 /// wide enough to hold any rating).
 List<Puzzle> _allPuzzles(PuzzleBank bank) => bank.inRange(-100000, 100000);
 
+String _puzzles(int n) => n == 1 ? '1 puzzle' : '$n puzzles';
+
 bool _hasPuzzles(PuzzleBank? bank) =>
     bank != null && _allPuzzles(bank).isNotEmpty;
 
@@ -22,19 +24,26 @@ bool _hasPuzzles(PuzzleBank? bank) =>
 /// weakest memory first.
 List<String> practiceThemes(Progress progress, PuzzleBank? bank) {
   if (bank == null) return const [];
-  final themes = progress.cards.values
-      .where((c) => !c.pattern.startsWith('mine-'))
-      .where((c) => bank.byPattern(c.pattern).isNotEmpty)
-      .toList()
-    ..sort((a, b) =>
-        progress.retrievability(a).compareTo(progress.retrievability(b)));
+  final themes =
+      progress.cards.values
+          .where((c) => !c.pattern.startsWith('mine-'))
+          .where((c) => bank.byPattern(c.pattern).isNotEmpty)
+          .toList()
+        ..sort(
+          (a, b) =>
+              progress.retrievability(a).compareTo(progress.retrievability(b)),
+        );
   return [for (final c in themes) c.pattern];
 }
 
 /// Up to [count] puzzles of one pattern: unseen first, nearest the learner's
 /// puzzle rating first.
-List<Puzzle> themeSet(Progress progress, PuzzleBank bank, String pattern,
-    {int count = 10}) {
+List<Puzzle> themeSet(
+  Progress progress,
+  PuzzleBank bank,
+  String pattern, {
+  int count = 10,
+}) {
   final me = progress.puzzleRating.rating;
   int byDistance(Puzzle a, Puzzle b) =>
       (a.rating - me).abs().compareTo((b.rating - me).abs());
@@ -147,8 +156,7 @@ class PuzzlesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final app = context.app;
-    final dailyReady =
-        _hasPuzzles(app.puzzles) && !app.progress.dailyDoneToday;
+    final dailyReady = _hasPuzzles(app.puzzles) && !app.progress.dailyDoneToday;
     return Semantics(
       button: true,
       label: 'Puzzles. Short positions to sharpen your eye.',
@@ -177,13 +185,14 @@ class PuzzlesCard extends StatelessWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text('Puzzles', style: context.text.titleLarge),
-                      if (dailyReady)
-                        Pill('Today\'s puzzle', color: p.amber),
+                      if (dailyReady) Pill('Today\'s puzzle', color: p.amber),
                     ],
                   ),
                   const SizedBox(height: 2),
-                  Text('Short positions to sharpen your eye. One idea at a time.',
-                      style: context.text.bodySmall),
+                  Text(
+                    'Short positions to sharpen your eye. One idea at a time.',
+                    style: context.text.bodySmall,
+                  ),
                 ],
               ),
             ),
@@ -195,11 +204,13 @@ class PuzzlesCard extends StatelessWidget {
   }
 }
 
-Future<void> openPuzzles(BuildContext context) => Navigator.of(context)
-    .push(MaterialPageRoute(builder: (_) => const PuzzlesScreen()));
+Future<void> openPuzzles(BuildContext context) =>
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const PuzzlesScreen()));
 
-Future<void> _solve(BuildContext context, PuzzleSet set) => Navigator.of(context)
-    .push(MaterialPageRoute(builder: (_) => PuzzleScreen(set: set)));
+Future<void> _solve(BuildContext context, PuzzleSet set) =>
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => PuzzleScreen(set: set)));
 
 /// The puzzle hub: rated puzzles, the daily puzzle, themes and the learner's
 /// own mistakes.
@@ -232,8 +243,9 @@ class PuzzlesScreen extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(Gap.s, 0, Gap.s, Gap.l),
                     child: Text(
                       'Each puzzle is a position with one strong idea. Find it, and it becomes yours.',
-                      style:
-                          context.text.bodyMedium!.copyWith(color: p.inkSoft),
+                      style: context.text.bodyMedium!.copyWith(
+                        color: p.inkSoft,
+                      ),
                     ),
                   ),
                   if (hasBank) ...[
@@ -246,9 +258,11 @@ class PuzzlesScreen extends StatelessWidget {
                   _Section(
                     title: 'Practice a theme',
                     child: themes.isEmpty
-                        ? _Quiet(hasBank
-                            ? 'Themes appear here as you meet them in lessons.'
-                            : 'Themes will appear here once puzzles arrive.')
+                        ? _Quiet(
+                            hasBank
+                                ? 'Themes appear here as you meet them in lessons.'
+                                : 'Themes will appear here once puzzles arrive.',
+                          )
                         : Column(
                             children: [
                               for (final t in themes)
@@ -261,7 +275,8 @@ class PuzzlesScreen extends StatelessWidget {
                     title: 'Your mistakes',
                     child: progress.personal.isEmpty
                         ? const _Quiet(
-                            'After you review a game, positions to practise from it appear here.')
+                            'After you review a game, positions to practise from it appear here.',
+                          )
                         : _MistakesCard(progress: progress),
                   ),
                 ],
@@ -281,17 +296,18 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: Gap.s, bottom: Gap.m),
-            child: Semantics(
-                header: true,
-                child: Text(title, style: context.text.titleMedium)),
-          ),
-          child,
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(left: Gap.s, bottom: Gap.m),
+        child: Semantics(
+          header: true,
+          child: Text(title, style: context.text.titleMedium),
+        ),
+      ),
+      child,
+    ],
+  );
 }
 
 class _Quiet extends StatelessWidget {
@@ -300,11 +316,17 @@ class _Quiet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Panel(
-        color: context.palette.paper,
-        child: Text(text,
-            style: context.text.bodyMedium!
-                .copyWith(color: context.palette.inkSoft)),
-      );
+    color: context.palette.paper,
+    child: SizedBox(
+      width: double.infinity,
+      child: Text(
+        text,
+        style: context.text.bodyMedium!.copyWith(
+          color: context.palette.inkSoft,
+        ),
+      ),
+    ),
+  );
 }
 
 class _OnTheWay extends StatelessWidget {
@@ -312,26 +334,26 @@ class _OnTheWay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Panel(
-        child: Row(
-          children: [
-            const CoachAvatar(),
-            const SizedBox(width: Gap.m),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Puzzles are on their way',
-                      style: context.text.titleMedium),
-                  const SizedBox(height: 2),
-                  Text(
-                      'Rated and daily puzzles will appear here soon. Your own positions still work below.',
-                      style: context.text.bodySmall),
-                ],
+    child: Row(
+      children: [
+        const CoachAvatar(),
+        const SizedBox(width: Gap.m),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Puzzles are on their way', style: context.text.titleMedium),
+              const SizedBox(height: 2),
+              Text(
+                'Rated and daily puzzles will appear here soon. Your own positions still work below.',
+                style: context.text.bodySmall,
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      );
+      ],
+    ),
+  );
 }
 
 class _RatedCard extends StatelessWidget {
@@ -349,8 +371,10 @@ class _RatedCard extends StatelessWidget {
         children: [
           Text('Rated puzzles', style: context.text.headlineSmall),
           const SizedBox(height: Gap.xs),
-          Text('Puzzles chosen for your level, one after another.',
-              style: context.text.bodyMedium!.copyWith(color: p.inkSoft)),
+          Text(
+            'Puzzles chosen for your level, one after another.',
+            style: context.text.bodyMedium!.copyWith(color: p.inkSoft),
+          ),
           const SizedBox(height: Gap.l),
           PuzzleStrength(progress: progress),
           const SizedBox(height: Gap.l),
@@ -382,8 +406,9 @@ class _DailyCard extends StatelessWidget {
       child: Panel(
         onTap: () => _solve(
           context,
-          PuzzleListSet('Daily puzzle', [PuzzleTask.fromPuzzle(puzzle)],
-              isDaily: true),
+          PuzzleListSet('Daily puzzle', [
+            PuzzleTask.fromPuzzle(puzzle),
+          ], isDaily: true),
         ),
         child: Row(
           children: [
@@ -411,20 +436,27 @@ class _DailyCard extends StatelessWidget {
                   Text('Daily puzzle', style: context.text.titleLarge),
                   const SizedBox(height: 2),
                   Text(
-                      done
-                          ? 'Done for today. A new one comes tomorrow.'
-                          : '${position.turn.name} to move. A new one every day.',
-                      style: context.text.bodySmall),
+                    done
+                        ? 'Done for today. A new one comes tomorrow.'
+                        : '${position.turn.name} to move. A new one every day.',
+                    style: context.text.bodySmall,
+                  ),
                 ],
               ),
             ),
             AnimatedSwitcher(
               duration: Motion.medium,
               child: done
-                  ? Icon(Icons.check_circle_rounded,
-                      key: const ValueKey('done'), color: p.moss)
-                  : Icon(Icons.chevron_right_rounded,
-                      key: const ValueKey('go'), color: p.inkFaint),
+                  ? Icon(
+                      Icons.check_circle_rounded,
+                      key: const ValueKey('done'),
+                      color: p.moss,
+                    )
+                  : Icon(
+                      Icons.chevron_right_rounded,
+                      key: const ValueKey('go'),
+                      color: p.inkFaint,
+                    ),
             ),
           ],
         ),
@@ -450,17 +482,22 @@ class _ThemeTile extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: Gap.s),
       child: Semantics(
         button: true,
-        label: '$name. $count puzzles.${fading ? ' Ready for a refresh.' : ''}',
+        label:
+            '$name. ${_puzzles(count)}.${fading ? ' Ready for a refresh.' : ''}',
         excludeSemantics: true,
         child: Panel(
           padding: const EdgeInsets.symmetric(
-              horizontal: Gap.l, vertical: Gap.m + 2),
+            horizontal: Gap.l,
+            vertical: Gap.m + 2,
+          ),
           onTap: () {
             final set = themeSet(progress, bank, pattern);
             if (set.isEmpty) return;
             _solve(
               context,
-              PuzzleListSet(name, [for (final x in set) PuzzleTask.fromPuzzle(x)]),
+              PuzzleListSet(name, [
+                for (final x in set) PuzzleTask.fromPuzzle(x),
+              ]),
             );
           },
           child: Row(
@@ -470,7 +507,7 @@ class _ThemeTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(name, style: context.text.titleMedium),
-                    Text('$count puzzles', style: context.text.bodySmall),
+                    Text(_puzzles(count), style: context.text.bodySmall),
                   ],
                 ),
               ),
@@ -498,6 +535,8 @@ class _MistakesCard extends StatelessWidget {
     final due = dueMistakes(progress);
     final text = due > 0
         ? '$due of $total ready to practise again.'
+        : total == 1
+        ? 'Practised for now. It comes back when it\'s time.'
         : 'All $total practised for now. They come back when it\'s time.';
     return Panel(
       child: Column(
@@ -508,8 +547,10 @@ class _MistakesCard extends StatelessWidget {
               Icon(Icons.history_edu_rounded, color: p.clay),
               const SizedBox(width: Gap.m),
               Expanded(
-                child: Text('Positions from your games',
-                    style: context.text.titleMedium),
+                child: Text(
+                  'Positions from your games',
+                  style: context.text.titleMedium,
+                ),
               ),
             ],
           ),
@@ -523,11 +564,9 @@ class _MistakesCard extends StatelessWidget {
               final list = mistakeSet(progress);
               _solve(
                 context,
-                PuzzleListSet(
-                  'Your mistakes',
-                  [for (final x in list) PuzzleTask.personal(x)],
-                  rated: false,
-                ),
+                PuzzleListSet('Your mistakes', [
+                  for (final x in list) PuzzleTask.personal(x),
+                ], rated: false),
               );
             },
           ),

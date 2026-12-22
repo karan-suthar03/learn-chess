@@ -26,24 +26,24 @@ class PuzzleTask {
   });
 
   factory PuzzleTask.fromPuzzle(Puzzle p) => PuzzleTask(
-        id: p.id,
-        start: p.position,
-        line: p.moves.map(Move.parseUci).toList(),
-        accepts: p.accepts,
-        rating: p.rating,
-        patterns: p.patterns,
-        themes: p.themes,
-      );
+    id: p.id,
+    start: p.position,
+    line: p.moves.map(Move.parseUci).toList(),
+    accepts: p.accepts,
+    rating: p.rating,
+    patterns: p.patterns,
+    themes: p.themes,
+  );
 
   factory PuzzleTask.personal(PersonalPuzzle pp) => PuzzleTask(
-        id: 'mine-${pp.id}',
-        start: Position.fromFen(pp.fen),
-        line: [Move.parseUci(pp.accepted.first)],
-        accepts: (i, m) => i == 0 && pp.accepted.contains(m.uci),
-        patterns: ['mine-${pp.id}'],
-        explanation: pp.message,
-        prompt: 'From one of your games. Find a better move.',
-      );
+    id: 'mine-${pp.id}',
+    start: Position.fromFen(pp.fen),
+    line: [Move.parseUci(pp.accepted.first)],
+    accepts: (i, m) => i == 0 && pp.accepted.contains(m.uci),
+    patterns: ['mine-${pp.id}'],
+    explanation: pp.message,
+    prompt: 'From one of your games. Find a better move.',
+  );
 
   final String id;
   final Position start;
@@ -100,10 +100,12 @@ class RatedPuzzleSet extends PuzzleSet {
     final bank = app.puzzles;
     if (bank == null) return null;
     final rating = app.progress.puzzleRating.rating.round();
-    final p = bank.pick(
-            rating: rating,
-            exclude: {...app.progress.seenPuzzles, ..._served},
-            random: _random) ??
+    final p =
+        bank.pick(
+          rating: rating,
+          exclude: {...app.progress.seenPuzzles, ..._served},
+          random: _random,
+        ) ??
         // Everything seen: repeats are fine, just not within this sitting.
         bank.pick(rating: rating, exclude: _served, random: _random);
     if (p == null) return null;
@@ -114,8 +116,12 @@ class RatedPuzzleSet extends PuzzleSet {
 
 /// A fixed list: a theme set, the learner's own mistakes, or the daily one.
 class PuzzleListSet extends PuzzleSet {
-  PuzzleListSet(this.title, this.tasks,
-      {this.rated = true, this.isDaily = false});
+  PuzzleListSet(
+    this.title,
+    this.tasks, {
+    this.rated = true,
+    this.isDaily = false,
+  });
 
   @override
   final String title;
@@ -147,8 +153,10 @@ const _explanations = {
   'fork': 'One piece attacked two at once, and only one could be saved.',
   'double-attack': 'One move made two threats, and only one could be met.',
   'pin': 'The pinned piece could not move without exposing a bigger one behind it.',
-  'absolute-pin': 'The pinned piece could not move, because the king stood behind it.',
-  'skewer': 'The big piece had to step aside, leaving the one behind it to be taken.',
+  'absolute-pin':
+      'The pinned piece could not move, because the king stood behind it.',
+  'skewer':
+      'The big piece had to step aside, leaving the one behind it to be taken.',
   'discovered-attack': 'Moving one piece uncovered an attack by another.',
   'discoveredAttack': 'Moving one piece uncovered an attack by another.',
   'discovered-check': 'Moving one piece uncovered a check, so your other piece was free to strike.',
@@ -161,31 +169,42 @@ const _explanations = {
   'mate-in-three': 'Each check left fewer squares until the king was caught.',
   'mateIn3': 'Each check left fewer squares until the king was caught.',
   'spot-mate': 'That was checkmate: the king had no way out.',
-  'back-rank-mate': 'The king was trapped behind its own pawns on the back rank.',
+  'back-rank-mate':
+      'The king was trapped behind its own pawns on the back rank.',
   'backRankMate': 'The king was trapped behind its own pawns on the back rank.',
   'back-rank': 'The king was trapped behind its own pawns on the back rank.',
-  'smothered-mate': 'The king was boxed in by its own pieces, and the knight finished it.',
-  'smotheredMate': 'The king was boxed in by its own pieces, and the knight finished it.',
-  'queen-mate-pattern': 'The queen, guarded by another piece, took every escape square.',
-  'queen-king-mate': 'The queen, guarded by the king, took every escape square.',
-  'two-rook-mate': 'The rooks took turns cutting off the king until it ran out of room.',
+  'smothered-mate':
+      'The king was boxed in by its own pieces, and the knight finished it.',
+  'smotheredMate':
+      'The king was boxed in by its own pieces, and the knight finished it.',
+  'queen-mate-pattern':
+      'The queen, guarded by another piece, took every escape square.',
+  'queen-king-mate':
+      'The queen, guarded by the king, took every escape square.',
+  'two-rook-mate':
+      'The rooks took turns cutting off the king until it ran out of room.',
   'rook-mate': 'The rook, helped by the king, pinned the king to the edge.',
   'hanging-piece': 'That piece had no defender, so it was free to take.',
   'hangingPiece': 'That piece had no defender, so it was free to take.',
   'free-piece': 'That piece had no defender, so it was free to take.',
   'trapped-piece': 'The piece had no safe square left to run to.',
   'trappedPiece': 'The piece had no safe square left to run to.',
-  'removing-the-defender': 'Taking the defender left the piece it guarded unprotected.',
-  'remove-defender': 'Taking the defender left the piece it guarded unprotected.',
-  'capturingDefender': 'Taking the defender left the piece it guarded unprotected.',
+  'removing-the-defender':
+      'Taking the defender left the piece it guarded unprotected.',
+  'remove-defender':
+      'Taking the defender left the piece it guarded unprotected.',
+  'capturingDefender':
+      'Taking the defender left the piece it guarded unprotected.',
   'deflection': 'Your move pulled a defender away from its job.',
   'attraction': 'Your move lured a piece onto a square where it could be hit.',
-  'interference': 'Your piece stepped between a defender and what it was guarding.',
+  'interference':
+      'Your piece stepped between a defender and what it was guarding.',
   'overloaded-piece': 'One defender had two jobs, and it could not do both.',
   'overloading': 'One defender had two jobs, and it could not do both.',
   'promotion': 'The pawn reached the last row and became a queen.',
   'underpromotion': 'A smaller piece than a queen was the right choice here.',
-  'advancedPawn': 'The far-advanced pawn was the most dangerous piece on the board.',
+  'advancedPawn':
+      'The far-advanced pawn was the most dangerous piece on the board.',
   'en-passant': 'The pawn took en passant, the special pawn capture.',
   'give-check': 'Starting with check kept your opponent busy.',
   'spot-check': 'Starting with check kept your opponent busy.',
@@ -193,14 +212,16 @@ const _explanations = {
   'good-trade': 'You won more than you gave.',
   'piece-values': 'You won more than you gave.',
   'won-material': 'You won more than you gave.',
-  'count-attackers': 'Counting attackers and defenders showed the capture was safe.',
+  'count-attackers':
+      'Counting attackers and defenders showed the capture was safe.',
   'defended-piece': 'You checked who was guarding the piece before taking.',
   'quiet-move': 'A quiet move set up a threat that could not be stopped.',
   'quietMove': 'A quiet move set up a threat that could not be stopped.',
   'zugzwang': 'Any move your opponent made would make things worse for them.',
   'x-ray': 'Your piece was working right through another one.',
   'xRayAttack': 'Your piece was working right through another one.',
-  'stalemate': 'The king had no moves but was not in check, so the game was a draw.',
+  'stalemate':
+      'The king had no moves but was not in check, so the game was a draw.',
 };
 
 /// Friendly name for a pattern or theme id ("knight-fork" -> "Knight fork").
@@ -286,14 +307,18 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   void _load({bool first = false}) {
     final task = widget.set.next(AppScope.read(context), _finished);
     _gen++;
-    _task = task;
-    _setDone = false;
     if (task == null) {
-      _phase = first ? _Phase.empty : _Phase.finished;
-      _setDone = !first;
-      _pos = Position.initial();
+      // Keep the last puzzle on screen while the end view fades in.
+      if (first) {
+        _phase = _Phase.empty;
+        _pos = Position.initial();
+      } else {
+        _setDone = true;
+      }
       return;
     }
+    _task = task;
+    _setDone = false;
     _pos = task.start;
     _last = null;
     _wrongPos = null;
@@ -318,10 +343,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
   void _next() {
     if (widget.set.total != null && _finished >= widget.set.total!) {
-      setState(() {
-        _setDone = true;
-        _task = null;
-      });
+      setState(() => _setDone = true);
       return;
     }
     setState(_load);
@@ -331,8 +353,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     final capture = _pos.isCapture(m);
     final castle = _pos.isCastling(m);
     final next = _pos.play(m);
-    AppScope.read(context)
-        .sounds
+    AppScope.read(context).sounds
         .playForMove(capture: capture, check: next.inCheck(), castle: castle);
     _pos = next;
     _last = m;
@@ -388,9 +409,6 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       _arrows = [];
       _phase = _Phase.wrong;
       _mood = CoachMood.concerned;
-      _coach = _attempts == 1
-          ? 'Not quite. Have another look.'
-          : 'Not this time. Let me show you.';
     });
   }
 
@@ -452,8 +470,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       final solverMove = _step.isEven;
       setState(() {
         _arrows = [
-          BoardArrow(m.from, m.to,
-              kind: solverMove ? MarkKind.good : MarkKind.focus)
+          BoardArrow(
+            m.from,
+            m.to,
+            kind: solverMove ? MarkKind.good : MarkKind.focus,
+          ),
         ];
       });
       await Future<void>.delayed(_showStep);
@@ -478,8 +499,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     final outcome = _shown || _hint >= 3
         ? PuzzleOutcome.missed
         : (_attempts == 0 && _hint == 0
-            ? PuzzleOutcome.clean
-            : PuzzleOutcome.helped);
+              ? PuzzleOutcome.clean
+              : PuzzleOutcome.helped);
     final delta = progress.recordPuzzleResult(
       id: task.id,
       rating: widget.set.rated ? task.rating : null,
@@ -501,7 +522,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       }
       _phase = _Phase.finished;
       _pulse = null;
-      _mood = outcome == PuzzleOutcome.missed ? CoachMood.calm : CoachMood.happy;
+      _mood = outcome == PuzzleOutcome.missed
+          ? CoachMood.calm
+          : CoachMood.happy;
       _coach = task.explanation ?? explainPuzzle(task.patterns, task.themes);
     });
     await progress.save();
@@ -531,17 +554,21 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                     Expanded(child: SoftProgress(value: _finished / total))
                   else
                     Expanded(
-                      child: Text(widget.set.title,
-                          style: context.text.titleMedium),
+                      child: Text(
+                        widget.set.title,
+                        style: context.text.titleMedium,
+                      ),
                     ),
                   const SizedBox(width: Gap.m),
                   AnimatedSwitcher(
                     duration: Motion.medium,
                     child: _streak >= 3
-                        ? Pill('$_streak in a row',
+                        ? Pill(
+                            '$_streak in a row',
                             key: ValueKey(_streak),
                             color: p.amber,
-                            icon: Icons.bolt_rounded)
+                            icon: Icons.bolt_rounded,
+                          )
                         : const SizedBox.shrink(),
                   ),
                 ],
@@ -550,6 +577,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
             Expanded(
               child: AnimatedSwitcher(
                 duration: Motion.medium,
+                // Fill the space so the board sits at the top on phones.
+                layoutBuilder: (current, previous) => Stack(
+                  fit: StackFit.expand,
+                  children: [...previous, ?current],
+                ),
                 child: _setDone || _phase == _Phase.empty
                     ? _endView()
                     : LayoutBuilder(
@@ -573,8 +605,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     final text = empty
         ? 'Puzzles are on their way.'
         : _finished == 0
-            ? 'That\'s the end of this set.'
-            : 'You solved $_clean of $_finished without help.';
+        ? 'That\'s the end of this set.'
+        : 'You solved $_clean of $_finished without help.';
     final secondary = empty
         ? 'There are none to show here yet. Lessons and games will bring some.'
         : 'Every puzzle you see here will come back when it\'s time to review.';
@@ -587,15 +619,21 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               CoachAvatar(
-                  size: 72, mood: empty ? CoachMood.calm : CoachMood.happy),
+                size: 72,
+                mood: empty ? CoachMood.calm : CoachMood.happy,
+              ),
               const SizedBox(height: Gap.l),
-              Text(text,
-                  style: context.text.headlineMedium,
-                  textAlign: TextAlign.center),
+              Text(
+                text,
+                style: context.text.headlineMedium,
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: Gap.s),
-              Text(secondary,
-                  style: context.text.bodyMedium!.copyWith(color: p.inkSoft),
-                  textAlign: TextAlign.center),
+              Text(
+                secondary,
+                style: context.text.bodyMedium!.copyWith(color: p.inkSoft),
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: Gap.xl),
               BigButton(
                 label: 'Back to puzzles',
@@ -615,24 +653,25 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (task != null && (widget.set.isDaily || (show && task.rating != null)))
+        if (task != null &&
+            (widget.set.isDaily || (show && task.rating != null)))
           Padding(
             padding: const EdgeInsets.only(bottom: Gap.s),
             child: Wrap(
               spacing: Gap.s,
               children: [
                 if (widget.set.isDaily)
-                  Pill('Daily puzzle',
-                      color: p.sky, icon: Icons.wb_sunny_outlined),
+                  Pill(
+                    'Daily puzzle',
+                    color: p.sky,
+                    icon: Icons.wb_sunny_outlined,
+                  ),
                 if (show && task.rating != null)
                   Pill('Puzzle ${task.rating}', icon: Icons.speed_rounded),
               ],
             ),
           ),
-        Semantics(
-          liveRegion: true,
-          child: CoachSays(_coach, mood: _mood),
-        ),
+        Semantics(liveRegion: true, child: CoachSays(_coach, mood: _mood)),
       ],
     );
   }
@@ -710,7 +749,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           PuzzleOutcome.helped => 'Solved, with a little help',
           PuzzleOutcome.missed => 'Now you\'ve seen it',
         };
-        final showDelta = context.app.progress.settings.showRating &&
+        final showDelta =
+            context.app.progress.settings.showRating &&
             widget.set.rated &&
             _task?.rating != null &&
             _delta.round() != 0;
@@ -722,16 +762,20 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
             Row(
               children: [
                 Icon(
-                    solved
-                        ? Icons.check_circle_rounded
-                        : Icons.visibility_outlined,
-                    color: solved ? p.moss : p.inkSoft,
-                    size: 26),
+                  solved
+                      ? Icons.check_circle_rounded
+                      : Icons.visibility_outlined,
+                  color: solved ? p.moss : p.inkSoft,
+                  size: 26,
+                ),
                 const SizedBox(width: Gap.s),
                 Expanded(
-                  child: Text(title,
-                      style: context.text.headlineSmall!
-                          .copyWith(color: solved ? p.moss : p.ink)),
+                  child: Text(
+                    title,
+                    style: context.text.headlineSmall!.copyWith(
+                      color: solved ? p.moss : p.ink,
+                    ),
+                  ),
                 ),
                 if (showDelta)
                   Pill(
@@ -742,14 +786,13 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
             ),
             if (outcome == PuzzleOutcome.missed) ...[
               const SizedBox(height: Gap.xs),
-              Text('It will come back for practice soon.',
-                  style: context.text.bodySmall),
+              Text(
+                'It will come back for practice soon.',
+                style: context.text.bodySmall,
+              ),
             ],
             const SizedBox(height: Gap.l),
-            BigButton(
-              label: more ? 'Next puzzle' : 'Finish',
-              onPressed: _next,
-            ),
+            BigButton(label: more ? 'Next puzzle' : 'Finish', onPressed: _next),
           ],
         );
       case _Phase.wrong:
@@ -764,18 +807,20 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
                 Icon(Icons.info_rounded, color: p.clay, size: 26),
                 const SizedBox(width: Gap.s),
                 Expanded(
-                  child: Text(canRetry ? 'Not quite' : 'Not this time',
-                      style: context.text.headlineSmall!
-                          .copyWith(color: p.clay)),
+                  child: Text(
+                    canRetry ? 'Not quite' : 'Not this time',
+                    style: context.text.headlineSmall!.copyWith(color: p.clay),
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: Gap.s),
             Text(
-                canRetry
-                    ? 'That move lets the chance slip. You get one more try.'
-                    : 'That\'s all right. Watching the answer teaches the idea too.',
-                style: context.text.bodyLarge),
+              canRetry
+                  ? 'That move lets the chance slip. You get one more try.'
+                  : 'That\'s all right. Watching the answer teaches the idea too.',
+              style: context.text.bodyLarge,
+            ),
             const SizedBox(height: Gap.l),
             if (canRetry)
               Row(

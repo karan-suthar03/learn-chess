@@ -47,22 +47,22 @@ class Puzzle {
   }
 
   factory Puzzle.fromJson(Map<String, dynamic> j) => Puzzle(
-        id: j['id'] as String,
-        fen: j['fen'] as String,
-        moves: (j['moves'] as List).cast<String>(),
-        rating: (j['rating'] as num).toInt(),
-        themes: ((j['themes'] as List?) ?? const []).cast<String>(),
-        patterns: ((j['patterns'] as List?) ?? const []).cast<String>(),
-      );
+    id: j['id'] as String,
+    fen: j['fen'] as String,
+    moves: (j['moves'] as List).cast<String>(),
+    rating: (j['rating'] as num).toInt(),
+    themes: ((j['themes'] as List?) ?? const []).cast<String>(),
+    patterns: ((j['patterns'] as List?) ?? const []).cast<String>(),
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'fen': fen,
-        'moves': moves,
-        'rating': rating,
-        'themes': themes,
-        'patterns': patterns,
-      };
+    'id': id,
+    'fen': fen,
+    'moves': moves,
+    'rating': rating,
+    'themes': themes,
+    'patterns': patterns,
+  };
 }
 
 class PuzzleBank {
@@ -71,8 +71,8 @@ class PuzzleBank {
   final List<Puzzle> _all;
 
   static Future<PuzzleBank> load(AssetBundle bundle) async {
-    final index = jsonDecode(
-        await bundle.loadString('assets/puzzles/index.json')) as Map;
+    final index =
+        jsonDecode(await bundle.loadString('assets/puzzles/index.json')) as Map;
     final all = <Puzzle>[];
     for (final pack in (index['packs'] as List? ?? const [])) {
       final file = (pack as Map)['file'] as String;
@@ -103,8 +103,9 @@ class PuzzleBank {
         .toList();
     if (pool.isEmpty) return null;
     for (var width = 100; width <= 3200; width *= 2) {
-      final near =
-          pool.where((p) => (p.rating - rating).abs() <= width).toList();
+      final near = pool
+          .where((p) => (p.rating - rating).abs() <= width)
+          .toList();
       if (near.isNotEmpty) return near[rnd.nextInt(near.length)];
     }
     return pool[rnd.nextInt(pool.length)];
