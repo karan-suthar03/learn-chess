@@ -1,0 +1,320 @@
+{
+  "id": "u15",
+  "title": "Stage 1 check",
+  "subtitle": "Everything from stage 1, mixed",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "u15-l1",
+      "title": "Stage check, part 1",
+      "goal": "Show what you've learned in this stage.",
+      "checkpoint": true,
+      "intro": "A mix of everything from this stage. No hints about the idea this time: look at the board and decide.",
+      "exercises": [
+        {
+          "id": "u15-l1-e1",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/1N6 w - - 0 1",
+          "prompt": "Collect the stars in as few moves as you can.",
+          "stars": [
+            "c3",
+            "e4",
+            "g5"
+          ],
+          "par": 3,
+          "explain": "A knight hops in an L shape, so c3, e4 and g5 are each one jump apart.",
+          "pattern": "knight-moves"
+        },
+        {
+          "id": "u15-l1-e2",
+          "type": "findMove",
+          "fen": "3q1rk1/ppp2ppp/2np4/4p3/4P1b1/2NPB3/PPP2PPP/3Q1RK1 w - - 0 1",
+          "prompt": "White to move.",
+          "solutions": [
+            "d1g4"
+          ],
+          "hints": [
+            "What is attacking your queen, and who protects it?"
+          ],
+          "explain": "The bishop attacked your queen, but nothing defended it. The safest answer was to take it.",
+          "pattern": "hanging-piece"
+        },
+        {
+          "id": "u15-l1-e3",
+          "type": "findMove",
+          "fen": "4r1k1/ppp1qppp/8/8/8/2P2n2/PP1Q1PPP/5RK1 w - - 0 1",
+          "prompt": "White to move.",
+          "solutions": [
+            "g2f3"
+          ],
+          "hints": [
+            "Can you remove the piece that gives check?"
+          ],
+          "wrong": {
+            "g1h1": "That escapes, but the knight was free to take, and it was also attacking your queen."
+          },
+          "explain": "Taking the checking piece is often the best way out of check. Here it also saved your queen.",
+          "pattern": "escape-check"
+        },
+        {
+          "id": "u15-l1-e4",
+          "type": "findMove",
+          "fen": "6k1/1b3ppp/p7/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "prompt": "White to move.",
+          "goal": "mate",
+          "hints": [
+            "Where can Black's king go?"
+          ],
+          "explain": "Black's own pawns trap the king on the back row, and nothing can block the rook.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "u15-l1-e5",
+          "type": "quiz",
+          "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "What is the result?",
+          "choices": [
+            "White wins by checkmate",
+            "Draw by stalemate",
+            "The game goes on"
+          ],
+          "answer": 1,
+          "explain": "Black is not in check, but every square around the king is covered. No legal move and no check means stalemate.",
+          "pattern": "stalemate"
+        },
+        {
+          "id": "u15-l1-e6",
+          "type": "quiz",
+          "fen": "4k3/8/8/2b5/8/8/6PP/4K2R w K - 0 1",
+          "prompt": "White to move.",
+          "question": "Can White castle kingside?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "The bishop on c5 aims at g1. The king may never castle into check.",
+          "pattern": "castling"
+        },
+        {
+          "id": "u15-l1-e7",
+          "type": "quiz",
+          "prompt": "You give up a rook and get a bishop and a knight in return.",
+          "question": "Who gains material?",
+          "choices": [
+            "You do",
+            "Your opponent does",
+            "Nobody"
+          ],
+          "answer": 0,
+          "explain": "A rook is worth 5. A bishop and a knight together are worth 6, so you come out one point ahead.",
+          "pattern": "piece-values"
+        },
+        {
+          "id": "u15-l1-e8",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "prompt": "Black to move. Make a good opening move.",
+          "solutions": [
+            "d7d5",
+            "g8f6",
+            "e7e6",
+            "b8c6"
+          ],
+          "hints": [
+            "Centre, pieces, king safety."
+          ],
+          "wrong": {
+            "e7e5": "White's d4 pawn simply takes it. Count attackers and defenders first.",
+            "a7a6": "Edge pawn moves don't help the centre or your pieces.",
+            "h7h6": "Edge pawn moves don't help the centre or your pieces."
+          },
+          "explain": "Good opening moves fight for the centre or bring out a piece, ideally both.",
+          "pattern": "center-control"
+        },
+        {
+          "id": "u15-l1-e9",
+          "type": "findMove",
+          "fen": "4k3/8/8/6pP/8/8/5K2/8 w - g6 0 1",
+          "prompt": "Black's last move was g7-g5. White to move: win a pawn.",
+          "solutions": [
+            "h5g6"
+          ],
+          "hints": [
+            "Which pawn capture exists only right after a two-square jump?"
+          ],
+          "explain": "En passant: your pawn captures as if Black's pawn had moved only one square.",
+          "pattern": "en-passant"
+        },
+        {
+          "id": "u15-l1-e10",
+          "type": "findMove",
+          "fen": "8/5P1k/5K2/8/8/8/8/8 w - - 0 1",
+          "prompt": "White to move. Promote the pawn the right way.",
+          "solutions": [
+            "f7f8r"
+          ],
+          "hints": [
+            "What would a queen on f8 leave Black?"
+          ],
+          "wrong": {
+            "f7f8q": "That's stalemate: Black has no move and isn't in check, so it's a draw."
+          },
+          "explain": "The rook leaves the king one square, h6. Then the rook mates on h8.",
+          "pattern": "underpromotion"
+        }
+      ]
+    },
+    {
+      "id": "u15-l2",
+      "title": "Stage check, part 2",
+      "goal": "Finish the stage and show you're ready for real games.",
+      "checkpoint": true,
+      "intro": "The last check of this stage. Take your time on each board.",
+      "exercises": [
+        {
+          "id": "u15-l2-e1",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/2B5 w - - 0 1",
+          "prompt": "Collect the stars in as few moves as you can.",
+          "stars": [
+            "h6",
+            "e3",
+            "a7"
+          ],
+          "par": 3,
+          "explain": "A bishop slides along diagonals, so each star was one move away from the last.",
+          "pattern": "bishop-moves"
+        },
+        {
+          "id": "u15-l2-e2",
+          "type": "capture",
+          "fen": "8/8/8/2p5/8/5p2/8/Q7 w - - 0 1",
+          "prompt": "Take both pawns with the queen. Never land where a pawn can take her.",
+          "par": 4,
+          "explain": "Pawns guard the squares diagonally in front of them. Taking from the right direction keeps your queen safe.",
+          "pattern": "queen-moves"
+        },
+        {
+          "id": "u15-l2-e3",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pppp1ppp/2n5/4p3/8/3P1N2/PPP1QPPP/R1B2RK1 w - - 0 1",
+          "prompt": "White to move. Win a pawn.",
+          "solutions": [
+            "f3e5"
+          ],
+          "hints": [
+            "Count attackers and defenders on e5. Which piece should go first?"
+          ],
+          "wrong": {
+            "e2e5": "The knight on c6 takes your queen. Start with the cheaper piece."
+          },
+          "explain": "Two attackers against one defender wins the pawn, as long as the cheaper piece captures first.",
+          "pattern": "count-attackers"
+        },
+        {
+          "id": "u15-l2-e4",
+          "type": "findMove",
+          "fen": "6k1/ppq2ppp/8/8/8/2P4P/PP1Q1PP1/R3r1K1 w - - 0 1",
+          "prompt": "White to move.",
+          "solutions": [
+            "d2e1",
+            "a1e1"
+          ],
+          "hints": [
+            "Can the king step away? Check every square."
+          ],
+          "explain": "The king had nowhere safe to go, but the checking rook had no defender. Taking it wins a whole rook.",
+          "pattern": "escape-check"
+        },
+        {
+          "id": "u15-l2-e5",
+          "type": "findMove",
+          "fen": "7k/5K2/8/8/8/8/8/4Q3 w - - 0 1",
+          "prompt": "White to move. Mate in one.",
+          "goal": "mate",
+          "hints": [
+            "Which queen moves give check?"
+          ],
+          "wrong": {
+            "e1e4": "Black has no legal move but isn't in check. That's stalemate, a draw."
+          },
+          "explain": "Your king covers g8, g7 and g6. The queen checks and covers h7 at the same time.",
+          "pattern": "mate-in-one"
+        },
+        {
+          "id": "u15-l2-e6",
+          "type": "findMove",
+          "fen": "1R6/8/3K4/8/8/R7/6k1/8 w - - 0 1",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "b8b2",
+            "g2g1",
+            "a3a1"
+          ],
+          "goal": "mate",
+          "hints": [
+            "One rook already holds a row."
+          ],
+          "explain": "One rook holds a row while the other checks, and the king is pushed to the edge.",
+          "pattern": "two-rook-mate"
+        },
+        {
+          "id": "u15-l2-e7",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "prompt": "Black to move. Make a good opening move.",
+          "solutions": [
+            "g8f6",
+            "f8c5",
+            "f8e7",
+            "d7d6"
+          ],
+          "hints": [
+            "Which pieces are still at home?"
+          ],
+          "wrong": {
+            "d8f6": "Bringing the queen out this early lets White chase her with developing moves.",
+            "g7g5": "That pawn move doesn't develop anything and loosens your king's side."
+          },
+          "explain": "A new piece joins the game and helps in the centre. Next comes castling.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "u15-l2-e8",
+          "type": "findMove",
+          "fen": "6k1/ppq2ppp/8/4p3/3r4/5N2/PPP2PPP/3Q2K1 w - - 0 1",
+          "prompt": "White to move.",
+          "solutions": [
+            "f3d4"
+          ],
+          "hints": [
+            "Two pieces can take the rook. Which one should?"
+          ],
+          "wrong": {
+            "d1d4": "The e5 pawn takes back. Your queen (9) for a rook (5) is a bad trade."
+          },
+          "explain": "Knight (3) for rook (5). Even after the pawn takes back, you're two points ahead.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "u15-l2-e9",
+          "type": "quiz",
+          "fen": "2r3k1/5ppp/8/8/8/8/1Q3PPP/6K1 w - - 0 1",
+          "prompt": "Count the material. Kings don't count.",
+          "question": "Who is ahead, and by how much?",
+          "choices": [
+            "White, by 4",
+            "Black, by 4",
+            "White, by 1",
+            "It's equal"
+          ],
+          "answer": 0,
+          "explain": "White has a queen and three pawns: 9 + 3 = 12. Black has a rook and three pawns: 5 + 3 = 8. White is 4 points ahead.",
+          "pattern": "piece-values"
+        }
+      ]
+    }
+  ]
+}

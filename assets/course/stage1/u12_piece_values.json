@@ -1,0 +1,328 @@
+{
+  "id": "u12",
+  "title": "Piece values",
+  "subtitle": "Counting what each piece is worth",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "u12-l1",
+      "title": "What pieces are worth",
+      "goal": "Know the value of each piece in pawns.",
+      "intro": "Players count pieces in pawns. The numbers help you decide whether a capture or a swap is worth it.",
+      "exercises": [
+        {
+          "id": "u12-l1-e1",
+          "type": "show",
+          "fen": "k7/8/8/8/1PNBRQ2/8/8/7K w - - 0 1",
+          "prompt": "Pawn 1, knight 3, bishop 3, rook 5, queen 9. The king has no number: losing it means losing the game.",
+          "highlights": [
+            {
+              "square": "b4",
+              "kind": "focus"
+            },
+            {
+              "square": "c4",
+              "kind": "focus"
+            },
+            {
+              "square": "d4",
+              "kind": "focus"
+            },
+            {
+              "square": "e4",
+              "kind": "focus"
+            },
+            {
+              "square": "f4",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "u12-l1-e2",
+          "type": "quiz",
+          "prompt": "Think of a rook in pawns.",
+          "question": "How many pawns is a rook worth?",
+          "choices": [
+            "3",
+            "5",
+            "9"
+          ],
+          "answer": 1,
+          "explain": "A rook is worth about 5 pawns. It's stronger than a knight or bishop because it can cross the board in one move.",
+          "pattern": "piece-values"
+        },
+        {
+          "id": "u12-l1-e3",
+          "type": "quiz",
+          "prompt": "Compare the two minor pieces.",
+          "question": "Which is worth more, a knight or a bishop?",
+          "choices": [
+            "The knight",
+            "The bishop",
+            "About the same"
+          ],
+          "answer": 2,
+          "explain": "Both are worth about 3 pawns. Which one is better depends on the position.",
+          "pattern": "piece-values"
+        },
+        {
+          "id": "u12-l1-e4",
+          "type": "quiz",
+          "prompt": "Add up the numbers.",
+          "question": "Which is worth more: two rooks, or one queen?",
+          "choices": [
+            "Two rooks",
+            "One queen",
+            "Exactly the same"
+          ],
+          "answer": 0,
+          "explain": "Two rooks add up to 10, a queen is 9. On the board they are close, but the rooks are a little ahead.",
+          "pattern": "piece-values"
+        },
+        {
+          "id": "u12-l1-e5",
+          "type": "quiz",
+          "prompt": "Count each side's pieces.",
+          "question": "Which is worth more: a knight and a bishop, or a rook?",
+          "choices": [
+            "The knight and bishop",
+            "The rook",
+            "Exactly the same"
+          ],
+          "answer": 0,
+          "explain": "A knight and a bishop add up to 6, a rook is 5. Two pieces working together usually beat one rook.",
+          "pattern": "piece-values"
+        },
+        {
+          "id": "u12-l1-e6",
+          "type": "quiz",
+          "fen": "4k3/8/3bn3/8/8/8/5PP1/R5K1 w - - 0 1",
+          "prompt": "Count the material for both sides. Kings don't count.",
+          "question": "Who has more material?",
+          "choices": [
+            "White",
+            "Black",
+            "It's equal"
+          ],
+          "answer": 0,
+          "explain": "White has a rook and two pawns: 5 + 1 + 1 = 7. Black has a bishop and a knight: 3 + 3 = 6. White is a pawn ahead.",
+          "pattern": "piece-values"
+        }
+      ]
+    },
+    {
+      "id": "u12-l2",
+      "title": "Good and bad trades",
+      "goal": "Tell a good swap of pieces from a bad one.",
+      "intro": "A trade is when you take a piece and the opponent takes one back. Compare what you gave with what you got.",
+      "exercises": [
+        {
+          "id": "u12-l2-e1",
+          "type": "show",
+          "fen": "6k1/8/4p3/3r4/8/2N5/8/6K1 w - - 0 1",
+          "prompt": "If your knight takes the rook and the pawn takes your knight, you gave 3 and got 5. You end up 2 points ahead.",
+          "arrows": [
+            [
+              "c3",
+              "d5",
+              "good"
+            ],
+            [
+              "e6",
+              "d5",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "u12-l2-e2",
+          "type": "quiz",
+          "fen": "6k1/8/4p3/3n4/8/8/8/3R2K1 w - - 0 1",
+          "prompt": "Your rook can take the knight on d5, but the pawn on e6 would take back.",
+          "question": "Is that a good trade for you?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "You'd give a rook (5) for a knight (3) and end up 2 points behind.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "u12-l2-e3",
+          "type": "quiz",
+          "fen": "6k1/8/4p3/3n4/8/1B6/8/6K1 w - - 0 1",
+          "prompt": "Your bishop takes the knight on d5, and the pawn takes your bishop.",
+          "question": "How did that trade go?",
+          "choices": [
+            "You won material",
+            "You lost material",
+            "It was an even trade"
+          ],
+          "answer": 2,
+          "explain": "A bishop and a knight are both worth 3, so nobody gained anything. Even trades are fine.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "u12-l2-e4",
+          "type": "findMove",
+          "fen": "6k1/8/8/1b3r2/3N4/8/8/6K1 w - - 0 1",
+          "prompt": "Your knight can take either black piece, and neither is protected. Take the more valuable one.",
+          "solutions": [
+            "d4f5"
+          ],
+          "hints": [
+            "Which is worth more, a rook or a bishop?"
+          ],
+          "wrong": {
+            "d4b5": "That wins a bishop (3). The rook on f5 is worth 5, and it was free too."
+          },
+          "explain": "The rook is worth 5 and the bishop 3. When you can choose, take the bigger piece.",
+          "pattern": "piece-values"
+        },
+        {
+          "id": "u12-l2-e5",
+          "type": "findMove",
+          "fen": "6k1/5ppp/2p5/3n4/4P3/8/5PPP/3Q2K1 w - - 0 1",
+          "prompt": "Two of your pieces can take the knight on d5. Find the good trade.",
+          "solutions": [
+            "e4d5"
+          ],
+          "hints": [
+            "Which of your pieces would you mind losing to the c6 pawn?"
+          ],
+          "wrong": {
+            "d1d5": "The pawn on c6 takes your queen. You'd give 9 to get 3."
+          },
+          "explain": "Your pawn (1) takes a knight (3). Even if the c6 pawn takes back, you've gained 2.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "u12-l2-e6",
+          "type": "findMove",
+          "fen": "6k1/1p3pp1/2n1r2p/8/3N4/2P4P/5PP1/R5K1 w - - 0 1",
+          "prompt": "White to move. Find the trade that wins material.",
+          "solutions": [
+            "d4e6"
+          ],
+          "hints": [
+            "Compare what each capture wins with what you might lose back."
+          ],
+          "wrong": {
+            "d4c6": "That's a knight for a knight, an even trade. The rook on e6 is worth more."
+          },
+          "explain": "Knight (3) for rook (5): even after the f7 pawn takes back, you're 2 points up.",
+          "pattern": "good-trade"
+        }
+      ]
+    },
+    {
+      "id": "u12-l3",
+      "title": "Count before you capture",
+      "goal": "Count attackers and defenders to see if a capture wins.",
+      "intro": "Before you take a protected piece, count. How many of your pieces attack it, and how many of theirs defend it?",
+      "exercises": [
+        {
+          "id": "u12-l3-e1",
+          "type": "show",
+          "fen": "2b3k1/5ppp/5n2/3p4/8/1BN5/P4PPP/6K1 w - - 0 1",
+          "prompt": "The d5 pawn is attacked twice and defended once. Two beats one, so White can win it.",
+          "arrows": [
+            [
+              "c3",
+              "d5",
+              "good"
+            ],
+            [
+              "b3",
+              "d5",
+              "good"
+            ],
+            [
+              "f6",
+              "d5",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "u12-l3-e2",
+          "type": "findMove",
+          "fen": "2b3k1/5ppp/5n2/3p4/8/1BN5/P4PPP/6K1 w - - 0 1",
+          "prompt": "Win the d5 pawn.",
+          "solutions": [
+            "c3d5",
+            "b3d5"
+          ],
+          "hints": [
+            "You have two attackers. Black has one defender."
+          ],
+          "explain": "After the trades, you've swapped a piece for a piece and kept the pawn. Two attackers beat one defender.",
+          "pattern": "count-attackers"
+        },
+        {
+          "id": "u12-l3-e3",
+          "type": "findMove",
+          "fen": "6k1/p4ppp/2n2n2/3pp3/8/1BN2N2/5PPP/6K1 w - - 0 1",
+          "prompt": "Only one pawn can be won safely. Count, then take it.",
+          "solutions": [
+            "c3d5",
+            "b3d5"
+          ],
+          "hints": [
+            "Count attackers and defenders for e5, then for d5."
+          ],
+          "wrong": {
+            "f3e5": "The knight on c6 guards e5. One attacker against one defender: you'd swap your knight (3) for a pawn (1)."
+          },
+          "explain": "d5 has two attackers and one defender, so you win a pawn. e5 has one of each, so taking it loses your knight.",
+          "pattern": "count-attackers"
+        },
+        {
+          "id": "u12-l3-e4",
+          "type": "quiz",
+          "prompt": "You attack a piece twice, and it's defended twice.",
+          "question": "If you start capturing, who makes the last capture?",
+          "choices": [
+            "You",
+            "Your opponent"
+          ],
+          "answer": 1,
+          "explain": "Captures go back and forth: you, them, you, them. With equal numbers they take last, so you usually lose material.",
+          "pattern": "count-attackers"
+        },
+        {
+          "id": "u12-l3-e5",
+          "type": "quiz",
+          "prompt": "A pawn is attacked by your queen and your rook. One black pawn defends it.",
+          "question": "Should your queen take it first?",
+          "choices": [
+            "Yes, two attackers beat one",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "Counting isn't enough if your first capturer is worth more. The pawn takes your queen: 9 for 1. Start with the cheaper piece.",
+          "pattern": "count-attackers"
+        },
+        {
+          "id": "u12-l3-e6",
+          "type": "findMove",
+          "fen": "2b3k1/3r1ppp/8/n7/8/7P/3Q1PP1/6K1 w - - 0 1",
+          "prompt": "White to move. Win material.",
+          "solutions": [
+            "d2a5"
+          ],
+          "hints": [
+            "Is the rook really free? What guards d7?"
+          ],
+          "wrong": {
+            "d2d7": "The bishop on c8 guards d7 and takes your queen. You'd give 9 to get 5."
+          },
+          "explain": "The knight had no defender, so it was free. A free piece beats a guarded one, even a bigger one.",
+          "pattern": "count-attackers"
+        }
+      ]
+    }
+  ]
+}

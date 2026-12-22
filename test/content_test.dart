@@ -122,7 +122,8 @@ void _checkExercise(Exercise e) {
               reason: 'solution $s does not meet goal ${e.goal}');
         }
       }
-      if (e.goal != null) {
+      if (e.goal != null && e.line.isEmpty) {
+        // With a line, the goal is met by the line's last move (checked below).
         expect(pos!.legalMoves().any((m) => meetsGoal(pos!, m, e.goal!)),
             isTrue,
             reason: 'no move meets goal ${e.goal}');
