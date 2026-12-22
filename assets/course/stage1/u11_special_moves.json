@@ -1,0 +1,433 @@
+{
+  "id": "u11",
+  "title": "Special moves",
+  "subtitle": "Castling, en passant and promotion",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "u11-l1",
+      "title": "Castling",
+      "goal": "Castle on either side to tuck your king away.",
+      "intro": "Castling is the one move where two pieces move together: the king and a rook. It gets your king to safety.",
+      "exercises": [
+        {
+          "id": "u11-l1-e1",
+          "type": "show",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+          "prompt": "Castling kingside: the king moves two squares toward the rook, and the rook hops to the king's other side.",
+          "arrows": [
+            [
+              "e1",
+              "g1"
+            ],
+            [
+              "h1",
+              "f1"
+            ]
+          ]
+        },
+        {
+          "id": "u11-l1-e2",
+          "type": "findMove",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+          "prompt": "Castle kingside. Move your king two squares toward the h1 rook.",
+          "solutions": [
+            "e1g1"
+          ],
+          "goal": "castle",
+          "hints": [
+            "Move the king, not the rook. The rook follows by itself."
+          ],
+          "explain": "Your king is now on g1, tucked behind pawns, and the rook on f1 is ready to join the game.",
+          "pattern": "castling"
+        },
+        {
+          "id": "u11-l1-e3",
+          "type": "show",
+          "fen": "r2qkbnr/ppp2ppp/2n1p3/3p4/3P1Bb1/2N5/PPPQPPPP/R3KBNR w KQkq - 0 5",
+          "prompt": "Castling queenside works the same way: the king goes two squares to c1 and the rook lands on d1.",
+          "arrows": [
+            [
+              "e1",
+              "c1"
+            ],
+            [
+              "a1",
+              "d1"
+            ]
+          ]
+        },
+        {
+          "id": "u11-l1-e4",
+          "type": "findMove",
+          "fen": "r2qkbnr/ppp2ppp/2n1p3/3p4/3P1Bb1/2N5/PPPQPPPP/R3KBNR w KQkq - 0 5",
+          "prompt": "Now castle queenside.",
+          "solutions": [
+            "e1c1"
+          ],
+          "goal": "castle",
+          "hints": [
+            "Which way is the a1 rook?"
+          ],
+          "explain": "On the queenside the rook travels three squares, but the king still moves just two.",
+          "pattern": "castling"
+        },
+        {
+          "id": "u11-l1-e5",
+          "type": "quiz",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+          "prompt": "Picture White castling kingside here.",
+          "question": "Where do the king and rook end up?",
+          "choices": [
+            "King g1, rook f1",
+            "King f1, rook g1",
+            "King h1, rook g1"
+          ],
+          "answer": 0,
+          "explain": "The king always moves two squares, and the rook lands right beside it on the side nearer the centre.",
+          "pattern": "castling"
+        },
+        {
+          "id": "u11-l1-e6",
+          "type": "findMove",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+          "prompt": "Black to move. Get your king to safety.",
+          "solutions": [
+            "e8g8"
+          ],
+          "goal": "castle",
+          "hints": [
+            "Your king and the h8 rook haven't moved yet."
+          ],
+          "explain": "Black's king is now on g8 and the rook on f8. Both colours castle the same way.",
+          "pattern": "castling"
+        }
+      ]
+    },
+    {
+      "id": "u11-l2",
+      "title": "When you can't castle",
+      "goal": "Know the rules that stop castling.",
+      "intro": "You can't castle if the king or that rook has moved, if a piece stands between them, or if the king is in check, would pass through an attacked square or land on one.",
+      "exercises": [
+        {
+          "id": "u11-l2-e1",
+          "type": "show",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+          "prompt": "The king's path is e1, f1 and g1. None of them may be attacked, and f1 and g1 must be empty.",
+          "highlights": [
+            {
+              "square": "e1",
+              "kind": "focus"
+            },
+            {
+              "square": "f1",
+              "kind": "focus"
+            },
+            {
+              "square": "g1",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "u11-l2-e2",
+          "type": "quiz",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1b2P3/3P1N2/PPP1BPPP/RNBQK2R w KQkq - 3 5",
+          "prompt": "White is in check from the bishop on b4.",
+          "question": "Can White castle to get out of check?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "You can't castle while in check. Deal with the check another way. If the king doesn't move to do it, you can still castle later.",
+          "pattern": "castling"
+        },
+        {
+          "id": "u11-l2-e3",
+          "type": "quiz",
+          "fen": "4k3/8/8/8/2b5/8/8/4K2R w K - 0 1",
+          "prompt": "Black's bishop is on c4.",
+          "question": "Can White castle kingside?",
+          "choices": [
+            "Yes",
+            "No, the king would cross f1, which the bishop attacks",
+            "No, because the rook is attacked"
+          ],
+          "answer": 1,
+          "explain": "The king may not pass through an attacked square. The bishop watches f1, so castling is off for now.",
+          "pattern": "castling"
+        },
+        {
+          "id": "u11-l2-e4",
+          "type": "quiz",
+          "prompt": "Earlier, White's king stepped to f1 and later walked back to e1.",
+          "question": "Can White still castle?",
+          "choices": [
+            "Yes, it's back on e1",
+            "No, never again this game"
+          ],
+          "answer": 1,
+          "explain": "Once the king has moved, castling is gone for good, even if it returns home. A rook that has moved can't castle either.",
+          "pattern": "castling"
+        },
+        {
+          "id": "u11-l2-e5",
+          "type": "quiz",
+          "fen": "rnbq1rk1/pp2bppp/4pn2/2pp4/3P1B2/3BPN2/PPPQ1PPP/RN2K2R w KQ - 0 7",
+          "prompt": "White to move. Look at both sides of the king.",
+          "question": "Which way can White castle?",
+          "choices": [
+            "Kingside only",
+            "Queenside only",
+            "Both ways",
+            "Neither"
+          ],
+          "answer": 0,
+          "explain": "Every square between king and rook must be empty. The knight on b1 blocks queenside castling, even though the king never crosses b1.",
+          "pattern": "castling"
+        },
+        {
+          "id": "u11-l2-e6",
+          "type": "quiz",
+          "fen": "4k3/8/8/8/4b3/8/8/R3K3 w Q - 0 1",
+          "prompt": "The bishop on e4 attacks b1.",
+          "question": "Can White castle queenside?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "Only the king's squares count: e1, d1 and c1. The rook is allowed to cross an attacked square.",
+          "pattern": "castling"
+        },
+        {
+          "id": "u11-l2-e7",
+          "type": "findMove",
+          "fen": "4kr2/8/8/8/8/8/8/R3K2R w KQ - 0 1",
+          "prompt": "White wants to castle, but one side is off limits. Castle the safe way.",
+          "solutions": [
+            "e1c1"
+          ],
+          "goal": "castle",
+          "hints": [
+            "Which squares does the black rook watch?"
+          ],
+          "explain": "The rook on f8 controls f1, so the king can't pass through it. On the queenside the king's path is safe.",
+          "pattern": "castling"
+        }
+      ]
+    },
+    {
+      "id": "u11-l3",
+      "title": "En passant",
+      "goal": "Capture a pawn that has just jumped past yours.",
+      "intro": "En passant is French for 'in passing'. It's a special pawn capture, and it's only possible for one move.",
+      "exercises": [
+        {
+          "id": "u11-l3-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pp2pppp/2p5/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3",
+          "prompt": "Black's pawn just jumped from d7 to d5, past your e5 pawn. You may take it as if it had moved one square.",
+          "arrows": [
+            [
+              "d7",
+              "d5"
+            ],
+            [
+              "e5",
+              "d6",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "u11-l3-e2",
+          "type": "show",
+          "fen": "rnbqkbnr/pp2pppp/2pP4/8/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 3",
+          "prompt": "After en passant: your pawn stands on d6, the square Black skipped, and the black pawn is gone.",
+          "highlights": [
+            {
+              "square": "d6",
+              "kind": "good"
+            },
+            {
+              "square": "d5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "u11-l3-e3",
+          "type": "findMove",
+          "fen": "4k3/8/8/1Pp5/8/8/8/4K3 w - c6 0 1",
+          "prompt": "Black just played c7-c5. Capture that pawn en passant.",
+          "solutions": [
+            "b5c6"
+          ],
+          "hints": [
+            "Which square did the black pawn jump over?"
+          ],
+          "wrong": {
+            "b5b6": "That's an ordinary pawn move. Capture diagonally onto the square Black skipped."
+          },
+          "explain": "Your pawn lands on c6, the square Black skipped, and the c5 pawn leaves the board.",
+          "pattern": "en-passant"
+        },
+        {
+          "id": "u11-l3-e4",
+          "type": "quiz",
+          "prompt": "Black pushed a pawn two squares to land beside yours. You played a different move instead.",
+          "question": "Can you still capture it en passant on your next turn?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "En passant must be played right away, on the very next move. If you wait, the chance is gone for good.",
+          "pattern": "en-passant"
+        },
+        {
+          "id": "u11-l3-e5",
+          "type": "findMove",
+          "fen": "4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1",
+          "prompt": "Black to move. White's pawn just jumped from e2 to e4. Capture it.",
+          "solutions": [
+            "d4e3"
+          ],
+          "hints": [
+            "Which square did the white pawn skip?"
+          ],
+          "explain": "Black's pawn takes on e3, the square White skipped. En passant works for both colours.",
+          "pattern": "en-passant"
+        },
+        {
+          "id": "u11-l3-e6",
+          "type": "findMove",
+          "fen": "4k3/8/4p3/5Pp1/8/8/8/4K3 w - g6 0 1",
+          "prompt": "Black just played g7-g5. Which capture is possible only on this move?",
+          "solutions": [
+            "f5g6"
+          ],
+          "wrong": {
+            "f5e6": "Taking on e6 is an ordinary capture. Only the en passant capture on g6 vanishes if you don't play it now."
+          },
+          "explain": "The capture on g6 exists only right after Black's two-square jump, so it was now or never.",
+          "pattern": "en-passant"
+        }
+      ]
+    },
+    {
+      "id": "u11-l4",
+      "title": "Choosing a promotion",
+      "goal": "Pick the right new piece when a pawn reaches the last row.",
+      "intro": "A pawn that reaches the last row becomes a queen, rook, bishop or knight. Usually you want a queen, but not always.",
+      "exercises": [
+        {
+          "id": "u11-l4-e1",
+          "type": "findMove",
+          "fen": "8/4P3/8/8/k7/8/8/4K3 w - - 0 1",
+          "prompt": "Promote your pawn to a queen.",
+          "solutions": [
+            "e7e8q"
+          ],
+          "hints": [
+            "Push the pawn to the last row, then pick the queen."
+          ],
+          "explain": "The queen is the strongest piece, so she is nearly always the right pick.",
+          "pattern": "promotion"
+        },
+        {
+          "id": "u11-l4-e2",
+          "type": "show",
+          "fen": "8/4P1k1/3q4/8/8/8/5PPP/6K1 w - - 0 1",
+          "prompt": "A knight is the one piece a queen can't copy. A new knight on e8 would check g7 and attack d6 at once.",
+          "arrows": [
+            [
+              "e7",
+              "e8"
+            ],
+            [
+              "e8",
+              "g7",
+              "good"
+            ],
+            [
+              "e8",
+              "d6",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "u11-l4-e3",
+          "type": "findMove",
+          "fen": "8/4P1k1/3q4/8/6n1/8/5PPP/5RK1 w - - 0 1",
+          "prompt": "Promote, but first look at what Black is threatening.",
+          "solutions": [
+            "e7e8n"
+          ],
+          "hints": [
+            "What could Black's queen do on h2?",
+            "Which new piece would give check?"
+          ],
+          "wrong": {
+            "e7e8q": "Black answers Qxh2, checkmate. A knight comes with check, so Black never gets time for that."
+          },
+          "explain": "The knight checks the king, and next move it takes the queen. Black's mating idea is gone.",
+          "pattern": "underpromotion"
+        },
+        {
+          "id": "u11-l4-e4",
+          "type": "quiz",
+          "fen": "8/k1P5/2K5/8/8/8/8/8 w - - 0 1",
+          "prompt": "White is about to promote on c8.",
+          "question": "What happens if the pawn becomes a queen?",
+          "choices": [
+            "Checkmate",
+            "Stalemate: a draw",
+            "Just check"
+          ],
+          "answer": 1,
+          "explain": "A queen on c8 covers every square around the black king without giving check. Black has no move, so it's a draw.",
+          "pattern": "underpromotion"
+        },
+        {
+          "id": "u11-l4-e5",
+          "type": "findMove",
+          "fen": "8/k1P5/2K5/8/8/8/8/8 w - - 0 1",
+          "prompt": "Promote so that Black still has a move, and you can mate next.",
+          "solutions": [
+            "c7c8r"
+          ],
+          "hints": [
+            "Which piece covers rows and columns but not diagonals?"
+          ],
+          "wrong": {
+            "c7c8q": "That's stalemate: Black has no move and isn't in check, so the game is a draw.",
+            "c7c8b": "Black can move, but a king and bishop can't force checkmate. A rook can.",
+            "c7c8n": "Black can move, but a king and knight can't force checkmate. A rook can."
+          },
+          "explain": "A rook doesn't cover a6, so the king must go there. Then the rook mates on a8.",
+          "pattern": "underpromotion"
+        },
+        {
+          "id": "u11-l4-e6",
+          "type": "findMove",
+          "fen": "7k/1P4pp/8/8/8/8/6PP/6K1 w - - 0 1",
+          "prompt": "White to move. Finish the game.",
+          "solutions": [
+            "b7b8q"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Black's king is stuck behind its own pawns."
+          ],
+          "explain": "The new queen checks along the back row, and Black's own pawns block the king's escape.",
+          "pattern": "promotion"
+        }
+      ]
+    }
+  ]
+}

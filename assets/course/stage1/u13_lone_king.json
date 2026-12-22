@@ -1,0 +1,307 @@
+{
+  "id": "u13",
+  "title": "Checkmate a lone king",
+  "subtitle": "Two rooks, queen and king",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "u13-l1",
+      "title": "The two-rook ladder",
+      "goal": "Mate a lone king with two rooks, like climbing a ladder.",
+      "intro": "Two rooks can checkmate a lone king without any help. They take turns, one step at a time, like climbing a ladder.",
+      "exercises": [
+        {
+          "id": "u13-l1-e1",
+          "type": "show",
+          "fen": "8/8/8/4k3/R7/1R6/8/6K1 w - - 0 1",
+          "prompt": "The rook on a4 guards the 4th row, so the king can't come down. Now the other rook checks on b5.",
+          "highlights": [
+            {
+              "square": "a4",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "b3",
+              "b5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "u13-l1-e2",
+          "type": "show",
+          "fen": "8/8/4k3/1R6/R7/8/8/6K1 w - - 0 1",
+          "prompt": "Each check pushes the king up a row. Next come a6, then b7, and then a8 is checkmate.",
+          "arrows": [
+            [
+              "a4",
+              "a6"
+            ],
+            [
+              "b5",
+              "b7"
+            ],
+            [
+              "a6",
+              "a8",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "u13-l1-e3",
+          "type": "findMove",
+          "fen": "8/4k3/R7/8/8/8/8/1R4K1 w - - 0 1",
+          "prompt": "Mate in two. Use the rooks in turn.",
+          "line": [
+            "b1b7",
+            "e7e8",
+            "a6a8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "The rook on a6 already guards the 6th row. Which rook can check on the 7th?"
+          ],
+          "explain": "One rook holds a row, the other checks on the next row. The king runs out of room at the edge.",
+          "pattern": "two-rook-mate"
+        },
+        {
+          "id": "u13-l1-e4",
+          "type": "findMove",
+          "fen": "8/8/8/6k1/R7/1R6/8/6K1 w - - 0 1",
+          "prompt": "Climb the ladder: mate in four.",
+          "line": [
+            "b3b5",
+            "g5g6",
+            "a4a6",
+            "g6g7",
+            "b5b7",
+            "g7g8",
+            "a6a8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Always check with the rook that is lower down."
+          ],
+          "explain": "Check, step up, check, step up. Each move takes away one more row until the king hits the edge.",
+          "pattern": "two-rook-mate"
+        },
+        {
+          "id": "u13-l1-e5",
+          "type": "findMove",
+          "fen": "8/8/2k5/1R6/R7/8/8/6K1 w - - 0 1",
+          "prompt": "The king attacks your rook on b5. Save it, but keep the 5th row guarded.",
+          "solutions": [
+            "b5h5",
+            "b5g5",
+            "b5f5"
+          ],
+          "hints": [
+            "Stay on the same row, as far from the king as you can."
+          ],
+          "wrong": {
+            "b5d5": "The king can take on d5. Go further away.",
+            "b5e5": "One king step and e5 is attacked again. Go all the way to the other side."
+          },
+          "explain": "A rook far away on the same row still blocks the king, and the king can't reach it.",
+          "pattern": "two-rook-mate"
+        },
+        {
+          "id": "u13-l1-e6",
+          "type": "playout",
+          "fen": "8/8/8/3k4/8/8/8/R3K2R w - - 0 1",
+          "prompt": "Checkmate the king with your two rooks.",
+          "goal": "mate",
+          "maxMoves": 20,
+          "hints": [
+            "Put one rook on a row next to the king, then check with the other."
+          ],
+          "explain": "That's the ladder. It works from anywhere on the board.",
+          "pattern": "two-rook-mate"
+        }
+      ]
+    },
+    {
+      "id": "u13-l2",
+      "title": "Queen and king",
+      "goal": "Mate a lone king with your queen and king.",
+      "intro": "A queen can't mate alone, but with her king's help she always can. First shrink the king's space, then bring your king.",
+      "exercises": [
+        {
+          "id": "u13-l2-e1",
+          "type": "show",
+          "fen": "8/8/8/4k3/8/3Q4/8/4K3 w - - 0 1",
+          "prompt": "A queen a knight's jump away from the king builds a box. The king can't cross the d-file or the 3rd row.",
+          "highlights": [
+            {
+              "square": "d3",
+              "kind": "focus"
+            },
+            {
+              "square": "e5",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "d3",
+              "d8"
+            ],
+            [
+              "d3",
+              "h3"
+            ]
+          ]
+        },
+        {
+          "id": "u13-l2-e2",
+          "type": "findMove",
+          "fen": "8/8/4k3/8/8/3Q4/8/4K3 w - - 0 1",
+          "prompt": "The king stepped to e6. Move the queen a knight's jump away to shrink the box.",
+          "solutions": [
+            "d3d4"
+          ],
+          "hints": [
+            "Stay on the d-file, so the king still can't cross it."
+          ],
+          "wrong": {
+            "d3d5": "The king is right next to d5 and would take your queen."
+          },
+          "explain": "From d4 the queen guards the d-file and the 4th row. The king has lost a whole row.",
+          "pattern": "queen-king-mate"
+        },
+        {
+          "id": "u13-l2-e3",
+          "type": "quiz",
+          "fen": "7k/8/6Q1/8/8/8/8/4K3 b - - 0 1",
+          "prompt": "White just played the queen to g6. Black to move.",
+          "question": "What happened?",
+          "choices": [
+            "Checkmate",
+            "Stalemate: a draw",
+            "Nothing special"
+          ],
+          "answer": 1,
+          "explain": "Black's king isn't in check but has no legal move. Always leave the king a square until your own king arrives.",
+          "pattern": "stalemate"
+        },
+        {
+          "id": "u13-l2-e4",
+          "type": "findMove",
+          "fen": "7k/4Q3/6K1/8/8/8/8/8 w - - 0 1",
+          "prompt": "Mate in one. Careful: not every queen move gives check.",
+          "goal": "mate",
+          "hints": [
+            "Which queen moves give check?"
+          ],
+          "wrong": {
+            "e7f7": "Black has no move and isn't in check. That's stalemate, a draw."
+          },
+          "explain": "With your king close, there are several mates. A queen move that only takes squares away can stalemate instead.",
+          "pattern": "queen-king-mate"
+        },
+        {
+          "id": "u13-l2-e5",
+          "type": "findMove",
+          "fen": "6k1/4Q3/8/4K3/8/8/8/8 w - - 0 1",
+          "prompt": "The king is trapped on the edge. Bring your king, then mate.",
+          "line": [
+            "e5f6",
+            "g8h8",
+            "e7g7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "The queen needs a bodyguard next to the square where she mates."
+          ],
+          "explain": "The queen stands right next to the king, and your king protects her. That's the classic finish.",
+          "pattern": "queen-king-mate"
+        },
+        {
+          "id": "u13-l2-e6",
+          "type": "playout",
+          "fen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+          "prompt": "Checkmate the king with your queen and king.",
+          "goal": "mate",
+          "maxMoves": 25,
+          "hints": [
+            "Shrink the box with the queen, a knight's jump from the king.",
+            "Once the king is on the edge, bring your own king closer."
+          ],
+          "explain": "Box, edge, bring the king, mate. And always leave the king a square until your king arrives.",
+          "pattern": "queen-king-mate"
+        }
+      ]
+    },
+    {
+      "id": "u13-l3",
+      "title": "A look ahead: rook and king",
+      "goal": "See how one rook and the king can mate.",
+      "intro": "A single rook can mate too, but it needs its king close by. This is just a first look; you'll practise it later.",
+      "exercises": [
+        {
+          "id": "u13-l3-e1",
+          "type": "show",
+          "fen": "R3k3/8/4K3/8/8/8/8/8 b - - 0 1",
+          "prompt": "The finished picture: the kings face each other, and the rook checks along the edge.",
+          "highlights": [
+            {
+              "square": "e8",
+              "kind": "bad"
+            }
+          ],
+          "arrows": [
+            [
+              "e6",
+              "e7"
+            ],
+            [
+              "a8",
+              "d8"
+            ]
+          ]
+        },
+        {
+          "id": "u13-l3-e2",
+          "type": "findMove",
+          "fen": "4k3/8/4K3/8/8/8/8/R7 w - - 0 1",
+          "prompt": "Mate in one.",
+          "goal": "mate",
+          "hints": [
+            "Your king already guards the row in front of Black's king."
+          ],
+          "explain": "Your king covers d7, e7 and f7, and the rook covers the whole back row.",
+          "pattern": "rook-mate"
+        },
+        {
+          "id": "u13-l3-e3",
+          "type": "quiz",
+          "fen": "R3k3/8/8/8/8/8/8/4K3 b - - 0 1",
+          "prompt": "Black is in check from the rook.",
+          "question": "Is it checkmate?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "The king simply steps up to the 7th row. Without its king nearby, one rook can't cover enough squares.",
+          "pattern": "rook-mate"
+        },
+        {
+          "id": "u13-l3-e4",
+          "type": "findMove",
+          "fen": "8/8/8/5K1k/8/8/8/R7 w - - 0 1",
+          "prompt": "Mate in one.",
+          "goal": "mate",
+          "hints": [
+            "Black's king is on the edge. Which edge?"
+          ],
+          "explain": "Your king guards g4, g5 and g6, and the rook checks along the whole h-file.",
+          "pattern": "rook-mate"
+        }
+      ]
+    }
+  ]
+}

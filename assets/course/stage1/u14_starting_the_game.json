@@ -1,0 +1,469 @@
+{
+  "id": "u14",
+  "title": "Starting the game",
+  "subtitle": "Centre, development and a safe king",
+  "icon": "n",
+  "lessons": [
+    {
+      "id": "u14-l1",
+      "title": "Control the centre",
+      "goal": "Start the game by claiming the middle of the board.",
+      "intro": "The first moves set up your whole game. Three simple ideas will guide you: take the centre, bring out your pieces, and keep your king safe.",
+      "exercises": [
+        {
+          "id": "u14-l1-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "These four squares are the centre. Pieces there reach more of the board, so both sides fight for them.",
+          "highlights": [
+            {
+              "square": "d4",
+              "kind": "focus"
+            },
+            {
+              "square": "e4",
+              "kind": "focus"
+            },
+            {
+              "square": "d5",
+              "kind": "focus"
+            },
+            {
+              "square": "e5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "u14-l1-e2",
+          "type": "quiz",
+          "fen": "4k3/8/8/8/4N3/8/8/N3K3 w - - 0 1",
+          "prompt": "Two white knights: one in the centre, one in the corner.",
+          "question": "Which knight reaches more squares?",
+          "choices": [
+            "The one on e4",
+            "The one on a1",
+            "They reach the same number"
+          ],
+          "answer": 0,
+          "explain": "From e4 the knight reaches 8 squares, from a1 only 2. Pieces work best near the centre.",
+          "pattern": "center-control"
+        },
+        {
+          "id": "u14-l1-e3",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Make a strong first move: put a pawn in the centre.",
+          "solutions": [
+            "e2e4",
+            "d2d4"
+          ],
+          "hints": [
+            "Which pawns stand in front of the king and queen?"
+          ],
+          "wrong": {
+            "e2e3": "That's a fine move, but the pawn stops short of the centre. Two squares forward claims it.",
+            "d2d3": "That's playable, but the pawn stops short of the centre. Two squares forward claims it.",
+            "a2a4": "Edge pawns don't help in the centre. Aim for the middle.",
+            "h2h4": "Edge pawns don't help in the centre. Aim for the middle."
+          },
+          "explain": "A pawn on e4 or d4 takes space in the centre and opens lines for your queen and a bishop.",
+          "pattern": "center-control"
+        },
+        {
+          "id": "u14-l1-e4",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "prompt": "After the pawn moves, your queen and bishop have open paths. More pieces can join the game.",
+          "highlights": [
+            {
+              "square": "e4",
+              "kind": "good"
+            }
+          ],
+          "arrows": [
+            [
+              "d1",
+              "h5"
+            ],
+            [
+              "f1",
+              "a6"
+            ]
+          ]
+        },
+        {
+          "id": "u14-l1-e5",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "prompt": "Black to move. Answer by claiming the centre too.",
+          "solutions": [
+            "e7e5",
+            "d7d5"
+          ],
+          "hints": [
+            "You can push a centre pawn two squares as well."
+          ],
+          "explain": "Now Black has a share of the centre as well. Both sides have room for their pieces.",
+          "pattern": "center-control"
+        },
+        {
+          "id": "u14-l1-e6",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "prompt": "Black played a quiet move. Use the chance to take more of the centre.",
+          "solutions": [
+            "d2d4"
+          ],
+          "hints": [
+            "Can a second pawn join the one on e4?"
+          ],
+          "explain": "Two pawns side by side on e4 and d4 control the whole centre. Black has to work hard to challenge them.",
+          "pattern": "center-control"
+        }
+      ]
+    },
+    {
+      "id": "u14-l2",
+      "title": "Bring out your pieces",
+      "goal": "Develop knights and bishops early.",
+      "intro": "Developing means moving your knights and bishops off the back row, so they can join the fight.",
+      "exercises": [
+        {
+          "id": "u14-l2-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "prompt": "Knights and bishops are ready to come out. Good squares point toward the centre.",
+          "arrows": [
+            [
+              "g1",
+              "f3",
+              "good"
+            ],
+            [
+              "b1",
+              "c3",
+              "good"
+            ],
+            [
+              "f1",
+              "c4",
+              "good"
+            ],
+            [
+              "f1",
+              "b5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "u14-l2-e2",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "prompt": "Bring out a knight or a bishop.",
+          "solutions": [
+            "g1f3",
+            "b1c3",
+            "f1c4",
+            "f1b5"
+          ],
+          "hints": [
+            "Knights like f3 and c3. Bishops like long, open diagonals."
+          ],
+          "wrong": {
+            "g1h3": "A knight on the edge reaches fewer squares. f3 points at the centre.",
+            "d1h5": "That's the queen. You'll soon see why she should wait.",
+            "d1f3": "That's the queen. You'll soon see why she should wait."
+          },
+          "explain": "Your piece now helps fight for the centre. Every new piece in play makes your position stronger.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "u14-l2-e3",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "prompt": "Black to move. White attacks your e5 pawn. Defend it by bringing out a piece.",
+          "solutions": [
+            "b8c6"
+          ],
+          "hints": [
+            "Which piece can come out and guard e5 at the same time?"
+          ],
+          "wrong": {
+            "f8d6": "That guards e5, but the bishop blocks your d-pawn. A knight does the job better.",
+            "d8f6": "That guards e5, but the queen comes out early and can be chased. Use a knight.",
+            "d8e7": "That guards e5, but it brings out the queen instead of a new piece."
+          },
+          "explain": "The knight guards e5 and joins the game in one move. That's what good development looks like.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "u14-l2-e4",
+          "type": "quiz",
+          "prompt": "It's the opening. Your knight is already on f3, and your other pieces haven't moved.",
+          "question": "What's usually better?",
+          "choices": [
+            "Move the knight again",
+            "Bring out a different piece"
+          ],
+          "answer": 1,
+          "explain": "Each move should bring a new piece into play. A knight that hops twice leaves the others asleep at home.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "u14-l2-e5",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "prompt": "Bring out another piece (not a pawn).",
+          "solutions": [
+            "f1c4",
+            "f1b5",
+            "b1c3",
+            "f1e2"
+          ],
+          "hints": [
+            "Which pieces are still on the back row?"
+          ],
+          "wrong": {
+            "f1d3": "That bishop blocks your d-pawn, which then can't move. Pick a square that keeps lanes open.",
+            "f3g5": "Moving the same knight twice is slow. Bring out a new piece instead."
+          },
+          "explain": "Another piece is in the game, and your king is one step closer to castling.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "u14-l2-e6",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+          "prompt": "Both knights are out. What comes next?",
+          "solutions": [
+            "f1c4",
+            "f1b5",
+            "f1e2"
+          ],
+          "hints": [
+            "Which piece is standing between your king and rook?"
+          ],
+          "wrong": {
+            "f1d3": "That bishop blocks your d-pawn. Choose a square that keeps lanes open."
+          },
+          "explain": "With the bishop out, nothing stands between your king and the h1 rook. You can castle next.",
+          "pattern": "develop-pieces"
+        }
+      ]
+    },
+    {
+      "id": "u14-l3",
+      "title": "Castle early",
+      "goal": "Get your king to safety in the first moves.",
+      "intro": "In the centre, a king gets in the way and can be attacked. Castling early hides it and brings a rook into play.",
+      "exercises": [
+        {
+          "id": "u14-l3-e1",
+          "type": "show",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 2 5",
+          "prompt": "After castling, White's king sits behind a wall of pawns, and the rook on f1 is ready to join the game.",
+          "highlights": [
+            {
+              "square": "g1",
+              "kind": "good"
+            },
+            {
+              "square": "f2",
+              "kind": "focus"
+            },
+            {
+              "square": "g2",
+              "kind": "focus"
+            },
+            {
+              "square": "h2",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "u14-l3-e2",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "Your knight and bishop are out. Make your king safe.",
+          "solutions": [
+            "e1g1"
+          ],
+          "goal": "castle",
+          "hints": [
+            "Is the path between your king and the h1 rook clear?"
+          ],
+          "explain": "Your king is safe on g1, and the rook moves toward the centre where it can help.",
+          "pattern": "castle-early"
+        },
+        {
+          "id": "u14-l3-e3",
+          "type": "quiz",
+          "prompt": "Think about why players castle in the first few moves.",
+          "question": "What does castling early do?",
+          "choices": [
+            "Hides the king behind pawns and brings a rook out",
+            "Wins a pawn",
+            "Gets the queen into the game"
+          ],
+          "answer": 0,
+          "explain": "Castling does two jobs in one move: it tucks the king away and lets a corner rook join the fight.",
+          "pattern": "castle-early"
+        },
+        {
+          "id": "u14-l3-e4",
+          "type": "findMove",
+          "fen": "r1bqk2r/ppppbppp/2n2n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 5",
+          "prompt": "Black to move. Your pieces are ready. Make your king safe.",
+          "solutions": [
+            "e8g8"
+          ],
+          "goal": "castle",
+          "hints": [
+            "Your bishop and knight have cleared the way."
+          ],
+          "explain": "Black's king is tucked away on g8 and the rook comes to f8.",
+          "pattern": "castle-early"
+        },
+        {
+          "id": "u14-l3-e5",
+          "type": "quiz",
+          "prompt": "To dodge a threat, you moved your king from e1 to f1 early in the game.",
+          "question": "What did that cost you?",
+          "choices": [
+            "Nothing",
+            "The right to castle",
+            "Your rook"
+          ],
+          "answer": 1,
+          "explain": "A king that has moved can never castle. That's why players try to castle before trouble starts.",
+          "pattern": "castle-early"
+        },
+        {
+          "id": "u14-l3-e6",
+          "type": "findMove",
+          "fen": "r1bqk2r/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 9",
+          "prompt": "White to move. The centre is wide open. Look after your king.",
+          "solutions": [
+            "e1g1"
+          ],
+          "goal": "castle",
+          "hints": [
+            "Open lines in the centre point straight at e1."
+          ],
+          "explain": "With the centre open, a king on e1 can be checked along the e-file. Castling now puts it safely on g1.",
+          "pattern": "castle-early"
+        }
+      ]
+    },
+    {
+      "id": "u14-l4",
+      "title": "Keep the queen back",
+      "goal": "See why the queen should wait in the opening.",
+      "intro": "The queen is your strongest piece, so every attack on her forces you to move her again. Early on, that costs you time.",
+      "exercises": [
+        {
+          "id": "u14-l4-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+          "prompt": "White brought the queen out on move two. She attacks e5 and eyes f7, but she can be chased.",
+          "arrows": [
+            [
+              "h5",
+              "e5",
+              "bad"
+            ],
+            [
+              "h5",
+              "f7",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "u14-l4-e2",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+          "prompt": "Black to move. Your e5 pawn is attacked. Defend it and bring out a piece.",
+          "solutions": [
+            "b8c6"
+          ],
+          "hints": [
+            "Which knight can reach a square that guards e5?"
+          ],
+          "wrong": {
+            "g8f6": "The knight attacks the queen, but she takes on e5 with check. Guard e5 first."
+          },
+          "explain": "The knight guards e5 and joins the game. Black develops while White's queen has done little.",
+          "pattern": "early-queen"
+        },
+        {
+          "id": "u14-l4-e3",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "prompt": "Black to move. White threatens checkmate. Stop it.",
+          "solutions": [
+            "g7g6",
+            "d8e7",
+            "d8f6",
+            "g8h6"
+          ],
+          "hints": [
+            "Look at f7. Which white pieces aim at it?"
+          ],
+          "wrong": {
+            "g8f6": "That attacks the queen, but she takes on f7, and it's checkmate. Check every threat first."
+          },
+          "explain": "The queen and bishop both aim at f7, and only the king defended it. Now f7 is safe.",
+          "pattern": "early-queen"
+        },
+        {
+          "id": "u14-l4-e4",
+          "type": "show",
+          "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+          "prompt": "The pawn on g6 also attacks the queen. White must move her again while Black brings out more pieces.",
+          "arrows": [
+            [
+              "g6",
+              "h5",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "u14-l4-e5",
+          "type": "quiz",
+          "prompt": "Think about the queen in the first few moves.",
+          "question": "Why is bringing the queen out early risky?",
+          "choices": [
+            "Enemy pieces attack her and gain time",
+            "She can't go back home",
+            "It's against the rules"
+          ],
+          "answer": 0,
+          "explain": "Each attack on the queen forces her to move again. Meanwhile the opponent develops a new piece with every move.",
+          "pattern": "early-queen"
+        },
+        {
+          "id": "u14-l4-e6",
+          "type": "findMove",
+          "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+          "prompt": "White to move. Black's queen came out early. Make her pay for it.",
+          "solutions": [
+            "b1c3"
+          ],
+          "hints": [
+            "Which developing move also attacks the queen?"
+          ],
+          "wrong": {
+            "f1c4": "The queen simply takes your bishop, because nothing guards c4."
+          },
+          "explain": "The knight develops and attacks the queen at the same time. She has to move again, and you gain time.",
+          "pattern": "early-queen"
+        }
+      ]
+    }
+  ]
+}
