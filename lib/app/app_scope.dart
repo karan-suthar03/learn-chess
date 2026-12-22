@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../lessons/model.dart';
 import '../progress/progress.dart';
+import '../puzzles/puzzle.dart';
 import 'sound.dart';
 
 /// Gives every screen access to the course, the learner's progress and sound.
@@ -11,11 +12,15 @@ class AppScope extends InheritedNotifier<Progress> {
     required this.course,
     required Progress progress,
     required this.sounds,
+    this.puzzles,
     required super.child,
   }) : super(notifier: progress);
 
   final Course course;
   final Sounds sounds;
+
+  /// The puzzle packs, or null when none could be loaded.
+  final PuzzleBank? puzzles;
 
   Progress get progress => notifier!;
 

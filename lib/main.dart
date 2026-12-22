@@ -6,12 +6,15 @@ import 'app/sound.dart';
 import 'app/theme.dart';
 import 'lessons/model.dart';
 import 'progress/progress.dart';
+import 'puzzles/puzzle.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final puzzlesFuture = _loadPuzzles();
   final course = await Course.load(rootBundle);
+  final puzzles = await puzzlesFuture;
   final progress = Progress();
   await progress.load();
   final sounds = Sounds.instance
@@ -19,7 +22,19 @@ Future<void> main() async {
     ..haptics = progress.settings.haptics;
   // Not awaited: sounds load in the background.
   sounds.init();
-  runApp(LearnChessApp(course: course, progress: progress, sounds: sounds));
+  runApp(LearnChessApp(
+      course: course, progress: progress, sounds: sounds, puzzles: puzzles));
+}
+
+/// Puzzles are optional: if the packs are missing or broken the app still
+/// runs and the puzzle screens say puzzles are on their way.
+Future<PuzzleBank?> _loadPuzzles() async {
+  try {
+    return await PuzzleBank.load(rootBundle);
+  } catch (e) {
+    debugPrint('Could not load puzzles: $e');
+    return null;
+  }
 }
 
 class LearnChessApp extends StatelessWidget {
@@ -28,11 +43,13 @@ class LearnChessApp extends StatelessWidget {
     required this.course,
     required this.progress,
     required this.sounds,
+    this.puzzles,
   });
 
   final Course course;
   final Progress progress;
   final Sounds sounds;
+  final PuzzleBank? puzzles;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +57,7 @@ class LearnChessApp extends StatelessWidget {
       course: course,
       progress: progress,
       sounds: sounds,
+      puzzles: puzzles,
       child: ListenableBuilder(
         listenable: progress,
         builder: (context, _) {

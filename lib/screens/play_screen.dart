@@ -13,6 +13,7 @@ import '../engine/coach.dart' as coach;
 import '../progress/glicko2.dart';
 import '../progress/progress.dart';
 import '../ui/widgets.dart';
+import 'puzzles_screen.dart';
 import 'review_screen.dart';
 
 /// A computer opponent with a friendly name.
@@ -112,6 +113,11 @@ class PlayTab extends StatelessWidget {
                     ],
                   ),
                 ),
+                // Puzzle trainer entry.
+                const PuzzlesCard(),
+                const SizedBox(height: Gap.xl),
+                Text('Games', style: context.text.titleMedium),
+                const SizedBox(height: Gap.m),
                 _OpponentCard(opponent: rec, recommended: true),
                 const SizedBox(height: Gap.xl),
                 Text('Everyone', style: context.text.titleMedium),
