@@ -1,0 +1,475 @@
+{
+  "id": "s3u01",
+  "title": "Blunder check",
+  "subtitle": "Look before every move",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s3u01-l1",
+      "title": "Checks, captures, threats",
+      "goal": "Before each move, look at every check, capture and threat for both sides.",
+      "intro": "Most lost games are lost to one missed move. A blunder check is three quick questions, asked before every move you play.",
+      "exercises": [
+        {
+          "id": "s3u01-l1-e1",
+          "type": "show",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "Ask: what checks, captures and threats are there, for both sides? Here Ng5 would attack f7 twice.",
+          "arrows": [
+            [
+              "f3",
+              "g5"
+            ],
+            [
+              "g5",
+              "f7"
+            ],
+            [
+              "c4",
+              "f7"
+            ]
+          ]
+        },
+        {
+          "id": "s3u01-l1-e2",
+          "type": "tapSquare",
+          "fen": "r2q1rk1/pp2bppp/2n1bn2/2pp4/3P4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 9",
+          "prompt": "Tap every black piece or pawn that White can capture right now.",
+          "squares": [
+            "c5",
+            "d5",
+            "h7"
+          ],
+          "goal": "all",
+          "hints": [
+            "Go piece by piece: what can each white piece take?",
+            "Don't forget your pawns and your bishop."
+          ],
+          "explain": "White can take on c5, d5 and h7. Seeing every capture comes first. Whether each one is good is the next question.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l1-e3",
+          "type": "tapSquare",
+          "fen": "rnbqk2r/pp3ppp/5n2/2bp4/8/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+          "prompt": "Tap every white piece that can give check this move.",
+          "squares": [
+            "d1",
+            "f1"
+          ],
+          "goal": "all",
+          "hints": [
+            "Black's king is still on e8. Which lines lead to it?",
+            "Look at the open e-file and the diagonal to e8."
+          ],
+          "explain": "The queen can check from e2 and the bishop from b5. Checks are the most forcing moves, so always list them first.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l1-e4",
+          "type": "quiz",
+          "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/2B1P1n1/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 3 6",
+          "prompt": "Black just played ...Ng4.",
+          "question": "What is Black threatening?",
+          "choices": [
+            "Nxf2, hitting your queen and rook",
+            "Qh4 mate",
+            "Nothing yet"
+          ],
+          "answer": 0,
+          "explain": "Together with the bishop on c5, the knight hits f2. Nxf2 would attack your queen and the rook on h1 at once.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l1-e5",
+          "type": "findMove",
+          "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/4P1b1/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+          "prompt": "White to move. Run your check: is anything loose?",
+          "solutions": [
+            "d1g4"
+          ],
+          "hints": [
+            "Which black piece has no defender?",
+            "Can your queen reach it?"
+          ],
+          "explain": "Qxg4 wins a bishop. The bishop had no defender, and the queen could reach it because nothing stood on e2 or f3.",
+          "pattern": "hanging-piece"
+        },
+        {
+          "id": "s3u01-l1-e6",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pppp2pp/8/n3pp2/4P3/2N5/PPP2PPP/R1BQ1RK1 w - - 0 9",
+          "prompt": "White to move. Look at every check. One of them wins something.",
+          "solutions": [
+            "d1d5"
+          ],
+          "hints": [
+            "Black's f-pawn has moved. Which diagonal leads to the king?",
+            "Is any black piece loose on the same row as that check?"
+          ],
+          "explain": "Qd5+ checks the king and attacks the loose knight on a5. Black must answer the check, and Qxa5 follows.",
+          "pattern": "double-attack"
+        }
+      ]
+    },
+    {
+      "id": "s3u01-l2",
+      "title": "What changed?",
+      "goal": "After each move by your opponent, ask what it attacks and what it stopped guarding.",
+      "intro": "Your opponent's last move is the best clue you have. It may attack something new, and it may leave something behind.",
+      "exercises": [
+        {
+          "id": "s3u01-l2-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pp3ppp/2n1p3/3p4/3P2n1/2PQ4/PPB2PPP/R1B2RK1 w - - 0 12",
+          "prompt": "Every move does two things. Black's knight went to g4 to attack h2, but it no longer guards h7.",
+          "arrows": [
+            [
+              "f6",
+              "g4",
+              "focus"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "h7",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u01-l2-e2",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp3ppp/2n1p3/3p4/3P2n1/2PQ4/PPB2PPP/R1B2RK1 w - - 0 12",
+          "prompt": "White to move. Use what Black's last move left behind.",
+          "goal": "mate",
+          "hints": [
+            "What was the knight on f6 guarding?",
+            "Your queen and bishop both aim at one square."
+          ],
+          "explain": "Qxh7 is checkmate. The knight used to guard h7, and the bishop on c2 now backs up the queen.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l2-e3",
+          "type": "tapSquare",
+          "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "prompt": "Black just played ...Bb4. Tap the white piece it attacks.",
+          "squares": [
+            "c3"
+          ],
+          "goal": "all",
+          "hints": [
+            "Follow the bishop's diagonals from b4.",
+            "Which piece is on the line between the bishop and your king?"
+          ],
+          "explain": "The bishop attacks the knight on c3. The knight is also pinned: if it moved, your king would be in check.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l2-e4",
+          "type": "findMove",
+          "fen": "r1b2rk1/pp3ppp/2pn4/q3p3/4P3/1BN5/PPP1QPPP/3R1RK1 w - - 0 14",
+          "prompt": "Black's queen just left d8 for a5. What did it leave behind?",
+          "solutions": [
+            "d1d6"
+          ],
+          "hints": [
+            "What was the queen guarding on the d-file?",
+            "Is the knight on d6 defended now?"
+          ],
+          "explain": "Rxd6 wins a knight. The queen on d8 was its only guard, and after ...Qa5 nothing protects it.",
+          "pattern": "hanging-piece"
+        },
+        {
+          "id": "s3u01-l2-e5",
+          "type": "findMove",
+          "fen": "r2q1rk1/pppb1p1p/3bpn2/3p2p1/3P3N/2NBP3/PPP2PPP/R1BQ1RK1 w - - 0 9",
+          "prompt": "Black just played ...g5. Deal with the threat.",
+          "solutions": [
+            "h4f3"
+          ],
+          "hints": [
+            "What does the pawn on g5 attack?",
+            "Check each square the knight can go to. Which one is safe?"
+          ],
+          "explain": "Nf3 is the only safe square for the knight. On f5 or g6 a pawn takes it, and g3 would only lose the knight for a pawn.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s3u01-l2-e6",
+          "type": "findMove",
+          "fen": "6k1/ppq2ppp/2p5/8/1Q4b1/1P3N2/P1Pr1PPP/4R1K1 w - - 0 25",
+          "prompt": "Black's rook just left d8 to take on d2. What did that change?",
+          "goal": "mate",
+          "hints": [
+            "Who guards the back row now?",
+            "Is your e-file open all the way?"
+          ],
+          "explain": "Re8 is checkmate. The rook on d8 was guarding the back row, and the king has no escape square.",
+          "pattern": "back-rank-mate"
+        }
+      ]
+    },
+    {
+      "id": "s3u01-l3",
+      "title": "Does my move hang something?",
+      "goal": "Before you move a piece, check what it was guarding.",
+      "intro": "A piece can look idle and still have a job. Before you move it, ask what it guards and what would happen without it.",
+      "exercises": [
+        {
+          "id": "s3u01-l3-e1",
+          "type": "show",
+          "fen": "r1b2rk1/ppp1bppp/4p3/3pn2q/3P2n1/2NBPN2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+          "prompt": "The knight on f3 is what stops Qxh2. If it moves away, Qxh2 is checkmate.",
+          "arrows": [
+            [
+              "h5",
+              "h2",
+              "bad"
+            ],
+            [
+              "g4",
+              "h2",
+              "bad"
+            ],
+            [
+              "f3",
+              "h2"
+            ]
+          ]
+        },
+        {
+          "id": "s3u01-l3-e2",
+          "type": "quiz",
+          "fen": "r1b2rk1/ppp1bppp/4p3/3pn2q/3P2n1/2NBPN2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+          "prompt": "The black knight on e5 is attacked by your knight and your d-pawn.",
+          "question": "Should the knight on f3 take on e5?",
+          "choices": [
+            "Yes, it wins a knight",
+            "No, Qxh2 would be mate"
+          ],
+          "answer": 1,
+          "explain": "The knight on f3 is guarding h2. Take with the pawn instead: dxe5 wins material and keeps the guard in place.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l3-e3",
+          "type": "findMove",
+          "fen": "r2qkb1r/ppp1pppp/3p1n2/4n3/3PP1b1/P1N2N2/1PP2PPP/R1BQKB1R w KQkq - 1 6",
+          "prompt": "White to move. Win the knight on e5, with the right piece.",
+          "solutions": [
+            "d4e5"
+          ],
+          "hints": [
+            "The knight on f3 stands between the bishop on g4 and your queen.",
+            "Which other piece can take on e5?"
+          ],
+          "explain": "dxe5 wins the knight. If the knight on f3 took instead, it would stop shielding the queen, and Bxd1 would win it.",
+          "wrong": {
+            "f3e5": "The knight was shielding your queen. Now Bxd1 takes it."
+          },
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l3-e4",
+          "type": "quiz",
+          "prompt": "A quick habit for every move.",
+          "question": "Before you move a piece, what should you check?",
+          "choices": [
+            "What it was guarding",
+            "Whether it looks active",
+            "How far it can travel"
+          ],
+          "answer": 0,
+          "explain": "A piece that guards something has a job. Moving it can leave a piece, a square or even your king open.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l3-e5",
+          "type": "findMove",
+          "fen": "3r2k1/p4pp1/1pq1b2p/4n3/8/6Q1/PPP2PPP/1N2R1K1 w - - 0 22",
+          "prompt": "White to move. The black knight on e5 is loose. Take it safely.",
+          "solutions": [
+            "g3e5"
+          ],
+          "hints": [
+            "What is your rook on e1 doing for your king?",
+            "Which other piece can take on e5?"
+          ],
+          "explain": "Qxe5 wins the knight. Rxe5 would also take it, but then Rd1+ mates: the rook was the only guard of your back row.",
+          "wrong": {
+            "e1e5": "Your rook was guarding the back row. Now Rd1+ forces mate there."
+          },
+          "pattern": "blunder-check"
+        }
+      ]
+    },
+    {
+      "id": "s3u01-l4",
+      "title": "Does my move allow a trick?",
+      "goal": "Check that your move doesn't walk into a fork, a pin or a mate.",
+      "intro": "Picture your move on the board, then look at it with your opponent's eyes. Their checks, captures and forks come first.",
+      "exercises": [
+        {
+          "id": "s3u01-l4-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/ppp2ppp/3p1n2/4p3/3nP3/2bP1NP1/PPPQ1PBP/R1B2RK1 w - - 0 10",
+          "prompt": "Black just took on c3. Before you take back, picture each capture. After Qxc3, which black move would hurt?",
+          "highlights": [
+            {
+              "square": "c3",
+              "kind": "focus"
+            },
+            {
+              "square": "e2",
+              "kind": "hint"
+            }
+          ]
+        },
+        {
+          "id": "s3u01-l4-e2",
+          "type": "findMove",
+          "fen": "r1bq1rk1/ppp2ppp/3p1n2/4p3/3nP3/2bP1NP1/PPPQ1PBP/R1B2RK1 w - - 0 10",
+          "prompt": "White to move. Take back on c3 safely.",
+          "solutions": [
+            "b2c3"
+          ],
+          "hints": [
+            "What does your queen on d2 guard right now?",
+            "Where could the knight on d4 jump if the queen moved?"
+          ],
+          "explain": "bxc3 takes back with the pawn. Qxc3 would leave e2 unguarded, and Ne2+ would fork your king and queen.",
+          "wrong": {
+            "d2c3": "Now Ne2+ forks your king and your queen."
+          },
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l4-e3",
+          "type": "quiz",
+          "fen": "r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+          "prompt": "The pawn on d5 is attacked twice. The knight on f6 looks pinned.",
+          "question": "Is Nxd5 safe here?",
+          "choices": [
+            "Yes, it wins a pawn",
+            "No, it loses a piece"
+          ],
+          "answer": 1,
+          "explain": "After Nxd5 Nxd5 Bxd8, Black plays Bb4+ and wins the queen back with a piece extra. The knight was never truly pinned.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l4-e4",
+          "type": "quiz",
+          "prompt": "One more habit.",
+          "question": "After you pick a move, what do you look for before playing it?",
+          "choices": [
+            "Their checks, captures and threats after it",
+            "A faster way to attack",
+            "Nothing, if the move looks good"
+          ],
+          "answer": 0,
+          "explain": "Imagine the position after your move and run the same three questions for your opponent. That is where tricks hide.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l4-e5",
+          "type": "findMove",
+          "fen": "r2qkbnr/ppp2ppp/3p4/4p3/2PnP1b1/P1N4P/1P1P1PP1/R1BQKBNR w KQkq - 1 6",
+          "prompt": "White to move. The bishop on g4 attacks your queen.",
+          "solutions": [
+            "h3g4"
+          ],
+          "hints": [
+            "Two of your pieces can take the bishop. What is your queen guarding?",
+            "What could the knight on d4 do if c2 had no guard?"
+          ],
+          "explain": "hxg4 wins the bishop. Qxg4 would also take it, but then Nc2+ forks your king and the rook on a1.",
+          "wrong": {
+            "d1g4": "Your queen was guarding c2. Now Nc2+ forks your king and rook."
+          },
+          "pattern": "blunder-check"
+        }
+      ]
+    },
+    {
+      "id": "s3u01-l5",
+      "title": "Mixed review",
+      "goal": "Use the full blunder check in fresh positions.",
+      "intro": "Each position needs a blunder check. Some reward an alert eye, others punish a careless one.",
+      "exercises": [
+        {
+          "id": "s3u01-l5-e1",
+          "type": "show",
+          "fen": "r1bqkb1r/2pp1ppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq b6 0 6",
+          "prompt": "Three questions before every move: checks, captures, threats. Ask them about your opponent's move too.",
+          "highlights": [
+            {
+              "square": "b5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u01-l5-e2",
+          "type": "findMove",
+          "fen": "r1bqkb1r/2pp1ppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq b6 0 6",
+          "prompt": "Black just played ...b5. What is the threat, and how do you meet it?",
+          "solutions": [
+            "a4b3"
+          ],
+          "hints": [
+            "What does the pawn on b5 attack?",
+            "Which retreat square is still safe?"
+          ],
+          "explain": "Bb3 is the only safe square. Bxb5 axb5 gives the bishop for a pawn, and leaving it on a4 loses it to bxa4.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s3u01-l5-e3",
+          "type": "findMove",
+          "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
+          "prompt": "Black's knight just went back to f6. What did that open?",
+          "solutions": [
+            "e5c6"
+          ],
+          "hints": [
+            "Your queen and Black's king share a file. What stands between them?",
+            "Which knight move gives check and attacks the queen?"
+          ],
+          "explain": "Nc6+ is a discovered check from your queen, and the knight attacks the queen on d8. Black must answer the check and loses the queen.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s3u01-l5-e4",
+          "type": "quiz",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+          "prompt": "Black to move. White's knight just jumped to g5.",
+          "question": "What does it threaten?",
+          "choices": [
+            "Nxf7, forking the queen and the rook",
+            "Nothing, it can be taken",
+            "Qh5 mate"
+          ],
+          "answer": 0,
+          "explain": "With the bishop on c4, f7 is attacked twice and guarded only by the king. Nxf7 would fork the queen on d8 and the rook on h8.",
+          "pattern": "blunder-check"
+        },
+        {
+          "id": "s3u01-l5-e5",
+          "type": "findMove",
+          "fen": "6k1/pp3ppp/8/8/8/5N2/rq3PPP/3R2K1 w - - 0 30",
+          "prompt": "Black's queen just grabbed your pawn on b2. What did it leave behind?",
+          "goal": "mate",
+          "hints": [
+            "Who guards Black's back row now?",
+            "Can anything block a check on d8?"
+          ],
+          "explain": "Rd8 is checkmate. The queen left the back row to win a pawn, and Black's king has no escape square.",
+          "pattern": "back-rank-mate"
+        }
+      ]
+    }
+  ]
+}
