@@ -1,0 +1,551 @@
+{
+  "id": "u09",
+  "title": "Check",
+  "subtitle": "When the king is attacked",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "u09-l1",
+      "title": "What is check?",
+      "goal": "Notice when a king is under attack.",
+      "intro": "When a piece attacks the enemy king, that king is in check. A king in check must get out of it on the very next move.",
+      "exercises": [
+        {
+          "id": "u09-l1-e1",
+          "type": "show",
+          "fen": "4k3/8/8/8/8/8/8/4R1K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "The rook attacks the black king. That's called check, and Black must deal with it right away.",
+          "arrows": [
+            [
+              "e1",
+              "e8",
+              "bad"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "e8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "u09-l1-e2",
+          "type": "quiz",
+          "fen": "4k3/8/8/8/B7/8/8/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Look at the black king on e8.",
+          "question": "Is the black king in check?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "hints": [
+            "Follow the bishop's diagonals."
+          ],
+          "explain": "The bishop's diagonal runs from a4 straight to e8. Any piece that attacks the king gives check.",
+          "pattern": "spot-check"
+        },
+        {
+          "id": "u09-l1-e3",
+          "type": "quiz",
+          "fen": "4k3/3p4/8/8/B7/8/8/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Now a black pawn has stepped onto d7.",
+          "question": "Is the black king in check?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "The pawn on d7 stands in the bishop's way, so the king is not attacked.",
+          "pattern": "spot-check"
+        },
+        {
+          "id": "u09-l1-e4",
+          "type": "quiz",
+          "fen": "4k3/8/5N2/8/8/8/8/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Look at the knight on f6.",
+          "question": "Is the black king in check?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "hints": [
+            "Picture the knight's L-shaped jumps."
+          ],
+          "explain": "One L-shaped jump takes the knight from f6 to e8, so the king is attacked. Knight checks don't need an open line.",
+          "pattern": "spot-check"
+        },
+        {
+          "id": "u09-l1-e5",
+          "type": "quiz",
+          "fen": "4k3/4P3/8/8/8/8/8/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "A white pawn stands right in front of the king.",
+          "question": "Is the black king in check?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "hints": [
+            "Which squares does a pawn attack?"
+          ],
+          "explain": "Pawns capture diagonally forward. A pawn straight in front of the king doesn't attack it.",
+          "pattern": "spot-check"
+        },
+        {
+          "id": "u09-l1-e6",
+          "type": "tapSquare",
+          "fen": "4k3/5ppp/8/1B6/8/5N2/8/3R2K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "The black king is in check. Tap the white piece giving check.",
+          "squares": [
+            "b5"
+          ],
+          "hints": [
+            "Which piece has a clear path to e8?"
+          ],
+          "explain": "The bishop on b5 attacks e8 along its diagonal. The rook and the knight don't reach the king.",
+          "pattern": "spot-check"
+        },
+        {
+          "id": "u09-l1-e7",
+          "type": "quiz",
+          "fen": "4k3/8/8/8/8/3n4/8/4K3 w - - 0 1",
+          "prompt": "Now look at your own king on e1.",
+          "question": "Is your king in check?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "The knight on d3 attacks e1. Watching for checks on your own king matters just as much.",
+          "pattern": "spot-check"
+        }
+      ]
+    },
+    {
+      "id": "u09-l2",
+      "title": "Give check",
+      "goal": "Move a piece so that it attacks the enemy king.",
+      "intro": "Giving check forces your opponent to answer it. A check isn't always the best move, but you should always notice the checks you have.",
+      "exercises": [
+        {
+          "id": "u09-l2-e1",
+          "type": "show",
+          "fen": "4k3/8/8/8/8/8/8/R5K1 w - - 0 1",
+          "prompt": "Moving the rook to a8 would attack the king along the top row. That move gives check.",
+          "arrows": [
+            [
+              "a1",
+              "a8",
+              "good"
+            ],
+            [
+              "a8",
+              "e8",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "u09-l2-e2",
+          "type": "findMove",
+          "fen": "4k3/8/8/8/8/8/8/2R3K1 w - - 0 1",
+          "prompt": "Give check with your rook.",
+          "goal": "check",
+          "hints": [
+            "The king is on e8. Which row and which column lead to it?"
+          ],
+          "explain": "The rook attacks the king along a straight line. Both c8 and e1 give check.",
+          "pattern": "give-check"
+        },
+        {
+          "id": "u09-l2-e3",
+          "type": "findMove",
+          "fen": "6k1/6pp/8/8/8/8/4B3/6K1 w - - 0 1",
+          "prompt": "Give check with your bishop.",
+          "goal": "check",
+          "hints": [
+            "Which diagonals pass through g8?"
+          ],
+          "explain": "From c4 the bishop's diagonal runs through d5, e6 and f7 to the king.",
+          "pattern": "give-check"
+        },
+        {
+          "id": "u09-l2-e4",
+          "type": "findMove",
+          "fen": "4k3/8/8/8/4N3/8/8/6K1 w - - 0 1",
+          "prompt": "Give check with your knight.",
+          "goal": "check",
+          "hints": [
+            "From which squares could a knight jump to e8?"
+          ],
+          "explain": "From d6 or f6 the knight attacks e8. A knight's check jumps over everything.",
+          "pattern": "give-check"
+        },
+        {
+          "id": "u09-l2-e5",
+          "type": "findMove",
+          "fen": "4k3/8/3P4/8/8/8/8/6K1 w - - 0 1",
+          "prompt": "Give check with your pawn.",
+          "goal": "check",
+          "hints": [
+            "Pawns attack one square diagonally forward."
+          ],
+          "explain": "On d7 the pawn attacks e8 diagonally. Even a pawn can give check, though here the king can simply take it.",
+          "pattern": "give-check"
+        },
+        {
+          "id": "u09-l2-e6",
+          "type": "findMove",
+          "fen": "6k1/1p3pp1/7p/3N4/7b/8/5PPP/R2Q2K1 w - - 0 1",
+          "prompt": "Give a check where your piece can't be taken.",
+          "solutions": [
+            "a1a8"
+          ],
+          "hints": [
+            "Find all three checks, then ask which checking piece Black could capture."
+          ],
+          "wrong": {
+            "d5e7": "Check, but the bishop on h4 takes your knight.",
+            "d5f6": "Check, but the pawn on g7 or the bishop takes your knight."
+          },
+          "explain": "The rook checks from far away, and nothing can take it. A check that loses the piece usually isn't worth it.",
+          "pattern": "give-check"
+        },
+        {
+          "id": "u09-l2-e7",
+          "type": "findMove",
+          "fen": "6k1/8/8/3q4/8/7P/5PP1/6K1 b - - 0 1",
+          "prompt": "You're Black now. Give check with your queen.",
+          "goal": "check",
+          "hints": [
+            "Which lines lead to the white king on g1?"
+          ],
+          "explain": "From d1 the queen attacks the king along the bottom row. Taking on g2 is also check, but the king would take your queen.",
+          "pattern": "give-check"
+        }
+      ]
+    },
+    {
+      "id": "u09-l3",
+      "title": "Out of check: move the king",
+      "goal": "Escape a check by stepping the king to a safe square.",
+      "intro": "There are three ways out of check: move the king, block the attack, or capture the attacker. First, the simplest: step aside.",
+      "exercises": [
+        {
+          "id": "u09-l3-e1",
+          "type": "show",
+          "fen": "4r1k1/8/8/8/8/8/8/4K3 w - - 0 1",
+          "prompt": "The rook checks your king. Stepping off the rook's column, to a square nothing attacks, gets you out.",
+          "arrows": [
+            [
+              "e8",
+              "e1",
+              "bad"
+            ],
+            [
+              "e1",
+              "d2",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "u09-l3-e2",
+          "type": "quiz",
+          "fen": "4r1k1/8/8/8/8/8/8/4K3 w - - 0 1",
+          "prompt": "The rook on e8 gives check.",
+          "arrows": [
+            [
+              "e1",
+              "e2"
+            ]
+          ],
+          "question": "Can your king escape to e2?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "e2 is still on the rook's column, so the king would still be in check. Step off the line instead.",
+          "pattern": "escape-check-move"
+        },
+        {
+          "id": "u09-l3-e3",
+          "type": "findMove",
+          "fen": "4r1k1/8/8/8/8/8/3P1P2/4K3 w - - 0 1",
+          "prompt": "Your king is in check. Move it to a safe square.",
+          "solutions": [
+            "e1d1",
+            "e1f1"
+          ],
+          "hints": [
+            "Is e2 really off the rook's line?"
+          ],
+          "explain": "d1 and f1 are both off the rook's column, and nothing attacks them.",
+          "pattern": "escape-check-move"
+        },
+        {
+          "id": "u09-l3-e4",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/8/3p2b1/8/PP2K3/r7 w - - 0 1",
+          "prompt": "The bishop checks your king. Move to a safe square.",
+          "solutions": [
+            "e2f2",
+            "e2d2",
+            "e2d3"
+          ],
+          "hints": [
+            "Watch the rook's row and the pawn on d4 as well as the bishop."
+          ],
+          "explain": "d2, d3 and f2 are safe. d1 stays on the bishop's diagonal, e1 and f1 are on the rook's row, and the pawn guards e3.",
+          "pattern": "escape-check-move"
+        },
+        {
+          "id": "u09-l3-e5",
+          "type": "findMove",
+          "fen": "3r2k1/5ppp/8/q7/2b5/8/6PP/4K3 w - - 0 1",
+          "prompt": "Only one square is safe for your king. Find it.",
+          "solutions": [
+            "e1f2"
+          ],
+          "hints": [
+            "Check every square next to your king, one at a time."
+          ],
+          "explain": "The rook covers d1 and d2, the queen covers d2 too, and the bishop covers e2 and f1. Only f2 is safe.",
+          "pattern": "escape-check-move"
+        }
+      ]
+    },
+    {
+      "id": "u09-l4",
+      "title": "Block or capture",
+      "goal": "Escape a check by blocking the line or taking the attacker.",
+      "intro": "If your king can't step aside, put a piece in the way of the attack, or simply take the piece that gives check.",
+      "exercises": [
+        {
+          "id": "u09-l4-e1",
+          "type": "show",
+          "fen": "4r1k1/8/8/6B1/8/8/3P1P2/4K3 w - - 0 1",
+          "prompt": "A piece placed between the attacker and your king blocks the check. Here the bishop could step to e3.",
+          "arrows": [
+            [
+              "e8",
+              "e1",
+              "bad"
+            ],
+            [
+              "g5",
+              "e3",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "u09-l4-e2",
+          "type": "findMove",
+          "fen": "4r1k1/5ppp/8/8/b7/7b/3P1P2/2N1K3 w - - 0 1",
+          "prompt": "Your king has no safe square. Block the check.",
+          "solutions": [
+            "c1e2"
+          ],
+          "hints": [
+            "Which of your pieces can reach a square between e8 and e1?"
+          ],
+          "explain": "The knight on e2 blocks the rook's path. Your king guards e2, so the knight is safe there too.",
+          "pattern": "escape-check-block"
+        },
+        {
+          "id": "u09-l4-e3",
+          "type": "findMove",
+          "fen": "4r1k1/5ppp/8/8/5B2/2n4b/3P1P2/4K3 w - - 0 1",
+          "prompt": "Block the check with your bishop, on a square where it stays safe.",
+          "solutions": [
+            "f4e3"
+          ],
+          "hints": [
+            "The bishop can block on two squares. Which one do your pawns guard?"
+          ],
+          "wrong": {
+            "f4e5": "That blocks, but the rook simply takes your bishop with check."
+          },
+          "explain": "On e3 your pawns guard the bishop, so the rook can't take it for free.",
+          "pattern": "escape-check-block"
+        },
+        {
+          "id": "u09-l4-e4",
+          "type": "show",
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/R3q1K1 w - - 0 1",
+          "prompt": "The third way: capture the piece that gives check. Here your rook can take the queen.",
+          "arrows": [
+            [
+              "a1",
+              "e1",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "u09-l4-e5",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/8/8/8/6rP/6K1 w - - 0 1",
+          "prompt": "Get out of check by capturing the rook.",
+          "solutions": [
+            "g1g2"
+          ],
+          "hints": [
+            "Does any black piece guard g2?"
+          ],
+          "explain": "Nothing guards the rook, so your king can take it. A king may capture a checking piece only if it isn't guarded.",
+          "pattern": "escape-check-capture"
+        },
+        {
+          "id": "u09-l4-e6",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/8/4p3/5n2/5PPP/3Q1RK1 w - - 0 1",
+          "prompt": "Capture the knight that gives check, and keep your pieces safe.",
+          "solutions": [
+            "g2f3"
+          ],
+          "hints": [
+            "Two pieces can take the knight. Which one would you rather risk?"
+          ],
+          "wrong": {
+            "d1f3": "That gets out of check, but the pawn on e4 takes your queen."
+          },
+          "explain": "Take with the pawn. If the e4 pawn takes back, you've only given a pawn for a knight.",
+          "pattern": "escape-check-capture"
+        },
+        {
+          "id": "u09-l4-e7",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/2b5/8/8/4RqPP/6K1 w - - 0 1",
+          "prompt": "The queen gives check. Your king can't take it. Which piece can?",
+          "solutions": [
+            "e2f2"
+          ],
+          "hints": [
+            "Why can't the king take? Look at the bishop on c5."
+          ],
+          "explain": "The bishop guards f2, so your king can't go there. Your rook can, and it wins the queen for a rook.",
+          "pattern": "escape-check-capture"
+        }
+      ]
+    },
+    {
+      "id": "u09-l5",
+      "title": "Check practice",
+      "goal": "Never move into check, and find the best way out of one.",
+      "intro": "A king may never move onto an attacked square, and the two kings can never stand side by side. Now use all three escapes.",
+      "exercises": [
+        {
+          "id": "u09-l5-e1",
+          "type": "quiz",
+          "fen": "3r2k1/5ppp/8/8/8/8/5PPP/4K3 w - - 0 1",
+          "prompt": "Your king is not in check right now.",
+          "arrows": [
+            [
+              "e1",
+              "d1"
+            ]
+          ],
+          "question": "Can your king move to d1?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "The rook on d8 attacks the whole d-column. A king may never step onto a square that's attacked.",
+          "pattern": "never-into-check"
+        },
+        {
+          "id": "u09-l5-e2",
+          "type": "quiz",
+          "fen": "8/8/8/3k4/8/3K4/8/8 w - - 0 1",
+          "prompt": "The two kings face each other.",
+          "arrows": [
+            [
+              "d3",
+              "d4"
+            ]
+          ],
+          "question": "Can the white king move to d4?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "On d4 the white king would touch the black king. Kings attack the squares around them, so they can never stand side by side.",
+          "pattern": "never-into-check"
+        },
+        {
+          "id": "u09-l5-e3",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/8/8/3N4/6PP/4r2K w - - 0 1",
+          "prompt": "You're in check. Find the only way out.",
+          "goal": "escape",
+          "hints": [
+            "Your king can't move. Can anything take the rook?"
+          ],
+          "explain": "The knight takes the rook. When the king can't move or block, look for a capture.",
+          "pattern": "escape-check"
+        },
+        {
+          "id": "u09-l5-e4",
+          "type": "findMove",
+          "fen": "6k1/1b3ppp/8/8/8/6P1/4nP1P/7K w - - 0 1",
+          "prompt": "Find the only way out of this check.",
+          "goal": "escape",
+          "hints": [
+            "The bishop's long diagonal can be blocked."
+          ],
+          "explain": "The pawn on f3 blocks the bishop's diagonal. Your king had nowhere to go, because the knight guards g1.",
+          "pattern": "escape-check"
+        },
+        {
+          "id": "u09-l5-e5",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/8/8/2BQ3P/5PP1/4r1K1 w - - 0 1",
+          "prompt": "Get out of check in the best way.",
+          "solutions": [
+            "c3e1"
+          ],
+          "hints": [
+            "You have three ways out. Which one wins something?"
+          ],
+          "wrong": {
+            "d3f1": "That blocks, but the rook takes your queen.",
+            "g1h2": "That's safe, but you can do better than just stepping aside."
+          },
+          "explain": "Your bishop takes the rook for free. Capturing the checking piece is often the best escape, when it's safe.",
+          "pattern": "escape-check"
+        },
+        {
+          "id": "u09-l5-e6",
+          "type": "findMove",
+          "fen": "4R1k1/5ppp/3b4/1q6/8/8/5PPP/6K1 b - - 0 1",
+          "prompt": "You're Black. Get out of check in the best way.",
+          "solutions": [
+            "b5e8"
+          ],
+          "hints": [
+            "Is the rook on e8 guarded?"
+          ],
+          "wrong": {
+            "d6f8": "That blocks safely, but your queen could simply take the rook for free."
+          },
+          "explain": "Nothing guards the rook, so your queen takes it. When you're in check, look for a free capture first.",
+          "pattern": "escape-check"
+        }
+      ]
+    }
+  ]
+}
