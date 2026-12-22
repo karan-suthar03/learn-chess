@@ -1,0 +1,495 @@
+{
+  "id": "s2u03",
+  "title": "Knight forks",
+  "subtitle": "The knight's favourite trick",
+  "icon": "n",
+  "lessons": [
+    {
+      "id": "s2u03-l1",
+      "title": "The royal fork",
+      "goal": "Fork the king and the queen with a knight.",
+      "intro": "A knight fork is a knight attacking two pieces at once. When one of them is the king, it's check, so the other piece is lost.",
+      "exercises": [
+        {
+          "id": "s2u03-l1-e1",
+          "type": "show",
+          "fen": "8/2k5/8/8/1N6/4q3/2K5/8 w - - 0 1",
+          "prompt": "From d5 the knight would check the king on c7 and attack the queen on e3 at the same time.",
+          "arrows": [
+            [
+              "b4",
+              "d5",
+              "good"
+            ],
+            [
+              "d5",
+              "c7",
+              "bad"
+            ],
+            [
+              "d5",
+              "e3",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u03-l1-e2",
+          "type": "findMove",
+          "fen": "8/2k5/8/8/1N6/4q3/2K5/8 w - - 0 1",
+          "prompt": "Fork the king and the queen.",
+          "solutions": [
+            "b4d5"
+          ],
+          "hints": [
+            "Which square is a knight's jump from both c7 and e3?"
+          ],
+          "explain": "Nd5+ checks the king. After the king moves, your knight takes the queen.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s2u03-l1-e3",
+          "type": "quiz",
+          "fen": "8/2k5/8/8/1N6/4q3/2K5/8 w - - 0 1",
+          "prompt": "Your knight checks the king and attacks the queen.",
+          "question": "Why can't Black save the queen?",
+          "choices": [
+            "Black must answer the check first",
+            "The queen can't move while attacked",
+            "Black can, by moving the queen"
+          ],
+          "answer": 0,
+          "explain": "Check comes first. The king has to step away, and then the queen is still attacked, so you take it.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s2u03-l1-e4",
+          "type": "findMove",
+          "fen": "8/8/1q6/8/8/2N1k2K/8/8 w - - 0 1",
+          "prompt": "Find the knight fork.",
+          "solutions": [
+            "c3d5"
+          ],
+          "hints": [
+            "Look for a square a knight's jump from both the king and the queen."
+          ],
+          "explain": "Nd5+ hits the king on e3 and the queen on b6. A knight check can't be blocked, so the queen falls.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s2u03-l1-e5",
+          "type": "tapSquare",
+          "fen": "8/8/8/8/K7/4q3/1N1k4/8 w - - 0 1",
+          "prompt": "Tap the square your knight can jump to that forks the king and the queen.",
+          "squares": [
+            "c4"
+          ],
+          "hints": [
+            "From that square, the knight must reach both d2 and e3."
+          ],
+          "explain": "From c4 the knight reaches d2 and e3, the king and the queen.",
+          "pattern": "fork-square"
+        },
+        {
+          "id": "s2u03-l1-e6",
+          "type": "findMove",
+          "fen": "rnbq1rk1/p1pp1ppp/1p2pn2/8/2PP4/P1Q5/1P1KPPPP/R1B2BNR b - - 1 7",
+          "prompt": "You're Black. White's king just stepped to d2. Punish it.",
+          "solutions": [
+            "f6e4"
+          ],
+          "hints": [
+            "Your knight on f6 is one jump from a square that hits d2 and c3."
+          ],
+          "explain": "Ne4+ checks the king on d2 and attacks the queen on c3. The king moves, and you win the queen for a knight.",
+          "pattern": "knight-fork"
+        }
+      ]
+    },
+    {
+      "id": "s2u03-l2",
+      "title": "Rook and family forks",
+      "goal": "Use a knight to fork the king and a rook, or several pieces at once.",
+      "intro": "Knights love to fork the king and a rook, or a queen and a rook. A fork that hits the king, queen and rook together is called a family fork.",
+      "exercises": [
+        {
+          "id": "s2u03-l2-e1",
+          "type": "show",
+          "fen": "r3k3/8/8/1N6/8/8/6PP/6K1 w - - 0 1",
+          "prompt": "Nc7+ checks the king on e8 and attacks the rook on a8. A classic knight fork.",
+          "arrows": [
+            [
+              "b5",
+              "c7",
+              "good"
+            ],
+            [
+              "c7",
+              "e8",
+              "bad"
+            ],
+            [
+              "c7",
+              "a8",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u03-l2-e2",
+          "type": "findMove",
+          "fen": "r3k3/8/8/1N6/8/8/6PP/6K1 w - - 0 1",
+          "prompt": "Win the rook with a knight fork.",
+          "solutions": [
+            "b5c7"
+          ],
+          "hints": [
+            "Which square is a jump from both e8 and a8?"
+          ],
+          "explain": "After Nc7+ the king must move, and your knight takes the rook on a8.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s2u03-l2-e3",
+          "type": "findMove",
+          "fen": "8/8/8/5k2/8/K4N2/4r3/8 w - - 0 1",
+          "prompt": "Find the fork that wins the rook.",
+          "solutions": [
+            "f3d4"
+          ],
+          "hints": [
+            "The king is on f5 and the rook on e2."
+          ],
+          "explain": "Nd4+ hits the king on f5 and the rook on e2. The knight is safe there, so the rook is yours.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s2u03-l2-e4",
+          "type": "findMove",
+          "fen": "r1bqk2r/pppp1ppp/2nb1n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 6 5",
+          "prompt": "White to move. Your knight can attack the queen and a rook at once.",
+          "solutions": [
+            "g5f7"
+          ],
+          "hints": [
+            "Look at the pawn on f7. What would a knight there attack?"
+          ],
+          "explain": "Nxf7 takes a pawn and attacks the queen on d8 and the rook on h8. Black saves the queen and loses the rook.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s2u03-l2-e5",
+          "type": "findMove",
+          "fen": "r1bq1rk1/ppp1bppp/8/3p4/1nPPn3/5N2/PP2BPPP/RNB1QRK1 b - - 4 10",
+          "prompt": "You're Black. Find the knight jump that attacks queen and rook.",
+          "solutions": [
+            "b4c2"
+          ],
+          "hints": [
+            "White's queen is on e1 and a rook is on a1."
+          ],
+          "explain": "Nc2 attacks the queen on e1 and the rook on a1. The queen must move, and you take the rook.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s2u03-l2-e6",
+          "type": "findMove",
+          "fen": "r1b1k2r/ppp2pp1/2npq2p/2bNp3/2B1P3/3P1N2/PPP2PPP/R2QK2R w KQkq - 2 9",
+          "prompt": "White to move. Find the family fork.",
+          "solutions": [
+            "d5c7"
+          ],
+          "hints": [
+            "One knight jump can hit the king, the queen and a rook."
+          ],
+          "explain": "Nxc7+ checks the king and also attacks the queen on e6 and the rook on a8. Black can't save everything.",
+          "pattern": "knight-fork"
+        }
+      ]
+    },
+    {
+      "id": "s2u03-l3",
+      "title": "Finding fork squares",
+      "goal": "Find the square where a knight would attack two targets.",
+      "intro": "To spot a fork, look at two valuable enemy pieces and ask: is there a square a knight's jump from both? Then ask if your knight can get there.",
+      "exercises": [
+        {
+          "id": "s2u03-l3-e1",
+          "type": "show",
+          "fen": "r3k3/8/8/1N6/8/8/6PP/6K1 w - - 0 1",
+          "prompt": "Picture the king on e8 and the rook on a8. The square c7 is a knight's jump from both: that's the fork square.",
+          "highlights": [
+            {
+              "square": "c7",
+              "kind": "good"
+            },
+            {
+              "square": "e8",
+              "kind": "focus"
+            },
+            {
+              "square": "a8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s2u03-l3-e2",
+          "type": "tapSquare",
+          "fen": "8/4N3/3r4/K7/8/6k1/8/8 w - - 0 1",
+          "prompt": "Tap the square your knight can jump to that forks the king and the rook.",
+          "squares": [
+            "f5"
+          ],
+          "hints": [
+            "The king is on g3 and the rook is on d6."
+          ],
+          "explain": "From f5 a knight reaches both g3 and d6. Your knight on e7 can jump there in one move.",
+          "pattern": "fork-square"
+        },
+        {
+          "id": "s2u03-l3-e3",
+          "type": "tapSquare",
+          "fen": "8/1N6/8/1k3r2/8/8/8/6K1 w - - 0 1",
+          "prompt": "Tap the square your knight can jump to that forks the king and the rook.",
+          "squares": [
+            "d6"
+          ],
+          "hints": [
+            "Count a knight's jump from b5 and from f5."
+          ],
+          "explain": "d6 is a knight's jump from the king on b5 and the rook on f5.",
+          "pattern": "fork-square"
+        },
+        {
+          "id": "s2u03-l3-e4",
+          "type": "tapSquare",
+          "fen": "rnbq1rk1/p1pp1ppp/1p2pn2/8/2PP4/P1Q5/1P1KPPPP/R1B2BNR b - - 1 7",
+          "prompt": "You're Black. Tap the square where your knight could fork the king and the queen.",
+          "squares": [
+            "e4"
+          ],
+          "hints": [
+            "The white king is on d2 and the queen on c3."
+          ],
+          "explain": "From e4 a knight attacks both d2 and c3. Spotting the square is the first half of every fork.",
+          "pattern": "fork-square"
+        },
+        {
+          "id": "s2u03-l3-e5",
+          "type": "findMove",
+          "fen": "3qk2r/5ppp/8/4N3/8/8/5PPP/3Q2K1 w - - 0 1",
+          "prompt": "Trade queens first, then fork the king and rook.",
+          "line": [
+            "d1d8",
+            "e8d8",
+            "e5f7",
+            "d8d7",
+            "f7h8"
+          ],
+          "hints": [
+            "After the trade, where does Black's king stand?",
+            "Which square would a knight need to hit d8 and h8?"
+          ],
+          "helper": {
+            "fen": "3k3r/5p2/8/4N3/8/8/8/6K1 w - - 0 1",
+            "view": "a1-h8",
+            "text": "With the king on d8 and the rook on h8, one square is a knight's jump from both."
+          },
+          "explain": "Qxd8+ Kxd8 brings the king to d8. Then Nxf7+ forks the king and the rook on h8, and you win the rook.",
+          "pattern": "fork-square"
+        },
+        {
+          "id": "s2u03-l3-e6",
+          "type": "findMove",
+          "fen": "1rbq1rk1/p4ppp/1pnbpn2/2ppN3/3P4/2PBP1B1/PP1N1PPP/R2QK2R w KQ - 2 10",
+          "prompt": "White to move. Find a knight move that hits two big pieces.",
+          "solutions": [
+            "e5c6"
+          ],
+          "hints": [
+            "Look for a square a jump from both the queen and the rook on b8."
+          ],
+          "explain": "Nxc6 takes a knight and then attacks the queen on d8 and the rook on b8 at once.",
+          "pattern": "knight-fork"
+        }
+      ]
+    },
+    {
+      "id": "s2u03-l4",
+      "title": "Defending against forks",
+      "goal": "Spot your opponent's fork squares and take them away in time.",
+      "intro": "Forks are easiest to stop before they happen. Look at the enemy knights: can one jump to a square that hits two of your big pieces?",
+      "exercises": [
+        {
+          "id": "s2u03-l4-e1",
+          "type": "show",
+          "fen": "r1b1k2r/pp3ppp/2p5/8/1n6/4P3/PP3PPP/R3KB1R w KQkq - 0 12",
+          "prompt": "Black's knight on b4 eyes c2. From there it would check your king and attack the rook on a1.",
+          "highlights": [
+            {
+              "square": "c2",
+              "kind": "bad"
+            }
+          ],
+          "arrows": [
+            [
+              "b4",
+              "c2",
+              "bad"
+            ],
+            [
+              "c2",
+              "e1",
+              "bad"
+            ],
+            [
+              "c2",
+              "a1",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u03-l4-e2",
+          "type": "tapSquare",
+          "fen": "r1b1k2r/pp3ppp/2p5/8/1n6/4P3/PP3PPP/R3KB1R w KQkq - 0 12",
+          "prompt": "Tap the square where Black's knight could fork your king and rook.",
+          "squares": [
+            "c2"
+          ],
+          "hints": [
+            "Which of the knight's squares reaches both e1 and a1?"
+          ],
+          "explain": "From c2 the knight would check the king on e1 and attack the rook on a1.",
+          "pattern": "defend-fork"
+        },
+        {
+          "id": "s2u03-l4-e3",
+          "type": "quiz",
+          "fen": "r1b1k2r/pp3ppp/2p5/8/1n6/4P3/PP3PPP/R3KB1R w KQkq - 0 12",
+          "prompt": "Black threatens Nc2+, forking your king and rook.",
+          "question": "Which move stops the fork?",
+          "choices": [
+            "Rc1, guarding c2 and moving the rook",
+            "h3",
+            "g3"
+          ],
+          "answer": 0,
+          "hints": [
+            "You can guard the fork square or move one of the targets."
+          ],
+          "explain": "Rc1 moves the rook out of the fork and guards c2. Moving the king or the rook also works. A pawn move on the kingside does nothing.",
+          "pattern": "defend-fork"
+        },
+        {
+          "id": "s2u03-l4-e4",
+          "type": "quiz",
+          "prompt": "You're about to make a move.",
+          "question": "What should you check about the enemy knights?",
+          "choices": [
+            "Whether one could jump to a square that hits two of your pieces",
+            "Nothing, knights are slow",
+            "Only whether they can give check"
+          ],
+          "answer": 0,
+          "explain": "Knights jump over everything, so their forks are easy to miss. A quick look at their next squares saves material.",
+          "pattern": "defend-fork"
+        },
+        {
+          "id": "s2u03-l4-e5",
+          "type": "quiz",
+          "fen": "8/2k5/8/8/1N6/4q3/2K5/8 w - - 0 1",
+          "prompt": "Imagine you're Black here, before White's move.",
+          "question": "What could Black have done to avoid this fork?",
+          "choices": [
+            "Keep the king and queen off squares a knight's jump apart from one free square",
+            "Nothing at all",
+            "Move a pawn"
+          ],
+          "answer": 0,
+          "explain": "The fork worked because d5 hit both c7 and e3. Placing the king or queen elsewhere would have taken the fork away.",
+          "pattern": "defend-fork"
+        }
+      ]
+    },
+    {
+      "id": "s2u03-l5",
+      "title": "Review: knight forks",
+      "goal": "Find knight forks in real positions.",
+      "intro": "A mix of everything from this unit. No hints about the idea this time: look at the board and decide.",
+      "exercises": [
+        {
+          "id": "s2u03-l5-e1",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppp1ppp/5n2/4p1N1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 6 5",
+          "prompt": "White to move.",
+          "solutions": [
+            "g5f7"
+          ],
+          "hints": [
+            "What does f7 touch?"
+          ],
+          "explain": "Nxf7 forks the queen on d8 and the rook on h8. Black can't save both.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s2u03-l5-e2",
+          "type": "findMove",
+          "fen": "8/5N1k/8/8/8/7q/8/2K5 w - - 0 1",
+          "prompt": "White to move.",
+          "solutions": [
+            "f7g5"
+          ],
+          "hints": [
+            "Look for a check that also hits the queen."
+          ],
+          "explain": "Ng5+ checks the king on h7 and attacks the queen on h3. Check first, queen next.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s2u03-l5-e3",
+          "type": "findMove",
+          "fen": "r1b1k2r/ppp2pp1/2np2qp/2bNp3/2B1P3/3P1N2/PPP2PPP/R2QK2R w KQkq - 2 9",
+          "prompt": "White to move.",
+          "solutions": [
+            "d5c7"
+          ],
+          "hints": [
+            "Which black pieces are a knight's jump from c7?"
+          ],
+          "explain": "Nxc7+ checks the king and attacks the rook on a8. After the king moves, the rook is yours.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s2u03-l5-e4",
+          "type": "tapSquare",
+          "fen": "8/1N6/8/1k3r2/8/8/8/6K1 w - - 0 1",
+          "prompt": "Tap the square your knight can jump to that wins the rook.",
+          "squares": [
+            "d6"
+          ],
+          "hints": [
+            "Find the square a jump from both the king and the rook."
+          ],
+          "explain": "d6 hits the king on b5 and the rook on f5. Your knight on b7 jumps there in one move.",
+          "pattern": "fork-square"
+        },
+        {
+          "id": "s2u03-l5-e5",
+          "type": "findMove",
+          "fen": "r1bqk2r/ppppbppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 6 5",
+          "prompt": "White to move.",
+          "solutions": [
+            "g5f7"
+          ],
+          "hints": [
+            "Is f7 guarded?"
+          ],
+          "explain": "Nxf7 grabs a pawn and attacks the queen and the rook together. Black saves the queen and loses the rook.",
+          "pattern": "knight-fork"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "id": "s2u04",
+  "title": "Pins",
+  "subtitle": "Pieces that can't move",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "s2u04-l1",
+      "title": "Pinned to the king",
+      "goal": "Spot a piece that can't move because its king stands behind it.",
+      "intro": "A pin is when a bishop, rook or queen attacks a piece that has a more valuable piece behind it. If the piece behind is the king, the pinned piece may not move at all.",
+      "exercises": [
+        {
+          "id": "s2u04-l1-e1",
+          "type": "show",
+          "fen": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+          "prompt": "The bishop on b5 pins the knight on c6 to the king. If the knight moved, its own king would be in check.",
+          "highlights": [
+            {
+              "square": "c6",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "b5",
+              "e8",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u04-l1-e2",
+          "type": "quiz",
+          "fen": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+          "prompt": "Look at the knight on c6.",
+          "question": "Is the knight allowed to move?",
+          "choices": [
+            "No, it would expose its king to check",
+            "Yes, anywhere a knight can go",
+            "Only if it captures something"
+          ],
+          "answer": 0,
+          "explain": "A piece pinned to the king can't move off the line, because no move may leave your own king in check.",
+          "pattern": "absolute-pin"
+        },
+        {
+          "id": "s2u04-l1-e3",
+          "type": "tapSquare",
+          "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "prompt": "Tap the white piece that is pinned.",
+          "squares": [
+            "c3"
+          ],
+          "hints": [
+            "Follow the black bishop's diagonal toward your king."
+          ],
+          "explain": "The bishop on b4 looks through c3 and d2 to your king on e1. The knight on c3 is pinned and can't move.",
+          "pattern": "absolute-pin"
+        },
+        {
+          "id": "s2u04-l1-e4",
+          "type": "findMove",
+          "fen": "rnb1kbnr/ppp1pppp/2q5/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+          "prompt": "Pin Black's queen to the king.",
+          "solutions": [
+            "f1b5"
+          ],
+          "hints": [
+            "Which of your pieces could stand on the line from c6 to e8?"
+          ],
+          "explain": "Bb5 pins the queen to the king. She can't step aside, so Black can only take the bishop and lose the queen for it.",
+          "pattern": "absolute-pin"
+        },
+        {
+          "id": "s2u04-l1-e5",
+          "type": "findMove",
+          "fen": "5k2/pp3ppp/3n4/5r2/8/8/PP1B1PPP/3R2K1 w - - 0 1",
+          "prompt": "Pin the knight to the king and win it.",
+          "solutions": [
+            "d2b4"
+          ],
+          "hints": [
+            "The knight on d6 and the king on f8 are on one diagonal.",
+            "Moving the bishop also opens the d-file for your rook."
+          ],
+          "helper": {
+            "fen": "5k2/8/3n4/8/8/8/8/6K1 w - - 0 1",
+            "view": "a1-h8",
+            "text": "The knight and the king share a diagonal. A bishop anywhere on it behind the knight pins it."
+          },
+          "explain": "Bb4 pins the knight to the king, and your rook now attacks it too. The knight can't run, so it falls.",
+          "pattern": "absolute-pin"
+        }
+      ]
+    },
+    {
+      "id": "s2u04-l2",
+      "title": "Pinned to a big piece",
+      "goal": "Tell a pin to the king from a pin to a queen or rook.",
+      "intro": "If the piece behind is a queen or a rook, the pinned piece may move, but it costs the bigger piece behind. That's called a relative pin.",
+      "exercises": [
+        {
+          "id": "s2u04-l2-e1",
+          "type": "show",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "orientation": "white",
+          "prompt": "The bishop on g5 pins the knight on f6 to the queen on d8. The knight may move, but then the queen is lost.",
+          "highlights": [
+            {
+              "square": "f6",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "g5",
+              "d8",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u04-l2-e2",
+          "type": "quiz",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "prompt": "You're Black. Look at your knight on f6.",
+          "question": "Is the knight allowed to move?",
+          "choices": [
+            "Yes, but then your queen on d8 can be taken",
+            "No, it's against the rules"
+          ],
+          "answer": 0,
+          "explain": "It's legal, because the king isn't behind it. It's just usually a bad idea, since the queen is worth far more.",
+          "pattern": "relative-pin"
+        },
+        {
+          "id": "s2u04-l2-e3",
+          "type": "tapSquare",
+          "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4",
+          "prompt": "Tap the white piece that is pinned to the queen.",
+          "squares": [
+            "f3"
+          ],
+          "hints": [
+            "Follow the bishop on g4 toward your queen."
+          ],
+          "explain": "The bishop on g4 pins your knight on f3 to the queen on d1. If the knight moves, Black takes the queen.",
+          "pattern": "relative-pin"
+        },
+        {
+          "id": "s2u04-l2-e4",
+          "type": "quiz",
+          "prompt": "One knight is pinned to its king. Another is pinned to its queen.",
+          "question": "Which pin is stronger?",
+          "choices": [
+            "The pin to the king",
+            "The pin to the queen",
+            "They're the same"
+          ],
+          "answer": 0,
+          "explain": "A piece pinned to the king can't move at all. One pinned to the queen can still move when that wins something bigger.",
+          "pattern": "relative-pin"
+        },
+        {
+          "id": "s2u04-l2-e5",
+          "type": "quiz",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/8/2Q5/PPP1PPPP/RNB1KBNR b KQkq - 2 4",
+          "prompt": "You're Black. White's queen sits on c3 and the king on e1.",
+          "question": "Which move pins the queen to the king?",
+          "choices": [
+            "Bb4",
+            "Nd4",
+            "Qe7"
+          ],
+          "answer": 0,
+          "hints": [
+            "Which of your pieces could stand on the line from c3 to e1?"
+          ],
+          "explain": "Bb4 lines up with c3, d2 and e1. The queen can't step off the line, so she's lost for a bishop.",
+          "pattern": "absolute-pin"
+        }
+      ]
+    },
+    {
+      "id": "s2u04-l3",
+      "title": "Win the pinned piece",
+      "goal": "Attack a pinned piece again, especially with a pawn.",
+      "intro": "A pinned piece can't run away. So attack it again, with a pawn if you can: it can't step aside, and its defenders may not be enough.",
+      "exercises": [
+        {
+          "id": "s2u04-l3-e1",
+          "type": "show",
+          "fen": "r3k3/pp3ppp/4b3/8/3P4/8/PP3PPP/4R1K1 w - - 0 1",
+          "prompt": "The bishop on e6 is pinned to the king by your rook. A pawn on d5 would attack it, and it can't run.",
+          "highlights": [
+            {
+              "square": "e6",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "e1",
+              "e8",
+              "bad"
+            ],
+            [
+              "d4",
+              "d5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s2u04-l3-e2",
+          "type": "findMove",
+          "fen": "r3k3/pp3ppp/4b3/8/3P4/8/PP3PPP/4R1K1 w - - 0 1",
+          "prompt": "Attack the pinned bishop with a pawn.",
+          "solutions": [
+            "d4d5"
+          ],
+          "hints": [
+            "Which pawn can step next to e6?"
+          ],
+          "explain": "d5 attacks the pinned bishop. It can't move off the e-file, so you win it for a pawn.",
+          "pattern": "attack-pinned-piece"
+        },
+        {
+          "id": "s2u04-l3-e3",
+          "type": "findMove",
+          "fen": "4r1k1/pp3ppp/8/3p4/8/4B3/PP3PPP/R3K3 b - - 0 1",
+          "prompt": "You're Black. Win the pinned bishop.",
+          "solutions": [
+            "d5d4"
+          ],
+          "hints": [
+            "Your rook pins the bishop on e3 to the king."
+          ],
+          "explain": "d4 attacks the bishop, which can't leave the e-file because the king stands behind it.",
+          "pattern": "attack-pinned-piece"
+        },
+        {
+          "id": "s2u04-l3-e4",
+          "type": "findMove",
+          "fen": "r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 8",
+          "prompt": "White to move. Black's knight on e4 is pinned. Attack it and the queen.",
+          "solutions": [
+            "b1c3"
+          ],
+          "hints": [
+            "Your rook on e1 pins the knight to the king. Which piece can hit e4 and d5 together?"
+          ],
+          "explain": "Nc3 attacks the queen and the pinned knight. The queen must move, and then the knight on e4 is lost.",
+          "pattern": "attack-pinned-piece"
+        },
+        {
+          "id": "s2u04-l3-e5",
+          "type": "quiz",
+          "fen": "r3k3/pp3ppp/4b3/8/3P4/8/PP3PPP/4R1K1 w - - 0 1",
+          "prompt": "Your pawn attacks a pinned bishop.",
+          "question": "Why is a pawn the best attacker here?",
+          "choices": [
+            "It's worth less than the piece it attacks",
+            "Pawns can capture backwards",
+            "It gives check"
+          ],
+          "answer": 0,
+          "explain": "If the pinned piece is defended, a pawn is still happy to trade itself for a bishop or knight.",
+          "pattern": "attack-pinned-piece"
+        }
+      ]
+    },
+    {
+      "id": "s2u04-l4",
+      "title": "Breaking a pin",
+      "goal": "Get out of a pin before it costs you a piece.",
+      "intro": "To break a pin, move the big piece behind it, put another piece in between, or chase the pinning piece away. Sometimes a tactic breaks it for you.",
+      "exercises": [
+        {
+          "id": "s2u04-l4-e1",
+          "type": "show",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "prompt": "You're Black. To break this pin you could play Be7 in between, chase the bishop with h6, or move the queen.",
+          "arrows": [
+            [
+              "g5",
+              "d8",
+              "bad"
+            ],
+            [
+              "f8",
+              "e7",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s2u04-l4-e2",
+          "type": "quiz",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "prompt": "You're Black and your knight is pinned.",
+          "question": "Which move breaks the pin by stepping in between?",
+          "choices": [
+            "Be7",
+            "a6",
+            "b6"
+          ],
+          "answer": 0,
+          "explain": "Be7 blocks the line from g5 to d8. Now the knight on f6 is free again.",
+          "pattern": "break-pin"
+        },
+        {
+          "id": "s2u04-l4-e3",
+          "type": "quiz",
+          "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4",
+          "prompt": "Your knight on f3 is pinned to your queen.",
+          "question": "Which move chases the pinning bishop?",
+          "choices": [
+            "h3",
+            "Be2",
+            "a3"
+          ],
+          "answer": 0,
+          "hints": [
+            "Which pawn can attack g4?"
+          ],
+          "explain": "h3 attacks the bishop on g4. Be2 breaks the pin too, by stepping in between.",
+          "pattern": "break-pin"
+        },
+        {
+          "id": "s2u04-l4-e4",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+          "prompt": "You're Black. White just took on d5. Is your knight on f6 really stuck?",
+          "solutions": [
+            "f6d5"
+          ],
+          "hints": [
+            "If White takes your queen, can you take something back with check?"
+          ],
+          "wrong": {
+            "c7c6": "That chases the knight, but you're simply a pawn down. Your knight on f6 can take on d5 right now."
+          },
+          "explain": "Nxd5 wins a piece. If Bxd8, then Bb4+ forces Qd2, Bxd2+ Kxd2 Kxd8, and you're a knight up.",
+          "pattern": "break-pin"
+        },
+        {
+          "id": "s2u04-l4-e5",
+          "type": "quiz",
+          "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "prompt": "Your knight on c3 is pinned to your king.",
+          "question": "Which of these breaks the pin?",
+          "choices": [
+            "Bd2, stepping in between",
+            "Nf3",
+            "e3"
+          ],
+          "answer": 0,
+          "explain": "Bd2 puts a piece between the bishop and your king, so the knight on c3 can move again.",
+          "pattern": "break-pin"
+        }
+      ]
+    },
+    {
+      "id": "s2u04-l5",
+      "title": "Review: pins",
+      "goal": "Use and escape pins in real positions.",
+      "intro": "A mix of everything from this unit. No hints about the idea this time: look at the board and decide.",
+      "exercises": [
+        {
+          "id": "s2u04-l5-e1",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/8/2Q5/PPP1PPPP/RNB1KBNR b KQkq - 2 4",
+          "prompt": "You're Black. Your move.",
+          "solutions": [
+            "f8b4"
+          ],
+          "hints": [
+            "Look at the line from White's queen to the king."
+          ],
+          "explain": "Bb4 pins the queen to the king. She can only take the bishop, and then you take her.",
+          "pattern": "absolute-pin"
+        },
+        {
+          "id": "s2u04-l5-e2",
+          "type": "findMove",
+          "fen": "3k4/pp3ppp/3n4/5r2/8/8/PP1B1PPP/3R2K1 w - - 0 1",
+          "prompt": "White to move.",
+          "solutions": [
+            "d2b4"
+          ],
+          "hints": [
+            "What happens to the d-file if your bishop moves?"
+          ],
+          "explain": "Bb4 attacks the knight and opens the d-file. The knight is pinned to the king by your rook, so it falls.",
+          "pattern": "attack-pinned-piece"
+        },
+        {
+          "id": "s2u04-l5-e3",
+          "type": "tapSquare",
+          "fen": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+          "prompt": "Tap the black piece that is pinned.",
+          "squares": [
+            "c6"
+          ],
+          "explain": "The knight on c6 stands between your bishop on b5 and the king on e8.",
+          "pattern": "absolute-pin"
+        },
+        {
+          "id": "s2u04-l5-e4",
+          "type": "quiz",
+          "fen": "r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 8",
+          "prompt": "Black's knight on e4 is pinned by your rook.",
+          "question": "What is it pinned to?",
+          "choices": [
+            "The king on e8",
+            "The queen on d5",
+            "The rook on h8"
+          ],
+          "answer": 0,
+          "explain": "The rook on e1 looks up the e-file through e4 to the king on e8. A pin to the king is the strongest kind.",
+          "pattern": "absolute-pin"
+        },
+        {
+          "id": "s2u04-l5-e5",
+          "type": "findMove",
+          "fen": "3r2k1/pp1b1ppp/8/8/5R2/3N4/PP3PPP/5K2 b - - 0 1",
+          "prompt": "You're Black. Your move.",
+          "solutions": [
+            "d7b5"
+          ],
+          "hints": [
+            "Which white piece stands on a line with its king?"
+          ],
+          "explain": "Bb5 pins the knight to the king and opens the d-file for your rook. The knight is attacked twice and can't run.",
+          "pattern": "absolute-pin"
+        }
+      ]
+    }
+  ]
+}
