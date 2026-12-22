@@ -1,0 +1,28 @@
+{
+  "stages": [
+    {
+      "id": "s1",
+      "number": 1,
+      "title": "First steps",
+      "band": "0-400",
+      "description": "How every piece moves, check and checkmate, and your first full game.",
+      "units": [
+        "stage1/u01_board.json",
+        "stage1/u02_rook.json",
+        "stage1/u03_bishop.json",
+        "stage1/u04_queen.json",
+        "stage1/u05_king.json",
+        "stage1/u06_knight.json",
+        "stage1/u07_pawn.json",
+        "stage1/u08_capture_protect.json",
+        "stage1/u09_check.json",
+        "stage1/u10_checkmate.json",
+        "stage1/u11_special_moves.json",
+        "stage1/u12_piece_values.json",
+        "stage1/u13_lone_king.json",
+        "stage1/u14_starting_the_game.json",
+        "stage1/u15_checkpoint.json"
+      ]
+    }
+  ]
+}

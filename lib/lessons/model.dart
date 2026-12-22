@@ -1,0 +1,309 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
+/// Course content model. Content lives in JSON under assets/course/;
+/// see docs/CONTENT_FORMAT.md for the format.
+
+enum ExerciseType {
+  /// Explanation card with a board, highlights and arrows. No task.
+  show,
+
+  /// Move one piece around to collect every star (enemy pieces don't move).
+  collect,
+
+  /// Capture every enemy piece; enemy pieces don't move.
+  capture,
+
+  /// Find the right move (or line of moves) in a real position.
+  findMove,
+
+  /// Multiple-choice question, optionally with a board.
+  quiz,
+
+  /// Tap the named square(s) on the board.
+  tapSquare,
+
+  /// Play out a position against the computer until a goal is met.
+  playout,
+}
+
+class Highlight {
+  const Highlight(this.square, this.kind);
+  final String square;
+  final String kind; // good | bad | focus | hint
+
+  factory Highlight.fromJson(Map<String, dynamic> j) =>
+      Highlight(j['square'] as String, (j['kind'] as String?) ?? 'focus');
+}
+
+class ArrowSpec {
+  const ArrowSpec(this.from, this.to, this.kind);
+  final String from;
+  final String to;
+  final String kind;
+
+  factory ArrowSpec.fromJson(dynamic j) {
+    if (j is List) {
+      return ArrowSpec(j[0] as String, j[1] as String,
+          j.length > 2 ? j[2] as String : 'focus');
+    }
+    final m = j as Map<String, dynamic>;
+    return ArrowSpec(m['from'] as String, m['to'] as String,
+        (m['kind'] as String?) ?? 'focus');
+  }
+}
+
+class HelperHint {
+  const HelperHint({required this.fen, this.view, required this.text});
+  final String fen;
+  final String? view;
+  final String text;
+
+  factory HelperHint.fromJson(Map<String, dynamic> j) => HelperHint(
+        fen: j['fen'] as String,
+        view: j['view'] as String?,
+        text: j['text'] as String,
+      );
+}
+
+class Exercise {
+  Exercise({
+    required this.id,
+    required this.type,
+    this.fen,
+    this.view,
+    this.orientation,
+    required this.prompt,
+    this.stars = const [],
+    this.par,
+    this.solutions = const [],
+    this.line = const [],
+    this.goal,
+    this.maxMoves,
+    this.squares = const [],
+    this.question,
+    this.choices = const [],
+    this.answer,
+    this.highlights = const [],
+    this.arrows = const [],
+    this.hints = const [],
+    this.helper,
+    this.explain,
+    this.wrong = const {},
+    this.pattern,
+    this.movable,
+    this.avoid = const [],
+  });
+
+  final String id;
+  final ExerciseType type;
+  final String? fen;
+  final String? view;
+  final String? orientation;
+  final String prompt;
+  final List<String> stars;
+  final int? par;
+  final List<String> solutions;
+  final List<String> line;
+  final String? goal;
+  final int? maxMoves;
+  final List<String> squares;
+  final String? question;
+  final List<String> choices;
+  final int? answer;
+  final List<Highlight> highlights;
+  final List<ArrowSpec> arrows;
+  final List<String> hints;
+  final HelperHint? helper;
+  final String? explain;
+
+  /// Explanations for specific wrong moves (UCI -> text).
+  final Map<String, String> wrong;
+  final String? pattern;
+
+  /// For collect: the square of the piece the learner moves (defaults to the
+  /// only piece of the side to move).
+  final String? movable;
+
+  /// For collect: squares the piece must not land on (attacked squares).
+  final List<String> avoid;
+
+  factory Exercise.fromJson(Map<String, dynamic> j) {
+    List<String> strs(String k) =>
+        ((j[k] as List?) ?? const []).map((e) => e as String).toList();
+    return Exercise(
+      id: j['id'] as String,
+      type: ExerciseType.values.byName(j['type'] as String),
+      fen: j['fen'] as String?,
+      view: j['view'] as String?,
+      orientation: j['orientation'] as String?,
+      prompt: (j['prompt'] as String?) ?? '',
+      stars: strs('stars'),
+      par: j['par'] as int?,
+      solutions: strs('solutions'),
+      line: strs('line'),
+      goal: j['goal'] as String?,
+      maxMoves: j['maxMoves'] as int?,
+      squares: strs('squares'),
+      question: j['question'] as String?,
+      choices: strs('choices'),
+      answer: j['answer'] as int?,
+      highlights: ((j['highlights'] as List?) ?? const [])
+          .map((e) => Highlight.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      arrows: ((j['arrows'] as List?) ?? const [])
+          .map(ArrowSpec.fromJson)
+          .toList(),
+      hints: strs('hints'),
+      helper: j['helper'] == null
+          ? null
+          : HelperHint.fromJson(j['helper'] as Map<String, dynamic>),
+      explain: j['explain'] as String?,
+      wrong: ((j['wrong'] as Map?) ?? const {})
+          .map((k, v) => MapEntry(k as String, v as String)),
+      pattern: j['pattern'] as String?,
+      movable: j['movable'] as String?,
+      avoid: strs('avoid'),
+    );
+  }
+
+  /// Whether this exercise asks the learner to do something (not just read).
+  bool get isTask => type != ExerciseType.show;
+}
+
+class Lesson {
+  Lesson({
+    required this.id,
+    required this.title,
+    required this.goal,
+    this.intro,
+    required this.exercises,
+    this.isCheckpoint = false,
+  });
+
+  final String id;
+  final String title;
+
+  /// One sentence: what the learner will be able to do.
+  final String goal;
+  final String? intro;
+  final List<Exercise> exercises;
+  final bool isCheckpoint;
+
+  factory Lesson.fromJson(Map<String, dynamic> j) => Lesson(
+        id: j['id'] as String,
+        title: j['title'] as String,
+        goal: j['goal'] as String,
+        intro: j['intro'] as String?,
+        isCheckpoint: (j['checkpoint'] as bool?) ?? false,
+        exercises: (j['exercises'] as List)
+            .map((e) => Exercise.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
+
+  int get taskCount => exercises.where((e) => e.isTask).length;
+}
+
+class Unit {
+  Unit({
+    required this.id,
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.lessons,
+  });
+
+  final String id;
+  final String title;
+  final String subtitle;
+
+  /// Piece letter used as the unit's icon: k q r b n p.
+  final String icon;
+  final List<Lesson> lessons;
+
+  factory Unit.fromJson(Map<String, dynamic> j) => Unit(
+        id: j['id'] as String,
+        title: j['title'] as String,
+        subtitle: (j['subtitle'] as String?) ?? '',
+        icon: (j['icon'] as String?) ?? 'p',
+        lessons: (j['lessons'] as List)
+            .map((e) => Lesson.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
+}
+
+class Stage {
+  Stage({
+    required this.id,
+    required this.number,
+    required this.title,
+    required this.band,
+    required this.description,
+    required this.units,
+  });
+
+  final String id;
+  final int number;
+  final String title;
+
+  /// Rating band label shown only after ratings are revealed, e.g. "0-400".
+  final String band;
+  final String description;
+  final List<Unit> units;
+}
+
+class Course {
+  Course(this.stages);
+  final List<Stage> stages;
+
+  Iterable<Unit> get units => stages.expand((s) => s.units);
+  Iterable<Lesson> get lessons => units.expand((u) => u.lessons);
+
+  Lesson? lessonById(String id) {
+    for (final l in lessons) {
+      if (l.id == id) return l;
+    }
+    return null;
+  }
+
+  Unit unitOf(Lesson lesson) =>
+      units.firstWhere((u) => u.lessons.contains(lesson));
+
+  Stage stageOf(Unit unit) => stages.firstWhere((s) => s.units.contains(unit));
+
+  /// All exercises tagged with a pattern, for spaced review.
+  Map<String, List<Exercise>> get patterns {
+    final map = <String, List<Exercise>>{};
+    for (final l in lessons) {
+      for (final e in l.exercises) {
+        final p = e.pattern;
+        if (p != null && e.isTask) (map[p] ??= []).add(e);
+      }
+    }
+    return map;
+  }
+
+  static Future<Course> load(AssetBundle bundle) async {
+    final index = jsonDecode(await bundle.loadString('assets/course/index.json'))
+        as Map<String, dynamic>;
+    final stages = <Stage>[];
+    for (final s in index['stages'] as List) {
+      final sj = s as Map<String, dynamic>;
+      final units = <Unit>[];
+      for (final file in sj['units'] as List) {
+        final raw = await bundle.loadString('assets/course/$file');
+        units.add(Unit.fromJson(jsonDecode(raw) as Map<String, dynamic>));
+      }
+      stages.add(Stage(
+        id: sj['id'] as String,
+        number: sj['number'] as int,
+        title: sj['title'] as String,
+        band: sj['band'] as String,
+        description: sj['description'] as String,
+        units: units,
+      ));
+    }
+    return Course(stages);
+  }
+}

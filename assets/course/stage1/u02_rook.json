@@ -1,0 +1,244 @@
+{
+  "id": "u02",
+  "title": "The rook",
+  "subtitle": "Straight lines, any distance",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "u02-l1",
+      "title": "How the rook moves",
+      "goal": "Move a rook along rows and columns.",
+      "intro": "The rook looks like a castle tower. It is one of the strongest pieces.",
+      "exercises": [
+        {
+          "id": "u02-l1-e1",
+          "type": "show",
+          "fen": "8/8/8/8/3R4/8/8/8 w - - 0 1",
+          "prompt": "The rook moves in straight lines: up, down, left or right, as far as it likes.",
+          "arrows": [
+            [
+              "d4",
+              "d8"
+            ],
+            [
+              "d4",
+              "h4"
+            ],
+            [
+              "d4",
+              "d1"
+            ],
+            [
+              "d4",
+              "a4"
+            ]
+          ]
+        },
+        {
+          "id": "u02-l1-e2",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/R7 w - - 0 1",
+          "view": "a1-d4",
+          "stars": [
+            "a4"
+          ],
+          "par": 1,
+          "prompt": "Move the rook to the star.",
+          "hints": [
+            "The rook can go straight up the column."
+          ],
+          "explain": "One move is enough: the rook slides all the way up.",
+          "pattern": "rook-moves"
+        },
+        {
+          "id": "u02-l1-e3",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/R7 w - - 0 1",
+          "view": "a1-d4",
+          "stars": [
+            "d1",
+            "d4"
+          ],
+          "par": 2,
+          "prompt": "Collect both stars.",
+          "hints": [
+            "Go along the bottom row first."
+          ],
+          "explain": "A rook can cross the whole board in a single move.",
+          "pattern": "rook-moves"
+        },
+        {
+          "id": "u02-l1-e4",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/2R5 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "c5",
+            "a5",
+            "a1",
+            "e1"
+          ],
+          "par": 4,
+          "prompt": "Collect every star in as few moves as you can.",
+          "hints": [
+            "Plan a loop around the edge of the board."
+          ],
+          "explain": "Planning the order of your moves saves time. That's half of chess.",
+          "pattern": "rook-moves"
+        },
+        {
+          "id": "u02-l1-e5",
+          "type": "collect",
+          "fen": "8/8/8/8/8/1P6/8/R7 w - - 0 1",
+          "view": "a1-e5",
+          "movable": "a1",
+          "stars": [
+            "b5",
+            "e1",
+            "e5"
+          ],
+          "par": 3,
+          "prompt": "Your own pawn is in the way. Collect the stars anyway.",
+          "hints": [
+            "A rook can't jump over pieces. Go around."
+          ],
+          "explain": "Rooks are blocked by any piece in their path, even your own.",
+          "pattern": "rook-moves"
+        }
+      ]
+    },
+    {
+      "id": "u02-l2",
+      "title": "Rooks capture",
+      "goal": "Take enemy pieces with a rook, without leaving it where it can be taken.",
+      "intro": "A rook captures the same way it moves: it lands on the enemy piece's square.",
+      "exercises": [
+        {
+          "id": "u02-l2-e1",
+          "type": "show",
+          "fen": "8/8/8/3p4/8/8/8/3R4 w - - 0 1",
+          "view": "a1-e5",
+          "prompt": "The rook can take the black pawn by moving onto its square.",
+          "arrows": [
+            [
+              "d1",
+              "d5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "u02-l2-e2",
+          "type": "capture",
+          "fen": "8/8/8/8/8/8/8/R2p4 w - - 0 1",
+          "view": "a1-d4",
+          "par": 1,
+          "prompt": "Take the black pawn.",
+          "explain": "Captured pieces leave the board for the rest of the game.",
+          "pattern": "rook-capture"
+        },
+        {
+          "id": "u02-l2-e3",
+          "type": "capture",
+          "fen": "8/8/8/8/p2p4/8/8/R7 w - - 0 1",
+          "view": "a1-d4",
+          "par": 2,
+          "prompt": "Take both black pawns.",
+          "hints": [
+            "Which pawn can you reach right away?"
+          ],
+          "explain": "After the first capture, the rook is already lined up with the second pawn.",
+          "pattern": "rook-capture"
+        },
+        {
+          "id": "u02-l2-e4",
+          "type": "capture",
+          "fen": "8/8/8/1n6/8/8/8/1R2b3 w - - 0 1",
+          "view": "a1-e5",
+          "par": 3,
+          "prompt": "Take both black pieces.",
+          "hints": [
+            "Black pieces don't move here, but they can attack."
+          ],
+          "explain": "Moving to a square a black piece attacks would lose your rook, so order matters.",
+          "pattern": "rook-capture"
+        },
+        {
+          "id": "u02-l2-e5",
+          "type": "capture",
+          "fen": "8/8/8/4p3/8/1p6/8/R7 w - - 0 1",
+          "view": "a1-e5",
+          "par": 4,
+          "prompt": "Take both pawns without ever landing where a pawn can take you.",
+          "hints": [
+            "Pawns capture one square diagonally forward. Which squares do they guard?"
+          ],
+          "explain": "Pawns guard the squares diagonally in front of them. Smart rooks stay off those squares.",
+          "pattern": "rook-capture"
+        }
+      ]
+    },
+    {
+      "id": "u02-l3",
+      "title": "Rook practice",
+      "goal": "Find the quickest rook route on your own.",
+      "exercises": [
+        {
+          "id": "u02-l3-e1",
+          "type": "collect",
+          "fen": "8/8/8/8/8/8/8/7R w - - 0 1",
+          "stars": [
+            "h8",
+            "a8",
+            "a1"
+          ],
+          "par": 3,
+          "prompt": "Collect all three stars.",
+          "explain": "Three moves around the edge of the whole board.",
+          "pattern": "rook-moves"
+        },
+        {
+          "id": "u02-l3-e2",
+          "type": "collect",
+          "fen": "8/8/8/3b4/8/8/8/R7 w - - 0 1",
+          "view": "a1-e5",
+          "stars": [
+            "e5",
+            "a5"
+          ],
+          "par": 3,
+          "prompt": "Collect the stars. Don't land where the bishop can take you.",
+          "hints": [
+            "The bishop attacks along its diagonals."
+          ],
+          "explain": "Seeing what the enemy attacks before you move is the most useful habit in chess.",
+          "pattern": "safe-squares"
+        },
+        {
+          "id": "u02-l3-e3",
+          "type": "capture",
+          "fen": "8/8/8/8/p7/8/8/R6p w - - 0 1",
+          "par": 3,
+          "prompt": "Take both pawns.",
+          "explain": "Either order takes three moves, because the pawns aren't on the same line as each other.",
+          "pattern": "rook-capture"
+        },
+        {
+          "id": "u02-l3-e4",
+          "type": "quiz",
+          "fen": "8/8/8/8/3R4/8/8/8 w - - 0 1",
+          "prompt": "Count the squares the rook can reach.",
+          "question": "How many squares can this rook move to?",
+          "choices": [
+            "7",
+            "11",
+            "14"
+          ],
+          "answer": 2,
+          "explain": "From any square on an empty board, a rook reaches 14 squares: 7 along its row and 7 along its column.",
+          "pattern": "rook-moves"
+        }
+      ]
+    }
+  ]
+}
