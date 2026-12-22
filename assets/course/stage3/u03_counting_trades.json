@@ -1,0 +1,432 @@
+{
+  "id": "s3u03",
+  "title": "Counting trades",
+  "subtitle": "Who wins the fight for a square?",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "s3u03-l1",
+      "title": "Attackers and defenders",
+      "goal": "Count who attacks and who defends a square before you capture.",
+      "intro": "When pieces fight over one square, count them. With more attackers than defenders, you can usually win what stands there.",
+      "exercises": [
+        {
+          "id": "s3u03-l1-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pp2bppp/2pp1n2/8/3Pn3/2NBPN2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+          "prompt": "Two white pieces attack the knight on e4, and only one black piece defends it. Two against one wins it.",
+          "arrows": [
+            [
+              "c3",
+              "e4",
+              "good"
+            ],
+            [
+              "d3",
+              "e4",
+              "good"
+            ],
+            [
+              "f6",
+              "e4",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s3u03-l1-e2",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp2bppp/2pp1n2/8/3Pn3/2NBPN2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+          "prompt": "White to move. Win the knight on e4.",
+          "solutions": [
+            "c3e4",
+            "d3e4"
+          ],
+          "hints": [
+            "Count your attackers and Black's defenders.",
+            "Take, let Black take back, then take again."
+          ],
+          "explain": "Two attackers beat one defender. After Nxe4 Nxe4 Bxe4 (or Bxe4 first), White has won a whole knight.",
+          "pattern": "counting-trades"
+        },
+        {
+          "id": "s3u03-l1-e3",
+          "type": "quiz",
+          "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+          "prompt": "White's knight attacks the pawn on e5.",
+          "question": "How many black pieces defend e5?",
+          "choices": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": 1,
+          "explain": "The pawn on d6 and the knight on c6 both guard e5. One attacker against two defenders: Nxe5 would just lose the knight.",
+          "pattern": "count-attackers"
+        },
+        {
+          "id": "s3u03-l1-e4",
+          "type": "tapSquare",
+          "fen": "r1bqkb1r/pppn1ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+          "prompt": "Tap every white piece that attacks the pawn on d5.",
+          "squares": [
+            "c3",
+            "c4"
+          ],
+          "goal": "all",
+          "hints": [
+            "Check pawns too: which white pawn touches d5?",
+            "Which white piece jumps to d5?"
+          ],
+          "explain": "The c4 pawn and the knight on c3 attack d5. The queen on d1 doesn't, because your own pawn on d4 blocks it.",
+          "pattern": "count-attackers"
+        },
+        {
+          "id": "s3u03-l1-e5",
+          "type": "quiz",
+          "fen": "r1bqkb1r/pppn1ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+          "prompt": "White has two attackers on d5. Black has two defenders: the pawn on e6 and the knight on f6.",
+          "question": "Can White win the pawn on d5?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "Two against two is not enough. Each time White takes, Black takes back, and White's last capture is the one that gets lost.",
+          "pattern": "counting-trades"
+        }
+      ]
+    },
+    {
+      "id": "s3u03-l2",
+      "title": "Cheapest piece first",
+      "goal": "Start a capture with your least valuable piece.",
+      "intro": "When several of your pieces can take, the order matters. Take first with the cheapest one, so you risk the least.",
+      "exercises": [
+        {
+          "id": "s3u03-l2-e1",
+          "type": "show",
+          "fen": "r2q1rk1/pp3ppp/4pn2/3n4/2P5/2N5/PP1BQPPP/R4RK1 w - - 0 14",
+          "prompt": "The pawn and the knight can both take on d5. Taking with the pawn first means you only risk a pawn.",
+          "arrows": [
+            [
+              "c4",
+              "d5",
+              "good"
+            ],
+            [
+              "c3",
+              "d5",
+              "bad"
+            ],
+            [
+              "e6",
+              "d5"
+            ]
+          ]
+        },
+        {
+          "id": "s3u03-l2-e2",
+          "type": "findMove",
+          "fen": "r2q1rk1/pp3ppp/4pn2/3n4/2P5/2N5/PP1BQPPP/R4RK1 w - - 0 14",
+          "prompt": "White to move. Take on d5 the right way.",
+          "solutions": [
+            "c4d5"
+          ],
+          "hints": [
+            "Which of your pieces is worth the least?",
+            "After Black takes back, what have you won?"
+          ],
+          "explain": "cxd5 wins a knight for a pawn. With Nxd5, the e6 pawn takes back and you have only swapped knights.",
+          "pattern": "counting-trades"
+        },
+        {
+          "id": "s3u03-l2-e3",
+          "type": "quiz",
+          "prompt": "Your pawn and your queen both attack a knight. A black pawn defends it.",
+          "question": "Which should take the knight?",
+          "choices": [
+            "The pawn",
+            "The queen",
+            "It doesn't matter"
+          ],
+          "answer": 0,
+          "explain": "Pawn takes knight, pawn takes back: you win 3 for 1. Queen takes knight, pawn takes queen: you lose 9 for 3.",
+          "pattern": "counting-trades"
+        },
+        {
+          "id": "s3u03-l2-e4",
+          "type": "findMove",
+          "fen": "r2q1rk1/pb3ppp/1pn1p3/8/3n4/4QNP1/PP3PBP/3R1RK1 w - - 0 15",
+          "prompt": "White to move. Win the knight on d4.",
+          "solutions": [
+            "f3d4"
+          ],
+          "hints": [
+            "Count: three white pieces attack d4. One black piece defends it.",
+            "Start with the piece worth the least."
+          ],
+          "explain": "After Nxd4 Nxd4 Rxd4 you have won a whole knight. Starting with the rook would put the rook on the line, and you would come out with less.",
+          "wrong": {
+            "d1d4": "The knight on c6 takes your rook. Start with the knight, your cheapest attacker."
+          },
+          "pattern": "counting-trades"
+        },
+        {
+          "id": "s3u03-l2-e5",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp3ppp/2n1p3/3n4/3P4/3BbN2/PPPQ1PPP/R4RK1 w - - 0 12",
+          "prompt": "Black's bishop just took on e3. Take it back.",
+          "solutions": [
+            "f2e3"
+          ],
+          "hints": [
+            "Who guards e3 for Black?",
+            "Which of your two captures risks less?"
+          ],
+          "explain": "fxe3 takes back with a pawn. Qxe3 would put your queen on a square the knight on d5 attacks.",
+          "wrong": {
+            "d2e3": "The knight on d5 takes your queen."
+          },
+          "pattern": "counting-trades"
+        }
+      ]
+    },
+    {
+      "id": "s3u03-l3",
+      "title": "Good and bad trades",
+      "goal": "Compare what you give with what you get.",
+      "intro": "A trade is fair when both sides give up the same value. Count pawns: pawn 1, knight 3, bishop 3, rook 5, queen 9.",
+      "exercises": [
+        {
+          "id": "s3u03-l3-e1",
+          "type": "show",
+          "fen": "r4rk1/pp3ppp/4p3/3n4/8/2P5/PP3PPP/3R1RK1 w - - 0 20",
+          "prompt": "Rxd5 exd5 would give a rook (5) for a knight (3). You end up 2 points behind.",
+          "arrows": [
+            [
+              "d1",
+              "d5",
+              "bad"
+            ],
+            [
+              "e6",
+              "d5"
+            ]
+          ]
+        },
+        {
+          "id": "s3u03-l3-e2",
+          "type": "quiz",
+          "fen": "r4rk1/pp3ppp/4p3/3n4/8/2P5/PP3PPP/3R1RK1 w - - 0 20",
+          "prompt": "Your rook can take the knight, and the e6 pawn takes back.",
+          "question": "Is Rxd5 a good trade for you?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "You would give 5 and get 3. Rooks are worth more than knights, so this trade leaves you behind.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "s3u03-l3-e3",
+          "type": "quiz",
+          "fen": "r2q1rk1/p2n1ppp/bpp1pn2/3p4/2PP4/B1N1PN2/P4PPP/R2QKB1R w KQ - 0 10",
+          "prompt": "Your bishop on a3 can take the rook on f8. The king takes back.",
+          "question": "Is Bxf8 a good trade?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "You give a bishop (3) for a rook (5). Winning a rook for a bishop or knight is called winning the exchange.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "s3u03-l3-e4",
+          "type": "quiz",
+          "fen": "r1bqkb1r/ppp2ppp/2np1n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+          "prompt": "Your knight on f3 can take the pawn on e5.",
+          "question": "Is Nxe5 a good idea here?",
+          "choices": [
+            "Yes, it wins a pawn",
+            "No, it loses the knight for a pawn"
+          ],
+          "answer": 1,
+          "explain": "The pawn on d6 and the knight on c6 both guard e5. You would give 3 and get only 1.",
+          "pattern": "counting-trades"
+        },
+        {
+          "id": "s3u03-l3-e5",
+          "type": "quiz",
+          "prompt": "Your bishop can take a knight, and a pawn takes back.",
+          "question": "Is that a good trade?",
+          "choices": [
+            "Good for you",
+            "Bad for you",
+            "About even"
+          ],
+          "answer": 2,
+          "explain": "A bishop and a knight are both worth about 3, so the trade is even. Whether it helps depends on the position.",
+          "pattern": "good-trade"
+        }
+      ]
+    },
+    {
+      "id": "s3u03-l4",
+      "title": "Trading when ahead",
+      "goal": "When you are ahead, trade pieces. When you are behind, keep them on.",
+      "intro": "An extra piece counts for more when the board empties. So the side that is ahead wants trades, and the side behind avoids them.",
+      "exercises": [
+        {
+          "id": "s3u03-l4-e1",
+          "type": "show",
+          "fen": "3qr1k1/5ppp/8/8/8/8/5PPP/1R1QR1K1 w - - 0 30",
+          "prompt": "White is a rook ahead. Every pair of pieces traded makes that extra rook harder to stop.",
+          "highlights": [
+            {
+              "square": "b1",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u03-l4-e2",
+          "type": "quiz",
+          "fen": "3qr1k1/5ppp/8/8/8/8/5PPP/1R1QR1K1 w - - 0 30",
+          "prompt": "You are a rook ahead. You could trade queens with Qxd8.",
+          "question": "Is trading queens good for you here?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "With the queens gone, Black has fewer ways to attack, and your extra rook decides the game.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s3u03-l4-e3",
+          "type": "quiz",
+          "prompt": "You are a pawn behind, and your opponent offers to trade queens.",
+          "question": "What is usually best?",
+          "choices": [
+            "Accept the trade",
+            "Keep the queens on"
+          ],
+          "answer": 1,
+          "explain": "When you are behind, trades make your opponent's extra pawn count for more. Keep pieces on and look for chances.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s3u03-l4-e4",
+          "type": "quiz",
+          "prompt": "You are a knight ahead.",
+          "question": "Which trades help you most?",
+          "choices": [
+            "Piece for piece",
+            "Pawn for pawn",
+            "Neither"
+          ],
+          "answer": 0,
+          "explain": "Trading pieces leaves your extra knight against fewer defenders. Pawns are better kept, because they can become queens.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s3u03-l4-e5",
+          "type": "quiz",
+          "prompt": "You are a rook ahead, and an even trade of bishops is possible.",
+          "question": "Should you trade?",
+          "choices": [
+            "Yes, even trades help the side that is ahead",
+            "No, never trade when ahead"
+          ],
+          "answer": 0,
+          "explain": "An even trade keeps you a rook ahead, with fewer black pieces left to fight it. Simple and safe.",
+          "pattern": "trade-when-ahead"
+        }
+      ]
+    },
+    {
+      "id": "s3u03-l5",
+      "title": "Mixed review",
+      "goal": "Count, choose the right piece, and judge trades.",
+      "intro": "Count attackers and defenders, start with the cheapest piece, and compare what you give with what you get.",
+      "exercises": [
+        {
+          "id": "s3u03-l5-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/ppp2ppp/2nbpn2/3pN3/8/2PP1N2/PP2BPPP/R1BQ1RK1 b - - 0 10",
+          "prompt": "Before any capture: count the attackers, count the defenders, then pick your cheapest piece.",
+          "highlights": [
+            {
+              "square": "e5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u03-l5-e2",
+          "type": "quiz",
+          "prompt": "You can win a rook for a knight.",
+          "question": "How many points do you gain?",
+          "choices": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": 1,
+          "explain": "A rook is worth 5 and a knight 3. You gain 2 points, which is often enough to win.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "s3u03-l5-e3",
+          "type": "findMove",
+          "fen": "r1bq1rk1/ppp2ppp/2nbpn2/3pN3/8/2PP1N2/PP2BPPP/R1BQ1RK1 b - - 0 10",
+          "prompt": "Black to move. Win the knight on e5.",
+          "solutions": [
+            "c6e5",
+            "d6e5"
+          ],
+          "hints": [
+            "How many of your pieces attack e5? How many white pieces defend it?",
+            "Take, and be ready to take again."
+          ],
+          "explain": "Two attackers against one defender. After Nxe5 Nxe5 Bxe5 (or Bxe5 first), Black is a knight ahead.",
+          "pattern": "counting-trades"
+        },
+        {
+          "id": "s3u03-l5-e4",
+          "type": "quiz",
+          "prompt": "Two of your pieces attack a black knight. Two black pieces defend it.",
+          "question": "Should you start capturing?",
+          "choices": [
+            "Yes, always",
+            "Not usually: two against two doesn't win it"
+          ],
+          "answer": 1,
+          "explain": "With equal numbers, each capture is answered, and you only win if your pieces are cheaper than theirs. Count first.",
+          "pattern": "counting-trades"
+        },
+        {
+          "id": "s3u03-l5-e5",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp2bppp/2p2n2/3N4/4P3/5N2/PPP1BPPP/R2Q1RK1 b - - 0 10",
+          "prompt": "Black to move. Take the knight on d5 the right way.",
+          "solutions": [
+            "c6d5"
+          ],
+          "hints": [
+            "Three of your pieces can take on d5. Which is worth least?",
+            "What takes back after each capture?"
+          ],
+          "explain": "cxd5 wins a knight for a pawn. Nxd5 would only swap knights, and Qxd5 would lose the queen to the e4 pawn.",
+          "wrong": {
+            "d8d5": "The pawn on e4 takes your queen."
+          },
+          "pattern": "counting-trades"
+        }
+      ]
+    }
+  ]
+}

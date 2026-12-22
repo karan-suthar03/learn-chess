@@ -1,0 +1,435 @@
+{
+  "id": "s3u04",
+  "title": "King safety",
+  "subtitle": "Castle, keep the shield, punish weak kings",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s3u04-l1",
+      "title": "Castle early",
+      "goal": "Get your king out of the centre before the lines open.",
+      "intro": "In the centre, files and diagonals open up fast. Castling tucks the king in a corner behind pawns and brings a rook out too.",
+      "exercises": [
+        {
+          "id": "s3u04-l1-e1",
+          "type": "show",
+          "fen": "rnb1kbnr/ppppqppp/8/8/2B5/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+          "prompt": "Black's king is still on e8 and the e-file is open. A rook there would hit everything in front of it.",
+          "highlights": [
+            {
+              "square": "e7",
+              "kind": "bad"
+            },
+            {
+              "square": "e8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u04-l1-e2",
+          "type": "quiz",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+          "prompt": "Both kings are still in the centre. It's your move.",
+          "question": "Which move makes your king safest?",
+          "choices": [
+            "O-O",
+            "Ke2",
+            "Kf1"
+          ],
+          "answer": 0,
+          "explain": "Castling moves the king to safety and brings the rook to the centre in one move. Walking the king by hand takes longer and loses the right to castle.",
+          "pattern": "castle-early"
+        },
+        {
+          "id": "s3u04-l1-e3",
+          "type": "quiz",
+          "prompt": "A good habit in the opening.",
+          "question": "When should you usually castle?",
+          "choices": [
+            "Within the first ten moves or so",
+            "Only when attacked",
+            "Near the end of the game"
+          ],
+          "answer": 0,
+          "explain": "Castle early, once the knight and bishop between king and rook have moved. Waiting until you are attacked is often too late.",
+          "pattern": "castle-early"
+        },
+        {
+          "id": "s3u04-l1-e4",
+          "type": "quiz",
+          "fen": "rnbqk2r/pp3ppp/5n2/2bp4/8/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+          "prompt": "Both kings are on their starting squares, and the e-file is open.",
+          "question": "Which check could White give right now?",
+          "choices": [
+            "Qe2+",
+            "Nd5+",
+            "There is no check"
+          ],
+          "answer": 0,
+          "explain": "With the e-pawns gone, Qe2 gives check down the open file. Open files near an uncastled king are dangerous.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l1-e5",
+          "type": "findMove",
+          "fen": "rnb1kbnr/ppppqppp/8/8/2B5/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+          "prompt": "White to move. Punish the king in the centre.",
+          "solutions": [
+            "f1e1"
+          ],
+          "hints": [
+            "What stands between Black's king and an open file?",
+            "Which rook move lines up with it?"
+          ],
+          "explain": "Re1 pins the queen to the king. The queen can't leave the e-file, and Black has nothing to put in between, so the queen is lost for a rook.",
+          "pattern": "pin"
+        }
+      ]
+    },
+    {
+      "id": "s3u04-l2",
+      "title": "The pawn shield",
+      "goal": "Keep the pawns in front of your castled king where they stand.",
+      "intro": "After castling, the three pawns in front of your king are its shield. Every pawn you push there leaves a hole behind it.",
+      "exercises": [
+        {
+          "id": "s3u04-l2-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 4 7",
+          "prompt": "The pawns on f2, g2 and h2 guard the squares around the king. Leave them where they are if you can.",
+          "highlights": [
+            {
+              "square": "f2",
+              "kind": "good"
+            },
+            {
+              "square": "g2",
+              "kind": "good"
+            },
+            {
+              "square": "h2",
+              "kind": "good"
+            },
+            {
+              "square": "g1",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u04-l2-e2",
+          "type": "quiz",
+          "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 4 7",
+          "prompt": "You have castled on the kingside.",
+          "question": "Which pawn move weakens your king the most?",
+          "choices": [
+            "a3",
+            "g4",
+            "d4"
+          ],
+          "answer": 1,
+          "explain": "g4 opens the squares around your king for enemy pieces. Pawn moves far from your king cost much less.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l2-e3",
+          "type": "quiz",
+          "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 4 7",
+          "prompt": "Some players make one small hole on purpose, so the king can never be mated on the back row.",
+          "question": "Which pawn move does that best?",
+          "choices": [
+            "h3",
+            "g4",
+            "f4"
+          ],
+          "answer": 0,
+          "explain": "h3 gives the king a square on h2 and keeps the shield mostly in place. g4 or f4 tear it open.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l2-e4",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",
+          "prompt": "Black to move. White has pushed two pawns in front of the king.",
+          "goal": "mate",
+          "hints": [
+            "Which diagonal leads to White's king now?",
+            "Can your queen get there?"
+          ],
+          "explain": "Qh4 is checkmate. The f- and g-pawns left the diagonal from h4 to e1 wide open, and nothing can block it.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l2-e5",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pppnbp2/3pp2p/6p1/4Q3/3B1N2/PPP2PPP/R1B2RK1 w - - 0 12",
+          "prompt": "White to move. Black has pushed the g- and h-pawns.",
+          "goal": "mate",
+          "hints": [
+            "Which square near Black's king did the pawns leave empty?",
+            "Your queen and bishop share a diagonal."
+          ],
+          "explain": "Qh7 is checkmate. The pushed pawns left h7 empty, and the bishop on d3 backs up the queen.",
+          "pattern": "king-safety"
+        }
+      ]
+    },
+    {
+      "id": "s3u04-l3",
+      "title": "The f7 and f2 squares",
+      "goal": "Attack f7 or f2, the squares only the king guards at the start.",
+      "intro": "At the start, f7 and f2 are guarded only by the king. Early attacks often aim there, so keep an eye on them.",
+      "exercises": [
+        {
+          "id": "s3u04-l3-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "In the starting position, only the king guards f7 and f2. That makes them the weakest squares on the board.",
+          "highlights": [
+            {
+              "square": "f7",
+              "kind": "bad"
+            },
+            {
+              "square": "f2",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s3u04-l3-e2",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+          "prompt": "White to move. Black's knight just attacked your queen.",
+          "goal": "mate",
+          "hints": [
+            "Your queen and bishop both aim at one square.",
+            "Who guards f7?"
+          ],
+          "explain": "Qxf7 is checkmate. The bishop on c4 backs up the queen, and the king can't take it.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l3-e3",
+          "type": "quiz",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "prompt": "White's queen and bishop both aim at f7.",
+          "question": "Which move stops the mate?",
+          "choices": [
+            "Nf6",
+            "Qe7",
+            "a6"
+          ],
+          "answer": 1,
+          "explain": "Qe7 guards f7. Nf6 attacks the queen but leaves f7 to fall: Qxf7 would be checkmate.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l3-e4",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+          "prompt": "White to move. Black spent a move on ...h6.",
+          "solutions": [
+            "g5f7"
+          ],
+          "hints": [
+            "The knight on g5 is attacked. Can it jump somewhere useful?",
+            "What does a knight on f7 attack?"
+          ],
+          "explain": "Nxf7 takes a pawn and forks the queen on d8 and the rook on h8. Black loses at least the exchange.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s3u04-l3-e5",
+          "type": "findMove",
+          "fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/2B1P1n1/P1NP1N2/1PP2PPP/R1BQK2R b KQkq - 0 6",
+          "prompt": "Black to move. Aim at White's weak square.",
+          "solutions": [
+            "g4f2"
+          ],
+          "hints": [
+            "Which white square is guarded only by the king?",
+            "Your bishop on c5 also looks at it."
+          ],
+          "explain": "Nxf2 forks the queen on d1 and the rook on h1. The king can't take back, because the bishop on c5 guards f2.",
+          "pattern": "knight-fork"
+        }
+      ]
+    },
+    {
+      "id": "s3u04-l4",
+      "title": "Attacking the castled king",
+      "goal": "Use open lines, and the queen with a helper, against the king.",
+      "intro": "A queen alone rarely mates. Next to the king it needs a helper: a rook on an open file, a bishop on a diagonal, or a knight.",
+      "exercises": [
+        {
+          "id": "s3u04-l4-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/ppp2pp1/2n1p3/3p3Q/3P4/2P4R/PP3PPP/R1B3K1 w - - 0 15",
+          "prompt": "The h-pawn is gone and the h-file is open. The rook behind the queen makes every square on that file deadly.",
+          "arrows": [
+            [
+              "h3",
+              "h8"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "g8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u04-l4-e2",
+          "type": "findMove",
+          "fen": "r1bq1rk1/ppp2pp1/2n1p3/3p3Q/3P4/2P4R/PP3PPP/R1B3K1 w - - 0 15",
+          "prompt": "White to move. Use the open h-file.",
+          "goal": "mate",
+          "hints": [
+            "Your queen and rook stand on the same open file.",
+            "Which queen move can the king not answer?"
+          ],
+          "explain": "Qh7 or Qh8 is checkmate. The rook backs up the queen, so the king can't take it, and the rook on f8 blocks its escape.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l4-e3",
+          "type": "findMove",
+          "fen": "r4rk1/pp1q1p1p/2p2Qp1/8/8/8/PB3PPP/5RK1 w - - 0 22",
+          "prompt": "White to move. Use the long diagonal.",
+          "goal": "mate",
+          "hints": [
+            "Your bishop on b2 aims down the long diagonal.",
+            "Which square next to the king does it cover?"
+          ],
+          "explain": "Qg7 (or Qh8) is checkmate. The bishop on b2 backs up the queen along the long diagonal, and the king has no square left.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l4-e4",
+          "type": "findMove",
+          "fen": "r1b2rk1/pp3ppp/2n1p3/q2pP1N1/3P3Q/8/PP3PPP/R4RK1 w - - 0 15",
+          "prompt": "White to move. Find the mate.",
+          "goal": "mate",
+          "hints": [
+            "Your queen and knight both aim at one square next to the king.",
+            "Who guards h7 for Black?"
+          ],
+          "explain": "Qxh7 is checkmate. The knight on g5 guards h7, so the king can't take the queen.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l4-e5",
+          "type": "findMove",
+          "fen": "r1b2rk1/pp2qp1p/2n1p1pQ/3pP2N/3P4/8/PP3PPP/R4RK1 w - - 0 15",
+          "prompt": "White to move. Find the mate.",
+          "goal": "mate",
+          "hints": [
+            "The g-pawn has moved, so g7 is empty.",
+            "Which piece guards g7 for you?"
+          ],
+          "explain": "Qg7 is checkmate. The knight on h5 guards g7, and the king's other squares are blocked.",
+          "pattern": "king-safety"
+        }
+      ]
+    },
+    {
+      "id": "s3u04-l5",
+      "title": "Mixed review",
+      "goal": "Spot weak kings and punish them.",
+      "intro": "Look for kings in the centre, pushed pawns, weak f7 or f2 squares, and open lines. Then look for the mate.",
+      "exercises": [
+        {
+          "id": "s3u04-l5-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 4 7",
+          "prompt": "A safe king: castled, with its pawn shield in place and pieces nearby.",
+          "highlights": [
+            {
+              "square": "g1",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s3u04-l5-e2",
+          "type": "show",
+          "fen": "r1b2rk1/ppq2ppp/2n1p3/2bpP1N1/3P4/2PB4/PP3PPP/R1BQ1RK1 w - - 0 12",
+          "prompt": "A famous attack starts with Bxh7+. It needs a knight on g5 and a queen that can reach h5.",
+          "arrows": [
+            [
+              "d3",
+              "h7"
+            ],
+            [
+              "d1",
+              "h5"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "g5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s3u04-l5-e3",
+          "type": "quiz",
+          "fen": "r1b2rk1/ppq2ppp/2n1p3/2bpP1N1/3P4/2PB4/PP3PPP/R1BQ1RK1 w - - 0 12",
+          "prompt": "Think about the bishop sacrifice on h7.",
+          "question": "What makes Bxh7+ work best?",
+          "choices": [
+            "A knight ready for g5 and a queen ready for h5",
+            "Any position where h7 has a pawn",
+            "Black having castled queenside"
+          ],
+          "answer": 0,
+          "explain": "After Bxh7+ Kxh7, the knight and queen must arrive fast with threats. Without them, the sacrifice just loses a bishop.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l5-e4",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+          "prompt": "White to move. Black's knight just jumped to d4.",
+          "goal": "mate",
+          "hints": [
+            "Which weak square do your queen and bishop both see?",
+            "Did Black guard it?"
+          ],
+          "explain": "Qxf7 is checkmate. The knight attacked your queen, but it did nothing for f7, which only the king guarded.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l5-e5",
+          "type": "findMove",
+          "fen": "rnb1k1nr/pppp1ppp/8/2b1p3/2B1P2q/2NP4/PPP2PPP/R1BQK1NR b KQkq - 2 4",
+          "prompt": "Black to move. White's king is still in the centre.",
+          "goal": "mate",
+          "hints": [
+            "Which white square is guarded only by the king?",
+            "Your queen and bishop both aim at it."
+          ],
+          "explain": "Qxf2 is checkmate. The bishop on c5 backs up the queen, and the king has no free square.",
+          "pattern": "king-safety"
+        },
+        {
+          "id": "s3u04-l5-e6",
+          "type": "findMove",
+          "fen": "r1b2rk1/pp1nqppp/2p1p3/5N2/6Q1/8/PPP2PPP/R4RK1 w - - 0 15",
+          "prompt": "White to move. Find the mate.",
+          "goal": "mate",
+          "hints": [
+            "Your queen looks down the g-file.",
+            "Which square next to the king does your knight cover?"
+          ],
+          "explain": "Qxg7 is checkmate. The knight on f5 guards g7, so the king can't take the queen.",
+          "pattern": "king-safety"
+        }
+      ]
+    }
+  ]
+}
