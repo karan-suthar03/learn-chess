@@ -156,7 +156,7 @@ void _checkExercise(Exercise e) {
       expect(pos, isNotNull);
       expect(pos!.kingSquare(Side.white), isNotNull);
       expect(pos.kingSquare(Side.black), isNotNull);
-      expect(['mate', 'promote', 'win'], contains(e.goal));
+      expect(['mate', 'promote', 'win', 'draw'], contains(e.goal));
       expect(e.maxMoves, isNotNull);
       expect(pos.legalMoves(), isNotEmpty);
   }

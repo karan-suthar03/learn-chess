@@ -228,23 +228,39 @@ class DefenderBot implements Bot {
   DefenderBot({
     this.maxDepth = 6,
     this.timeLimit = const Duration(milliseconds: 400),
+    this.endgameDepth = 24,
+    this.endgameTimeLimit = const Duration(milliseconds: 800),
+    this.nodeLimit = 400000,
   });
 
   final int maxDepth;
   final Duration timeLimit;
+
+  /// With few pieces left the search goes much deeper, so endings such as
+  /// king and pawn against king or queen against pawn are played properly.
+  final int endgameDepth;
+  final Duration endgameTimeLimit;
+  final int nodeLimit;
   final Searcher _searcher = Searcher();
 
+  static bool _isEnding(Position p) =>
+      p.board.where((x) => x != null).length <= 6;
+
+  /// [history]: earlier positions of the game, so the search sees
+  /// repetitions (a repeated position counts as a draw).
   @override
-  Future<Move> chooseMove(Position p) async {
+  Future<Move> chooseMove(Position p, {List<Position>? history}) async {
     final legal = p.legalMoves();
     if (legal.isEmpty) throw StateError('No legal moves');
     if (legal.length == 1) return legal.first;
+    final ending = _isEnding(p);
     final r = await _searcher.searchAsync(
       p,
-      maxDepth: maxDepth,
-      timeLimit: timeLimit,
-      nodeLimit: 400000,
+      maxDepth: ending ? endgameDepth : maxDepth,
+      timeLimit: ending ? endgameTimeLimit : timeLimit,
+      nodeLimit: ending ? nodeLimit * 4 : nodeLimit,
       exactRootScores: legal.length <= 12,
+      history: history,
     );
     final best = r.rootMoves.first.score;
     final ties = r.rootMoves
@@ -252,6 +268,13 @@ class DefenderBot implements Bot {
         .map((x) => x.move)
         .toList();
     if (ties.length <= 1) return r.bestMove!;
+    // Ahead in material but no clear way through (a drawn ending, say):
+    // keep asking questions, choosing the move that leaves the opponent the
+    // most ways to go wrong.
+    if (p.material(p.turn) > p.material(p.turn.opposite)) {
+      final trap = _mostTrappy(p, ties, best);
+      if (trap != null) return trap;
+    }
     // Tie-break: keep the king as free and central as possible.
     Move? choice;
     var bestKey = -1 << 30;
@@ -272,5 +295,26 @@ class DefenderBot implements Bot {
       }
     }
     return choice ?? r.bestMove!;
+  }
+
+  /// Among equally good [moves], the one after which the most opponent
+  /// replies are clear mistakes (judged by a capture-only search). Null if
+  /// no move sets any trap.
+  Move? _mostTrappy(Position p, List<Move> moves, int best) {
+    Move? choice;
+    var most = 0;
+    for (final m in moves) {
+      final after = p.play(m);
+      var mistakes = 0;
+      for (final reply in after.legalMoves()) {
+        final s = _searcher.quiesce(after.play(reply));
+        if (s >= best + 200) mistakes++;
+      }
+      if (mistakes > most) {
+        most = mistakes;
+        choice = m;
+      }
+    }
+    return choice;
   }
 }

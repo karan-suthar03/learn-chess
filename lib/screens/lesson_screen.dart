@@ -65,6 +65,9 @@ class _LessonScreenState extends State<LessonScreen> {
   Timer? _hintTimer;
   bool _hintReady = false;
   final DefenderBot _defender = DefenderBot();
+
+  /// Positions of the current playout so far (for repetitions).
+  final List<Position> _playoutHistory = [];
   int _successStreak = 0;
 
   SessionItem get _item => _queue[_index];
@@ -89,6 +92,9 @@ class _LessonScreenState extends State<LessonScreen> {
     _phase = _Phase.playing;
     _starsLeft = e.stars.map(parseSquare).toSet();
     _movesUsed = 0;
+    _playoutHistory
+      ..clear()
+      ..add(_pos);
     _lineStep = 0;
     _attempts = 0;
     _hintLevel = 0;
@@ -290,7 +296,11 @@ class _LessonScreenState extends State<LessonScreen> {
     final e = _ex;
     _playRealMove(m);
     _movesUsed++;
-    if (_playoutGoalMet(m)) {
+    final hold = e.goal == 'draw';
+    if (hold) {
+      _playoutHistory.add(_pos);
+      if (_judgeHold()) return;
+    } else if (_playoutGoalMet(m)) {
       _succeed();
       return;
     }
@@ -308,15 +318,25 @@ class _LessonScreenState extends State<LessonScreen> {
     if (_movesUsed >= (e.maxMoves ?? 30)) {
       _fail(
           title: 'Out of moves',
-          text:
-              'That took more than ${e.maxMoves} moves. Try to keep the box shrinking every move.');
+          text: e.goal == 'mate'
+              ? 'That took more than ${e.maxMoves} moves. Try to keep the box shrinking every move.'
+              : 'That took more than ${e.maxMoves} moves. Try a more direct plan.');
       return;
     }
     setState(() => _phase = _Phase.waiting);
     await Future<void>.delayed(const Duration(milliseconds: 350));
-    final reply = await _defender.chooseMove(_pos);
+    final reply = await _defender.chooseMove(
+      _pos,
+      history: hold
+          ? _playoutHistory.sublist(0, _playoutHistory.length - 1)
+          : null,
+    );
     if (!mounted) return;
     _playRealMove(reply);
+    if (hold) {
+      _playoutHistory.add(_pos);
+      if (_judgeHold()) return;
+    }
     if (e.goal == 'win' || e.goal == 'promote') {
       // If the defender captured something important, the goal may be gone.
       if (_pos.legalMoves().isEmpty) {
@@ -325,6 +345,34 @@ class _LessonScreenState extends State<LessonScreen> {
       }
     }
     setState(() => _phase = _Phase.playing);
+  }
+
+  /// For goal "draw": ends the exercise if the draw is held or lost.
+  bool _judgeHold() {
+    final e = _ex;
+    final result = drawGoalResult(
+      start: Position.fromFen(e.fen!),
+      now: _pos,
+      learner: _learner,
+      learnerMoves: _movesUsed,
+      maxMoves: e.maxMoves ?? 30,
+      seen: [for (final p in _playoutHistory) p.repetitionKey],
+    );
+    switch (result) {
+      case HoldResult.held:
+        _succeed();
+        return true;
+      case HoldResult.lost:
+        _fail(
+          title: 'Let\'s try again',
+          text: _pos.isCheckmate
+              ? 'That was checkmate. Look for the squares that keep your king safe.'
+              : 'The computer got ahead, so the draw slipped away. Try another route.',
+        );
+        return true;
+      case HoldResult.ongoing:
+        return false;
+    }
   }
 
   bool _playoutGoalMet(Move m) {
