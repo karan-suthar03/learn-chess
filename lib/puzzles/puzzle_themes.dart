@@ -221,19 +221,20 @@ List<String> detectThemes(Position start, List<Move> moves) {
     }
   }
 
-  // Capturing a defender: the solver takes a piece, the opponent does not
-  // take back, and the solver then takes something the first piece guarded.
+  // Capturing a defender: the solver takes a piece that guarded another
+  // one, and next move takes that other piece, which is now unguarded (a
+  // pawn counts only when taking it mates).
   for (final i in solverIdx) {
     final j = i + 2;
     if (j > last || !captureAt(i) || !captureAt(j)) continue;
-    if (moves[i + 1].to == moves[i].to) continue; // recaptured
     final ds = moves[i].to;
     final ts = moves[j].to;
     if (ts == ds) continue;
     final target = pos[j].board[ts];
     final atStart = pos[i].board[ts];
     if (target == null || atStart == null || target != atStart) continue;
-    if (target.type == PieceType.pawn) continue;
+    if (target.type == PieceType.pawn && !pos[j + 1].isCheckmate) continue;
+    if (pos[j].attackersOf(ts, opp).isNotEmpty) continue;
     if (pos[i].attackersOf(ts, opp).contains(ds)) {
       themes.add('capturingDefender');
       break;
