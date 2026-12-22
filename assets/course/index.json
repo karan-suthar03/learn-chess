@@ -23,6 +23,50 @@
         "stage1/u14_starting_the_game.json",
         "stage1/u15_checkpoint.json"
       ]
+    },
+    {
+      "id": "s2",
+      "number": 2,
+      "title": "Safe play",
+      "band": "400-800",
+      "description": "Keep your pieces safe and win your opponent's: forks, pins, skewers and the first two-move mates.",
+      "units": [
+        "stage2/u01_is_it_safe.json",
+        "stage2/u02_double_attack.json",
+        "stage2/u03_knight_fork.json",
+        "stage2/u04_pin.json",
+        "stage2/u05_skewer.json",
+        "stage2/u06_remove_defender.json",
+        "stage2/u07_back_rank.json",
+        "stage2/u08_mate_in_two.json",
+        "stage2/u09_discovered_attack.json",
+        "stage2/u10_defending.json",
+        "stage2/u11_active_pieces.json",
+        "stage2/u12_opening_ideas.json",
+        "stage2/u13_checkpoint.json"
+      ]
+    },
+    {
+      "id": "s3",
+      "number": 3,
+      "title": "Tactics",
+      "band": "800-1200",
+      "description": "Check every move for danger, count trades, and win simple endgames with a king and pawns.",
+      "units": [
+        "stage3/u01_blunder_check.json",
+        "stage3/u02_mixed_tactics.json",
+        "stage3/u03_counting_trades.json",
+        "stage3/u04_king_safety.json",
+        "stage3/u05_king_and_pawn.json",
+        "stage3/u06_opposition.json",
+        "stage3/u07_square_of_pawn.json",
+        "stage3/u08_queen_vs_pawn.json",
+        "stage3/u09_rook_basics.json",
+        "stage3/u10_simple_plans.json",
+        "stage3/u11_opening_repertoire.json",
+        "stage3/u12_learn_from_games.json",
+        "stage3/u13_checkpoint.json"
+      ]
     }
   ]
 }

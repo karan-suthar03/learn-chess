@@ -27,6 +27,9 @@ flutter:
     - assets/pieces/
     - assets/course/
     - assets/course/stage1/
+    - assets/course/stage2/
+    - assets/course/stage3/
+    - assets/puzzles/
   fonts:
     - family: Nunito
       fonts:

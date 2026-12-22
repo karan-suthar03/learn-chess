@@ -287,14 +287,20 @@ class Course {
   static Future<Course> load(AssetBundle bundle) async {
     final index = jsonDecode(await bundle.loadString('assets/course/index.json'))
         as Map<String, dynamic>;
+    final available =
+        (await AssetManifest.loadFromAssetBundle(bundle)).listAssets().toSet();
     final stages = <Stage>[];
     for (final s in index['stages'] as List) {
       final sj = s as Map<String, dynamic>;
       final units = <Unit>[];
       for (final file in sj['units'] as List) {
-        final raw = await bundle.loadString('assets/course/$file');
+        final path = 'assets/course/$file';
+        // Skip a unit listed in the index but not written yet.
+        if (!available.contains(path)) continue;
+        final raw = await bundle.loadString(path);
         units.add(Unit.fromJson(jsonDecode(raw) as Map<String, dynamic>));
       }
+      if (units.isEmpty) continue;
       stages.add(Stage(
         id: sj['id'] as String,
         number: sj['number'] as int,
