@@ -11,6 +11,24 @@ import 'glicko2.dart';
 /// How well the learner did on one review or practice item.
 enum Recall { again, hard, good, easy }
 
+/// How a puzzle went.
+enum PuzzleOutcome {
+  /// Solved with no hints and no wrong moves.
+  clean,
+
+  /// Solved, but after a wrong move or with a hint.
+  helped,
+
+  /// The answer was shown.
+  missed;
+
+  Recall get recall => switch (this) {
+        PuzzleOutcome.clean => Recall.good,
+        PuzzleOutcome.helped => Recall.hard,
+        PuzzleOutcome.missed => Recall.again,
+      };
+}
+
 class LessonResult {
   LessonResult({required this.stars, required this.accuracy, required this.at});
   final int stars; // 1-3
@@ -225,6 +243,18 @@ class Progress extends ChangeNotifier {
   Glicko puzzleRating = const Glicko(rating: 400, rd: 350);
   DateTime? lastRatedAt;
 
+  /// Puzzle ids already tried, oldest first (capped at [maxSeenPuzzles]).
+  final Set<String> seenPuzzles = {};
+  static const maxSeenPuzzles = 4000;
+  int puzzlesTried = 0;
+  int puzzlesSolved = 0;
+
+  /// The daily puzzle: the day it was chosen for, its id and whether it was
+  /// finished (solved or shown).
+  String? dailyDay;
+  String? dailyId;
+  bool dailyDone = false;
+
   DateTime get now => _clock();
 
   static String dayKey(DateTime d) =>
@@ -280,6 +310,16 @@ class Progress extends ChangeNotifier {
     }
     lastRatedAt =
         j['lra'] == null ? null : DateTime.parse(j['lra'] as String);
+    seenPuzzles
+      ..clear()
+      ..addAll(((j['ps'] as List?) ?? const []).cast<String>());
+    final stats = Map<String, dynamic>.from((j['pst'] as Map?) ?? {});
+    puzzlesTried = (stats['t'] as int?) ?? 0;
+    puzzlesSolved = (stats['s'] as int?) ?? 0;
+    final daily = Map<String, dynamic>.from((j['pd'] as Map?) ?? {});
+    dailyDay = daily['d'] as String?;
+    dailyId = daily['id'] as String?;
+    dailyDone = (daily['s'] as bool?) ?? false;
   }
 
   Map<String, dynamic> toJson() => {
@@ -295,6 +335,9 @@ class Progress extends ChangeNotifier {
         'gr': gameRating.toJson(),
         'pr': puzzleRating.toJson(),
         'lra': lastRatedAt?.toIso8601String(),
+        'ps': seenPuzzles.toList(),
+        'pst': {'t': puzzlesTried, 's': puzzlesSolved},
+        'pd': {'d': dailyDay, 'id': dailyId, 's': dailyDone},
       };
 
   Future<void> save() async {
@@ -326,6 +369,12 @@ class Progress extends ChangeNotifier {
     minutesByDay.clear();
     gameRating = const Glicko(rating: 400, rd: 350);
     puzzleRating = const Glicko(rating: 400, rd: 350);
+    seenPuzzles.clear();
+    puzzlesTried = 0;
+    puzzlesSolved = 0;
+    dailyDay = null;
+    dailyId = null;
+    dailyDone = false;
     await save();
   }
 
@@ -512,6 +561,67 @@ class Progress extends ChangeNotifier {
     this.puzzleRating = this.puzzleRating.update([
       (Glicko(rating: puzzleRating, rd: 80), solved ? 1.0 : 0.0),
     ]);
+  }
+
+  // Puzzle trainer -----------------------------------------------------------
+
+  bool hasSeenPuzzle(String id) => seenPuzzles.contains(id);
+
+  /// Records one finished puzzle and returns the change in puzzle rating.
+  ///
+  /// * The puzzle rating moves only for a rated puzzle ([rating] given) seen
+  ///   for the first time: a clean solve counts as a win, anything else
+  ///   (a wrong move, a hint, the answer shown) as a loss.
+  /// * Each pattern the learner already has a review card for (met in a
+  ///   lesson, or one of their own positions) is reviewed: good, hard or
+  ///   again. Patterns not met yet are left alone, so puzzles never fill the
+  ///   review queue with ideas the course hasn't taught.
+  /// * The puzzle is marked as seen.
+  double recordPuzzleResult({
+    required String id,
+    int? rating,
+    List<String> patterns = const [],
+    required PuzzleOutcome outcome,
+  }) {
+    final before = puzzleRating.rating;
+    if (rating != null && !seenPuzzles.contains(id)) {
+      recordPuzzle(
+          puzzleRating: rating.toDouble(),
+          solved: outcome == PuzzleOutcome.clean);
+    }
+    for (final pattern in patterns.toSet()) {
+      if (cards.containsKey(pattern)) recordPattern(pattern, outcome.recall);
+    }
+    seenPuzzles
+      ..remove(id)
+      ..add(id);
+    while (seenPuzzles.length > maxSeenPuzzles) {
+      seenPuzzles.remove(seenPuzzles.first);
+    }
+    puzzlesTried++;
+    if (outcome != PuzzleOutcome.missed) puzzlesSolved++;
+    return puzzleRating.rating - before;
+  }
+
+  /// The id of today's puzzle. Chosen once per day by [choose], which gets a
+  /// seed made from the date, and then kept for the rest of the day.
+  String? dailyPuzzleId(String? Function(int seed) choose) {
+    final today = dayKey(now);
+    if (dailyDay == today && dailyId != null) return dailyId;
+    final d = DateTime.utc(now.year, now.month, now.day);
+    final seed = d.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+    final id = choose(seed);
+    if (id == null) return null;
+    dailyDay = today;
+    dailyId = id;
+    dailyDone = false;
+    return id;
+  }
+
+  bool get dailyDoneToday => dailyDay == dayKey(now) && dailyDone;
+
+  void markDailyDone() {
+    if (dailyDay == dayKey(now)) dailyDone = true;
   }
 
   /// Average pieces left hanging per game over the last [n] games.
