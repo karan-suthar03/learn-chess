@@ -1,0 +1,486 @@
+{
+  "id": "s2u07",
+  "title": "The back rank",
+  "subtitle": "Mates on the last row, and how to stop them",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s2u07-l1",
+      "title": "Back-rank mate",
+      "goal": "Mate a king trapped behind its own pawns.",
+      "intro": "The back rank is a player's first row. A king behind three unmoved pawns has no way out, so a rook or queen check there can be mate.",
+      "exercises": [
+        {
+          "id": "s2u07-l1-e1",
+          "type": "show",
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+          "prompt": "The black king is boxed in by its own pawns. Your rook goes to a8: check, and no square to run to.",
+          "arrows": [
+            [
+              "a1",
+              "a8",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "g8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s2u07-l1-e2",
+          "type": "findMove",
+          "fen": "6k1/1p3ppp/p7/n7/8/8/PP3PPP/3R2K1 w - - 0 1",
+          "prompt": "Checkmate in one.",
+          "goal": "mate",
+          "hints": [
+            "Which row is the black king stuck on?"
+          ],
+          "explain": "On d8 the rook checks along the back row. The pawns block the king, and nothing can take the rook or step in between.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "s2u07-l1-e3",
+          "type": "findMove",
+          "fen": "6k1/1b3ppp/p7/8/8/1P6/P1r2PPP/3Q2K1 w - - 0 1",
+          "prompt": "Checkmate in one with the queen.",
+          "goal": "mate",
+          "hints": [
+            "Your queen can reach the back row in one move."
+          ],
+          "wrong": {
+            "d1c2": "That wins a rook, but you had checkmate."
+          },
+          "explain": "The queen checks along the back row. The bishop and rook can't reach e8 or f8 to block, so it's mate.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "s2u07-l1-e4",
+          "type": "quiz",
+          "fen": "3R2k1/5pp1/7p/8/8/8/5PPP/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Black has pushed the h-pawn to h6. Your rook checks on d8.",
+          "question": "Is it checkmate?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "hints": [
+            "Look at h7."
+          ],
+          "explain": "With the pawn on h6, the king can step to h7. One pawn move gave it air.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "s2u07-l1-e5",
+          "type": "findMove",
+          "fen": "2r3k1/5ppp/p7/1p6/8/1P6/P2R1PPP/3R2K1 w - - 0 1",
+          "prompt": "Your rooks are lined up on the d-file. Mate in two.",
+          "line": [
+            "d2d8",
+            "c8d8",
+            "d1d8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Two attackers, one defender. Which rook goes first?"
+          ],
+          "explain": "The first rook checks and is taken, but the second rook takes back with mate. One black rook can't hold off two.",
+          "pattern": "back-rank-mate"
+        }
+      ]
+    },
+    {
+      "id": "s2u07-l2",
+      "title": "Give your king air",
+      "goal": "Make an escape square before a back-rank mate.",
+      "intro": "An escape square for a king behind its pawns is often called luft, German for air. One pawn step, like h3, gives your king a way out.",
+      "exercises": [
+        {
+          "id": "s2u07-l2-e1",
+          "type": "show",
+          "fen": "4r1k1/5ppp/8/8/8/7P/5PP1/6K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "White has played h3. If Black's rook checks on e1, the king simply steps to h2. No mate.",
+          "arrows": [
+            [
+              "e8",
+              "e1",
+              "bad"
+            ],
+            [
+              "g1",
+              "h2",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "h2",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s2u07-l2-e2",
+          "type": "tapSquare",
+          "fen": "4r1k1/5ppp/8/8/8/6P1/5P1P/6K1 w - - 0 1",
+          "prompt": "White has played g3. Tap the square the king can now escape to.",
+          "squares": [
+            "g2"
+          ],
+          "hints": [
+            "Which square did the pawn just leave?"
+          ],
+          "explain": "The pawn left g2, so the king can step there if a rook checks on the back row.",
+          "pattern": "luft"
+        },
+        {
+          "id": "s2u07-l2-e3",
+          "type": "findMove",
+          "fen": "4r1k1/p1B2ppp/1p6/1N6/1b6/1P6/P4PPP/6K1 w - - 0 1",
+          "prompt": "Black threatens a rook check on e1 that would be mate. Give your king air.",
+          "solutions": [
+            "h2h3",
+            "h2h4",
+            "g2g3",
+            "g2g4",
+            "f2f3",
+            "f2f4"
+          ],
+          "hints": [
+            "Which pawn move opens a square next to your king?"
+          ],
+          "wrong": {
+            "c7e5": "That blocks the file for a moment, but the rook simply takes your bishop. Give your king air instead."
+          },
+          "explain": "After a pawn step, the king has a square to run to. A check on e1 is then just a check.",
+          "pattern": "luft"
+        },
+        {
+          "id": "s2u07-l2-e4",
+          "type": "quiz",
+          "prompt": "Think about when to make luft.",
+          "question": "When is a good time to push a pawn and give your king air?",
+          "choices": [
+            "When the game is calm and you have a spare move",
+            "Only after the mate has happened",
+            "Never, pawns must stay home"
+          ],
+          "answer": 0,
+          "explain": "A quiet moment is the best time. Waiting until the threat is there can be too late.",
+          "pattern": "luft"
+        },
+        {
+          "id": "s2u07-l2-e5",
+          "type": "findMove",
+          "fen": "6k1/p4ppp/1p6/1B6/1n6/1P6/P1b2PPP/4R1K1 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. White threatens a rook check on e8. Give your king air.",
+          "solutions": [
+            "h7h6",
+            "h7h5",
+            "g7g6",
+            "g7g5",
+            "f7f6",
+            "f7f5"
+          ],
+          "hints": [
+            "Which pawn move opens a square next to your king?"
+          ],
+          "explain": "A pawn step opens a square for your king, so a check on the back row is no longer mate.",
+          "pattern": "luft"
+        }
+      ]
+    },
+    {
+      "id": "s2u07-l3",
+      "title": "Guard the back rank",
+      "goal": "Stop a back-rank threat, and don't let your guard be lured away.",
+      "intro": "Against a back-rank threat you can make luft, put a rook on your first row, or block the line. And keep your guard at home.",
+      "exercises": [
+        {
+          "id": "s2u07-l3-e1",
+          "type": "show",
+          "fen": "4r1k1/5ppp/8/8/8/8/5PPP/2R3K1 b - - 0 1",
+          "orientation": "white",
+          "prompt": "Your rook on c1 guards the first row. If Black's rook checks on e1, your rook takes it.",
+          "arrows": [
+            [
+              "e8",
+              "e1",
+              "bad"
+            ],
+            [
+              "c1",
+              "e1",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s2u07-l3-e2",
+          "type": "findMove",
+          "fen": "4r1k1/p4ppp/1p6/8/8/1P6/P1R2PPP/6K1 w - - 0 1",
+          "prompt": "Black threatens to check on e1. Stop the mate.",
+          "solutions": [
+            "h2h3",
+            "h2h4",
+            "g2g3",
+            "g2g4",
+            "f2f3",
+            "f2f4",
+            "c2c1",
+            "c2e2",
+            "g1f1"
+          ],
+          "hints": [
+            "You can guard e1, block the file, or give your king a square."
+          ],
+          "explain": "A rook on your first row, a block on the e-file or a pawn step for air all work. Any of them stops the mate.",
+          "pattern": "back-rank-defence"
+        },
+        {
+          "id": "s2u07-l3-e3",
+          "type": "quiz",
+          "fen": "4r1k1/pp3ppp/8/8/3b4/8/PP3PPP/3R2K1 w - - 0 1",
+          "prompt": "Your rook on d1 is your only back-row guard. Black's bishop sits on d4.",
+          "question": "Should your rook take the bishop?",
+          "choices": [
+            "Yes, it's free",
+            "No, Black's rook then mates on e1"
+          ],
+          "answer": 1,
+          "arrows": [
+            [
+              "e8",
+              "e1",
+              "bad"
+            ]
+          ],
+          "explain": "The bishop is bait. Once your rook leaves the first row, Black's rook checks on e1 and it's mate.",
+          "pattern": "back-rank-defence"
+        },
+        {
+          "id": "s2u07-l3-e4",
+          "type": "findMove",
+          "fen": "6k1/p1r2ppp/1p6/8/8/1P6/P4PPP/4R1K1 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. White threatens to check on e8. Stop the mate.",
+          "solutions": [
+            "h7h6",
+            "h7h5",
+            "g7g6",
+            "g7g5",
+            "f7f6",
+            "f7f5",
+            "c7c8",
+            "c7e7",
+            "g8f8"
+          ],
+          "hints": [
+            "You can guard e8, block the file, or give your king a square."
+          ],
+          "explain": "Guard the first row, block the file, or give your king air. Each one stops the mate.",
+          "pattern": "back-rank-defence"
+        },
+        {
+          "id": "s2u07-l3-e5",
+          "type": "quiz",
+          "prompt": "Think about your back row.",
+          "question": "Which habit protects you best?",
+          "choices": [
+            "Give your king air when you have a calm move",
+            "Keep every pawn on its starting square",
+            "Move your rooks off the first row early"
+          ],
+          "answer": 0,
+          "explain": "A small pawn step early on saves you from these mates for the rest of the game.",
+          "pattern": "luft"
+        }
+      ]
+    },
+    {
+      "id": "s2u07-l4",
+      "title": "Lure the last defender",
+      "goal": "Sacrifice to pull the last guard off the back row.",
+      "intro": "When only one enemy piece guards the back row, a sacrifice can drag it away or remove it. Then your other piece mates.",
+      "exercises": [
+        {
+          "id": "s2u07-l4-e1",
+          "type": "show",
+          "fen": "4r1k1/3q1ppp/p7/1p6/8/1P6/P3QPPP/4R1K1 w - - 0 1",
+          "prompt": "Your queen takes the rook on e8. When Black's queen takes back, your rook mates on e8.",
+          "arrows": [
+            [
+              "e2",
+              "e8",
+              "good"
+            ],
+            [
+              "d7",
+              "e8",
+              "bad"
+            ],
+            [
+              "e1",
+              "e8",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s2u07-l4-e2",
+          "type": "findMove",
+          "fen": "4r1k1/3q1ppp/p7/1p6/8/1P6/P3QPPP/4R1K1 w - - 0 1",
+          "prompt": "Mate in two. Start with a queen sacrifice.",
+          "line": [
+            "e2e8",
+            "d7e8",
+            "e1e8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Your queen and rook both aim at e8."
+          ],
+          "explain": "Your queen takes the rook with check. When Black's queen takes back, it is the last guard, and your rook takes it with mate.",
+          "pattern": "deflection"
+        },
+        {
+          "id": "s2u07-l4-e3",
+          "type": "findMove",
+          "fen": "1Q3rk1/4pppp/8/8/8/8/q4PPP/3R2K1 w - - 0 1",
+          "prompt": "The rook on f8 is the last guard of the back row. Mate in two.",
+          "line": [
+            "b8f8",
+            "g8f8",
+            "d1d8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Remove the guard of the back row, even if it costs your queen."
+          ],
+          "explain": "Your queen takes the rook with check. The king has to take back, and then your rook mates on d8.",
+          "pattern": "deflection"
+        },
+        {
+          "id": "s2u07-l4-e4",
+          "type": "quiz",
+          "prompt": "Think about the last two puzzles.",
+          "question": "Why does a queen sacrifice work here?",
+          "choices": [
+            "It removes the last guard, so the next check is mate",
+            "The queen is not worth much",
+            "Black must give back the queen"
+          ],
+          "answer": 0,
+          "explain": "You give the queen, but you get checkmate. Mate is worth more than any piece.",
+          "pattern": "deflection"
+        },
+        {
+          "id": "s2u07-l4-e5",
+          "type": "findMove",
+          "fen": "3r2k1/Q4ppp/8/8/8/8/4PPPP/1q3RK1 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. The rook on f1 is White's last back-row guard. Mate in two.",
+          "line": [
+            "b1f1",
+            "g1f1",
+            "d8d1"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which piece guards White's first row?"
+          ],
+          "explain": "Your queen takes the rook with check. The king has to take back, and then your rook mates on d1.",
+          "pattern": "deflection"
+        }
+      ]
+    },
+    {
+      "id": "s2u07-l5",
+      "title": "Back-rank review",
+      "goal": "Attack and defend the back rank on your own.",
+      "intro": "A mix from this unit, with both colours. Check the back rows before you move.",
+      "exercises": [
+        {
+          "id": "s2u07-l5-e1",
+          "type": "findMove",
+          "fen": "4r1k1/p3qppp/1p6/8/1P6/P7/3Q1PPP/4R1K1 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Mate in two.",
+          "line": [
+            "e7e1",
+            "d2e1",
+            "e8e1"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Your queen and rook both aim at e1."
+          ],
+          "explain": "The queen takes the rook with check. When White's queen takes back, your rook takes it with mate.",
+          "pattern": "deflection"
+        },
+        {
+          "id": "s2u07-l5-e2",
+          "type": "findMove",
+          "fen": "1k6/ppp3p1/7p/7n/8/8/PPP3PP/1K2R3 w - - 0 1",
+          "prompt": "White to move. Checkmate in one.",
+          "goal": "mate",
+          "explain": "The rook checks along the back row, and the king's own pawns hold it in.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "s2u07-l5-e3",
+          "type": "quiz",
+          "prompt": "Your rook guards your first row. Black offers a piece to it.",
+          "question": "What should you check first?",
+          "choices": [
+            "Whether leaving the first row allows a mate",
+            "Whether the piece is a bishop or a knight",
+            "Nothing, free pieces are always good"
+          ],
+          "answer": 0,
+          "explain": "Before grabbing anything with your last guard, look at what it is guarding.",
+          "pattern": "back-rank-defence"
+        },
+        {
+          "id": "s2u07-l5-e4",
+          "type": "findMove",
+          "fen": "1k1r4/ppp2B1p/6p1/6N1/6b1/6P1/PPP4P/1K6 w - - 0 1",
+          "prompt": "White to move. Find the move that keeps your king safe.",
+          "solutions": [
+            "a2a3",
+            "a2a4",
+            "b2b3",
+            "b2b4",
+            "c2c3",
+            "c2c4"
+          ],
+          "hints": [
+            "What does Black's rook threaten?"
+          ],
+          "explain": "Black threatens a rook check on d1 that would be mate. A pawn step gives your king a square.",
+          "pattern": "luft"
+        },
+        {
+          "id": "s2u07-l5-e5",
+          "type": "findMove",
+          "fen": "1kr3Q1/pppp4/8/8/8/8/PPP4q/1K2R3 w - - 0 1",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "g8c8",
+            "b8c8",
+            "e1e8"
+          ],
+          "goal": "mate",
+          "explain": "Your queen removes the last guard with check. The king takes back, and your rook mates on the back row.",
+          "pattern": "deflection"
+        }
+      ]
+    }
+  ]
+}
