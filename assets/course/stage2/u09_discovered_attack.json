@@ -1,0 +1,501 @@
+{
+  "id": "s2u09",
+  "title": "Discovered attack",
+  "subtitle": "Move one piece, attack with another",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "s2u09-l1",
+      "title": "Hidden attackers",
+      "goal": "See how moving one piece can let the piece behind it attack.",
+      "intro": "Sometimes one of your pieces stands in front of another. Move the front piece and the piece behind it suddenly attacks. That's a discovered attack.",
+      "exercises": [
+        {
+          "id": "s2u09-l1-e1",
+          "type": "show",
+          "fen": "6k1/5ppp/8/4q3/4B3/8/5PPP/4R1K1 w - - 0 1",
+          "prompt": "Your bishop stands between your rook and Black's queen. If the bishop moves, the rook attacks the queen.",
+          "arrows": [
+            [
+              "e1",
+              "e5"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "e4",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s2u09-l1-e2",
+          "type": "tapSquare",
+          "fen": "6k1/5ppp/8/4q3/4B3/8/5PPP/4R1K1 w - - 0 1",
+          "prompt": "Tap the white piece whose attack is hidden behind the bishop.",
+          "squares": [
+            "e1"
+          ],
+          "hints": [
+            "Which piece is behind the bishop?"
+          ],
+          "explain": "The rook on e1 aims up the column at the queen. Only the bishop is in the way.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s2u09-l1-e3",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/4q3/4B3/8/5PPP/4R1K1 w - - 0 1",
+          "prompt": "White to move. Move the bishop with check and win the queen.",
+          "solutions": [
+            "e4h7"
+          ],
+          "hints": [
+            "Which bishop move attacks Black's king?",
+            "Once the bishop moves, what does the rook see?"
+          ],
+          "explain": "The bishop takes on h7 with check. Black must deal with the check first, so the rook takes the queen next move.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s2u09-l1-e4",
+          "type": "quiz",
+          "fen": "6k1/5ppp/8/4q3/4B3/8/5PPP/4R1K1 w - - 0 1",
+          "prompt": "After the bishop takes on h7 with check, Black's queen is attacked too.",
+          "question": "Why can't Black save the queen?",
+          "choices": [
+            "Black must get out of check first",
+            "The queen is protected",
+            "Black can save it easily"
+          ],
+          "answer": 0,
+          "explain": "A check must be answered right away. That gives your rook a free move to take the queen.",
+          "pattern": "discovered-attack",
+          "arrows": [
+            [
+              "e4",
+              "h7",
+              "good"
+            ],
+            [
+              "e1",
+              "e5",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u09-l1-e5",
+          "type": "findMove",
+          "fen": "4q1k1/pp3ppp/8/8/4N3/8/PP3PPP/4R1K1 w - - 0 1",
+          "prompt": "White to move. Win Black's queen with a discovered attack.",
+          "solutions": [
+            "e4f6"
+          ],
+          "hints": [
+            "Which knight jump gives check?",
+            "When the knight moves, what does the rook attack?"
+          ],
+          "explain": "The knight jumps to f6 with check. Black has no time to save the queen, and the rook takes it.",
+          "pattern": "discovered-attack"
+        }
+      ]
+    },
+    {
+      "id": "s2u09-l2",
+      "title": "Two threats at once",
+      "goal": "Use a discovered attack to make two threats with one move.",
+      "intro": "A discovered attack is strongest when the piece that moves makes a threat of its own. Then your opponent faces two threats and can only answer one.",
+      "exercises": [
+        {
+          "id": "s2u09-l2-e1",
+          "type": "show",
+          "fen": "3qr1k1/pp3ppp/4b3/8/8/P3Q3/5PPP/5RK1 b - - 0 1",
+          "prompt": "Black's bishop goes to c4. The rook now attacks White's queen, and the bishop attacks the rook on f1.",
+          "orientation": "black",
+          "arrows": [
+            [
+              "e6",
+              "c4",
+              "good"
+            ],
+            [
+              "e8",
+              "e3",
+              "bad"
+            ],
+            [
+              "c4",
+              "f1",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u09-l2-e2",
+          "type": "findMove",
+          "fen": "5rk1/5ppp/p3q3/8/8/4B3/PP3PPP/3QR1K1 w - - 0 1",
+          "prompt": "White to move. Make two threats with one bishop move.",
+          "solutions": [
+            "e3c5"
+          ],
+          "hints": [
+            "The rook already aims at the queen. Where can the bishop go to attack something too?"
+          ],
+          "explain": "The rook attacks the queen and the bishop attacks the rook on f8. Black saves the queen, and you win the rook for your bishop.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s2u09-l2-e3",
+          "type": "findMove",
+          "fen": "6k1/pp1q1ppp/8/8/8/3B4/PP3PPP/3R2K1 w - - 0 1",
+          "prompt": "White to move. Win Black's queen.",
+          "solutions": [
+            "d3h7"
+          ],
+          "hints": [
+            "What does your rook on d1 aim at?",
+            "Which bishop move comes with check?"
+          ],
+          "wrong": {
+            "d3e4": "That opens the column both ways: Black's queen takes your rook on d1 with check."
+          },
+          "explain": "The bishop takes on h7 with check, so the rook on d1 is free to take the queen next.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s2u09-l2-e4",
+          "type": "findMove",
+          "fen": "4r1k1/pbp2ppp/8/8/4N3/8/PPP2PPP/4R1K1 w - - 0 1",
+          "prompt": "White to move. Win Black's rook.",
+          "solutions": [
+            "e4f6"
+          ],
+          "hints": [
+            "Look for a knight jump with check."
+          ],
+          "explain": "The knight checks from f6. Black must answer the check, then your rook takes the rook on e8.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s2u09-l2-e5",
+          "type": "quiz",
+          "prompt": "Think about what makes a discovered attack work.",
+          "question": "When does a discovered attack usually win something?",
+          "choices": [
+            "When the moving piece makes a threat too",
+            "When the moving piece goes back home",
+            "When nothing is attacked"
+          ],
+          "answer": 0,
+          "explain": "Two threats at once, like a check plus an attack on the queen, is more than one move can answer.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s2u09-l2-e6",
+          "type": "findMove",
+          "fen": "4r1k1/pp3ppp/8/4n3/8/8/PP3PPP/4Q1K1 b - - 0 1",
+          "prompt": "Black to move. Win White's queen.",
+          "solutions": [
+            "e5f3"
+          ],
+          "hints": [
+            "Which knight jump gives check?"
+          ],
+          "explain": "The knight checks from f3 and uncovers your rook's attack on the queen. White must answer the check and loses the queen.",
+          "pattern": "discovered-attack"
+        }
+      ]
+    },
+    {
+      "id": "s2u09-l3",
+      "title": "Discovered check",
+      "goal": "Move a piece out of the way so the piece behind it gives check.",
+      "intro": "If the piece behind gives check, the piece that moves can go almost anywhere, even to a square where it could be taken. Your opponent must answer the check first.",
+      "exercises": [
+        {
+          "id": "s2u09-l3-e1",
+          "type": "show",
+          "fen": "4k3/pp3ppp/6q1/4N3/8/8/PP3PPP/4R1K1 w - - 0 1",
+          "prompt": "When the knight moves, the rook gives check. This is a discovered check.",
+          "arrows": [
+            [
+              "e1",
+              "e8",
+              "bad"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "e5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s2u09-l3-e2",
+          "type": "findMove",
+          "fen": "4k3/pp3ppp/6q1/4N3/8/8/PP3PPP/4R1K1 w - - 0 1",
+          "prompt": "White to move. Win Black's queen.",
+          "solutions": [
+            "e5g6"
+          ],
+          "hints": [
+            "Every knight move gives check. Which one also takes something?"
+          ],
+          "explain": "The knight takes the queen and the rook gives check. Black must answer the check, so your knight gets away.",
+          "pattern": "discovered-check"
+        },
+        {
+          "id": "s2u09-l3-e3",
+          "type": "quiz",
+          "fen": "4k3/pp3ppp/6q1/4N3/8/8/PP3PPP/4R1K1 w - - 0 1",
+          "prompt": "After the knight takes on g6, two black pawns attack it.",
+          "question": "Why can't Black take the knight straight away?",
+          "choices": [
+            "Black is in check from the rook",
+            "Pawns can't take knights",
+            "The knight is protected"
+          ],
+          "answer": 0,
+          "explain": "A discovered check must be answered first. By then your knight can step back to safety.",
+          "pattern": "discovered-check",
+          "arrows": [
+            [
+              "e5",
+              "g6",
+              "good"
+            ],
+            [
+              "e1",
+              "e8",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u09-l3-e4",
+          "type": "findMove",
+          "fen": "r4r1k/pp3p1p/4q1p1/8/3N4/1P6/PB3PPP/R2Q2K1 w - - 0 1",
+          "prompt": "White to move. Win Black's queen.",
+          "solutions": [
+            "d4e6"
+          ],
+          "hints": [
+            "What is your bishop on b2 aiming at?",
+            "Which knight move takes something?"
+          ],
+          "explain": "The knight takes the queen and the bishop gives check along the long diagonal. Black loses the queen for a knight.",
+          "pattern": "discovered-check"
+        },
+        {
+          "id": "s2u09-l3-e5",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp4pp/2n2p2/3R4/8/1B6/PP2QPPP/R5K1 w - - 0 1",
+          "prompt": "White to move. Win Black's queen.",
+          "solutions": [
+            "d5d8"
+          ],
+          "hints": [
+            "Your bishop on b3 aims at Black's king. What blocks it?"
+          ],
+          "explain": "The rook takes the queen while the bishop gives check. Black may win your rook back, but a rook for a queen is a great trade.",
+          "pattern": "discovered-check"
+        },
+        {
+          "id": "s2u09-l3-e6",
+          "type": "findMove",
+          "fen": "4r1k1/pp3ppp/8/8/4n3/6Q1/PP3PPP/4K3 b - - 0 1",
+          "prompt": "Black to move. Win White's queen.",
+          "solutions": [
+            "e4g3"
+          ],
+          "hints": [
+            "Every knight move gives check. Which one also takes something?"
+          ],
+          "explain": "The knight takes the queen with discovered check from your rook. White must answer the check first.",
+          "pattern": "discovered-check"
+        }
+      ]
+    },
+    {
+      "id": "s2u09-l4",
+      "title": "Double check",
+      "goal": "Check with two pieces at once, so the king must move.",
+      "intro": "In a double check two pieces give check at the same time. You can't block two lines or take two pieces in one move, so the king has to move.",
+      "exercises": [
+        {
+          "id": "s2u09-l4-e1",
+          "type": "show",
+          "fen": "rnbqkb1r/pppp1ppp/8/8/4N3/8/PPPP1PPP/R1BQR1K1 w kq - 0 1",
+          "prompt": "If the knight jumps to d6, it checks the king, and the rook behind it checks too: a double check.",
+          "arrows": [
+            [
+              "e4",
+              "d6",
+              "good"
+            ],
+            [
+              "d6",
+              "e8",
+              "bad"
+            ],
+            [
+              "e1",
+              "e8",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u09-l4-e2",
+          "type": "quiz",
+          "fen": "rnbqkb1r/pppp1ppp/8/8/4N3/8/PPPP1PPP/R1BQR1K1 w kq - 0 1",
+          "prompt": "Two pieces give check at once.",
+          "question": "What must the king do in a double check?",
+          "choices": [
+            "Move",
+            "Block one of the checks",
+            "Take one of the checking pieces"
+          ],
+          "answer": 0,
+          "explain": "Blocking or taking stops only one check. Only a king move can escape both.",
+          "pattern": "double-check"
+        },
+        {
+          "id": "s2u09-l4-e3",
+          "type": "findMove",
+          "fen": "rnbqkb1r/pppp1ppp/8/8/4N3/8/PPPP1PPP/R1BQR1K1 w kq - 0 1",
+          "prompt": "White to move. Checkmate in one move.",
+          "goal": "mate",
+          "hints": [
+            "Which knight jump checks with the knight and the rook?",
+            "Where can Black's king go?"
+          ],
+          "explain": "A double check: the king must move, but its own pieces box it in and the rook covers e7. Both knight jumps to d6 and f6 mate.",
+          "pattern": "double-check"
+        },
+        {
+          "id": "s2u09-l4-e4",
+          "type": "findMove",
+          "fen": "rnbqkb1r/ppp2ppp/8/8/8/8/PPPPBPPP/RNBQR1K1 w kq - 0 1",
+          "prompt": "White to move. Checkmate in one move.",
+          "goal": "mate",
+          "hints": [
+            "Which bishop move checks the king and lets the rook check too?"
+          ],
+          "explain": "The bishop checks from b5 and the rook checks from e1. The king can't go to d7 or e7, so it's mate.",
+          "pattern": "double-check"
+        },
+        {
+          "id": "s2u09-l4-e5",
+          "type": "findMove",
+          "fen": "r1b1k2r/1q1p1ppp/p7/8/4N3/8/PPP2PPP/3QR1K1 w kq - 0 1",
+          "prompt": "White to move. Win Black's queen.",
+          "solutions": [
+            "e4d6"
+          ],
+          "hints": [
+            "Look for a double check. What does the knight attack afterwards?"
+          ],
+          "explain": "Double check: Black's king must move, and then your knight takes the queen on b7.",
+          "pattern": "double-check"
+        },
+        {
+          "id": "s2u09-l4-e6",
+          "type": "findMove",
+          "fen": "r4r1k/pp1q1p1p/6p1/4N3/8/8/PB3PPP/R5K1 w - - 0 1",
+          "prompt": "White to move. Checkmate in two moves.",
+          "line": [
+            "e5f7",
+            "h8g8",
+            "f7h6"
+          ],
+          "goal": "mate",
+          "hints": [
+            "A double check leaves the king only one move.",
+            "After the king steps out, which knight jump mates?"
+          ],
+          "explain": "The knight takes on f7 with double check, so the king must go to g8. Then the knight checks from h6, and every square is covered.",
+          "pattern": "mate-in-two"
+        }
+      ]
+    },
+    {
+      "id": "s2u09-l5",
+      "title": "Discovered attack review",
+      "goal": "Spot discovered attacks, discovered checks and double checks on your own.",
+      "intro": "A mix of everything in this unit. Look for a piece standing in front of another of your pieces.",
+      "exercises": [
+        {
+          "id": "s2u09-l5-e1",
+          "type": "findMove",
+          "fen": "3r2k1/pp3ppp/3b4/8/8/8/PP1Q1PPP/6K1 b - - 0 1",
+          "prompt": "Black to move. Win White's queen.",
+          "solutions": [
+            "d6h2"
+          ],
+          "hints": [
+            "What is your rook aiming at?"
+          ],
+          "explain": "The bishop takes on h2 with check, so your rook takes White's queen next.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s2u09-l5-e2",
+          "type": "findMove",
+          "fen": "1k1r4/ppp2pbp/8/8/3N4/8/PPP2PPP/1K1R4 w - - 0 1",
+          "prompt": "White to move. Win Black's rook.",
+          "solutions": [
+            "d4c6"
+          ],
+          "hints": [
+            "Look for a knight jump with check."
+          ],
+          "explain": "The knight checks from c6, and your rook then takes the rook on d8.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s2u09-l5-e3",
+          "type": "findMove",
+          "fen": "r2q2k1/pb3ppp/1p6/3n4/8/4Q1P1/PP3P1P/R4R1K b - - 0 1",
+          "prompt": "Black to move. Win White's queen.",
+          "solutions": [
+            "d5e3"
+          ],
+          "hints": [
+            "What does your bishop on b7 aim at?"
+          ],
+          "explain": "The knight takes the queen with a discovered check from your bishop. White must answer the check.",
+          "pattern": "discovered-check"
+        },
+        {
+          "id": "s2u09-l5-e4",
+          "type": "findMove",
+          "fen": "r1bkqbnr/ppp1pppp/8/8/3N4/8/PPP1PPPP/1K1RQB1R w - - 0 1",
+          "prompt": "White to move. Checkmate in one move.",
+          "goal": "mate",
+          "hints": [
+            "Find a double check."
+          ],
+          "explain": "The knight and the rook check together. The king must move, and it has nowhere to go.",
+          "pattern": "double-check"
+        },
+        {
+          "id": "s2u09-l5-e5",
+          "type": "quiz",
+          "prompt": "Think back over this unit.",
+          "question": "What makes a double check so strong?",
+          "choices": [
+            "Only a king move can answer it",
+            "It always wins the queen",
+            "It can be blocked twice"
+          ],
+          "answer": 0,
+          "explain": "Two checks can't both be blocked or captured in one move, so the king must run, often into trouble.",
+          "pattern": "double-check"
+        }
+      ]
+    }
+  ]
+}

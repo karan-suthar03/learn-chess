@@ -1,0 +1,487 @@
+{
+  "id": "s2u10",
+  "title": "Defending",
+  "subtitle": "Answer threats calmly",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s2u10-l1",
+      "title": "What does it threaten?",
+      "goal": "Before you move, find what your opponent's last move threatens.",
+      "intro": "Each time your opponent moves, ask one question: what does that move want to do next? Spotting the threat is the first step of every defence.",
+      "exercises": [
+        {
+          "id": "s2u10-l1-e1",
+          "type": "show",
+          "fen": "r3k3/ppp2ppp/8/8/3n4/8/PPP2PPP/R3K2R w KQq - 0 1",
+          "prompt": "Black's knight just jumped to d4. Next it wants to take on c2, attacking your king and your rook at once.",
+          "arrows": [
+            [
+              "d4",
+              "c2",
+              "bad"
+            ],
+            [
+              "c2",
+              "e1",
+              "bad"
+            ],
+            [
+              "c2",
+              "a1",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u10-l1-e2",
+          "type": "tapSquare",
+          "fen": "r3k3/ppp2ppp/8/8/3n4/8/PPP2PPP/R3K2R w KQq - 0 1",
+          "prompt": "Tap the square where Black's knight wants to land next.",
+          "squares": [
+            "c2"
+          ],
+          "hints": [
+            "Which of your pawns does the knight attack?"
+          ],
+          "explain": "From c2 the knight would check your king and attack your rook on a1. Seeing it early means you can stop it.",
+          "pattern": "spot-threat"
+        },
+        {
+          "id": "s2u10-l1-e3",
+          "type": "tapSquare",
+          "fen": "r1b1k1nr/pppp1ppp/2n5/2b1p3/2B1P2q/2N5/PPPP1PPP/R1BQK1NR w KQkq - 0 4",
+          "prompt": "Black's queen just moved to h4. Tap the square where Black threatens checkmate.",
+          "squares": [
+            "f2"
+          ],
+          "hints": [
+            "Which square do both the queen and the bishop aim at?"
+          ],
+          "explain": "The queen and the bishop on c5 both aim at f2. Only your king guards it, so the queen could take there with checkmate.",
+          "pattern": "spot-threat"
+        },
+        {
+          "id": "s2u10-l1-e4",
+          "type": "findMove",
+          "fen": "r1b1k1nr/pppp1ppp/2n5/2b1p3/2B1P2q/2N5/PPPP1PPP/R1BQK1NR w KQkq - 0 4",
+          "prompt": "White to move. Stop the checkmate on f2.",
+          "solutions": [
+            "g2g3",
+            "d1e2",
+            "d1f3",
+            "g1h3"
+          ],
+          "hints": [
+            "You can guard f2, or block the queen's path to it."
+          ],
+          "wrong": {
+            "d2d4": "That gives your king a square on d2, but the bishop simply takes the pawn. Guarding f2 is calmer."
+          },
+          "explain": "Guarding f2 or blocking the queen's path stops the mate. Your pieces can then come out calmly.",
+          "pattern": "defend-mate"
+        },
+        {
+          "id": "s2u10-l1-e5",
+          "type": "quiz",
+          "prompt": "A habit that saves many games.",
+          "question": "What should you ask yourself after every move your opponent makes?",
+          "choices": [
+            "What does that move threaten?",
+            "How can I attack the queen?",
+            "Which pawn can I push?"
+          ],
+          "answer": 0,
+          "explain": "Most lost pieces are lost because a threat went unnoticed. One question each move catches nearly all of them.",
+          "pattern": "spot-threat"
+        }
+      ]
+    },
+    {
+      "id": "s2u10-l2",
+      "title": "Move it or protect it",
+      "goal": "Save an attacked piece by moving it to safety or by protecting it.",
+      "intro": "When a piece is attacked, the two calmest answers are to move it to a safe square or to protect it, so that taking it costs your opponent.",
+      "exercises": [
+        {
+          "id": "s2u10-l2-e1",
+          "type": "show",
+          "fen": "r4rk1/ppq2ppp/2p1b3/4N3/8/2PP4/PP3PPP/R2Q1RK1 w - - 0 1",
+          "prompt": "Black's queen attacks your knight. You can move the knight, or protect it so taking it would cost Black the queen.",
+          "arrows": [
+            [
+              "c7",
+              "e5",
+              "bad"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "e5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s2u10-l2-e2",
+          "type": "findMove",
+          "fen": "r4rk1/ppq2ppp/2p1b3/4N3/8/2PP4/PP3PPP/R2Q1RK1 w - - 0 1",
+          "prompt": "White to move. Save your knight.",
+          "solutions": [
+            "f1e1",
+            "d3d4",
+            "d1e2",
+            "d1h5",
+            "e5f3",
+            "d1e1",
+            "f2f4",
+            "e5c4",
+            "e5g4"
+          ],
+          "hints": [
+            "Can the knight go to a safe square, or can a pawn or piece protect it?"
+          ],
+          "wrong": {
+            "e5f7": "The knight takes a pawn, but the rook on f8 takes it back.",
+            "e5c6": "The knight takes a pawn, but Black takes it back."
+          },
+          "explain": "Moving it away and protecting it both work. A queen won't take a knight that is protected, because she'd be taken back.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s2u10-l2-e3",
+          "type": "quiz",
+          "prompt": "A pawn attacks your bishop.",
+          "question": "Is protecting the bishop enough?",
+          "choices": [
+            "No: a bishop for a pawn is still a bad trade",
+            "Yes: a protected piece is always safe"
+          ],
+          "answer": 0,
+          "explain": "Protection only helps if the attacker is worth as much or more. When a pawn attacks a bishop or knight, move the piece.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s2u10-l2-e4",
+          "type": "findMove",
+          "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+          "prompt": "White to move. Black's pawn attacks your bishop. Save it.",
+          "solutions": [
+            "b5c6",
+            "b5a4",
+            "b5d3",
+            "b5c4",
+            "b5f1",
+            "b5e2"
+          ],
+          "hints": [
+            "Which squares can the bishop go to where nothing attacks it?"
+          ],
+          "explain": "The pawn is worth less than your bishop, so the bishop must move. Any safe square will do; you can also trade it for the knight.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s2u10-l2-e5",
+          "type": "findMove",
+          "fen": "r2q1rk1/pp3ppp/2pp4/8/4n3/2P1B3/PPQ2PPP/R4RK1 b - - 0 1",
+          "prompt": "Black to move. Save your knight.",
+          "solutions": [
+            "f8e8",
+            "d6d5",
+            "d8e7",
+            "d8h4",
+            "e4f6",
+            "d8e8",
+            "f7f5",
+            "e4c5",
+            "e4g5"
+          ],
+          "hints": [
+            "Move it to safety, or protect it."
+          ],
+          "explain": "Moving the knight to a safe square or protecting it both work. Taking it would cost White the queen.",
+          "pattern": "defend-threat"
+        }
+      ]
+    },
+    {
+      "id": "s2u10-l3",
+      "title": "Block, take or hit back",
+      "goal": "Defend by taking the attacker, blocking the line, or making a bigger threat.",
+      "intro": "Three more ways to defend: take the attacking piece, put something in its way, or answer with a bigger threat of your own.",
+      "exercises": [
+        {
+          "id": "s2u10-l3-e1",
+          "type": "show",
+          "fen": "rnb1kb1r/pp1ppppp/5n2/q1p5/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 4",
+          "prompt": "Black's queen gives check along a diagonal. You can block it by putting a protected piece in the way.",
+          "arrows": [
+            [
+              "a5",
+              "e1",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u10-l3-e2",
+          "type": "findMove",
+          "fen": "r2q1rk1/ppp1bppp/3p4/8/8/1PN2nP1/PBPQ1PBP/R4RK1 w - - 0 1",
+          "prompt": "White to move. You're in check, and the knight also attacks your queen. Find the best answer.",
+          "solutions": [
+            "g2f3"
+          ],
+          "hints": [
+            "Can you take the piece that gives check?"
+          ],
+          "wrong": {
+            "g1h1": "The king escapes, but the knight then takes your queen."
+          },
+          "explain": "Taking the attacker solves both problems at once: no more check, and your queen is safe. Always ask first whether you can take it.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s2u10-l3-e3",
+          "type": "findMove",
+          "fen": "rnb1kb1r/pp1ppppp/5n2/q1p5/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 4",
+          "prompt": "White to move. Block the check with a protected piece.",
+          "solutions": [
+            "c1d2",
+            "b1c3",
+            "d1d2",
+            "b1d2",
+            "c2c3"
+          ],
+          "hints": [
+            "Which piece can stand between the queen and your king and still be protected?"
+          ],
+          "wrong": {
+            "b2b4": "That blocks, but the pawn is unprotected: the queen or the c5 pawn takes it."
+          },
+          "explain": "A blocking piece should be protected, so Black can't simply take it. Developing a piece while you block is even better.",
+          "pattern": "escape-check-block"
+        },
+        {
+          "id": "s2u10-l3-e4",
+          "type": "quiz",
+          "prompt": "Black's knight attacks your rook, but Black's queen is standing unprotected where your bishop can take it.",
+          "question": "What should you do?",
+          "choices": [
+            "Take the queen",
+            "Save the rook first",
+            "Push a pawn"
+          ],
+          "answer": 0,
+          "explain": "Before you defend, look for something bigger to win. Winning a queen is worth far more than saving a rook.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s2u10-l3-e5",
+          "type": "findMove",
+          "fen": "r3k2r/pb1p2pp/1p6/5p2/4N3/8/PPP2PPP/2KR3R w kq - 0 1",
+          "prompt": "White to move. A pawn attacks your knight. Move it with a threat of your own.",
+          "solutions": [
+            "e4d6"
+          ],
+          "hints": [
+            "Which knight move gives check?",
+            "What else does the knight attack from there?"
+          ],
+          "explain": "The knight escapes with check and also attacks the bishop on b7. After the king moves, you take the bishop.",
+          "pattern": "defend-threat"
+        }
+      ]
+    },
+    {
+      "id": "s2u10-l4",
+      "title": "Stop mate in one",
+      "goal": "See your opponent's mate threat and stop it in time.",
+      "intro": "The most important threat to spot is checkmate. When you see one, stop it: give your king a square, guard the mating square, or block the line.",
+      "exercises": [
+        {
+          "id": "s2u10-l4-e1",
+          "type": "show",
+          "fen": "4r1k1/pp3ppp/8/8/8/8/PPR2PPP/6K1 w - - 0 1",
+          "prompt": "Black threatens to move the rook to e1: checkmate, because your own pawns trap your king.",
+          "arrows": [
+            [
+              "e8",
+              "e1",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u10-l4-e2",
+          "type": "findMove",
+          "fen": "4r1k1/pp3ppp/8/8/8/8/PPR2PPP/6K1 w - - 0 1",
+          "prompt": "White to move. Stop the checkmate.",
+          "solutions": [
+            "f2f4",
+            "h2h4",
+            "g2g4",
+            "c2c1",
+            "f2f3",
+            "h2h3",
+            "g2g3",
+            "g1f1"
+          ],
+          "hints": [
+            "Give your king a square, or guard your back row."
+          ],
+          "wrong": {
+            "c2c8": "The rook on e8 just takes your rook."
+          },
+          "explain": "A pawn move in front of your king gives it a square to escape to, and a rook on your back row guards it. Both stop the mate.",
+          "pattern": "defend-mate"
+        },
+        {
+          "id": "s2u10-l4-e3",
+          "type": "quiz",
+          "prompt": "A pawn move such as h2-h3 is a common answer to a back-row threat.",
+          "question": "Why does it work?",
+          "choices": [
+            "It gives your king a square to escape to",
+            "It attacks the rook",
+            "It blocks the rook's path"
+          ],
+          "answer": 0,
+          "explain": "With an escape square on h2, a rook check on the back row is no longer checkmate.",
+          "pattern": "defend-mate"
+        },
+        {
+          "id": "s2u10-l4-e4",
+          "type": "findMove",
+          "fen": "r1b2rk1/ppp2ppp/2nb4/8/4P2q/2N5/PPP1BPPP/R1BQ1RK1 w - - 0 1",
+          "prompt": "White to move. Black threatens checkmate on h2. Stop it.",
+          "solutions": [
+            "g2g3",
+            "h2h3",
+            "f2f4"
+          ],
+          "hints": [
+            "The queen and the bishop on d6 both aim at h2. Can you block or chase them?"
+          ],
+          "wrong": {
+            "e4e5": "That blocks the bishop for a moment, but Black simply takes the pawn and threatens again."
+          },
+          "explain": "A pawn on g3 or f4 blocks the bishop's diagonal, and the g3 pawn even attacks the queen. Pushing h3 makes room for your king.",
+          "pattern": "defend-mate"
+        },
+        {
+          "id": "s2u10-l4-e5",
+          "type": "findMove",
+          "fen": "6k1/ppr2ppp/8/8/8/8/PP3PPP/4R1K1 b - - 0 1",
+          "prompt": "Black to move. Stop the checkmate.",
+          "solutions": [
+            "f7f5",
+            "h7h5",
+            "g7g5",
+            "c7c8",
+            "f7f6",
+            "h7h6",
+            "g7g6",
+            "g8f8"
+          ],
+          "hints": [
+            "Give your king a square, or guard your back row."
+          ],
+          "explain": "Giving your king an escape square or guarding the back row both stop the mate.",
+          "pattern": "defend-mate"
+        }
+      ]
+    },
+    {
+      "id": "s2u10-l5",
+      "title": "Defending review",
+      "goal": "Spot the threat first, then pick the calmest defence.",
+      "intro": "A mix from this unit. First ask what your opponent threatens, then defend.",
+      "exercises": [
+        {
+          "id": "s2u10-l5-e1",
+          "type": "findMove",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p2Q/2B1P3/2N5/PPPP1PPP/R1B1K1NR b KQkq - 0 4",
+          "prompt": "Black to move. Stop the checkmate on f7.",
+          "solutions": [
+            "g7g6",
+            "d8e7",
+            "d8f6",
+            "g8h6"
+          ],
+          "hints": [
+            "Guard f7, or block the queen's path."
+          ],
+          "explain": "Guarding f7 or blocking the queen's diagonal stops the mate, and you keep developing.",
+          "pattern": "defend-mate"
+        },
+        {
+          "id": "s2u10-l5-e2",
+          "type": "findMove",
+          "fen": "rnbqk2r/pppp1ppp/5n2/4p3/1b2P3/P1N5/1PPP1PPP/R1BQKBNR b KQkq - 0 4",
+          "prompt": "Black to move. White's pawn attacks your bishop. Save it.",
+          "solutions": [
+            "b4c3",
+            "b4a5",
+            "b4d6",
+            "b4c5",
+            "b4f8",
+            "b4e7"
+          ],
+          "hints": [
+            "Find a safe square for the bishop."
+          ],
+          "explain": "A pawn is worth less than your bishop, so move the bishop to safety, or trade it for the knight.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s2u10-l5-e3",
+          "type": "findMove",
+          "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/Q1P5/5N2/PP1PPPPP/RNB1KB1R b KQkq - 2 4",
+          "prompt": "Black to move. Block the check with a protected piece.",
+          "solutions": [
+            "c8d7",
+            "b8c6",
+            "d8d7",
+            "b8d7",
+            "c7c6"
+          ],
+          "hints": [
+            "What can stand between the queen and your king?"
+          ],
+          "explain": "Block with a protected piece, ideally one that is developing at the same time.",
+          "pattern": "escape-check-block"
+        },
+        {
+          "id": "s2u10-l5-e4",
+          "type": "findMove",
+          "fen": "2kr3r/ppp2ppp/8/4n3/5P2/1P6/PB1P2PP/R3K2R b KQ - 0 1",
+          "prompt": "Black to move. A pawn attacks your knight. Move it with a threat.",
+          "solutions": [
+            "e5d3"
+          ],
+          "hints": [
+            "Which knight move gives check?"
+          ],
+          "explain": "The knight escapes with check and also attacks the bishop on b2.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s2u10-l5-e5",
+          "type": "findMove",
+          "fen": "r1bq1rk1/ppp1bppp/2n5/4p2Q/8/2NB4/PPP2PPP/R1B2RK1 b - - 0 1",
+          "prompt": "Black to move. White threatens checkmate on h7. Stop it.",
+          "solutions": [
+            "g7g6",
+            "h7h6",
+            "f7f5"
+          ],
+          "hints": [
+            "Block the bishop's diagonal, or make room for your king."
+          ],
+          "explain": "A pawn on g6 or f5 blocks the bishop, and h6 gives your king room.",
+          "pattern": "defend-mate"
+        }
+      ]
+    }
+  ]
+}

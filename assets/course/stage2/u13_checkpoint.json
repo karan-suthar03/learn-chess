@@ -1,0 +1,193 @@
+{
+  "id": "s2u13",
+  "title": "Stage 2 check",
+  "subtitle": "Everything from stage 2, mixed",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "s2u13-l1",
+      "title": "Stage check",
+      "goal": "Show you can keep your pieces safe and win your opponent's.",
+      "checkpoint": true,
+      "intro": "A mix of everything from this stage. No hints about the idea this time: look at the whole board, check for threats, then decide.",
+      "exercises": [
+        {
+          "id": "s2u13-l1-e1",
+          "type": "findMove",
+          "fen": "r4rk1/pp3ppp/2p5/4b3/8/2N5/PPP2PPP/R3R1K1 w - - 0 1",
+          "prompt": "White to move. Find the best move.",
+          "solutions": [
+            "e1e5"
+          ],
+          "hints": [
+            "Is any black piece unprotected?"
+          ],
+          "explain": "The bishop on e5 had no defender, so your rook simply takes it. Always check what is unprotected first.",
+          "pattern": "hanging-piece"
+        },
+        {
+          "id": "s2u13-l1-e2",
+          "type": "findMove",
+          "fen": "r2qk3/ppp2ppp/8/8/3n4/Q7/PPP2PPP/R3K2R b KQq - 0 1",
+          "prompt": "Black to move. Find the best move.",
+          "solutions": [
+            "d4c2"
+          ],
+          "hints": [
+            "Which of your pieces can check the king and attack something else at once?"
+          ],
+          "explain": "The knight takes on c2 with check and attacks the queen on a3 too. After the king moves, you take the queen.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s2u13-l1-e3",
+          "type": "findMove",
+          "fen": "r3k2r/ppp2ppp/3p4/4n3/8/8/PPP2PPP/R1B1R1K1 w - - 0 1",
+          "prompt": "White to move. Find the best move.",
+          "solutions": [
+            "f2f4"
+          ],
+          "hints": [
+            "Black's knight can't move. Why not, and how can you attack it?"
+          ],
+          "explain": "The knight is pinned to the king by your rook, so it can't run. Your pawn attacks it and wins it.",
+          "pattern": "pin"
+        },
+        {
+          "id": "s2u13-l1-e4",
+          "type": "findMove",
+          "fen": "r5k1/p1q3pp/5p2/8/8/8/PP3PPP/3Q1RK1 w - - 0 1",
+          "prompt": "White to move. Find the best move.",
+          "solutions": [
+            "d1d5"
+          ],
+          "hints": [
+            "Can your queen give check and attack something at the same time?"
+          ],
+          "explain": "The queen checks the king and attacks the rook on a8. Black must answer the check, and the rook falls.",
+          "pattern": "double-attack"
+        },
+        {
+          "id": "s2u13-l1-e5",
+          "type": "findMove",
+          "fen": "r2q1rk1/1pp2ppp/3b4/p7/2PP4/8/PP1Q1PPP/R3KB1R b KQ - 0 1",
+          "prompt": "Black to move. Find the best move.",
+          "solutions": [
+            "d6b4"
+          ],
+          "hints": [
+            "White's queen and king stand on one diagonal."
+          ],
+          "explain": "The bishop pins the queen to the king, so she can't escape. White loses the queen for a bishop.",
+          "pattern": "pin"
+        },
+        {
+          "id": "s2u13-l1-e6",
+          "type": "findMove",
+          "fen": "6k1/5ppp/p7/1p5q/1n6/P7/1P3PPP/3R1QK1 w - - 0 1",
+          "prompt": "White to move. Find the best move.",
+          "goal": "mate",
+          "hints": [
+            "Black's king is trapped behind its own pawns."
+          ],
+          "explain": "The rook checks on the back row and nothing can block or take it. The pawns trap their own king.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "s2u13-l1-e7",
+          "type": "findMove",
+          "fen": "1kr5/ppp5/3q3p/8/8/3B4/PPP3PP/1K1RQ3 w - - 0 1",
+          "prompt": "White to move. Find the best move.",
+          "solutions": [
+            "d3f5"
+          ],
+          "hints": [
+            "Your rook is hidden behind your bishop. Where can the bishop go with a threat of its own?"
+          ],
+          "explain": "The bishop moves to f5: your rook now attacks the queen and the bishop attacks the rook on c8. Black can't save both.",
+          "pattern": "discovered-attack"
+        },
+        {
+          "id": "s2u13-l1-e8",
+          "type": "findMove",
+          "fen": "1k6/ppp2rpp/8/8/8/8/PPP3PP/1K1R4 b - - 0 1",
+          "prompt": "Black to move. Find the best move.",
+          "solutions": [
+            "c7c5",
+            "a7a5",
+            "b7b5",
+            "f7f8",
+            "c7c6",
+            "a7a6",
+            "b7b6",
+            "b8c8"
+          ],
+          "hints": [
+            "What does White threaten?"
+          ],
+          "explain": "White threatened a rook check on your back row: mate. A pawn move gives your king a square, and a rook on the back row guards it.",
+          "pattern": "defend-mate"
+        },
+        {
+          "id": "s2u13-l1-e9",
+          "type": "findMove",
+          "fen": "6r1/pp5p/2n1k1p1/8/8/8/PP4PP/3R1BK1 w - - 0 1",
+          "prompt": "White to move. Find the best move.",
+          "solutions": [
+            "f1c4"
+          ],
+          "hints": [
+            "Can you check the king so that something stands behind it?"
+          ],
+          "explain": "The bishop checks the king, and when the king steps aside the bishop takes the rook on g8 behind it.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s2u13-l1-e10",
+          "type": "findMove",
+          "fen": "r4rk1/pppb1ppp/4pn2/6B1/8/2N5/PPP2PPP/3R1RK1 w - - 0 1",
+          "prompt": "White to move. Find the best move.",
+          "solutions": [
+            "g5f6"
+          ],
+          "hints": [
+            "Your rook attacks the bishop on d7. What protects it?"
+          ],
+          "explain": "The knight on f6 was the bishop's only guard. Take it, and after Black recaptures, your rook takes the bishop.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s2u13-l1-e11",
+          "type": "findMove",
+          "fen": "1k2q2r/ppp3bp/6p1/4n3/8/1P1Q4/P1P3PP/K1R4R b - - 0 1",
+          "prompt": "Black to move. Find the best move.",
+          "solutions": [
+            "e5d3"
+          ],
+          "hints": [
+            "What is your bishop aiming at, and what stands in its way?"
+          ],
+          "explain": "The knight takes the queen while your bishop gives check. White must answer the check first, so you win the queen for a knight.",
+          "pattern": "discovered-check"
+        },
+        {
+          "id": "s2u13-l1-e12",
+          "type": "findMove",
+          "fen": "3qr1k1/pp3ppp/8/8/8/1P2R3/PB3PPP/4R1K1 w - - 0 1",
+          "prompt": "White to move. Checkmate in two moves.",
+          "line": [
+            "e3e8",
+            "d8e8",
+            "e1e8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Black's back row has only one real guard. What if it is forced to take?"
+          ],
+          "explain": "The first rook takes on e8 with check, the queen must take back, and the second rook mates on the back row.",
+          "pattern": "mate-in-two"
+        }
+      ]
+    }
+  ]
+}

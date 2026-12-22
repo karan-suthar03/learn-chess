@@ -1,0 +1,562 @@
+{
+  "id": "s2u12",
+  "title": "Opening ideas",
+  "subtitle": "A simple, sound start with either colour",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "s2u12-l1",
+      "title": "White: e4 and quick development",
+      "goal": "As White, start with e4, bring out knight and bishop, then castle.",
+      "intro": "You don't need to memorise long lines. Follow three ideas: take a share of the centre, bring out knights and bishops, and castle.",
+      "exercises": [
+        {
+          "id": "s2u12-l1-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Pushing the king's pawn two squares takes a share of the centre and opens lines for your queen and bishop.",
+          "arrows": [
+            [
+              "e2",
+              "e4",
+              "good"
+            ],
+            [
+              "d1",
+              "h5"
+            ],
+            [
+              "f1",
+              "a6"
+            ]
+          ]
+        },
+        {
+          "id": "s2u12-l1-e2",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "White to move. Push your king's pawn two squares.",
+          "solutions": [
+            "e2e4"
+          ],
+          "hints": [
+            "Which pawn stands in front of your king?"
+          ],
+          "explain": "The pawn on e4 controls d5 and f5 and frees your bishop and queen.",
+          "pattern": "center-control"
+        },
+        {
+          "id": "s2u12-l1-e3",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "prompt": "Black copied you. Bring out a knight that attacks Black's e5 pawn.",
+          "solutions": [
+            "g1f3"
+          ],
+          "hints": [
+            "Which knight can reach a square next to the centre and hit e5?"
+          ],
+          "wrong": {
+            "d1h5": "Bringing the queen out this early lets Black chase her with pieces, gaining time."
+          },
+          "explain": "The knight on f3 develops toward the centre and attacks e5. Black has to spend a move defending it.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l1-e4",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "prompt": "Bring out the bishop on f1 to an active square.",
+          "solutions": [
+            "f1c4",
+            "f1b5"
+          ],
+          "hints": [
+            "Look for a diagonal that points into Black's side."
+          ],
+          "wrong": {
+            "f1d3": "On d3 the bishop blocks your d-pawn, which wants to move.",
+            "f1e2": "That develops, but on e2 the bishop aims at very little."
+          },
+          "explain": "On c4 the bishop aims at f7, the weakest point near Black's king. This calm setup is called the Italian game.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l1-e5",
+          "type": "quiz",
+          "prompt": "Your knight and bishop have left their squares.",
+          "question": "Why castle early?",
+          "choices": [
+            "To tuck your king away and bring a rook toward the centre",
+            "To win a pawn",
+            "Because the king attacks well early on"
+          ],
+          "answer": 0,
+          "explain": "Castling puts your king behind a wall of pawns and connects your rooks, in one move.",
+          "pattern": "castle-early"
+        },
+        {
+          "id": "s2u12-l1-e6",
+          "type": "findMove",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "White to move. Your king is ready. Castle.",
+          "solutions": [
+            "e1g1"
+          ],
+          "goal": "castle",
+          "hints": [
+            "The squares between your king and the rook on h1 are empty."
+          ],
+          "explain": "Your king is safe behind its pawns and the rook joins the centre. Next you can play c3 and d3 to support your pawn on e4.",
+          "pattern": "castle-early"
+        },
+        {
+          "id": "s2u12-l1-e7",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Build the setup: e4, knight to f3, bishop to c4, then castle.",
+          "line": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "b8c6",
+            "f1c4",
+            "f8c5",
+            "e1g1"
+          ],
+          "hints": [
+            "Centre pawn first, then knight, then bishop, then castle."
+          ],
+          "explain": "Four moves and your king is safe, two pieces are out, and you have a share of the centre.",
+          "pattern": "develop-pieces"
+        }
+      ]
+    },
+    {
+      "id": "s2u12-l2",
+      "title": "Black: meet e4 with e5",
+      "goal": "As Black, meet White's e4 with e5, develop knights and bishops, and castle.",
+      "intro": "With Black, use the same ideas. Meet White's king's pawn with your own, bring out your pieces, and castle.",
+      "exercises": [
+        {
+          "id": "s2u12-l2-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "prompt": "Answer by pushing your king's pawn two squares too. You claim your share of the centre and free your queen and bishop.",
+          "orientation": "black",
+          "arrows": [
+            [
+              "e7",
+              "e5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s2u12-l2-e2",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "prompt": "Black to move. Answer by pushing your king's pawn two squares.",
+          "solutions": [
+            "e7e5"
+          ],
+          "hints": [
+            "Which pawn stands in front of your king?"
+          ],
+          "explain": "Now White's pawn on e4 and yours on e5 face each other, and both sides can develop.",
+          "pattern": "center-control"
+        },
+        {
+          "id": "s2u12-l2-e3",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "prompt": "White's knight attacks e5. Protect it while bringing out a piece.",
+          "solutions": [
+            "b8c6"
+          ],
+          "hints": [
+            "Which knight can guard e5 from a square near the centre?"
+          ],
+          "wrong": {
+            "f7f6": "That guards e5, but it weakens your king and takes the best square from your knight.",
+            "d8f6": "Bringing the queen out this early lets White chase her with pieces.",
+            "d8e7": "The queen guards e5 but blocks your bishop. A knight does the job better."
+          },
+          "explain": "The knight on c6 protects e5 and develops toward the centre at the same time.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l2-e4",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "prompt": "White's bishop aims at f7. Bring out a piece.",
+          "solutions": [
+            "f8c5",
+            "g8f6"
+          ],
+          "hints": [
+            "A bishop or a knight that heads toward the centre is ideal."
+          ],
+          "explain": "Either the bishop to c5, aiming at f2, or the knight to f6, attacking e4, keeps pace with White.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l2-e5",
+          "type": "findMove",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+          "prompt": "Black to move. Bring out your other knight.",
+          "solutions": [
+            "g8f6"
+          ],
+          "hints": [
+            "Which square lets the knight attack White's e4 pawn?"
+          ],
+          "explain": "On f6 the knight develops, attacks e4 and guards your king's side, ready for castling.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l2-e6",
+          "type": "findMove",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 5",
+          "prompt": "Black to move. Your pieces are out. Make your king safe.",
+          "solutions": [
+            "e8g8"
+          ],
+          "goal": "castle",
+          "hints": [
+            "The squares between your king and the rook on h8 are empty."
+          ],
+          "explain": "With the king castled and all minor pieces out, Black has a calm, sound position.",
+          "pattern": "castle-early"
+        }
+      ]
+    },
+    {
+      "id": "s2u12-l3",
+      "title": "Black: meet d4 with d5",
+      "goal": "As Black, meet White's d4 with d5 and develop in the same calm way.",
+      "intro": "If White starts with the queen's pawn, mirror it: put your queen's pawn on d5, then bring out your pieces.",
+      "exercises": [
+        {
+          "id": "s2u12-l3-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "prompt": "White starts with the queen's pawn. Answer the same way: your pawn on d5 stops White's from moving forward.",
+          "orientation": "black",
+          "arrows": [
+            [
+              "d7",
+              "d5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s2u12-l3-e2",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "prompt": "Black to move. Answer by pushing your queen's pawn two squares.",
+          "solutions": [
+            "d7d5"
+          ],
+          "hints": [
+            "Which pawn stands in front of your queen?"
+          ],
+          "explain": "Your pawn on d5 holds the centre square e4 and blocks White's pawn.",
+          "pattern": "center-control"
+        },
+        {
+          "id": "s2u12-l3-e3",
+          "type": "findMove",
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq - 1 2",
+          "prompt": "White brought out a knight. Bring out a piece of your own.",
+          "solutions": [
+            "g8f6",
+            "b8c6",
+            "c8f5",
+            "c8g4"
+          ],
+          "hints": [
+            "A knight or a bishop, pointed at the centre."
+          ],
+          "explain": "Any of the knight moves or an active bishop move develops a piece. The knight to f6 is the most common.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l3-e4",
+          "type": "findMove",
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "prompt": "White offers a pawn on c4. Support your d5 pawn with another pawn.",
+          "solutions": [
+            "e7e6",
+            "c7c6"
+          ],
+          "hints": [
+            "Which pawn could stand next to d5 and guard it?"
+          ],
+          "explain": "A pawn on e6 or c6 keeps your strong pawn on d5. Holding the centre is worth more than grabbing a pawn early.",
+          "pattern": "center-control"
+        },
+        {
+          "id": "s2u12-l3-e5",
+          "type": "quiz",
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "prompt": "After White's pawn goes to c4, Black may take it.",
+          "question": "Why not take it and try hard to keep it?",
+          "choices": [
+            "Holding on costs many pawn moves while White develops",
+            "It is against the rules",
+            "Pawns can't be taken this early"
+          ],
+          "answer": 0,
+          "explain": "White can usually win the pawn back. Chasing it means you fall behind in development.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l3-e6",
+          "type": "findMove",
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "prompt": "Black to move. Bring out the knight on g8.",
+          "solutions": [
+            "g8f6"
+          ],
+          "hints": [
+            "Which square points the knight at the centre?"
+          ],
+          "explain": "On f6 the knight guards d5 and e4 and prepares castling.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l3-e7",
+          "type": "findMove",
+          "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/5N2/PPP1PPPP/RN1QKB1R b KQkq - 3 3",
+          "prompt": "Black to move. Bring out the bishop on c8 before you play e6, so it isn't shut in.",
+          "solutions": [
+            "c8f5"
+          ],
+          "hints": [
+            "After e6, the bishop on c8 would be stuck behind the pawn. Where can it go first?"
+          ],
+          "explain": "The bishop gets outside the pawn chain to f5. After that, e6 no longer blocks it.",
+          "pattern": "develop-pieces"
+        }
+      ]
+    },
+    {
+      "id": "s2u12-l4",
+      "title": "Early traps to avoid",
+      "goal": "Spot early mate threats and don't grab pawns that are bait.",
+      "intro": "Some early moves set traps. Two habits keep you safe: check what each queen move threatens, and before taking a free-looking pawn, ask why it's free.",
+      "exercises": [
+        {
+          "id": "s2u12-l4-e1",
+          "type": "show",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "prompt": "White's queen and bishop both aim at f7. If nothing changes, the queen takes on f7 with checkmate.",
+          "orientation": "black",
+          "arrows": [
+            [
+              "h5",
+              "f7",
+              "bad"
+            ],
+            [
+              "c4",
+              "f7",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u12-l4-e2",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "prompt": "Black to move. Stop the checkmate on f7.",
+          "solutions": [
+            "g7g6",
+            "d8e7",
+            "d8f6",
+            "g8h6"
+          ],
+          "hints": [
+            "Guard f7, or block the queen's diagonal."
+          ],
+          "wrong": {
+            "g8f6": "Then the queen takes on f7 with checkmate. The knight on f6 doesn't guard f7."
+          },
+          "explain": "The pawn to g6 blocks the queen and attacks her. Guarding f7 with the queen or a knight works too.",
+          "pattern": "scholars-mate"
+        },
+        {
+          "id": "s2u12-l4-e3",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+          "prompt": "The queen aims at f7 again. Block her and bring out a piece at once.",
+          "solutions": [
+            "g8f6"
+          ],
+          "hints": [
+            "Which knight move stands between the queen and f7?"
+          ],
+          "explain": "The knight on f6 blocks the queen's line to f7 and develops. White's early queen has achieved nothing.",
+          "pattern": "scholars-mate"
+        },
+        {
+          "id": "s2u12-l4-e4",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+          "prompt": "White's queen attacks your e5 pawn. Protect it and bring out a piece.",
+          "solutions": [
+            "b8c6"
+          ],
+          "hints": [
+            "Which knight guards e5?"
+          ],
+          "wrong": {
+            "g8f6": "The knight attacks the queen, but she takes on e5 with check and wins a pawn."
+          },
+          "explain": "The knight guards e5 and develops. Soon your pieces will chase the queen away with gain of time.",
+          "pattern": "scholars-mate"
+        },
+        {
+          "id": "s2u12-l4-e5",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "prompt": "White's knight on f3 attacks e5. Some beginners guard it with the f-pawn.",
+          "question": "Why is pushing the f-pawn one square a poor way to guard e5?",
+          "choices": [
+            "It weakens the squares around your king",
+            "It is not a legal move",
+            "It develops too fast"
+          ],
+          "answer": 0,
+          "explain": "The f-pawn shields your king. Moving it opens a diagonal to your king and takes f6 away from your knight.",
+          "pattern": "opening-trap",
+          "arrows": [
+            [
+              "f7",
+              "f6",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s2u12-l4-e6",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+          "prompt": "The d5 pawn looks free, but it's bait. Make a calm developing move instead.",
+          "solutions": [
+            "e2e3",
+            "g1f3"
+          ],
+          "hints": [
+            "Before taking, ask why Black left the pawn there."
+          ],
+          "wrong": {
+            "c3d5": "Black takes back on d5. If your bishop then takes the queen, a bishop check wins your queen and Black ends a piece up."
+          },
+          "explain": "Developing keeps everything safe. The pawn on d5 is guarded by a trick, so grabbing it would lose a piece.",
+          "pattern": "opening-trap"
+        },
+        {
+          "id": "s2u12-l4-e7",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+          "prompt": "Black to move. White grabbed your d5 pawn. Punish it.",
+          "solutions": [
+            "f6d5"
+          ],
+          "hints": [
+            "Your knight looks pinned to the queen. Is losing the queen really a problem here?"
+          ],
+          "explain": "Take with the knight. If White's bishop takes your queen, your bishop checks from b4 and wins White's queen back, leaving you a piece up.",
+          "pattern": "opening-trap"
+        }
+      ]
+    },
+    {
+      "id": "s2u12-l5",
+      "title": "Opening review",
+      "goal": "Use the opening ideas on your own with both colours.",
+      "intro": "A mix from this unit. Centre, development, castling, and a careful look at every threat.",
+      "exercises": [
+        {
+          "id": "s2u12-l5-e1",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Three moves to choose from.",
+          "question": "Which of these moves develops a piece?",
+          "choices": [
+            "Knight to f3",
+            "Pawn to h3",
+            "Pawn to a4"
+          ],
+          "answer": 0,
+          "explain": "Developing means bringing a knight or bishop off the back row toward the centre. Edge pawn moves don't do that.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l5-e2",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "White to move. Develop a piece or castle.",
+          "solutions": [
+            "b1c3",
+            "e1g1"
+          ],
+          "hints": [
+            "Which piece is still at home, or is your king ready to castle?"
+          ],
+          "explain": "The knight to c3 develops toward the centre and castling makes your king safe. Both keep your opening calm.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l5-e3",
+          "type": "findMove",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+          "prompt": "Black to move. White prepares to push d4. Bring out your other knight.",
+          "solutions": [
+            "g8f6"
+          ],
+          "hints": [
+            "Which square lets the knight attack e4?"
+          ],
+          "explain": "The knight on f6 develops and puts pressure on e4, so White can't build the centre for free.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l5-e4",
+          "type": "quiz",
+          "prompt": "Think about the first few moves of any game.",
+          "question": "What are the three main jobs of the opening?",
+          "choices": [
+            "Centre, develop pieces, castle",
+            "Attack with the queen, push edge pawns, trade",
+            "Move the king, keep pieces home, wait"
+          ],
+          "answer": 0,
+          "explain": "Take a share of the centre, bring out knights and bishops, and castle. Those three ideas carry you through any opening.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s2u12-l5-e5",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "prompt": "Black to move. Play d5, then support it with e6, then bring out the g8 knight.",
+          "line": [
+            "d7d5",
+            "c2c4",
+            "e7e6",
+            "b1c3",
+            "g8f6"
+          ],
+          "hints": [
+            "Queen's pawn first, then the king's pawn one square, then the knight."
+          ],
+          "explain": "A solid setup: a strong pawn on d5, an open path for your bishop on f8, and a knight guarding the centre.",
+          "pattern": "center-control"
+        }
+      ]
+    }
+  ]
+}
