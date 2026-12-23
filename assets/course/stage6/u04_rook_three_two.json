@@ -1,0 +1,404 @@
+{
+  "id": "s6u04",
+  "title": "Rook endings: both wings",
+  "subtitle": "Passed pawns and active rooks",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s6u04-l1",
+      "title": "The outside passed pawn",
+      "goal": "Use an outside passed pawn in a rook ending, with your rook behind it.",
+      "intro": "A passed pawn far from the other pawns is called an outside passed pawn. It drags the enemy pieces away from the rest of the board.",
+      "exercises": [
+        {
+          "id": "s6u04-l1-e1",
+          "type": "show",
+          "fen": "2r5/5pk1/6p1/P6p/7P/6P1/5PK1/4R3 w - - 0 1",
+          "prompt": "White's a-pawn is an outside passed pawn. Black's pieces must watch it, and that weakens the kingside.",
+          "highlights": [
+            {
+              "square": "a5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s6u04-l1-e2",
+          "type": "quiz",
+          "prompt": "Think about where the rook should go.",
+          "question": "Where does a rook stand best with its own passed pawn?",
+          "choices": [
+            "Behind the pawn",
+            "In front of the pawn",
+            "Beside the pawn"
+          ],
+          "answer": 0,
+          "explain": "From behind, the rook supports every step and gains room as the pawn moves. In front, it blocks its own pawn.",
+          "pattern": "rook-behind-pawn"
+        },
+        {
+          "id": "s6u04-l1-e3",
+          "type": "quiz",
+          "fen": "2r5/5pk1/6p1/P6p/7P/6P1/5PK1/4R3 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Which rook move follows that rule?",
+          "choices": [
+            "Ra1",
+            "Re7",
+            "Re3"
+          ],
+          "answer": 0,
+          "explain": "Ra1 puts the rook behind the a-pawn, ready to push it. The other moves leave the pawn to fend for itself.",
+          "pattern": "rook-behind-pawn"
+        },
+        {
+          "id": "s6u04-l1-e4",
+          "type": "findMove",
+          "fen": "2r3k1/5pp1/7p/P7/8/8/5PPP/2R3K1 w - - 0 1",
+          "prompt": "White to move. The rooks face each other. Make the outside pawn count.",
+          "solutions": [
+            "c1c8"
+          ],
+          "hints": [
+            "What could the a-pawn do with no rooks on the board?",
+            "Could Black's king catch it?"
+          ],
+          "explain": "After Rxc8+ Kh7, the a-pawn runs and Black's king is far outside its square. Trade into a pawn ending once you know it wins.",
+          "pattern": "outside-passed-pawn"
+        },
+        {
+          "id": "s6u04-l1-e5",
+          "type": "quiz",
+          "prompt": "Black's rook sits in front of White's a-pawn, and White's rook is behind it.",
+          "question": "Why is that hard for Black?",
+          "choices": [
+            "Black's rook is tied down and can't help elsewhere",
+            "Black's rook can be trapped by the pawn",
+            "Black's king is in check"
+          ],
+          "answer": 0,
+          "explain": "A rook stuck in front of a passed pawn has no other job. White's king is then free to go after Black's pawns.",
+          "pattern": "rook-behind-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s6u04-l2",
+      "title": "The a-pawn on the seventh",
+      "goal": "Know where the defending king is safe, and the rook trick that punishes a wrong step.",
+      "intro": "A common ending: White's rook in front of its a-pawn on a8, the pawn on a7, Black's rook behind it. One trick decides many games.",
+      "exercises": [
+        {
+          "id": "s6u04-l2-e1",
+          "type": "show",
+          "fen": "R7/P5k1/6p1/7p/7P/6P1/r4PK1/8 b - - 0 1",
+          "prompt": "White's rook is stuck in front of its pawn; Black's rook guards from behind. Black's king must take care.",
+          "highlights": [
+            {
+              "square": "a2",
+              "kind": "good"
+            },
+            {
+              "square": "a8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s6u04-l2-e2",
+          "type": "quiz",
+          "fen": "R7/P5k1/6p1/7p/7P/6P1/r4PK1/8 b - - 0 1",
+          "prompt": "Black's king is on g7.",
+          "question": "Why can't White simply push the pawn?",
+          "choices": [
+            "White's own rook stands on a8",
+            "The pawn is pinned",
+            "Black's king guards a8"
+          ],
+          "answer": 0,
+          "explain": "The rook in front blocks its own pawn. To queen, White must move the rook off a8, and that is where the trick comes in.",
+          "pattern": "rook-behind-pawn"
+        },
+        {
+          "id": "s6u04-l2-e3",
+          "type": "findMove",
+          "fen": "R7/P4k2/6p1/7p/7P/6P1/r4PK1/8 w - - 0 1",
+          "prompt": "White to move. Black's king left its safe squares. Win the game.",
+          "solutions": [
+            "a8h8"
+          ],
+          "hints": [
+            "Which rook move off a8 makes a threat?",
+            "If Black takes the a-pawn, which check follows?"
+          ],
+          "explain": "Rh8 threatens a8=Q. If Black takes with Rxa7, Rh7+ skewers king and rook. From f7 the king can't reach h8 in time.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s6u04-l2-e4",
+          "type": "quiz",
+          "fen": "R7/P5k1/6p1/7p/7P/6P1/r4PK1/8 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "Which king move keeps Black safe?",
+          "choices": [
+            "Kh7",
+            "Kf7",
+            "Kf6"
+          ],
+          "answer": 0,
+          "explain": "On h7 the king still guards the corner. After Kf7, Rh8 sets up the skewer; after Kf6, Rf8+ clears the way for a8=Q.",
+          "pattern": "rook-behind-pawn"
+        },
+        {
+          "id": "s6u04-l2-e5",
+          "type": "quiz",
+          "prompt": "Suppose Black defends well in this ending.",
+          "question": "What is the usual outcome?",
+          "choices": [
+            "Black often holds the draw",
+            "White always wins",
+            "Black usually wins"
+          ],
+          "answer": 0,
+          "explain": "White's rook is stuck in front of the pawn and White's king has little shelter from checks. Accurate defence often holds.",
+          "pattern": "rook-behind-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s6u04-l3",
+      "title": "Activity beats material",
+      "goal": "Prefer an active rook and king, even when it costs a pawn.",
+      "intro": "In rook endings, how active the pieces are often matters more than a single pawn.",
+      "exercises": [
+        {
+          "id": "s6u04-l3-e1",
+          "type": "show",
+          "fen": "1r4k1/1pR2ppp/p7/8/8/6P1/P4P1P/6K1 w - - 0 1",
+          "prompt": "Black is a pawn up, but its rook is tied to b7, while White's rook rules the seventh row.",
+          "highlights": [
+            {
+              "square": "c7",
+              "kind": "good"
+            },
+            {
+              "square": "b8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s6u04-l3-e2",
+          "type": "quiz",
+          "fen": "1r4k1/1pR2ppp/p7/8/8/6P1/P4P1P/6K1 w - - 0 1",
+          "prompt": "Compare the rooks.",
+          "question": "Which rook is more active?",
+          "choices": [
+            "White's, on the seventh row",
+            "Black's, guarding b7",
+            "They are equal"
+          ],
+          "answer": 0,
+          "explain": "White's rook attacks pawns and hems in Black's king. Black's rook only guards b7 and can't do anything else.",
+          "pattern": "rook-activity"
+        },
+        {
+          "id": "s6u04-l3-e3",
+          "type": "quiz",
+          "prompt": "Your rook can guard a pawn passively, or leave it and attack.",
+          "question": "Which is usually better in rook endings?",
+          "choices": [
+            "Attack: an active rook is often worth a pawn",
+            "Guard it: material comes first",
+            "Trade the rooks off"
+          ],
+          "answer": 0,
+          "explain": "A passive rook tends to lose slowly. An active rook makes threats, and the opponent's extra pawn may never count.",
+          "pattern": "rook-activity"
+        },
+        {
+          "id": "s6u04-l3-e4",
+          "type": "quiz",
+          "prompt": "Rooks on the seventh row.",
+          "question": "Why is the seventh row so strong for a rook?",
+          "choices": [
+            "It hits pawns from the side and traps the king",
+            "It is closer to promotion",
+            "It stops castling"
+          ],
+          "answer": 0,
+          "explain": "Pawns that haven't moved stand on that row, and the enemy king is often stuck on the back row behind it.",
+          "pattern": "rook-seventh"
+        },
+        {
+          "id": "s6u04-l3-e5",
+          "type": "quiz",
+          "prompt": "The king is a piece too.",
+          "question": "In a rook ending, where should your king usually be?",
+          "choices": [
+            "Active, near the centre or the pawns",
+            "Safe in a corner",
+            "Next to its own rook"
+          ],
+          "answer": 0,
+          "explain": "With few pieces left there is little danger of mate. An active king attacks pawns and helps its own pawns forward.",
+          "pattern": "rook-activity"
+        }
+      ]
+    },
+    {
+      "id": "s6u04-l4",
+      "title": "Cutting the king off",
+      "goal": "Use the rook to keep the enemy king away from the pawn, along a file or a row.",
+      "intro": "A rook can build a wall. A king cut off from the pawns can't help, and that often decides the game.",
+      "exercises": [
+        {
+          "id": "s6u04-l4-e1",
+          "type": "show",
+          "fen": "r7/8/4k3/8/2P5/2K5/8/3R4 w - - 0 1",
+          "prompt": "White's rook on d1 is a wall: Black's king can't cross the d-file to reach the c-pawn.",
+          "arrows": [
+            [
+              "d1",
+              "d8"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "c4",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s6u04-l4-e2",
+          "type": "quiz",
+          "fen": "r7/8/4k3/8/2P5/2K5/8/3R4 w - - 0 1",
+          "prompt": "Look at Black's king.",
+          "question": "What does White's rook on d1 do?",
+          "choices": [
+            "Keeps Black's king away from the pawn",
+            "Guards the pawn",
+            "Attacks Black's rook"
+          ],
+          "answer": 0,
+          "explain": "A rook controls a whole file. Black's king can't step onto it, so it can't get in front of the c-pawn.",
+          "pattern": "cut-off-king"
+        },
+        {
+          "id": "s6u04-l4-e3",
+          "type": "quiz",
+          "prompt": "Think about how far the king is cut off.",
+          "question": "In rook and pawn against rook, when is a cut-off usually decisive?",
+          "choices": [
+            "When the rook cuts two files away from the pawn",
+            "Only when it cuts on the file next to the pawn",
+            "Never: checks always save it"
+          ],
+          "answer": 0,
+          "explain": "With the rook next to the pawn's file, the king can often get back in time. With the rook two files away, it is usually too far.",
+          "pattern": "cut-off-king"
+        },
+        {
+          "id": "s6u04-l4-e4",
+          "type": "quiz",
+          "fen": "7r/8/3k4/R7/8/8/1P6/1K6 w - - 0 1",
+          "prompt": "A rook can cut along a row too.",
+          "question": "White's rook is on the fifth row. What can't Black's king do?",
+          "choices": [
+            "Come down past the fifth row",
+            "Move sideways",
+            "Attack the rook"
+          ],
+          "answer": 0,
+          "explain": "The rook guards the whole row, so Black's king stays on the sixth row or above while White's king and pawn advance.",
+          "pattern": "cut-off-king"
+        },
+        {
+          "id": "s6u04-l4-e5",
+          "type": "quiz",
+          "prompt": "Your rook has cut off the enemy king.",
+          "question": "What usually comes next?",
+          "choices": [
+            "Bring your king up to escort the pawn",
+            "Push the pawn on its own",
+            "Give checks"
+          ],
+          "answer": 0,
+          "explain": "A pawn can't win alone. With the enemy king shut out, your king walks up beside the pawn and they advance together.",
+          "pattern": "cut-off-king"
+        }
+      ]
+    },
+    {
+      "id": "s6u04-l5",
+      "title": "Review: both wings",
+      "goal": "Mix the ideas: outside passed pawns, rooks behind pawns, activity and cut-offs.",
+      "exercises": [
+        {
+          "id": "s6u04-l5-e1",
+          "type": "show",
+          "fen": "2r5/5pk1/6p1/P6p/7P/6P1/5PK1/4R3 w - - 0 1",
+          "prompt": "Recap: put the rook behind passed pawns, keep it active, and use it to cut off the enemy king."
+        },
+        {
+          "id": "s6u04-l5-e2",
+          "type": "findMove",
+          "fen": "7R/2k4P/1p6/p7/P7/1P6/1KP4r/8 w - - 0 1",
+          "prompt": "White to move. The same trick, on the other wing.",
+          "solutions": [
+            "h8a8"
+          ],
+          "hints": [
+            "Which rook move off h8 makes a threat?",
+            "If Black takes the pawn, which check follows?"
+          ],
+          "explain": "Ra8 threatens h8=Q. If Rxh7, Ra7+ skewers king and rook along the seventh row.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s6u04-l5-e3",
+          "type": "findMove",
+          "fen": "1k3r2/1pp5/p7/7P/8/8/PPP5/1K3R2 w - - 0 1",
+          "prompt": "White to move. Use the outside passed pawn.",
+          "solutions": [
+            "f1f8"
+          ],
+          "hints": [
+            "What happens to the h-pawn with no rooks left?"
+          ],
+          "explain": "After Rxf8+ Ka7, the h-pawn runs: h6, h7, h8. Black's king is far too slow to catch it.",
+          "pattern": "outside-passed-pawn"
+        },
+        {
+          "id": "s6u04-l5-e4",
+          "type": "quiz",
+          "prompt": "Your opponent has an outside passed pawn.",
+          "question": "Should you trade rooks?",
+          "choices": [
+            "Usually not: the pawn ending is often lost",
+            "Yes, always",
+            "Only if you have the move"
+          ],
+          "answer": 0,
+          "explain": "In the pawn ending the outside pawn decoys your king, and the enemy king then eats your other pawns.",
+          "pattern": "outside-passed-pawn"
+        },
+        {
+          "id": "s6u04-l5-e5",
+          "type": "quiz",
+          "prompt": "Your opponent has a passed pawn.",
+          "question": "Where is your rook best placed to fight it?",
+          "choices": [
+            "Behind it",
+            "In front of it, on the queening square",
+            "Beside it"
+          ],
+          "answer": 0,
+          "explain": "From behind, your rook attacks the pawn and gets more room the further it goes. In front, it has less and less room.",
+          "pattern": "rook-behind-pawn"
+        }
+      ]
+    }
+  ]
+}

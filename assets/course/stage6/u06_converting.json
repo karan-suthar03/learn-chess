@@ -1,0 +1,398 @@
+{
+  "id": "s6u06",
+  "title": "Converting an advantage",
+  "subtitle": "Turning an extra pawn into a win",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s6u06-l1",
+      "title": "First, stop the counterplay",
+      "goal": "When you're ahead, first take away your opponent's threats and tricks.",
+      "intro": "Being ahead is not the same as winning. The first job is to make sure your opponent has no tricks left.",
+      "exercises": [
+        {
+          "id": "s6u06-l1-e1",
+          "type": "show",
+          "fen": "4r1k1/p1Q2ppp/4q3/8/8/1P6/P4PPP/2R3K1 w - - 0 1",
+          "prompt": "White is a pawn up, but Black threatens Qe1+ with mate on the back row. That has to be dealt with first.",
+          "arrows": [
+            [
+              "e6",
+              "e1"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "g1",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s6u06-l1-e2",
+          "type": "quiz",
+          "fen": "4r1k1/p1Q2ppp/4q3/8/8/1P6/P4PPP/2R3K1 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Which move keeps the extra pawn safely?",
+          "choices": [
+            "h3",
+            "Qxa7",
+            "Rd1"
+          ],
+          "answer": 0,
+          "explain": "h3 gives the king an escape square, so the back-rank trick is gone. After Qxa7 or Rd1, Qe1+ leads to mate.",
+          "pattern": "converting"
+        },
+        {
+          "id": "s6u06-l1-e3",
+          "type": "quiz",
+          "prompt": "You're a pawn up.",
+          "question": "What is the first job?",
+          "choices": [
+            "Stop the opponent's threats and tricks",
+            "Push the extra pawn at once",
+            "Trade all the pawns"
+          ],
+          "answer": 0,
+          "explain": "An extra pawn wins in the long run. If you allow a mating attack or a strong counter-attack, it won't matter.",
+          "pattern": "converting"
+        },
+        {
+          "id": "s6u06-l1-e4",
+          "type": "quiz",
+          "prompt": "Your opponent's only hope is one active piece.",
+          "question": "What should you do about it?",
+          "choices": [
+            "Trade it off or shut it out",
+            "Ignore it and push pawns",
+            "Attack their other pieces"
+          ],
+          "answer": 0,
+          "explain": "The defender's hopes rest on activity. Remove the active piece and the defence often falls apart.",
+          "pattern": "converting"
+        },
+        {
+          "id": "s6u06-l1-e5",
+          "type": "quiz",
+          "prompt": "More material is on offer.",
+          "question": "When should the side ahead grab another pawn?",
+          "choices": [
+            "When it's safe and lets no enemy piece in",
+            "Always: more is better",
+            "Never"
+          ],
+          "answer": 0,
+          "explain": "A second pawn is nice, but not if taking it gives the opponent's pieces new life. Safety comes first.",
+          "pattern": "converting"
+        }
+      ]
+    },
+    {
+      "id": "s6u06-l2",
+      "title": "Don't rush",
+      "goal": "Improve your king and pieces before you push the pawns.",
+      "intro": "The defender can't do much, so you have time. Use it to put every piece on its best square before the final push.",
+      "exercises": [
+        {
+          "id": "s6u06-l2-e1",
+          "type": "show",
+          "fen": "8/pp1b1kpp/8/8/8/1P3B2/P4PPP/6K1 w - - 0 1",
+          "prompt": "White is a pawn up, three against two on the kingside. No hurry: the king goes to the centre first.",
+          "arrows": [
+            [
+              "g1",
+              "e2"
+            ]
+          ]
+        },
+        {
+          "id": "s6u06-l2-e2",
+          "type": "quiz",
+          "fen": "8/pp1b1kpp/8/8/8/1P3B2/P4PPP/6K1 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "What is a good first step?",
+          "choices": [
+            "Bring the king toward the centre",
+            "Push the a-pawn at once",
+            "Offer the bishops at any price"
+          ],
+          "answer": 0,
+          "explain": "In an ending the king is a strong piece. In the centre it backs up the pawns and keeps Black's king out.",
+          "pattern": "converting"
+        },
+        {
+          "id": "s6u06-l2-e3",
+          "type": "quiz",
+          "prompt": "Choosing a quiet move.",
+          "question": "When there's no hurry, what is a simple way to choose a move?",
+          "choices": [
+            "Improve your worst-placed piece",
+            "Push your furthest pawn",
+            "Give a check"
+          ],
+          "answer": 0,
+          "explain": "Ask which piece does the least, and find it a better square. It is a reliable way to make progress.",
+          "pattern": "worst-piece"
+        },
+        {
+          "id": "s6u06-l2-e4",
+          "type": "quiz",
+          "prompt": "Pawn moves are special.",
+          "question": "Why push pawns only when it helps?",
+          "choices": [
+            "Pawns can't go back: each push leaves squares behind",
+            "Pawns are worth the least",
+            "Pushed pawns can't promote"
+          ],
+          "answer": 0,
+          "explain": "A piece can fix a mistake by moving back. A pawn can't, so save pawn moves for when they have a clear job.",
+          "pattern": "converting"
+        },
+        {
+          "id": "s6u06-l2-e5",
+          "type": "quiz",
+          "prompt": "The defender is just waiting.",
+          "question": "Why is rushing a risk?",
+          "choices": [
+            "Hasty moves give the opponent chances to fight back",
+            "There is a move limit",
+            "Slow play always draws"
+          ],
+          "answer": 0,
+          "explain": "When every piece is ready, the push usually works by itself. Rushed pushes leave holes and loose pawns.",
+          "pattern": "converting"
+        }
+      ]
+    },
+    {
+      "id": "s6u06-l3",
+      "title": "Trade the right pieces",
+      "goal": "When ahead, trade pieces rather than pawns, and steer into endings you know are won.",
+      "intro": "Each piece trade makes an extra pawn count for more. And a won king and pawn ending is the simplest win of all.",
+      "exercises": [
+        {
+          "id": "s6u06-l3-e1",
+          "type": "show",
+          "fen": "3r4/4k3/8/5K2/5P2/8/8/3R4 w - - 0 1",
+          "prompt": "White is a pawn up. Trading rooks would leave a king and pawn ending that White wins easily.",
+          "arrows": [
+            [
+              "d1",
+              "d8"
+            ]
+          ]
+        },
+        {
+          "id": "s6u06-l3-e2",
+          "type": "quiz",
+          "prompt": "Choosing trades.",
+          "question": "When you're ahead, what should you usually trade?",
+          "choices": [
+            "Pieces, not pawns",
+            "Pawns, not pieces",
+            "Nothing at all"
+          ],
+          "answer": 0,
+          "explain": "Fewer pieces mean fewer defenders and fewer tricks. Keeping pawns gives you the material to make a passed pawn.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s6u06-l3-e3",
+          "type": "findMove",
+          "fen": "3r4/4k3/8/5K2/5P2/8/8/3R4 w - - 0 1",
+          "prompt": "White to move. Make the win simple.",
+          "solutions": [
+            "d1d8"
+          ],
+          "hints": [
+            "Which trade is on offer?",
+            "After it, can White's king step in front of the pawn?"
+          ],
+          "explain": "After Rxd8 Kxd8, Kf6 puts White's king in front of its pawn, on a key square. That king and pawn ending is a clear win.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s6u06-l3-e4",
+          "type": "quiz",
+          "prompt": "Think about where the pawns are.",
+          "question": "When ahead, why keep pawns on both sides of the board?",
+          "choices": [
+            "More targets, and more ways to make a passed pawn",
+            "It looks tidy",
+            "So your king can hide"
+          ],
+          "answer": 0,
+          "explain": "With pawns on both sides, the defender has to spread out. With all pawns on one side, holding is much easier.",
+          "pattern": "converting"
+        },
+        {
+          "id": "s6u06-l3-e5",
+          "type": "quiz",
+          "prompt": "The opponent's queen is active and your king is a little open.",
+          "question": "You're a pawn up. Is a queen trade good for you?",
+          "choices": [
+            "Yes: it ends the attack and keeps the extra pawn",
+            "No: queens should stay on",
+            "Only if it costs a pawn"
+          ],
+          "answer": 0,
+          "explain": "Without queens, the counterplay is gone and the extra pawn counts for more in the ending.",
+          "pattern": "trade-when-ahead"
+        }
+      ]
+    },
+    {
+      "id": "s6u06-l4",
+      "title": "The extra pawn technique",
+      "goal": "Turn an extra pawn into a passed pawn, and use it to win.",
+      "intro": "An extra pawn usually wins by becoming a passed pawn. Even before it queens, it ties the defender down.",
+      "exercises": [
+        {
+          "id": "s6u06-l4-e1",
+          "type": "show",
+          "fen": "4r1k1/pp3ppp/8/8/8/8/PPP2PPP/3R2K1 w - - 0 1",
+          "prompt": "White has three pawns against two on the queenside. That majority can make a passed pawn.",
+          "highlights": [
+            {
+              "square": "a2",
+              "kind": "focus"
+            },
+            {
+              "square": "b2",
+              "kind": "focus"
+            },
+            {
+              "square": "c2",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s6u06-l4-e2",
+          "type": "tapSquare",
+          "fen": "4r1k1/pp3ppp/8/8/8/8/PPP2PPP/3R2K1 w - - 0 1",
+          "prompt": "Tap the pawn that should lead the way to a passed pawn.",
+          "squares": [
+            "c2"
+          ],
+          "explain": "The c-pawn has no Black pawn on its file. Pushed first, with the others behind it, it becomes the passed pawn.",
+          "pattern": "extra-pawn",
+          "hints": [
+            "Which queenside pawn has no Black pawn on its file?"
+          ]
+        },
+        {
+          "id": "s6u06-l4-e3",
+          "type": "quiz",
+          "prompt": "You have a passed pawn.",
+          "question": "What is it often best used for?",
+          "choices": [
+            "Tying the defender down while you win elsewhere",
+            "Pushing it no matter what",
+            "Trading it for a pawn"
+          ],
+          "answer": 0,
+          "explain": "A piece must stay near your passed pawn to stop it. That thins the defence, and your king or rook wins something elsewhere.",
+          "pattern": "extra-pawn"
+        },
+        {
+          "id": "s6u06-l4-e4",
+          "type": "quiz",
+          "prompt": "One weakness may not be enough.",
+          "question": "If the defender can hold one weak spot, what do you do?",
+          "choices": [
+            "Make a second weakness on the other side",
+            "Offer a draw",
+            "Trade every piece"
+          ],
+          "answer": 0,
+          "explain": "One weakness can be defended. Two far apart usually can't: the defender can't be in two places at once.",
+          "pattern": "two-weaknesses"
+        },
+        {
+          "id": "s6u06-l4-e5",
+          "type": "quiz",
+          "prompt": "Your passed pawn is on its way.",
+          "question": "Where should your rook go?",
+          "choices": [
+            "Behind the pawn",
+            "In front of the pawn",
+            "On the back row"
+          ],
+          "answer": 0,
+          "explain": "From behind, the rook pushes the pawn and gains room with every step.",
+          "pattern": "rook-behind-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s6u06-l5",
+      "title": "Review: converting",
+      "goal": "Mix the ideas of converting an advantage.",
+      "exercises": [
+        {
+          "id": "s6u06-l5-e1",
+          "type": "show",
+          "fen": "8/pp1b1kpp/8/8/8/1P3B2/P4PPP/6K1 w - - 0 1",
+          "prompt": "Recap: stop counterplay, improve your pieces, trade the right pieces, then push."
+        },
+        {
+          "id": "s6u06-l5-e2",
+          "type": "findMove",
+          "fen": "4r3/3k4/8/2K5/2P5/8/8/4R3 w - - 0 1",
+          "prompt": "White to move. Simplify into a won ending.",
+          "solutions": [
+            "e1e8"
+          ],
+          "hints": [
+            "Which trade leaves only the kings and a pawn?"
+          ],
+          "explain": "After Rxe8 Kxe8, Kc6 puts the king on a key square in front of the pawn: an easy win.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s6u06-l5-e3",
+          "type": "quiz",
+          "prompt": "Put the plan in order.",
+          "question": "What comes first when you're ahead?",
+          "choices": [
+            "Stop the counterplay",
+            "Push the passed pawn",
+            "Trade the last pieces"
+          ],
+          "answer": 0,
+          "explain": "Threats first. Once the opponent has no tricks, improving and pushing are safe.",
+          "pattern": "converting"
+        },
+        {
+          "id": "s6u06-l5-e4",
+          "type": "quiz",
+          "prompt": "You're about to trade the last pieces.",
+          "question": "What must you check first?",
+          "choices": [
+            "That the pawn ending really wins",
+            "That your king is in the corner",
+            "Nothing"
+          ],
+          "answer": 0,
+          "explain": "A pawn ending can't be undone. Count it out before you go in.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s6u06-l5-e5",
+          "type": "quiz",
+          "prompt": "Think about how an extra pawn wins.",
+          "question": "What is the usual way?",
+          "choices": [
+            "It becomes a passed pawn",
+            "It attacks the king",
+            "It gets traded"
+          ],
+          "answer": 0,
+          "explain": "The extra pawn is turned into a passed pawn. Then it either queens or costs the defender a piece.",
+          "pattern": "extra-pawn"
+        }
+      ]
+    }
+  ]
+}
