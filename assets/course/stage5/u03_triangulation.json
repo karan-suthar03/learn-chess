@@ -1,0 +1,497 @@
+{
+  "id": "s5u03",
+  "title": "Triangulation",
+  "subtitle": "Kings fighting for the move",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s5u03-l1",
+      "title": "Who has to move?",
+      "goal": "See how the side to move can decide a king and pawn ending.",
+      "intro": "In some king and pawn endings, the side that has to move loses ground. Having to move when you'd rather pass is called zugzwang.",
+      "exercises": [
+        {
+          "id": "s5u03-l1-e1",
+          "type": "show",
+          "fen": "8/4k3/2p5/2P1K3/8/8/8/8 w - - 0 1",
+          "prompt": "Both c-pawns are stuck. The white king wants the c6 pawn. Here White has to move, and the black king holds.",
+          "highlights": [
+            {
+              "square": "e5",
+              "kind": "focus"
+            },
+            {
+              "square": "e7",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u03-l1-e2",
+          "type": "show",
+          "fen": "8/4k3/2p5/2P1K3/8/8/8/8 b - - 0 1",
+          "prompt": "The same position with Black to move. The black king must give way, and the white king gets through to c6.",
+          "arrows": [
+            [
+              "e5",
+              "d6"
+            ],
+            [
+              "d6",
+              "c6"
+            ]
+          ]
+        },
+        {
+          "id": "s5u03-l1-e3",
+          "type": "quiz",
+          "fen": "8/4k3/2p5/2P1K3/8/8/8/8 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "What is the result with best play?",
+          "choices": [
+            "White wins",
+            "A draw"
+          ],
+          "answer": 1,
+          "explain": "Whatever White does, the black king keeps the white king out. White would love to pass, but passing is not allowed.",
+          "pattern": "corresponding-squares"
+        },
+        {
+          "id": "s5u03-l1-e4",
+          "type": "quiz",
+          "fen": "8/4k3/2p5/2P1K3/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "What is the result with best play?",
+          "choices": [
+            "White wins",
+            "A draw"
+          ],
+          "answer": 0,
+          "explain": "Every black king move lets the white king in, to d6 or f6, and the c6 pawn falls. Only whose move it is has changed.",
+          "pattern": "corresponding-squares"
+        },
+        {
+          "id": "s5u03-l1-e5",
+          "type": "findMove",
+          "fen": "8/4k3/2p5/2P5/3K4/8/8/8 w - - 0 1",
+          "prompt": "Reach the key position with Black to move.",
+          "solutions": [
+            "d4e5"
+          ],
+          "hints": [
+            "Which square did the white king want in the first picture?"
+          ],
+          "explain": "Ke5 reaches the key position and now Black has to move. The black king must give way.",
+          "pattern": "corresponding-squares"
+        },
+        {
+          "id": "s5u03-l1-e6",
+          "type": "findMove",
+          "fen": "8/5k2/2p5/2P5/4K3/8/8/8 w - - 0 1",
+          "prompt": "The black king is on f7. Find the winning king move.",
+          "solutions": [
+            "e4f5"
+          ],
+          "hints": [
+            "Face the black king on its own file."
+          ],
+          "explain": "Kf5 faces the king on f7 with Black to move. The king must step back, and the white king goes forward.",
+          "pattern": "corresponding-squares"
+        }
+      ]
+    },
+    {
+      "id": "s5u03-l2",
+      "title": "Losing a tempo: the triangle",
+      "goal": "Walk around a small triangle to pass the move to your opponent.",
+      "intro": "You can't pass in chess, but a king can lose a move on purpose. It walks two steps to a square it could reach in one. This is called triangulation.",
+      "exercises": [
+        {
+          "id": "s5u03-l2-e1",
+          "type": "show",
+          "fen": "8/3k4/2p5/2P5/4K3/8/8/8 w - - 0 1",
+          "prompt": "Ke5 at once meets Ke7, and then White is to move in the key position: only a draw.",
+          "arrows": [
+            [
+              "e4",
+              "e5",
+              "bad"
+            ],
+            [
+              "d7",
+              "e7"
+            ]
+          ]
+        },
+        {
+          "id": "s5u03-l2-e2",
+          "type": "show",
+          "fen": "8/3k4/2p5/2P5/4K3/8/8/8 w - - 0 1",
+          "prompt": "So the king takes a detour: e4, f5, e5. It arrives one move later, and then Black has to move.",
+          "arrows": [
+            [
+              "e4",
+              "f5",
+              "good"
+            ],
+            [
+              "f5",
+              "e5",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "e4",
+              "kind": "focus"
+            },
+            {
+              "square": "f5",
+              "kind": "focus"
+            },
+            {
+              "square": "e5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u03-l2-e3",
+          "type": "findMove",
+          "fen": "8/3k4/2p5/2P5/4K3/8/8/8 w - - 0 1",
+          "prompt": "Start the triangle.",
+          "solutions": [
+            "e4f5"
+          ],
+          "hints": [
+            "Ke5 at once leaves White to move. Which square lets you reach e5 a move later?"
+          ],
+          "wrong": {
+            "e4e5": "Ke7, and now White is the one to move in the key position: a draw."
+          },
+          "explain": "From f5 the king can step to e5. Black can't answer f5 with Kf7 in time, so the triangle works.",
+          "pattern": "triangulation"
+        },
+        {
+          "id": "s5u03-l2-e4",
+          "type": "findMove",
+          "fen": "8/3k4/2p5/2P5/4K3/8/8/8 w - - 0 1",
+          "prompt": "Play the whole manoeuvre and break through.",
+          "line": [
+            "e4f5",
+            "d7e7",
+            "f5e5",
+            "e7d7",
+            "e5f6"
+          ],
+          "hints": [
+            "First the detour to f5.",
+            "With Black to move in the key position, go round the side."
+          ],
+          "explain": "Kf5, Ke5, and Black had to give way. Kf6 heads for e7 and d6, and the c6 pawn falls.",
+          "pattern": "triangulation"
+        },
+        {
+          "id": "s5u03-l2-e5",
+          "type": "findMove",
+          "fen": "8/4k3/5p2/5P2/3K4/8/8/8 w - - 0 1",
+          "prompt": "The same idea on the other side of the board.",
+          "solutions": [
+            "d4c5"
+          ],
+          "hints": [
+            "The key square is d5. How can you reach it with Black to move?"
+          ],
+          "wrong": {
+            "d4d5": "Kd7, and White has to move in the key position: a draw."
+          },
+          "explain": "Kc5 and then Kd5 arrives a move later, with Black to move. Triangles work on any part of the board.",
+          "pattern": "triangulation"
+        },
+        {
+          "id": "s5u03-l2-e6",
+          "type": "quiz",
+          "fen": "8/3k4/2p5/2P5/4K3/8/8/8 w - - 0 1",
+          "prompt": "Think about the idea.",
+          "question": "Why does the king go to f5 instead of straight to e5?",
+          "choices": [
+            "To arrive at e5 with Black to move",
+            "To attack the c6 pawn from f5",
+            "To stop a black pawn"
+          ],
+          "answer": 0,
+          "explain": "The detour costs a move on purpose. That way the black king, not the white one, has to give way.",
+          "pattern": "triangulation"
+        }
+      ]
+    },
+    {
+      "id": "s5u03-l3",
+      "title": "Corresponding squares",
+      "goal": "Match the enemy king's square to hold or win.",
+      "intro": "Some squares come in pairs: when one king stands on its square, the other king must answer on the matching one. These pairs are called corresponding squares.",
+      "exercises": [
+        {
+          "id": "s5u03-l3-e1",
+          "type": "show",
+          "fen": "8/4k3/2p5/2P1K3/8/8/8/8 w - - 0 1",
+          "prompt": "Here e5 goes with e7, and f5 goes with f7. If the white king is on one, the black king must answer on its partner.",
+          "highlights": [
+            {
+              "square": "e5",
+              "kind": "good"
+            },
+            {
+              "square": "e7",
+              "kind": "good"
+            },
+            {
+              "square": "f5",
+              "kind": "hint"
+            },
+            {
+              "square": "f7",
+              "kind": "hint"
+            }
+          ]
+        },
+        {
+          "id": "s5u03-l3-e2",
+          "type": "findMove",
+          "fen": "8/3k4/2p5/2P1K3/8/8/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Keep the draw.",
+          "solutions": [
+            "d7e7"
+          ],
+          "hints": [
+            "Which square goes with e5?"
+          ],
+          "explain": "Ke7 answers e5 with its partner square, and now White has to move. The black king holds.",
+          "pattern": "corresponding-squares"
+        },
+        {
+          "id": "s5u03-l3-e3",
+          "type": "findMove",
+          "fen": "8/4k3/2p5/2P2K2/8/8/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. The white king went to f5. Answer it.",
+          "solutions": [
+            "e7f7"
+          ],
+          "hints": [
+            "Which square is the partner of f5?"
+          ],
+          "explain": "Kf7 matches f5. With White to move, the white king can't get past.",
+          "pattern": "corresponding-squares"
+        },
+        {
+          "id": "s5u03-l3-e4",
+          "type": "tapSquare",
+          "fen": "4k3/8/2p5/2P2K2/8/8/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Tap the one square where the black king holds.",
+          "squares": [
+            "f7"
+          ],
+          "hints": [
+            "Where is the white king, and what is its partner square?"
+          ],
+          "explain": "The white king is on f5, so the black king belongs on f7. Every other square lets White in.",
+          "pattern": "corresponding-squares"
+        },
+        {
+          "id": "s5u03-l3-e5",
+          "type": "quiz",
+          "fen": "8/5k2/2p5/2P2K2/8/8/8/8 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "The kings stand on f5 and f7. What is the result?",
+          "choices": [
+            "White wins",
+            "A draw"
+          ],
+          "answer": 1,
+          "explain": "f5 and f7 are partners, and White has to move. Just like e5 against e7, the black king holds.",
+          "pattern": "corresponding-squares"
+        }
+      ]
+    },
+    {
+      "id": "s5u03-l4",
+      "title": "Outflanking",
+      "goal": "Go round the enemy king instead of straight at it.",
+      "intro": "When the defending king blocks the way forward, the attacking king can go round the side. This is called outflanking.",
+      "exercises": [
+        {
+          "id": "s5u03-l4-e1",
+          "type": "show",
+          "fen": "8/3k4/2p5/2P1K3/8/8/8/8 w - - 0 1",
+          "prompt": "The black king blocks d6. White goes round: Kf6, and then towards e7 or d6 from the other side.",
+          "arrows": [
+            [
+              "e5",
+              "f6",
+              "good"
+            ],
+            [
+              "f6",
+              "e7"
+            ]
+          ]
+        },
+        {
+          "id": "s5u03-l4-e2",
+          "type": "findMove",
+          "fen": "8/3k4/2p5/2P1K3/8/8/8/8 w - - 0 1",
+          "prompt": "Outflank the black king.",
+          "solutions": [
+            "e5f6"
+          ],
+          "hints": [
+            "The way through d6 is shut. Which side is open?"
+          ],
+          "explain": "Kf6 goes round. The black king can't guard d6 and e7 at once, so the white king gets through to the c6 pawn.",
+          "pattern": "outflanking"
+        },
+        {
+          "id": "s5u03-l4-e3",
+          "type": "findMove",
+          "fen": "3k4/8/3K4/3P4/8/8/8/8 w - - 0 1",
+          "prompt": "Kings face each other, pawn behind. Find the winning move.",
+          "solutions": [
+            "d6e6",
+            "d6c6"
+          ],
+          "hints": [
+            "Pushing the pawn now lets the black king block it. Can the king step aside?"
+          ],
+          "explain": "Ke6 or Kc6 lets the pawn move up with its king right beside it. The black king can't stop both.",
+          "pattern": "outflanking"
+        },
+        {
+          "id": "s5u03-l4-e4",
+          "type": "findMove",
+          "fen": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
+          "prompt": "The same idea on the b-file.",
+          "solutions": [
+            "b6c6",
+            "b6a6"
+          ],
+          "hints": [
+            "Step aside with the king and let the pawn come up later."
+          ],
+          "explain": "Stepping aside keeps the king next to the pawn's path. The pawn then promotes with its king's help.",
+          "pattern": "outflanking"
+        },
+        {
+          "id": "s5u03-l4-e5",
+          "type": "findMove",
+          "fen": "8/3k4/2p5/2P5/4K3/8/8/8 w - - 0 1",
+          "prompt": "Find the move that goes round the black king.",
+          "solutions": [
+            "e4f5"
+          ],
+          "hints": [
+            "Straight ahead to e5 is met by Ke7."
+          ],
+          "explain": "Kf5 goes round the side. After Ke7 Ke5, Black has to move and the white king gets in.",
+          "pattern": "outflanking"
+        }
+      ]
+    },
+    {
+      "id": "s5u03-l5",
+      "title": "Review: the battle of the kings",
+      "goal": "Mix zugzwang, triangles, corresponding squares and outflanking.",
+      "intro": "Mixed king battles. Before each move ask: where does my king want to be, and who will have to move then?",
+      "exercises": [
+        {
+          "id": "s5u03-l5-e1",
+          "type": "findMove",
+          "fen": "8/4k3/5p2/3K1P2/8/8/8/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Keep the draw.",
+          "solutions": [
+            "e7d7"
+          ],
+          "hints": [
+            "The white king stands on d5. Which square is its partner?"
+          ],
+          "explain": "Kd7 answers d5 with its partner square, and now White has to move. The black king holds.",
+          "pattern": "corresponding-squares"
+        },
+        {
+          "id": "s5u03-l5-e2",
+          "type": "findMove",
+          "fen": "8/4k3/2p5/2P5/3K4/8/8/8 w - - 0 1",
+          "prompt": "White to move. Win the c6 pawn.",
+          "solutions": [
+            "d4e5"
+          ],
+          "hints": [
+            "Which square goes with e7?"
+          ],
+          "explain": "Ke5 reaches the partner square of e7 with Black to move. Black must give way.",
+          "pattern": "corresponding-squares"
+        },
+        {
+          "id": "s5u03-l5-e3",
+          "type": "findMove",
+          "fen": "8/4k3/5p2/5P2/3K4/8/8/8 w - - 0 1",
+          "prompt": "White to move. Find the triangle.",
+          "solutions": [
+            "d4c5"
+          ],
+          "hints": [
+            "Straight to d5 leaves you to move in the key position."
+          ],
+          "explain": "Kc5 and then Kd5: the king arrives a move later, with Black to move.",
+          "pattern": "triangulation"
+        },
+        {
+          "id": "s5u03-l5-e4",
+          "type": "findMove",
+          "fen": "8/3k4/2p5/2P1K3/8/8/8/8 w - - 0 1",
+          "prompt": "White to move. Go round.",
+          "solutions": [
+            "e5f6"
+          ],
+          "hints": [
+            "d6 is guarded. Try the other side."
+          ],
+          "explain": "Kf6 outflanks the black king and heads for e7 or d6.",
+          "pattern": "outflanking"
+        },
+        {
+          "id": "s5u03-l5-e5",
+          "type": "quiz",
+          "fen": "8/4k3/2p5/2P1K3/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "Why is this position lost for Black?",
+          "choices": [
+            "Black has to move and must let the white king in",
+            "White has an extra pawn",
+            "The black pawn is weak on c6 whoever moves"
+          ],
+          "answer": 0,
+          "explain": "With White to move this is a draw. Only the duty to move makes Black lose: that is zugzwang.",
+          "pattern": "corresponding-squares"
+        },
+        {
+          "id": "s5u03-l5-e6",
+          "type": "findMove",
+          "fen": "8/5k2/2p5/2P5/4K3/8/8/8 w - - 0 1",
+          "prompt": "White to move. Find the winning king move.",
+          "solutions": [
+            "e4f5"
+          ],
+          "hints": [
+            "Which square is the partner of f7?"
+          ],
+          "explain": "Kf5 faces f7 with Black to move. The black king must give way.",
+          "pattern": "corresponding-squares"
+        }
+      ]
+    }
+  ]
+}

@@ -44,6 +44,8 @@ const _files = [
 /// - 'white' / 'black' / 'draw': the result of the position itself;
 /// - 'mutual': mutual zugzwang: the side to move only draws, and with the
 ///   other side to move White wins;
+/// - 'hold': the tapped squares are exactly the king moves that keep the
+///   draw for the side to move;
 /// - 'candidate': the tapped squares are exactly the side to move's pawns
 ///   on that wing with no enemy pawn in front on the same file;
 /// - 'candidate:SQ': SQ is the only pawn of the side to move with no enemy
@@ -67,6 +69,11 @@ const Map<String, String> _claims = {
   's5u02-l3-e5': 'after:h6e6 f7e6:white',
   's5u02-l3-e6': 'after:d5c7 d7c7:blackBetter',
   's5u02-l4-e6': 'better:d2h6>d2a5',
+  's5u03-l1-e3': 'mutual',
+  's5u03-l1-e4': 'white',
+  's5u03-l3-e4': 'hold',
+  's5u03-l3-e5': 'mutual',
+  's5u03-l5-e5': 'white',
   's5u04-l2-e5': 'candidate:c4',
   's5u04-l3-e3': 'far:a5',
   's5u04-l3-e4': 'white',
@@ -350,6 +357,14 @@ void _checkClaim(Exercise e, String claim) {
       expect(_result(p), 0, reason: '${e.id}: side to move should only draw');
       expect(_result(_flipTurn(p)), 1,
           reason: '${e.id}: with the other side to move White should win');
+    case 'hold':
+      final k = p.kingSquare(p.turn)!;
+      final good = <int>{};
+      for (final m in p.legalMoves()) {
+        if (m.from == k && _result(p.play(m)) == 0) good.add(m.to);
+      }
+      expect(e.squares.map(parseSquare).toSet(), good,
+          reason: '${e.id}: holding squares ${good.map(squareName)}');
     case 'candidate':
       final open = _openPawns(p, p.turn);
       if (parts.length > 1) {

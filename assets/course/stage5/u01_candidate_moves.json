@@ -285,7 +285,6 @@
           "id": "s5u01-l3-e5",
           "type": "findMove",
           "fen": "r4rk1/pbpn1pp1/1p2p3/q6Q/8/3B4/PPPB1PPP/5RK1 w - - 0 1",
-          "goal": "mate",
           "prompt": "Bxa5 wins the queen. Is there something better?",
           "solutions": [
             "h5h7",
