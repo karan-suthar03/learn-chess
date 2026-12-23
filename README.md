@@ -7,6 +7,10 @@ what you learned.
 
 Built with Flutter.
 
+- **Web:** https://learn-chess.karansuthar.me
+- **Android:** download the `.apk` from the
+  [latest release](https://github.com/karan-suthar03/learn-chess/releases/latest)
+
 ## Status
 
 Stage 1 (from zero to your first full game) is in progress.
@@ -19,6 +23,15 @@ flutter run -d chrome     # web
 flutter run               # Android device or emulator
 flutter test              # unit tests, including move-generation (perft) checks
 ```
+
+## Releasing
+
+1. Raise `version` in `pubspec.yaml`, including the number after the `+`
+   (for example `0.2.1+3`), and push it to `main`.
+2. Tag that commit and push the tag: `git tag v0.2.1 && git push origin v0.2.1`.
+
+GitHub Actions then runs the tests, attaches the signed APK to a GitHub release
+and deploys the web app.
 
 ## License
 
