@@ -1,0 +1,372 @@
+{
+  "id": "s4u01",
+  "title": "Decoy and deflection",
+  "subtitle": "Lure pieces onto bad squares, pull defenders away",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "s4u01-l1",
+      "title": "Decoy",
+      "goal": "Sacrifice to drag a piece onto a square where it gets hit.",
+      "intro": "A decoy is a sacrifice that pulls an enemy piece, often the king, onto a bad square. Your next move then attacks it there.",
+      "exercises": [
+        {
+          "id": "s4u01-l1-e1",
+          "type": "show",
+          "fen": "5rk1/pp4pp/1qn1p3/3pN3/3P4/2P5/PP2Q1PP/5R1K w - - 0 20",
+          "prompt": "Rxf8+ drags the king to f8. From there, a knight check on d7 would also hit the queen on b6.",
+          "arrows": [
+            [
+              "f1",
+              "f8"
+            ],
+            [
+              "e5",
+              "d7",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s4u01-l1-e2",
+          "type": "findMove",
+          "fen": "5rk1/pp4pp/1qn1p3/3pN3/3P4/2P5/PP2Q1PP/5R1K w - - 0 20",
+          "prompt": "White to move. Win the queen.",
+          "solutions": [
+            "f1f8"
+          ],
+          "hints": [
+            "Which capture forces the king to come forward?",
+            "After the king lands on f8, which knight check hits b6 too?"
+          ],
+          "explain": "Rxf8+ forces Kxf8, the only way to take back. Then Nd7+ checks the king and attacks the queen, and the queen falls.",
+          "pattern": "decoy"
+        },
+        {
+          "id": "s4u01-l1-e3",
+          "type": "findMove",
+          "fen": "rn5k/pp2q1pp/4p3/4N3/8/8/PP2QPPP/3R2K1 w - - 0 18",
+          "prompt": "White to move. Win the queen.",
+          "line": [
+            "d1d8",
+            "e7d8",
+            "e5f7"
+          ],
+          "hints": [
+            "The back row is weak. Which check can only the queen answer?",
+            "Once the queen sits on d8, which knight check reaches it?"
+          ],
+          "explain": "Rd8+ can only be met by Qxd8. The queen now stands on d8, and Nf7+ forks it with the king on h8.",
+          "pattern": "decoy"
+        },
+        {
+          "id": "s4u01-l1-e4",
+          "type": "findMove",
+          "fen": "5r1k/pp2q1pp/2p5/3p4/3Pn3/1QN1P3/PP4PP/5RK1 b - - 0 20",
+          "prompt": "Black to move. Win the queen.",
+          "solutions": [
+            "f8f1"
+          ],
+          "hints": [
+            "Which capture pulls the white king forward?",
+            "Look at the knight checks after the king reaches f1."
+          ],
+          "explain": "...Rxf1+ forces Kxf1. Then ...Nd2+ checks the king and attacks the queen on b3 at the same time.",
+          "pattern": "decoy"
+        },
+        {
+          "id": "s4u01-l1-e5",
+          "type": "quiz",
+          "prompt": "Think about why it works.",
+          "question": "What makes a decoy sacrifice work?",
+          "choices": [
+            "The capture is forced, and the piece lands where your next move hits it",
+            "It trades pieces so the position gets simpler",
+            "It gives your king more room"
+          ],
+          "answer": 0,
+          "explain": "A decoy only works when the reply is forced. The piece that takes lands on a square your next move can attack.",
+          "pattern": "decoy"
+        }
+      ]
+    },
+    {
+      "id": "s4u01-l2",
+      "title": "Deflection",
+      "goal": "Pull a defender away from the square it guards.",
+      "intro": "Deflection lures a defender away from its job. Give it something to take, and the square it was guarding falls.",
+      "exercises": [
+        {
+          "id": "s4u01-l2-e1",
+          "type": "show",
+          "fen": "3r2k1/pp3ppp/8/3q4/8/1Q6/PP3PPP/4R1K1 w - - 0 25",
+          "prompt": "The rook on d8 guards the queen and the whole back row. It cannot do both.",
+          "arrows": [
+            [
+              "b3",
+              "d5"
+            ],
+            [
+              "e1",
+              "e8"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "d8",
+              "kind": "focus"
+            },
+            {
+              "square": "e8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s4u01-l2-e2",
+          "type": "findMove",
+          "fen": "3r2k1/pp3ppp/8/3q4/8/1Q6/PP3PPP/4R1K1 w - - 0 25",
+          "prompt": "White to move. Win material.",
+          "solutions": [
+            "b3d5"
+          ],
+          "hints": [
+            "What happens to the back row if the rook leaves d8?",
+            "Take something the rook would have to take back."
+          ],
+          "explain": "Qxd5 wins the queen. If ...Rxd5, the rook has left the back row and Re8 is checkmate.",
+          "pattern": "deflection"
+        },
+        {
+          "id": "s4u01-l2-e3",
+          "type": "quiz",
+          "fen": "3r2k1/pp3ppp/8/3Q4/8/8/PP3PPP/4R1K1 b - - 0 25",
+          "prompt": "Black to move, after Qxd5.",
+          "question": "If Black takes back with ...Rxd5, what does White play?",
+          "choices": [
+            "Re8, checkmate",
+            "Qxd8, winning the rook",
+            "Nothing special: it was a fair trade"
+          ],
+          "answer": 0,
+          "explain": "The rook was the only guard of e8. Once it takes on d5, Re8 is mate because the king is boxed in by its own pawns.",
+          "pattern": "deflection"
+        },
+        {
+          "id": "s4u01-l2-e4",
+          "type": "findMove",
+          "fen": "3r2k1/ppq2ppp/8/8/3b4/5Q2/PPP2PPP/3RR1K1 w - - 0 20",
+          "prompt": "White to move. Win material.",
+          "solutions": [
+            "d1d4"
+          ],
+          "hints": [
+            "Which black piece guards the bishop on d4?",
+            "What else is that piece guarding?"
+          ],
+          "explain": "Rxd4 wins the bishop. If ...Rxd4, the rook leaves the back row and Re8 is checkmate.",
+          "pattern": "deflection"
+        },
+        {
+          "id": "s4u01-l2-e5",
+          "type": "findMove",
+          "fen": "2r3k1/p4ppp/1pn5/q7/8/5Q2/PPPN1PPP/4R1K1 w - - 0 22",
+          "prompt": "White to move. Win material.",
+          "solutions": [
+            "f3c6"
+          ],
+          "hints": [
+            "Who defends the knight on c6?",
+            "Could that defender take back safely?"
+          ],
+          "explain": "Qxc6 wins the knight. The rook on c8 cannot take back, because then Re8 is checkmate.",
+          "pattern": "deflection"
+        }
+      ]
+    },
+    {
+      "id": "s4u01-l3",
+      "title": "Overloaded defenders",
+      "goal": "Spot a piece with two jobs and make it choose.",
+      "intro": "A defender with two jobs is overloaded. Attack one of the things it guards, and the other falls.",
+      "exercises": [
+        {
+          "id": "s4u01-l3-e1",
+          "type": "show",
+          "fen": "6k1/pb1q1ppp/1p6/8/6n1/2P3Q1/PP3PPP/4R1K1 w - - 0 24",
+          "prompt": "The black queen guards the knight on g4 and the e8 square. One piece, two jobs.",
+          "highlights": [
+            {
+              "square": "d7",
+              "kind": "focus"
+            },
+            {
+              "square": "g4",
+              "kind": "bad"
+            },
+            {
+              "square": "e8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s4u01-l3-e2",
+          "type": "findMove",
+          "fen": "6k1/pb1q1ppp/1p6/8/6n1/2P3Q1/PP3PPP/4R1K1 w - - 0 24",
+          "prompt": "White to move. Win material.",
+          "solutions": [
+            "g3g4"
+          ],
+          "hints": [
+            "What does the queen on d7 guard?",
+            "If the queen takes on g4, who guards e8?"
+          ],
+          "explain": "Qxg4 wins a knight. If ...Qxg4, the queen has left the e8 square and Re8 is checkmate.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s4u01-l3-e3",
+          "type": "findMove",
+          "fen": "r4rk1/pp2qppp/8/2np2b1/8/4PN2/PP2QPPP/1BR2RK1 w - - 0 16",
+          "prompt": "White to move. Win material.",
+          "solutions": [
+            "f3g5",
+            "c1c5"
+          ],
+          "hints": [
+            "The queen on e7 guards two pieces. Which ones?",
+            "Take one; the other has no guard left."
+          ],
+          "explain": "The queen guards both c5 and g5. Take one, and when the queen takes back, the other piece is lost.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s4u01-l3-e4",
+          "type": "findMove",
+          "fen": "r4rk1/pp2qpp1/b1n1p2p/8/8/2PB1Q2/PP2NPPP/R2R2K1 w - - 0 15",
+          "prompt": "White to move. Win material.",
+          "solutions": [
+            "d3a6"
+          ],
+          "hints": [
+            "The b7 pawn guards two pieces.",
+            "Take one of them and see what is left."
+          ],
+          "explain": "The b7 pawn guards both a6 and c6. After Bxa6 bxa6, the pawn has left and Qxc6 wins the knight.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s4u01-l3-e5",
+          "type": "quiz",
+          "prompt": "Name the idea.",
+          "question": "When is a piece overloaded?",
+          "choices": [
+            "When it must guard two things at once",
+            "When two enemy pieces attack it",
+            "When it has no safe square"
+          ],
+          "answer": 0,
+          "explain": "An overloaded piece has two jobs. Make it do one, and the other is left undone.",
+          "pattern": "overloaded-defender"
+        }
+      ]
+    },
+    {
+      "id": "s4u01-l4",
+      "title": "Review: decoy and deflection",
+      "goal": "Find decoys, deflections and overloaded defenders with no labels.",
+      "intro": "No titles now. Ask: is one of their pieces doing two jobs? Can I force a piece onto a bad square?",
+      "exercises": [
+        {
+          "id": "s4u01-l4-e1",
+          "type": "findMove",
+          "fen": "4r1k1/pp3ppp/1q6/8/3Q4/8/PP3PPP/3R2K1 b - - 0 25",
+          "prompt": "Black to move. Win material.",
+          "solutions": [
+            "b6d4"
+          ],
+          "hints": [
+            "What else does the white rook on d1 guard?"
+          ],
+          "explain": "...Qxd4 wins the queen. If Rxd4, the rook leaves the back row and ...Re1 is checkmate.",
+          "pattern": "deflection"
+        },
+        {
+          "id": "s4u01-l4-e2",
+          "type": "findMove",
+          "fen": "4r1k1/pp3ppp/2p3q1/6N1/8/1P6/PB1Q1PPP/6K1 b - - 0 24",
+          "prompt": "Black to move. Win material.",
+          "solutions": [
+            "g6g5"
+          ],
+          "hints": [
+            "What does the white queen on d2 guard?"
+          ],
+          "explain": "...Qxg5 wins the knight. If Qxg5, the queen has left the e1 square and ...Re1 is checkmate.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s4u01-l4-e3",
+          "type": "findMove",
+          "fen": "3r2k1/pp2qppp/8/8/4n3/4P3/PP2Q1PP/RN5K b - - 0 18",
+          "prompt": "Black to move. Win the queen.",
+          "line": [
+            "d8d1",
+            "e2d1",
+            "e4f2"
+          ],
+          "hints": [
+            "Which check can only the queen answer?",
+            "Then look for a knight fork."
+          ],
+          "explain": "...Rd1+ forces Qxd1. Now the queen is on d1, and ...Nf2+ forks it with the king on h1.",
+          "pattern": "decoy"
+        },
+        {
+          "id": "s4u01-l4-e4",
+          "type": "findMove",
+          "fen": "1br2rk1/pp2qppp/4pn2/8/2NP2B1/8/PP2QPPP/R4RK1 b - - 0 16",
+          "prompt": "Black to move. Win material.",
+          "solutions": [
+            "f6g4",
+            "c8c4"
+          ],
+          "hints": [
+            "Which white piece guards two things?"
+          ],
+          "explain": "The white queen guards both c4 and g4. Take one, and after the queen takes back, the other is lost.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s4u01-l4-e5",
+          "type": "findMove",
+          "fen": "r2r2k1/pp2nppp/2pb1q2/8/8/B1N1P2P/PP2QPP1/R4RK1 b - - 0 15",
+          "prompt": "Black to move. Win material.",
+          "solutions": [
+            "d6a3"
+          ],
+          "hints": [
+            "Which white pawn has two jobs?"
+          ],
+          "explain": "The b2 pawn guards a3 and c3. After ...Bxa3 bxa3, the pawn has left and ...Qxc3 wins the knight.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s4u01-l4-e6",
+          "type": "quiz",
+          "prompt": "Name the idea.",
+          "question": "Pulling a defender away from the square it guards is called...",
+          "choices": [
+            "Deflection",
+            "Decoy",
+            "A pin"
+          ],
+          "answer": 0,
+          "explain": "Deflection pulls a defender away. A decoy drags a piece onto a bad square. They often work together.",
+          "pattern": "deflection"
+        }
+      ]
+    }
+  ]
+}

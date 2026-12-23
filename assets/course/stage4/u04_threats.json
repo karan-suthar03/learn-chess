@@ -1,0 +1,444 @@
+{
+  "id": "s4u04",
+  "title": "Threats",
+  "subtitle": "Ask what your opponent wants, and answer it in time",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "s4u04-l1",
+      "title": "What does my opponent want?",
+      "goal": "After every enemy move, find what it threatens.",
+      "intro": "Most lost games start with a threat nobody noticed. After each of your opponent's moves, ask one question: what does it want?",
+      "exercises": [
+        {
+          "id": "s4u04-l1-e1",
+          "type": "show",
+          "fen": "r1b2rk1/pp3ppp/2pp4/8/3PP1nq/2PB4/PPQN1PPP/R1B2RK1 w - - 0 12",
+          "prompt": "Before you move, look at your opponent's last move and ask what it wants. Here two black pieces aim at h2.",
+          "arrows": [
+            [
+              "h4",
+              "h2"
+            ],
+            [
+              "g4",
+              "h2"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "h2",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s4u04-l1-e2",
+          "type": "tapSquare",
+          "fen": "r1b2rk1/pp3ppp/2pp4/8/3PP1nq/2PB4/PPQN1PPP/R1B2RK1 w - - 0 12",
+          "prompt": "White to move. Black wants to give checkmate. Tap the square where it would happen.",
+          "squares": [
+            "h2"
+          ],
+          "hints": [
+            "Which square do two black pieces attack?",
+            "Your king has no escape after a capture there."
+          ],
+          "explain": "Queen and knight both hit h2. ...Qxh2 would be mate: the rook blocks f1 and the knight covers f2.",
+          "pattern": "threat-detection"
+        },
+        {
+          "id": "s4u04-l1-e3",
+          "type": "quiz",
+          "fen": "r1bqk2r/pppp1ppp/5n2/2b1p3/1nP1P3/2N2N2/PP1PQPPP/R1B1KB1R w KQkq - 5 6",
+          "prompt": "White to move.",
+          "question": "What does the black knight on b4 want?",
+          "choices": [
+            "...Nc2+, forking the king and the rook",
+            "...Nxa2, grabbing a pawn",
+            "...Nd5, attacking the knight"
+          ],
+          "answer": 0,
+          "hints": [
+            "Which squares can the knight jump to next?",
+            "Is any of them unguarded and next to your king?"
+          ],
+          "explain": "From c2 the knight would check the king and hit the rook on a1. Nothing guards c2 right now.",
+          "pattern": "threat-detection"
+        },
+        {
+          "id": "s4u04-l1-e4",
+          "type": "tapSquare",
+          "fen": "4r1k1/1R3ppp/p7/2N5/8/8/P4PPP/6K1 w - - 0 30",
+          "prompt": "White to move. You are a knight up, but Black has a threat. Tap the square where the rook would mate.",
+          "squares": [
+            "e1"
+          ],
+          "hints": [
+            "Look at the open file.",
+            "Can your king step off the back row?"
+          ],
+          "explain": "...Re1 would be mate. Your king is boxed in by its own pawns and nothing guards the back row.",
+          "pattern": "threat-detection"
+        },
+        {
+          "id": "s4u04-l1-e5",
+          "type": "quiz",
+          "prompt": "A habit for every game.",
+          "question": "When should you ask what your opponent's move wants?",
+          "choices": [
+            "After every move they make",
+            "Only when you are in check",
+            "Only in the opening"
+          ],
+          "answer": 0,
+          "explain": "Every move can carry a threat. Asking each time turns blunders into chances to defend in time.",
+          "pattern": "threat-detection"
+        }
+      ]
+    },
+    {
+      "id": "s4u04-l2",
+      "title": "Stop the threat",
+      "goal": "Find a calm move that stops what your opponent wants.",
+      "intro": "Once you see a threat, look for the simplest way to stop it: guard the square, move the target, or block the line.",
+      "exercises": [
+        {
+          "id": "s4u04-l2-e1",
+          "type": "show",
+          "fen": "4r1k1/1R3ppp/p7/2N5/8/8/P4PPP/6K1 w - - 0 30",
+          "prompt": "Black threatens ...Re1 mate. Give the king a square, guard e1, or block the e-file.",
+          "arrows": [
+            [
+              "e8",
+              "e1"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "h3",
+              "kind": "good"
+            },
+            {
+              "square": "e1",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s4u04-l2-e2",
+          "type": "findMove",
+          "fen": "4r1k1/1R3ppp/p7/2N5/8/8/P4PPP/6K1 w - - 0 30",
+          "prompt": "White to move. Stop the back-row mate.",
+          "solutions": [
+            "g1f1",
+            "g2g4",
+            "f2f4",
+            "h2h4",
+            "f2f3",
+            "h2h3",
+            "g2g3",
+            "c5d3",
+            "b7b1",
+            "c5e4"
+          ],
+          "hints": [
+            "Your king needs a square off the back row.",
+            "Or bring a piece to guard e1 or block the file."
+          ],
+          "explain": "A pawn move such as h3 gives the king a square, so ...Re1+ is no longer mate. Kf1, Nd3, Ne4 and Rb1 also cover it.",
+          "pattern": "back-rank-defence"
+        },
+        {
+          "id": "s4u04-l2-e3",
+          "type": "findMove",
+          "fen": "r1b2rk1/pp3ppp/2pp4/8/3PP1nq/2PB4/PPQN1PPP/R1B2RK1 w - - 0 12",
+          "prompt": "White to move. Stop the mate on h2.",
+          "solutions": [
+            "d2f3",
+            "h2h3"
+          ],
+          "hints": [
+            "Which of your pieces can guard h2?",
+            "Or chase away one of the two attackers."
+          ],
+          "explain": "Nf3 guards h2 and attacks the queen. h3 also works: it chases the knight, one of the two pieces aiming at h2.",
+          "pattern": "defend-mate"
+        },
+        {
+          "id": "s4u04-l2-e4",
+          "type": "findMove",
+          "fen": "r1bqk2r/pppp1ppp/5n2/2b1p3/1nP1P3/2N2N2/PP1PQPPP/R1B1KB1R w KQkq - 5 6",
+          "prompt": "White to move. Stop the knight fork on c2.",
+          "solutions": [
+            "d2d3",
+            "e2d1",
+            "e1d1",
+            "a1b1",
+            "c3a4",
+            "d2d4"
+          ],
+          "hints": [
+            "Which of your pieces could guard c2?",
+            "Or take the king or rook off the forking squares."
+          ],
+          "explain": "Black wanted ...Nc2+. Qd1 and Kd1 guard c2, d3 or d4 lets your queen guard it, and Rb1 moves the rook out of the fork.",
+          "pattern": "defend-fork"
+        },
+        {
+          "id": "s4u04-l2-e5",
+          "type": "quiz",
+          "prompt": "Priorities.",
+          "question": "Black threatens mate in one. You could also win a pawn. What comes first?",
+          "choices": [
+            "Stop the mate",
+            "Win the pawn",
+            "Trade queens at any price"
+          ],
+          "answer": 0,
+          "explain": "A pawn means nothing if you are mated next move. Deal with the biggest threat first.",
+          "pattern": "defend-threat"
+        }
+      ]
+    },
+    {
+      "id": "s4u04-l3",
+      "title": "Counter-threats",
+      "goal": "Answer a threat with a bigger threat of your own.",
+      "intro": "Being attacked doesn't always mean retreating. Sometimes the attacked piece can move with a bigger threat of its own.",
+      "exercises": [
+        {
+          "id": "s4u04-l3-e1",
+          "type": "show",
+          "fen": "r1b1kb1r/1p3ppp/p2p1q1n/1N2p3/4P3/8/PPP2PPP/R1BQKB1R w KQkq - 0 9",
+          "prompt": "The a6 pawn attacks your knight. Before retreating, ask: can the knight move with a bigger threat?",
+          "arrows": [
+            [
+              "a6",
+              "b5",
+              "bad"
+            ],
+            [
+              "b5",
+              "c7",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s4u04-l3-e2",
+          "type": "findMove",
+          "fen": "r1b1kb1r/1p3ppp/p2p1q1n/1N2p3/4P3/8/PPP2PPP/R1BQKB1R w KQkq - 0 9",
+          "prompt": "White to move. Your knight is attacked. Find the best move.",
+          "solutions": [
+            "b5c7"
+          ],
+          "hints": [
+            "Which squares can the knight reach?",
+            "Is there a check that also attacks a rook?"
+          ],
+          "explain": "Nc7+ checks the king and hits the rook on a8. The knight escapes the pawn and wins material at the same time.",
+          "pattern": "counter-threat"
+        },
+        {
+          "id": "s4u04-l3-e3",
+          "type": "findMove",
+          "fen": "r1bqkb1r/ppp2ppp/8/4p3/1n2P3/P2P1Q1N/1P3PPP/R1B1KB1R b KQkq - 0 9",
+          "prompt": "Black to move. Your knight is attacked. Find the best move.",
+          "solutions": [
+            "b4c2"
+          ],
+          "hints": [
+            "Is there a knight check that also attacks a rook?"
+          ],
+          "explain": "...Nc2+ checks the king and hits the rook on a1. The knight escapes and wins material.",
+          "pattern": "counter-threat"
+        },
+        {
+          "id": "s4u04-l3-e4",
+          "type": "quiz",
+          "prompt": "A habit.",
+          "question": "One of your pieces is attacked. Which kind of answer is often best?",
+          "choices": [
+            "A move that saves it and makes a bigger threat",
+            "Any move that saves it",
+            "Ignoring it and pushing a pawn"
+          ],
+          "answer": 0,
+          "explain": "A counter-threat keeps the initiative: your opponent has to answer you instead of carrying on.",
+          "pattern": "counter-threat"
+        }
+      ]
+    },
+    {
+      "id": "s4u04-l4",
+      "title": "Defend before it happens",
+      "goal": "Stop tactics one move before they work.",
+      "intro": "The calmest defence comes early: an escape square before a back-row mate, a guard on a fork square, a piece off a dangerous line.",
+      "exercises": [
+        {
+          "id": "s4u04-l4-e1",
+          "type": "tapSquare",
+          "fen": "r1b1kb1r/pp1pqppp/2n2n2/1Np1p3/2B1P3/5N2/PPPP1PPP/R1BQK2R b KQkq - 5 6",
+          "prompt": "Black to move. White's knight is eyeing a fork. Tap the square it wants.",
+          "squares": [
+            "c7"
+          ],
+          "hints": [
+            "Which knight jump lands next to your king?"
+          ],
+          "explain": "From c7 the knight would check the king and hit the rook on a8. Guard c7 or move the king or rook in time.",
+          "pattern": "threat-detection"
+        },
+        {
+          "id": "s4u04-l4-e2",
+          "type": "findMove",
+          "fen": "r1b1kb1r/pp1pqppp/2n2n2/1Np1p3/2B1P3/5N2/PPPP1PPP/R1BQK2R b KQkq - 5 6",
+          "prompt": "Black to move. Stop the knight fork on c7.",
+          "solutions": [
+            "d7d6",
+            "e7d8",
+            "e8d8",
+            "a8b8",
+            "c6a5",
+            "d7d5"
+          ],
+          "hints": [
+            "Guard c7, or take the king or rook off the forking squares."
+          ],
+          "explain": "...Qd8 and ...Kd8 guard c7, ...d6 or ...d5 lets the queen guard it, and ...Rb8 moves the rook out of the fork.",
+          "pattern": "defend-fork"
+        },
+        {
+          "id": "s4u04-l4-e3",
+          "type": "findMove",
+          "fen": "6k1/p4ppp/8/8/2n5/P7/1r3PPP/4R1K1 b - - 0 30",
+          "prompt": "Black to move. Stop the back-row mate.",
+          "solutions": [
+            "g8f8",
+            "g7g5",
+            "f7f5",
+            "h7h5",
+            "f7f6",
+            "h7h6",
+            "g7g6",
+            "c4d6",
+            "b2b8",
+            "c4e5"
+          ],
+          "hints": [
+            "Does your king have a square off the back row?"
+          ],
+          "explain": "A pawn move such as ...h6 gives the king air, so Re8+ is no longer mate. ...Kf8, ...Nd6, ...Ne5 and ...Rb8 also work.",
+          "pattern": "back-rank-defence"
+        },
+        {
+          "id": "s4u04-l4-e4",
+          "type": "quiz",
+          "prompt": "A calm safety move.",
+          "question": "Your king sits behind three unmoved pawns and an enemy rook reaches the open file. What is a calm safety move?",
+          "choices": [
+            "A pawn move like h3 that gives the king an escape square",
+            "Moving a knight to the edge",
+            "Pushing a queenside pawn"
+          ],
+          "answer": 0,
+          "explain": "An escape square made in time, often called luft (German for 'air'), turns a back-row mate into a harmless check.",
+          "pattern": "luft"
+        },
+        {
+          "id": "s4u04-l4-e5",
+          "type": "findMove",
+          "fen": "r1b2rk1/ppqn1ppp/2pb4/3pp1NQ/8/2PP4/PP3PPP/R1B2RK1 b - - 0 12",
+          "prompt": "Black to move. Stop the mate on h7.",
+          "solutions": [
+            "d7f6",
+            "h7h6"
+          ],
+          "hints": [
+            "Which of your pieces can guard h7?"
+          ],
+          "explain": "...Nf6 guards h7 and attacks the queen. ...h6 also works: it chases the knight, one of the two attackers.",
+          "pattern": "defend-mate"
+        }
+      ]
+    },
+    {
+      "id": "s4u04-l5",
+      "title": "Review: threats",
+      "goal": "Spot threats and answer them, for both colours.",
+      "intro": "Mixed positions. First ask what your opponent wants. Then stop it, or answer with something bigger.",
+      "exercises": [
+        {
+          "id": "s4u04-l5-e1",
+          "type": "tapSquare",
+          "fen": "r1b2rk1/ppqn1ppp/2pb4/3pp1NQ/8/2PP4/PP3PPP/R1B2RK1 b - - 0 12",
+          "prompt": "Black to move. White wants to give checkmate. Tap the square.",
+          "squares": [
+            "h7"
+          ],
+          "explain": "Queen and knight both hit h7. Qxh7 would be mate, because the rook blocks f8 and the knight covers f7.",
+          "pattern": "threat-detection"
+        },
+        {
+          "id": "s4u04-l5-e2",
+          "type": "quiz",
+          "fen": "r1b1kb1r/pp1pqppp/2n2n2/1Np1p3/2B1P3/5N2/PPPP1PPP/R1BQK2R b KQkq - 5 6",
+          "prompt": "Black to move.",
+          "question": "What does White's knight on b5 want?",
+          "choices": [
+            "Nc7+, forking the king and the rook",
+            "Nxa7, grabbing a pawn",
+            "Nd4, attacking the knight"
+          ],
+          "answer": 0,
+          "explain": "From c7 the knight would check the king on e8 and hit the rook on a8. Nothing guards c7 yet.",
+          "pattern": "threat-detection"
+        },
+        {
+          "id": "s4u04-l5-e3",
+          "type": "findMove",
+          "fen": "r1b1kb1r/1p3ppp/p2p1q1n/1N2p3/4P3/8/PPP2PPP/R1BQKB1R w KQkq - 0 9",
+          "prompt": "White to move. Don't just save the knight.",
+          "solutions": [
+            "b5c7"
+          ],
+          "hints": [
+            "Is there a check that also hits a rook?"
+          ],
+          "explain": "Nc7+ checks the king and attacks the rook on a8. The knight is no longer attacked, and the rook falls.",
+          "pattern": "counter-threat"
+        },
+        {
+          "id": "s4u04-l5-e4",
+          "type": "findMove",
+          "fen": "r1b2rk1/pp3ppp/2pp4/8/3PP1nq/2PB4/PPQN1PPP/R1B2RK1 w - - 0 12",
+          "prompt": "White to move. What is Black threatening? Stop it.",
+          "solutions": [
+            "d2f3",
+            "h2h3"
+          ],
+          "hints": [
+            "Two black pieces aim at the same square near your king."
+          ],
+          "explain": "Black threatens ...Qxh2 mate. Nf3 guards h2 and hits the queen, and h3 chases away the knight.",
+          "pattern": "defend-mate"
+        },
+        {
+          "id": "s4u04-l5-e5",
+          "type": "quiz",
+          "prompt": "Name the question.",
+          "question": "What one question helps most against tactics?",
+          "choices": [
+            "What does my opponent's last move want?",
+            "How many pawns do I have?",
+            "Can I castle yet?"
+          ],
+          "answer": 0,
+          "explain": "Asking what each move wants catches threats before they land. It is the habit behind every good defence.",
+          "pattern": "threat-detection"
+        }
+      ]
+    }
+  ]
+}
