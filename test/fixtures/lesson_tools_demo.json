@@ -1,0 +1,88 @@
+{
+  "id": "tools",
+  "title": "Lesson tools",
+  "subtitle": "A demo of guess the move, thinking time and blindfold play",
+  "icon": "n",
+  "lessons": [
+    {
+      "id": "tools-l1",
+      "title": "Think, picture, predict",
+      "goal": "Try each of the later-stage lesson tools once.",
+      "intro": "A short tour of the tools strong players use to train: predicting moves, thinking first, and seeing the board in your head.",
+      "exercises": [
+        {
+          "id": "tools-l1-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Strong players train by predicting moves in real games and by picturing the board in their head."
+        },
+        {
+          "id": "tools-l1-e2",
+          "type": "guessMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "You are White. Guess each White move of this opening.",
+          "side": "white",
+          "game": ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5", "c2c3", "g8f6",
+                   "d2d4", "e5d4", "c3d4", "c5b4", "c1d2", "b4d2", "b1d2", "d7d5"],
+          "notes": {
+            "4": "The bishop aims at f7, the softest square near Black's king.",
+            "6": "This quiet pawn move prepares d4 to build a big centre.",
+            "11": "Black answers the centre with a check."
+          },
+          "accept": {"6": ["d2d3", "e1g1"]},
+          "explain": "Guessing the moves of good games trains you to look for the purpose behind every move.",
+          "pattern": "guess-the-move"
+        },
+        {
+          "id": "tools-l1-e3",
+          "type": "findMove",
+          "fen": "7k/4P1pp/8/8/8/8/5r2/K7 w - - 0 1",
+          "prompt": "White to move. Mate in two: work out the whole line before you move.",
+          "think": 10,
+          "line": ["e7e8q", "f2f8", "e8f8"],
+          "lineAccept": {"0": ["e7e8r"]},
+          "goal": "mate",
+          "hints": ["Which pawn is one step from the last row?"],
+          "explain": "The new piece checks along the back row, the rook must block, and taking it is mate. A rook would do just as well as a queen.",
+          "pattern": "calculation-mate-in-two"
+        },
+        {
+          "id": "tools-l1-e4",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+          "prompt": "Remember the position. When the pieces fade, find the mate in one.",
+          "blind": {"showFor": 4},
+          "solutions": ["a1a8"],
+          "goal": "mate",
+          "hints": ["Where can the rook give check that the king can't escape?"],
+          "explain": "The rook checks along the back row and Black's own pawns block every escape square.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "tools-l1-e5",
+          "type": "tapSquare",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves from the start. Then tap the square of the piece White's bishop attacks.",
+          "blind": {"showFor": 0, "moves": ["e2e4", "e7e5", "g1f3", "b8c6", "f1b5"]},
+          "squares": ["c6"],
+          "hints": ["Which way does the bishop on b5 look?"],
+          "explain": "The bishop on b5 looks at the knight on c6, which guards e5.",
+          "pattern": "visualise-short-line"
+        },
+        {
+          "id": "tools-l1-e6",
+          "type": "quiz",
+          "fen": "8/8/4k3/8/2K5/8/3P4/8 w - - 0 1",
+          "prompt": "Look closely, then answer from memory.",
+          "blind": {"showFor": 3},
+          "think": 5,
+          "question": "Which square is the white pawn on?",
+          "choices": ["d2", "d3", "c2"],
+          "answer": 0,
+          "explain": "The pawn stands on d2, still on its starting square.",
+          "pattern": "visualise-pieces"
+        }
+      ]
+    }
+  ]
+}

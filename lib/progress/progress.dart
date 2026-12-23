@@ -523,11 +523,11 @@ class Progress extends ChangeNotifier {
       final lesson = course.lessons.firstWhere(
           (l) => l.exercises.contains(e),
           orElse: () => course.lessons.first);
-      if (isDone(lesson.id) && e.type != ExerciseType.playout) done.add(e);
+      if (isDone(lesson.id) && !e.isLong) done.add(e);
     }
     final candidates = done.isNotEmpty
         ? done
-        : pool.where((e) => e.type != ExerciseType.playout).toList();
+        : pool.where((e) => !e.isLong).toList();
     if (candidates.isEmpty) return null;
     final fresh =
         candidates.where((e) => e.id != pc.lastExercise).toList();

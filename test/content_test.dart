@@ -66,9 +66,13 @@ void _checkExercise(Exercise e) {
         reason: 'pattern must be kebab-case');
   }
 
+  // Thinking time, blindfold and lineAccept settings.
+  expect(toolProblems(e), isEmpty, reason: 'lesson tools');
+
+  // The position the question is about (after any blindfold moves).
   Position? pos;
   if (e.fen != null) {
-    pos = Position.fromFen(e.fen!);
+    pos = Position.fromFen(e.questionFen!);
   }
   if (e.view != null) {
     // Throws if malformed.
@@ -152,6 +156,8 @@ void _checkExercise(Exercise e) {
       for (final s in e.squares) {
         parseSquare(s);
       }
+    case ExerciseType.guessMove:
+      expect(guessMoveProblems(e), isEmpty, reason: 'guessMove');
     case ExerciseType.playout:
       expect(pos, isNotNull);
       expect(pos!.kingSquare(Side.white), isNotNull);

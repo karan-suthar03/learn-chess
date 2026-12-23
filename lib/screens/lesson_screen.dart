@@ -12,6 +12,7 @@ import '../engine/coach.dart' as coach;
 import '../lessons/model.dart';
 import '../lessons/rules.dart';
 import '../lessons/session.dart';
+import '../ui/lesson_tools.dart';
 import '../ui/widgets.dart';
 
 /// Runs a sequence of exercises: a lesson, a review warm-up, or both.
@@ -36,7 +37,15 @@ class LessonScreen extends StatefulWidget {
   State<LessonScreen> createState() => _LessonScreenState();
 }
 
-enum _Phase { playing, correct, wrong, waiting }
+enum _Phase {
+  playing,
+  correct,
+  wrong,
+  waiting,
+
+  /// Guess the move: the game move is shown after a learner ply.
+  review,
+}
 
 class _LessonScreenState extends State<LessonScreen> {
   late final List<SessionItem> _queue = List.of(widget.items);
@@ -66,6 +75,42 @@ class _LessonScreenState extends State<LessonScreen> {
   bool _hintReady = false;
   final DefenderBot _defender = DefenderBot();
 
+  // Lesson tools ---------------------------------------------------------------
+  /// Changes with every exercise setup, so late async work can tell that the
+  /// exercise moved on.
+  int _token = 0;
+
+  /// Quiet thinking time before the board accepts input.
+  bool _thinking = false;
+
+  /// Blindfold: the pieces are on show for a few seconds.
+  bool _memorising = false;
+
+  /// Blindfold: the pieces are hidden (once memorising is over).
+  bool _blindHidden = false;
+
+  /// Blindfold: the memorising phase is over for this exercise (kept when
+  /// the learner tries again).
+  bool _blindSeen = false;
+  bool _peeking = false;
+  int _peeks = 0;
+  Timer? _peekTimer;
+
+  /// Blindfold: moves played during the exercise, as numbered SAN.
+  final List<String> _blindPlayed = [];
+
+  /// Guess the move: the next ply of the game, the credit for each learner
+  /// ply so far, and the move strip.
+  int _ply = 0;
+  final List<GuessCredit> _credits = [];
+  final List<GuessEntry> _guessLog = [];
+  String? _note;
+  bool _checking = false;
+  int _guessHints = 0;
+  GuessCredit? _reviewCredit;
+  String? _reviewTitle;
+  String? _reviewText;
+
   /// Positions of the current playout so far (for repetitions).
   final List<Position> _playoutHistory = [];
   int _successStreak = 0;
@@ -82,12 +127,17 @@ class _LessonScreenState extends State<LessonScreen> {
   @override
   void dispose() {
     _hintTimer?.cancel();
+    _peekTimer?.cancel();
     super.dispose();
   }
 
-  void _setup() {
+  /// Prepares the current exercise. [again] = the learner is retrying after
+  /// a mistake: no second thinking pause or memorising phase.
+  void _setup({bool again = false}) {
     final e = _ex;
-    _pos = e.fen != null ? Position.fromFen(e.fen!) : Position.fromFen('8/8/8/8/8/8/8/8 w - - 0 1');
+    _token++;
+    final qfen = e.questionFen;
+    _pos = Position.fromFen(qfen ?? '8/8/8/8/8/8/8/8 w - - 0 1');
     _lastMove = null;
     _phase = _Phase.playing;
     _starsLeft = e.stars.map(parseSquare).toSet();
@@ -115,12 +165,116 @@ class _LessonScreenState extends State<LessonScreen> {
     _drillStars = null;
     _hintReady = false;
     _hintTimer?.cancel();
-    if (e.isTask) {
-      _hintTimer = Timer(const Duration(seconds: 25), () {
-        if (mounted) setState(() => _hintReady = true);
-      });
+    _peekTimer?.cancel();
+    _peeking = false;
+    if (!again) {
+      _peeks = 0;
+      _blindSeen = false;
     }
+    _blindPlayed.clear();
+    _thinking = false;
+    _memorising = false;
+    _ply = 0;
+    _credits.clear();
+    _guessLog.clear();
+    _note = null;
+    _checking = false;
+    _guessHints = 0;
+    _reviewCredit = null;
+    _reviewTitle = null;
+    _reviewText = null;
+    final blind = e.blind;
+    _blindHidden = blind != null;
+    if (blind != null && !_blindSeen) {
+      if (blind.showFor > 0) {
+        _memorising = true;
+      } else {
+        _blindSeen = true;
+      }
+    }
+    if (e.type == ExerciseType.guessMove) {
+      final token = _token;
+      Future.microtask(() {
+        if (mounted && token == _token) _guessAdvance();
+      });
+      return;
+    }
+    if (_memorising) return;
+    if (!again && _thinks) {
+      _thinking = true;
+      return;
+    }
+    _startHintTimer();
   }
+
+  /// Whether the exercise asks for a quiet thinking pause.
+  bool get _thinks =>
+      (_ex.think ?? 0) > 0 &&
+      (_ex.type == ExerciseType.findMove ||
+          _ex.type == ExerciseType.guessMove ||
+          _ex.type == ExerciseType.quiz);
+
+  /// Input waits while the learner thinks or memorises.
+  bool get _locked => _thinking || _memorising;
+
+  void _startHintTimer() {
+    _hintTimer?.cancel();
+    _hintReady = false;
+    if (!_ex.isTask) return;
+    _hintTimer = Timer(const Duration(seconds: 25), () {
+      if (mounted) setState(() => _hintReady = true);
+    });
+  }
+
+  void _endThink() {
+    if (!_thinking || !mounted) return;
+    setState(() {
+      _thinking = false;
+      _startHintTimer();
+    });
+  }
+
+  void _endMemorise() {
+    if (!_memorising || !mounted) return;
+    setState(() {
+      _memorising = false;
+      _blindSeen = true;
+      if (_thinks) {
+        _thinking = true;
+      } else {
+        _startHintTimer();
+      }
+    });
+  }
+
+  /// Blindfold: shows the pieces for a moment. Counts as a hint.
+  void _peek() {
+    if (_peeking) return;
+    setState(() {
+      _peeks++;
+      _peeking = true;
+    });
+    _peekTimer?.cancel();
+    _peekTimer = Timer(const Duration(milliseconds: 2500), () {
+      if (mounted) setState(() => _peeking = false);
+    });
+  }
+
+  /// The position drawn on the board: while memorising a blindfold line of
+  /// moves, the start position; otherwise the live position.
+  Position get _shownPos {
+    final b = _ex.blind;
+    if (_memorising && b != null && b.moves.isNotEmpty) {
+      return Position.fromFen(_ex.fen!);
+    }
+    return _pos;
+  }
+
+  bool get _piecesHidden =>
+      _blindHidden &&
+      !_memorising &&
+      !_peeking &&
+      _phase != _Phase.correct;
 
   /// Restarts the current exercise after a mistake (keeps hint level).
   void _retry() {
@@ -128,7 +282,7 @@ class _LessonScreenState extends State<LessonScreen> {
     final attempts = _attempts;
     final shown = _answerShown;
     setState(() {
-      _setup();
+      _setup(again: true);
       _hintLevel = hints;
       _attempts = attempts;
       _answerShown = shown;
@@ -148,13 +302,14 @@ class _LessonScreenState extends State<LessonScreen> {
     final o = _ex.orientation;
     if (o == 'black') return Side.black;
     if (o == 'white') return Side.white;
-    return _pos.turn;
+    // The learner's side stays at the bottom, also while replies play.
+    return _learner;
   }
 
   // Moves ---------------------------------------------------------------------
 
   List<Move> _movesFrom(int from) {
-    if (_phase != _Phase.playing) return const [];
+    if (_phase != _Phase.playing || _locked) return const [];
     final e = _ex;
     switch (e.type) {
       case ExerciseType.collect:
@@ -166,6 +321,7 @@ class _LessonScreenState extends State<LessonScreen> {
         if (pc == null || pc.side != _learner) return const [];
         return collectMoves(_pos, from);
       case ExerciseType.findMove:
+      case ExerciseType.guessMove:
       case ExerciseType.playout:
         if (_pos.turn != _learner) return const [];
         return _pos.legalMoves().where((m) => m.from == from).toList();
@@ -174,7 +330,12 @@ class _LessonScreenState extends State<LessonScreen> {
     }
   }
 
-  late Side _learner = Position.fromFen(_ex.fen ?? '8/8/8/8/8/8/8/8 w - - 0 1').turn;
+  late Side _learner = _learnerFor(_ex);
+
+  static Side _learnerFor(Exercise e) {
+    if (e.type == ExerciseType.guessMove) return e.guessSide;
+    return Position.fromFen(e.questionFen ?? '8/8/8/8/8/8/8/8 w - - 0 1').turn;
+  }
   int? _collectPiece;
 
   int _collectSquare() {
@@ -228,6 +389,8 @@ class _LessonScreenState extends State<LessonScreen> {
         }
       case ExerciseType.findMove:
         _onFindMove(m);
+      case ExerciseType.guessMove:
+        _onGuessMove(m);
       case ExerciseType.playout:
         _onPlayout(m);
       default:
@@ -254,14 +417,18 @@ class _LessonScreenState extends State<LessonScreen> {
     final e = _ex;
     final before = _pos;
     if (isAcceptedMove(e, before, m, step: _lineStep)) {
+      if (e.blind != null) _blindPlayed.add(numberedSan(before, m));
       _playRealMove(m);
       final replyIdx = _lineStep * 2 + 1;
       if (e.line.isNotEmpty && replyIdx < e.line.length) {
         _lineStep++;
         setState(() => _phase = _Phase.waiting);
+        final token = _token;
         Future.delayed(const Duration(milliseconds: 650), () {
-          if (!mounted) return;
-          _playRealMove(Move.parseUci(e.line[replyIdx]));
+          if (!mounted || token != _token) return;
+          final reply = Move.parseUci(e.line[replyIdx]);
+          if (e.blind != null) _blindPlayed.add(numberedSan(_pos, reply));
+          _playRealMove(reply);
           setState(() => _phase = _Phase.playing);
         });
         return;
@@ -376,10 +543,190 @@ class _LessonScreenState extends State<LessonScreen> {
     }
   }
 
+  // Guess the move -------------------------------------------------------------
+
+  /// Moves the game on: plays the opponent's moves, then waits for the
+  /// learner's next guess (after a thinking pause, if the exercise has one).
+  void _guessAdvance() {
+    final e = _ex;
+    if (_ply >= e.game.length) {
+      _finishGuess();
+      return;
+    }
+    if (isLearnerPly(e, _ply)) {
+      setState(() {
+        _phase = _Phase.playing;
+        _hintLevel = 0;
+        _pulse = null;
+        _reviewCredit = null;
+        _reviewTitle = null;
+        _reviewText = null;
+        if (_thinks) {
+          _thinking = true;
+        } else {
+          _startHintTimer();
+        }
+      });
+      return;
+    }
+    setState(() {
+      _phase = _Phase.waiting;
+      _reviewCredit = null;
+    });
+    final token = _token;
+    Future.delayed(Duration(milliseconds: _ply == 0 ? 600 : 750), () {
+      if (!mounted || token != _token) return;
+      final m = Move.parseUci(e.game[_ply]);
+      _guessLog.add(GuessEntry(_guessLabel(_pos, m), GuessMark.opponent));
+      _playRealMove(m);
+      _note = e.notes[_ply];
+      _ply++;
+      _guessAdvance();
+    });
+  }
+
+  /// Short numbered SAN for the move strip ("12. Nf3", "12... Nf6").
+  String _guessLabel(Position p, Move m) => numberedSan(p, m);
+
+  Future<void> _onGuessMove(Move m) async {
+    final e = _ex;
+    final before = _pos;
+    final ply = _ply;
+    final token = _token;
+    final game = Move.parseUci(e.game[ply]);
+    final gameSan = before.san(game);
+    final mySan = before.san(m);
+    final label = _guessLabel(before, game);
+    // "Which piece?" limits the move to half a point; "Show me" to none.
+    final helped = _hintLevel;
+    _hintTimer?.cancel();
+    _guessHints += helped;
+    final note = e.notes[ply];
+
+    if (isGuessMatch(e, ply, m)) {
+      final credit = helped >= 2
+          ? GuessCredit.none
+          : helped == 1
+              ? GuessCredit.partial
+              : GuessCredit.full;
+      final same = m == game;
+      _playRealMove(m);
+      if (credit == GuessCredit.full) context.app.sounds.star();
+      _credits.add(credit);
+      _guessLog.add(GuessEntry(label, _markFor(credit)));
+      _note = note;
+      _ply++;
+      if (same && credit == GuessCredit.full && note == null) {
+        setState(() => _phase = _Phase.waiting);
+        Future.delayed(const Duration(milliseconds: 450), () {
+          if (mounted && token == _token) _guessAdvance();
+        });
+        return;
+      }
+      if (!same) {
+        // An accepted alternative: the game goes on with its own move.
+        setState(() => _phase = _Phase.waiting);
+        await Future<void>.delayed(const Duration(milliseconds: 700));
+        if (!mounted || token != _token) return;
+      }
+      setState(() {
+        if (!same) {
+          _pos = before.play(game);
+          _lastMove = game;
+          _arrows = [BoardArrow(game.from, game.to, kind: MarkKind.good)];
+        }
+        _phase = _Phase.review;
+        _reviewCredit = credit;
+        _reviewTitle = same
+            ? 'Yes, the game went $gameSan.'
+            : 'That works too. The game continued $gameSan.';
+        _reviewText = [
+          if (credit == GuessCredit.partial) 'Half a point, as you used a hint.',
+          if (credit == GuessCredit.none) 'No point this time, as you were shown it.',
+          ?note,
+        ].join(' ');
+      });
+      return;
+    }
+
+    // Not the game move: show theirs, ask the engine how close it is, then
+    // show the game move.
+    _playRealMove(m);
+    setState(() {
+      _phase = _Phase.waiting;
+      _checking = true;
+    });
+    final judged = helped > 0
+        ? GuessCredit.none
+        : await judgeGuess(before, m, game);
+    if (!mounted || token != _token) return;
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+    if (!mounted || token != _token) return;
+    _credits.add(judged);
+    _guessLog.add(GuessEntry(label, _markFor(judged)));
+    _note = note;
+    _ply++;
+    setState(() {
+      _checking = false;
+      _pos = before.play(game);
+      _lastMove = game;
+      _marks = {m.to: MarkKind.bad};
+      _arrows = [
+        BoardArrow(m.from, m.to, kind: MarkKind.bad),
+        BoardArrow(game.from, game.to, kind: MarkKind.good),
+      ];
+      _phase = _Phase.review;
+      _reviewCredit = judged;
+      _reviewTitle = 'The game continued $gameSan.';
+      _reviewText = [
+        judged == GuessCredit.partial
+            ? 'Your $mySan was nearly as good: half a point.'
+            : 'What does $gameSan do that $mySan doesn\'t?',
+        ?note,
+      ].join(' ');
+    });
+  }
+
+  /// Whether a learner ply is still to come in the game.
+  bool get _moreToGuess {
+    for (var i = _ply; i < _ex.game.length; i++) {
+      if (isLearnerPly(_ex, i)) return true;
+    }
+    return false;
+  }
+
+  GuessMark _markFor(GuessCredit c) => switch (c) {
+        GuessCredit.full => GuessMark.full,
+        GuessCredit.partial => GuessMark.partial,
+        GuessCredit.none => GuessMark.none,
+      };
+
+  void _finishGuess() {
+    final matched = _credits.where((c) => c == GuessCredit.full).length;
+    final close = _credits.where((c) => c == GuessCredit.partial).length;
+    final total = _credits.length;
+    final stars = guessStars(_credits);
+    _drillStars = stars;
+    // A weak run is reviewed sooner (counts like a second try).
+    _attempts = stars >= 2 ? 0 : 1;
+    _hintLevel = _guessHints;
+    final explain = _ex.explain;
+    _succeed(
+      title: 'You matched $matched of $total moves',
+      text: [
+        if (close > 0)
+          close == 1
+              ? 'One more was nearly as good.'
+              : '$close more were nearly as good.',
+        ?explain,
+      ].join(' '),
+    );
+  }
+
   // Taps and quizzes -----------------------------------------------------------
 
   void _onSquareTap(int sq) {
-    if (_phase != _Phase.playing) return;
+    if (_phase != _Phase.playing || _locked) return;
     final e = _ex;
     final targets = e.squares.map(parseSquare).toSet();
     if (targets.contains(sq)) {
@@ -399,7 +746,7 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   void _onChoice(int i) {
-    if (_phase != _Phase.playing) return;
+    if (_phase != _Phase.playing || _locked) return;
     setState(() => _choice = i);
     if (i == _ex.answer) {
       _succeed();
@@ -425,17 +772,21 @@ class _LessonScreenState extends State<LessonScreen> {
     'Right.',
   ];
 
-  void _succeed() {
+  void _succeed({String? title, String? text}) {
     _hintTimer?.cancel();
+    _peekTimer?.cancel();
     final sounds = context.app.sounds;
     if (_ex.isTask) sounds.correct();
     _successStreak = _attempts == 0 ? _successStreak + 1 : 0;
     setState(() {
       _phase = _Phase.correct;
-      _feedbackTitle = _attempts == 0
-          ? _cheers[(_index + _queue.length) % _cheers.length]
-          : 'Got it.';
-      _feedback = _ex.explain;
+      _thinking = false;
+      _peeking = false;
+      _feedbackTitle = title ??
+          (_attempts == 0
+              ? _cheers[(_index + _queue.length) % _cheers.length]
+              : 'Got it.');
+      _feedback = text ?? _ex.explain;
       _pulse = null;
     });
   }
@@ -467,13 +818,13 @@ class _LessonScreenState extends State<LessonScreen> {
         item: _item,
         firstTry: _attempts == 0,
         answerShown: _answerShown,
-        hintsUsed: _hintLevel,
+        hintsUsed: _hintLevel + _peeks,
         stars: _drillStars,
       ));
       // Ask the idea again later in the session if the answer was needed.
-      if (_answerShown && !_item.retry) {
+      if (_answerShown && !_item.retry && !e.isLong) {
         final alts = (widget.alternatives[e.pattern] ?? const [])
-            .where((x) => x.id != e.id && x.type != ExerciseType.playout)
+            .where((x) => x.id != e.id && !x.isLong)
             .toList();
         final again = alts.isNotEmpty ? alts[_index % alts.length] : e;
         _queue.add(SessionItem(again, retry: true, review: _item.review));
@@ -486,7 +837,7 @@ class _LessonScreenState extends State<LessonScreen> {
     setState(() {
       _index++;
       _collectPiece = null;
-      _learner = Position.fromFen(_ex.fen ?? '8/8/8/8/8/8/8/8 w - - 0 1').turn;
+      _learner = _learnerFor(_ex);
       _setup();
     });
   }
@@ -521,6 +872,11 @@ class _LessonScreenState extends State<LessonScreen> {
           for (final m in _pos.legalMoves()) {
             if (meetsGoal(_pos, m, e.goal!)) return m;
           }
+        }
+        return null;
+      case ExerciseType.guessMove:
+        if (_ply < e.game.length && isLearnerPly(e, _ply)) {
+          return Move.parseUci(e.game[_ply]);
         }
         return null;
       case ExerciseType.collect:
@@ -567,7 +923,8 @@ class _LessonScreenState extends State<LessonScreen> {
     if (answer == null) return;
     if (_hintLevel >= base + 1) _pulse = answer.from;
     if (_hintLevel >= base + 2) {
-      _answerShown = true;
+      // In guess the move, "Show me" only costs that move's point.
+      if (e.type != ExerciseType.guessMove) _answerShown = true;
       _arrows = [BoardArrow(answer.from, answer.to, kind: MarkKind.hint)];
     }
   }
@@ -709,10 +1066,48 @@ class _LessonScreenState extends State<LessonScreen> {
               ? (e.prompt.isEmpty ? e.question! : '${e.prompt} ${e.question}')
               : e.prompt,
           mood: mood,
-          secondary: _hintText,
+          secondary: e.type == ExerciseType.guessMove ? _note : _hintText,
         ),
+        ..._toolsUnderHeader(),
       ],
     );
+  }
+
+  /// Extra panels under the coach: the moves to picture (blindfold) or the
+  /// game strip (guess the move).
+  List<Widget> _toolsUnderHeader() {
+    final e = _ex;
+    final b = e.blind;
+    if (b != null && b.moves.isNotEmpty) {
+      return [
+        const SizedBox(height: Gap.m),
+        MovesReadAloud(
+          key: ValueKey('read-${e.id}-$_index'),
+          tokens: movesAsTokens(Position.fromFen(e.fen!), b.moves),
+          played: _blindPlayed,
+        ),
+      ];
+    }
+    if (b != null && _blindPlayed.isNotEmpty) {
+      return [
+        const SizedBox(height: Gap.s),
+        Text('Moves so far: ${_blindPlayed.join(' ')}',
+            style: context.text.bodyMedium!
+                .copyWith(color: context.palette.inkSoft)),
+      ];
+    }
+    if (e.type == ExerciseType.guessMove) {
+      return [
+        const SizedBox(height: Gap.m),
+        GuessStrip(
+          entries: _guessLog,
+          matched: _credits.where((c) => c == GuessCredit.full).length,
+          guessed: _credits.length,
+          total: learnerPlyCount(e),
+        ),
+      ];
+    }
+    return const [];
   }
 
   Widget? _board(double maxSize) {
@@ -726,7 +1121,7 @@ class _LessonScreenState extends State<LessonScreen> {
       child: AspectRatio(
         aspectRatio: window.files / window.ranks,
         child: ChessBoard(
-          position: _pos,
+          position: _shownPos,
           orientation: _orientation,
           window: window,
           movesFrom: _movesFrom,
@@ -735,14 +1130,19 @@ class _LessonScreenState extends State<LessonScreen> {
           marks: _marks,
           arrows: _arrows,
           stars: _starsLeft,
-          showCoordinates: s.coordinates || e.id.startsWith('u01'),
-          showLegalMoves: s.legalMoves,
+          showCoordinates:
+              s.coordinates || e.id.startsWith('u01') || e.blind != null,
+          showLegalMoves: s.legalMoves && e.blind == null,
           interactive: _phase == _Phase.playing &&
+              !_locked &&
               e.type != ExerciseType.show &&
               e.type != ExerciseType.quiz &&
               !tapMode,
           highlightPiece: _pulse,
-          onSquareTap: tapMode && _phase == _Phase.playing ? _onSquareTap : null,
+          hidePieces: _piecesHidden,
+          onSquareTap: tapMode && _phase == _Phase.playing && !_locked
+              ? _onSquareTap
+              : null,
         ),
       ),
     );
@@ -812,6 +1212,13 @@ class _LessonScreenState extends State<LessonScreen> {
     final e = _ex;
     Widget content;
     Color bg = p.paper;
+    if (_phase == _Phase.review) {
+      bg = switch (_reviewCredit) {
+        GuessCredit.full => p.mossSoft,
+        GuessCredit.partial => p.amberSoft,
+        _ => p.surface,
+      };
+    }
     if (_phase == _Phase.correct || _phase == _Phase.wrong) {
       final ok = _phase == _Phase.correct;
       bg = ok ? p.mossSoft : p.claySoft;
@@ -868,31 +1275,60 @@ class _LessonScreenState extends State<LessonScreen> {
             ),
         ],
       );
+    } else if (_phase == _Phase.review) {
+      content = _guessReview();
     } else if (e.type == ExerciseType.show) {
       content = BigButton(label: 'Continue', onPressed: _next);
+    } else if (_locked && _phase == _Phase.playing) {
+      content = Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _memorising ? _memorisePanel() : _thinkPanel(),
+          if (e.type == ExerciseType.quiz) ...[
+            const SizedBox(height: Gap.l),
+            IgnorePointer(
+              child: Opacity(opacity: 0.45, child: _choices()),
+            ),
+          ],
+        ],
+      );
     } else if (e.type == ExerciseType.quiz) {
       content = Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (var i = 0; i < e.choices.length; i++) ...[
-            _ChoiceButton(
-              label: e.choices[i],
-              selected: _choice == i,
-              revealed: _answerShown && i == e.answer,
-              onTap: () => _onChoice(i),
-            ),
-            if (i < e.choices.length - 1) const SizedBox(height: Gap.s),
-          ],
-          if (_hintReady || _attempts > 0) ...[
+          _choices(),
+          if (_hintReady || _attempts > 0 || _canPeek) ...[
             const SizedBox(height: Gap.s),
-            _hintButton(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (_hintReady || _attempts > 0) _hintButton(),
+                if (_canPeek) _peekButton(),
+              ],
+            ),
           ],
+        ],
+      );
+    } else if (e.type == ExerciseType.guessMove && _checking) {
+      content = Row(
+        children: [
+          SizedBox(
+            width: 20,
+            height: 20,
+            child: CircularProgressIndicator(strokeWidth: 2.5, color: p.sky),
+          ),
+          const SizedBox(width: Gap.m),
+          Expanded(
+            child: Text('Comparing your move with the game…',
+                style: context.text.bodyMedium!.copyWith(color: p.inkSoft)),
+          ),
         ],
       );
     } else {
       content = Row(
         children: [
           _hintButton(),
+          if (_canPeek) _peekButton(),
           const Spacer(),
           if (e.type == ExerciseType.collect ||
               e.type == ExerciseType.capture ||
@@ -915,6 +1351,115 @@ class _LessonScreenState extends State<LessonScreen> {
       ),
       padding: const EdgeInsets.fromLTRB(Gap.xl, Gap.l, Gap.xl, Gap.xl),
       child: Readable(child: content),
+    );
+  }
+
+  Widget _choices() {
+    final e = _ex;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < e.choices.length; i++) ...[
+          _ChoiceButton(
+            label: e.choices[i],
+            selected: _choice == i,
+            revealed: _answerShown && i == e.answer,
+            onTap: () => _onChoice(i),
+          ),
+          if (i < e.choices.length - 1) const SizedBox(height: Gap.s),
+        ],
+      ],
+    );
+  }
+
+  Widget _thinkPanel() {
+    final guess = _ex.type == ExerciseType.guessMove;
+    return TimedPanel(
+      key: ValueKey('think-$_token-$_ply'),
+      seconds: _ex.think!,
+      title: 'Think first',
+      body: guess
+          ? 'What would you play here? Work it out before you touch a piece.'
+          : 'Work it out in your head. The board wakes up when you are ready.',
+      actionLabel: 'Ready',
+      onAction: _endThink,
+      onDone: _endThink,
+    );
+  }
+
+  Widget _memorisePanel() {
+    final p = context.palette;
+    final moves = _ex.blind!.moves.isNotEmpty;
+    return TimedPanel(
+      key: ValueKey('memorise-$_token'),
+      seconds: _ex.blind!.showFor,
+      title: 'Take a good look',
+      body: moves
+          ? 'This is the start. Then the pieces fade and you follow the moves in your head.'
+          : 'Remember where everything stands. Soon the pieces fade away.',
+      actionLabel: 'Hide now',
+      icon: Icons.visibility_off_rounded,
+      color: p.sky,
+      onAction: _endMemorise,
+      onDone: _endMemorise,
+    );
+  }
+
+  bool get _canPeek =>
+      _ex.blind != null &&
+      _blindHidden &&
+      !_memorising &&
+      _phase == _Phase.playing;
+
+  Widget _peekButton() {
+    final p = context.palette;
+    return Tooltip(
+      message: 'Show the pieces for a moment (counts as a hint)',
+      child: TextButton.icon(
+        onPressed: _peeking ? null : _peek,
+        style: TextButton.styleFrom(foregroundColor: p.sky),
+        icon: const Icon(Icons.visibility_rounded),
+        label: const Text('Peek'),
+      ),
+    );
+  }
+
+  /// Guess the move: what happened on the learner's ply, then "Next move".
+  Widget _guessReview() {
+    final p = context.palette;
+    final c = _reviewCredit ?? GuessCredit.none;
+    final (Color color, IconData icon, String badge) = switch (c) {
+      GuessCredit.full => (p.moss, Icons.check_circle_rounded, '+1'),
+      GuessCredit.partial => (p.amber, Icons.contrast_rounded, '+½'),
+      GuessCredit.none => (p.sky, Icons.info_rounded, ''),
+    };
+    final last = !_moreToGuess;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: color, size: 26),
+            const SizedBox(width: Gap.s),
+            Expanded(
+              child: Text(_reviewTitle ?? '',
+                  style: context.text.headlineSmall!.copyWith(color: color)),
+            ),
+            if (badge.isNotEmpty) Pill(badge, color: color),
+          ],
+        ),
+        if (_reviewText != null && _reviewText!.isNotEmpty) ...[
+          const SizedBox(height: Gap.s),
+          Text(_reviewText!, style: context.text.bodyLarge),
+        ],
+        const SizedBox(height: Gap.l),
+        BigButton(
+          label: last ? 'See how you did' : 'Next move',
+          onPressed: _guessAdvance,
+        ),
+      ],
     );
   }
 

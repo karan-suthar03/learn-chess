@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../chess/position.dart';
+
 /// Course content model. Content lives in JSON under assets/course/;
 /// see docs/CONTENT_FORMAT.md for the format.
 
@@ -26,6 +28,10 @@ enum ExerciseType {
 
   /// Play out a position against the computer until a goal is met.
   playout,
+
+  /// "Guess the move" through a real game: the learner predicts one side's
+  /// moves, the other side's moves play automatically.
+  guessMove,
 }
 
 class Highlight {
@@ -67,6 +73,36 @@ class HelperHint {
       );
 }
 
+/// Blindfold settings: show the pieces for a few seconds, then hide them.
+/// With [moves], the learner instead pictures the position reached after
+/// those moves from the exercise `fen`.
+class BlindSpec {
+  const BlindSpec({this.showFor = 0, this.moves = const []});
+
+  /// Seconds the pieces (of `fen`) stay visible before they fade out.
+  final int showFor;
+
+  /// UCI moves played from `fen` in the learner's head, shown as text.
+  final List<String> moves;
+
+  factory BlindSpec.fromJson(Map<String, dynamic> j) => BlindSpec(
+        showFor: (j['showFor'] as num?)?.toInt() ?? 0,
+        moves: ((j['moves'] as List?) ?? const [])
+            .map((e) => e as String)
+            .toList(),
+      );
+}
+
+Map<int, String> _intKeyStrings(Object? raw) => ((raw as Map?) ?? const {})
+    .map((k, v) => MapEntry(int.parse(k.toString()), v as String));
+
+Map<int, List<String>> _intKeyLists(Object? raw) =>
+    ((raw as Map?) ?? const {}).map((k, v) => MapEntry(
+        int.parse(k.toString()),
+        v is String
+            ? [v]
+            : (v as List).map((e) => e as String).toList()));
+
 class Exercise {
   Exercise({
     required this.id,
@@ -94,6 +130,13 @@ class Exercise {
     this.pattern,
     this.movable,
     this.avoid = const [],
+    this.lineAccept = const {},
+    this.game = const [],
+    this.side,
+    this.notes = const {},
+    this.accept = const {},
+    this.think,
+    this.blind,
   });
 
   final String id;
@@ -128,6 +171,52 @@ class Exercise {
 
   /// For collect: squares the piece must not land on (attacked squares).
   final List<String> avoid;
+
+  /// For findMove with a `line`: extra accepted UCI moves per learner step
+  /// (0 = first learner move). The line's replies stay the same.
+  final Map<int, List<String>> lineAccept;
+
+  /// For guessMove: the game's moves (UCI) from `fen`.
+  final List<String> game;
+
+  /// For guessMove: the side whose moves the learner guesses.
+  final String? side;
+
+  /// For guessMove: one-sentence comments shown after a ply (index in
+  /// [game]).
+  final Map<int, String> notes;
+
+  /// For guessMove: extra accepted UCI moves per ply index in [game].
+  final Map<int, List<String>> accept;
+
+  /// Seconds of quiet thinking before the board accepts input (findMove,
+  /// guessMove, quiz). The learner can skip ahead with "Ready".
+  final int? think;
+
+  /// Blindfold mode (findMove, quiz, tapSquare).
+  final BlindSpec? blind;
+
+  /// The position the question is about: `fen`, plus the blindfold moves
+  /// when there are any.
+  String? get questionFen {
+    final f = fen;
+    if (f == null) return null;
+    final b = blind;
+    if (b == null || b.moves.isEmpty) return f;
+    var p = Position.fromFen(f);
+    for (final u in b.moves) {
+      p = p.play(Move.parseUci(u));
+    }
+    return p.fen;
+  }
+
+  /// The side whose moves the learner guesses in a guessMove exercise.
+  Side get guessSide => side == 'black' ? Side.black : Side.white;
+
+  /// Long exercises (a whole game or a playout) are left out of quick
+  /// spaced reviews and re-asks.
+  bool get isLong =>
+      type == ExerciseType.playout || type == ExerciseType.guessMove;
 
   factory Exercise.fromJson(Map<String, dynamic> j) {
     List<String> strs(String k) =>
@@ -165,6 +254,15 @@ class Exercise {
       pattern: j['pattern'] as String?,
       movable: j['movable'] as String?,
       avoid: strs('avoid'),
+      lineAccept: _intKeyLists(j['lineAccept']),
+      game: strs('game'),
+      side: j['side'] as String?,
+      notes: _intKeyStrings(j['notes']),
+      accept: _intKeyLists(j['accept']),
+      think: (j['think'] as num?)?.toInt(),
+      blind: j['blind'] == null
+          ? null
+          : BlindSpec.fromJson(j['blind'] as Map<String, dynamic>),
     );
   }
 

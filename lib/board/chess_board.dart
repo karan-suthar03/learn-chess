@@ -68,6 +68,7 @@ class ChessBoard extends StatefulWidget {
     this.animateLastMove = true,
     this.highlightPiece,
     this.onSquareTap,
+    this.hidePieces = false,
   });
 
   final Position position;
@@ -93,6 +94,10 @@ class ChessBoard extends StatefulWidget {
 
   /// When set, taps report squares instead of selecting pieces.
   final ValueChanged<int>? onSquareTap;
+
+  /// Blindfold mode: the pieces fade out (squares, coordinates, marks and
+  /// arrows stay) and legal-move dots are not drawn. Moves still work.
+  final bool hidePieces;
 
   @override
   State<ChessBoard> createState() => _ChessBoardState();
@@ -259,7 +264,8 @@ class _ChessBoardState extends State<ChessBoard>
       ));
     }
 
-    // Pieces.
+    // Pieces (in their own layer so blindfold mode can fade them out).
+    final pieces = <Widget>[];
     final last = widget.lastMove;
     for (var sq = 0; sq < 64; sq++) {
       final piece = pos.pieceAt(sq);
@@ -309,15 +315,26 @@ class _ChessBoardState extends State<ChessBoard>
           child: img,
         );
       }
-      children.add(Positioned.fromRect(
+      pieces.add(Positioned.fromRect(
         rect: r,
         child: IgnorePointer(child: img),
       ));
     }
+    children.add(Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedOpacity(
+          key: const ValueKey('board-pieces'),
+          opacity: widget.hidePieces ? 0 : 1,
+          duration: Motion.slow * 2,
+          curve: Curves.easeInOut,
+          child: Stack(clipBehavior: Clip.none, children: pieces),
+        ),
+      ),
+    ));
 
     // Legal move hints for the selected piece.
     final sel = _selected ?? _dragFrom;
-    if (sel != null && widget.showLegalMoves) {
+    if (sel != null && widget.showLegalMoves && !widget.hidePieces) {
       for (final m in _moves(sel)) {
         if (!w.contains(m.to)) continue;
         final r = rectOf(m.to);
@@ -370,7 +387,7 @@ class _ChessBoardState extends State<ChessBoard>
     }
 
     // Dragged piece follows the pointer.
-    if (_dragFrom != null && _dragPos != null) {
+    if (_dragFrom != null && _dragPos != null && !widget.hidePieces) {
       final piece = pos.pieceAt(_dragFrom!);
       if (piece != null) {
         final size = cell * 1.15;
@@ -449,6 +466,7 @@ class _ChessBoardState extends State<ChessBoard>
   }
 
   String _describeBoard() {
+    if (widget.hidePieces) return 'Chess board. The pieces are hidden.';
     final pos = widget.position;
     final parts = <String>[];
     for (var sq = 0; sq < 64; sq++) {
