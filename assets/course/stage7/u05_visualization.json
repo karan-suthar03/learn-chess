@@ -1,0 +1,689 @@
+{
+  "id": "s7u05",
+  "title": "Visualization",
+  "subtitle": "See the board in your head",
+  "icon": "n",
+  "lessons": [
+    {
+      "id": "s7u05-l1",
+      "title": "Square colours by heart",
+      "goal": "Name the colour of any square without looking.",
+      "intro": "Strong players can see the board with their eyes closed. The first step is knowing the colour of every square.",
+      "exercises": [
+        {
+          "id": "s7u05-l1-e1",
+          "type": "show",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "prompt": "a1 is a dark square and h1 is light. Neighbouring squares always swap colour.",
+          "highlights": [
+            {
+              "square": "a1",
+              "kind": "focus"
+            },
+            {
+              "square": "h1",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s7u05-l1-e2",
+          "type": "show",
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "prompt": "A trick: turn the file into a number (a=1, b=2 ... h=8) and add the row. An even total means dark.",
+          "highlights": [
+            {
+              "square": "c3",
+              "kind": "focus"
+            },
+            {
+              "square": "e4",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s7u05-l1-e3",
+          "type": "quiz",
+          "prompt": "No board this time. Picture it.",
+          "question": "What colour is e4?",
+          "choices": [
+            "Light",
+            "Dark"
+          ],
+          "answer": 0,
+          "hints": [
+            "e is the 5th file. What is 5 + 4?"
+          ],
+          "explain": "5 + 4 = 9, an odd total, so e4 is light. White's king pawn often goes there on move one.",
+          "pattern": "square-colours"
+        },
+        {
+          "id": "s7u05-l1-e4",
+          "type": "quiz",
+          "prompt": "Picture the square in your head.",
+          "question": "What colour is d4?",
+          "choices": [
+            "Light",
+            "Dark"
+          ],
+          "answer": 1,
+          "explain": "4 + 4 = 8, an even total, so d4 is dark. The two centre squares next to each other, d4 and e4, have different colours.",
+          "pattern": "square-colours"
+        },
+        {
+          "id": "s7u05-l1-e5",
+          "type": "quiz",
+          "prompt": "Only one of these squares is light.",
+          "question": "Which square is light?",
+          "choices": [
+            "g7",
+            "b6",
+            "f3",
+            "h8"
+          ],
+          "answer": 2,
+          "hints": [
+            "Add the file number and the row for each one."
+          ],
+          "explain": "f3 is 6 + 3 = 9, odd, so light. The others add up to even numbers.",
+          "pattern": "square-colours"
+        },
+        {
+          "id": "s7u05-l1-e6",
+          "type": "quiz",
+          "prompt": "Think of the long diagonal from corner to corner.",
+          "question": "Are a1 and h8 the same colour?",
+          "choices": [
+            "Yes, both dark",
+            "No, a1 is dark and h8 is light",
+            "Yes, both light"
+          ],
+          "answer": 0,
+          "explain": "A diagonal never changes colour. The long diagonal from a1 to h8 is dark all the way.",
+          "pattern": "square-colours"
+        },
+        {
+          "id": "s7u05-l1-e7",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves from the start.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "e7e5",
+              "f1c4"
+            ]
+          },
+          "question": "What colour is the square White's bishop stands on?",
+          "choices": [
+            "Light",
+            "Dark"
+          ],
+          "answer": 0,
+          "hints": [
+            "The bishop started on f1. What colour is f1?"
+          ],
+          "explain": "The bishop started on light f1, and a bishop never changes colour. c4 is light too.",
+          "pattern": "square-colours"
+        },
+        {
+          "id": "s7u05-l1-e8",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves from the start.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "g1f3",
+              "b8c6",
+              "f3g5"
+            ]
+          },
+          "question": "What colour is the square of White's knight now?",
+          "choices": [
+            "Light",
+            "Dark"
+          ],
+          "answer": 1,
+          "hints": [
+            "A knight changes colour on every move. How many moves did it make?"
+          ],
+          "explain": "A knight swaps colour every move. Two moves from dark g1 bring it back to a dark square: g5.",
+          "pattern": "square-colours"
+        }
+      ]
+    },
+    {
+      "id": "s7u05-l2",
+      "title": "Knight routes in your head",
+      "goal": "Plan knight journeys without moving a piece.",
+      "intro": "Knights move in an awkward shape, so their routes are the hardest to picture. Count them in your head.",
+      "exercises": [
+        {
+          "id": "s7u05-l2-e1",
+          "type": "show",
+          "fen": "4k3/8/8/8/8/8/8/1N2K3 w - - 0 1",
+          "prompt": "Plan knight trips in your head. From b1, d5 takes two moves, through c3.",
+          "arrows": [
+            [
+              "b1",
+              "c3"
+            ],
+            [
+              "c3",
+              "d5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s7u05-l2-e2",
+          "type": "quiz",
+          "prompt": "A knight stands on g1.",
+          "question": "How many moves does it need to reach e5?",
+          "choices": [
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": 1,
+          "hints": [
+            "Where can it go first?"
+          ],
+          "explain": "g1 to f3, then f3 to e5. Two moves.",
+          "pattern": "knight-routes"
+        },
+        {
+          "id": "s7u05-l2-e3",
+          "type": "tapSquare",
+          "fen": "4k3/8/8/8/8/8/8/4K1N1 w - - 0 1",
+          "prompt": "Picture the knight going from g1 to e5 in two moves. Tap the square it passes through.",
+          "blind": {
+            "showFor": 3
+          },
+          "squares": [
+            "f3"
+          ],
+          "hints": [
+            "Which squares can a knight on g1 reach?"
+          ],
+          "explain": "f3 is the only square one jump from both g1 and e5.",
+          "pattern": "knight-routes"
+        },
+        {
+          "id": "s7u05-l2-e4",
+          "type": "quiz",
+          "prompt": "A knight on d4 wants the square just above it, d5.",
+          "question": "Can it get there in two moves?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "hints": [
+            "What colours are d4 and d5?"
+          ],
+          "explain": "d4 is dark and d5 is light. A knight swaps colour every move, so it needs an odd number of moves: three.",
+          "pattern": "knight-routes"
+        },
+        {
+          "id": "s7u05-l2-e5",
+          "type": "quiz",
+          "prompt": "A knight in the corner on a1 wants to reach b2, right next to it.",
+          "question": "How many moves does it need?",
+          "choices": [
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 2,
+          "hints": [
+            "Corners are cramped. Try a route through c2 or b3."
+          ],
+          "explain": "Four, for example a1-b3-d2-c4-b2. From the corner the knight has only two first moves, and both lead away.",
+          "pattern": "knight-routes"
+        },
+        {
+          "id": "s7u05-l2-e6",
+          "type": "quiz",
+          "prompt": "Corner to corner now: a1 to h8.",
+          "question": "How many knight moves is the shortest route?",
+          "choices": [
+            "4",
+            "5",
+            "6"
+          ],
+          "answer": 2,
+          "hints": [
+            "Both corners are dark. Can the answer be odd?"
+          ],
+          "explain": "Each jump covers three squares of distance at most, so 7 files plus 7 rows need five jumps or more. Both corners are dark, so it is even: six.",
+          "pattern": "knight-routes"
+        }
+      ]
+    },
+    {
+      "id": "s7u05-l3",
+      "title": "Follow the moves",
+      "goal": "Picture a short line of moves and answer about the final position.",
+      "intro": "Now the moves are read to you as text, one by one. Build the position in your head as you read.",
+      "exercises": [
+        {
+          "id": "s7u05-l3-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "The moves appear as text. Picture each one from the starting position, then answer. Read again if you need to.",
+          "orientation": "white"
+        },
+        {
+          "id": "s7u05-l3-e2",
+          "type": "tapSquare",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves. Then tap the square of White's bishop.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "e7e5",
+              "g1f3",
+              "b8c6",
+              "f1c4"
+            ]
+          },
+          "squares": [
+            "c4"
+          ],
+          "hints": [
+            "The bishop came out last. Which diagonal did it use?"
+          ],
+          "explain": "The bishop went from f1 to c4, where it looks at f7 next to Black's king.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u05-l3-e3",
+          "type": "tapSquare",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves. Then tap the white piece that Black's bishop pins to the king.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "d2d4",
+              "g8f6",
+              "c2c4",
+              "e7e6",
+              "b1c3",
+              "f8b4"
+            ]
+          },
+          "squares": [
+            "c3"
+          ],
+          "hints": [
+            "Draw the bishop's diagonal down towards White's king on e1."
+          ],
+          "explain": "The bishop on b4 looks through c3 and d2 to the king on e1. The d-pawn has moved, so the knight on c3 is pinned.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u05-l3-e4",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "c7c5",
+              "g1f3",
+              "d7d6",
+              "d2d4",
+              "c5d4",
+              "f3d4"
+            ]
+          },
+          "question": "Which white piece stands on d4 now?",
+          "choices": [
+            "A pawn",
+            "A knight",
+            "The queen"
+          ],
+          "answer": 1,
+          "explain": "White's pawn went to d4 and was taken, and the knight from f3 took back.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u05-l3-e5",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "g1f3",
+              "d7d5",
+              "g2g3",
+              "c8g4",
+              "f1g2",
+              "e7e6",
+              "e1g1"
+            ]
+          },
+          "question": "Where is White's king now?",
+          "choices": [
+            "e1",
+            "g1",
+            "h1"
+          ],
+          "answer": 1,
+          "explain": "O-O means castling on the king's side: the king goes to g1 and the rook to f1.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u05-l3-e6",
+          "type": "tapSquare",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves. Then tap the black piece White's knight attacks.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "d7d5",
+              "e4d5",
+              "d8d5",
+              "b1c3"
+            ]
+          },
+          "squares": [
+            "d5"
+          ],
+          "hints": [
+            "Which black piece came out early and stands in the centre?"
+          ],
+          "explain": "Black's queen took on d5, and the knight on c3 now attacks it. Moving the queen costs Black time.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u05-l3-e7",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "A longer line. Picture every capture.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "e7e5",
+              "g1f3",
+              "b8c6",
+              "f1b5",
+              "a7a6",
+              "b5c6",
+              "d7c6"
+            ]
+          },
+          "question": "How many black pawns are on the c-file now?",
+          "choices": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "answer": 1,
+          "hints": [
+            "Which pawn took back on c6?"
+          ],
+          "explain": "The d-pawn took on c6, so Black has pawns on c7 and c6: doubled pawns.",
+          "pattern": "visualise-moves"
+        }
+      ]
+    },
+    {
+      "id": "s7u05-l4",
+      "title": "Tactics you must picture",
+      "goal": "Find a tactic in a position you only see in your head.",
+      "intro": "Now the line ends in a position with a tactic. Picture it, then play the move on the empty board.",
+      "exercises": [
+        {
+          "id": "s7u05-l4-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture the final position, then make your move on the empty board: tap the piece's square, then the target.",
+          "orientation": "white"
+        },
+        {
+          "id": "s7u05-l4-e2",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves from the start. Black to move: find the mate.",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "f2f3",
+              "e7e5",
+              "g2g4"
+            ]
+          },
+          "solutions": [
+            "d8h4"
+          ],
+          "goal": "mate",
+          "hints": [
+            "White has opened the diagonal next to the king. Which black piece can use it?"
+          ],
+          "explain": "Qh4 is mate: the f- and g-pawns have left the king's side wide open and nothing can block.",
+          "pattern": "blind-tactics"
+        },
+        {
+          "id": "s7u05-l4-e3",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves. White to move: find the mate.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "e7e5",
+              "f1c4",
+              "f8c5",
+              "d1h5",
+              "g8f6"
+            ]
+          },
+          "solutions": [
+            "h5f7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which black pawn is attacked twice?"
+          ],
+          "explain": "Qxf7 is mate. The bishop on c4 protects the queen, and the knight move did nothing to guard f7.",
+          "pattern": "blind-tactics"
+        },
+        {
+          "id": "s7u05-l4-e4",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves. White to move: punish Black's weak king.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "e7e5",
+              "g1f3",
+              "f7f6",
+              "f3e5",
+              "f6e5"
+            ]
+          },
+          "solutions": [
+            "d1h5"
+          ],
+          "hints": [
+            "Black's f-pawn has gone. Which check does that allow?"
+          ],
+          "explain": "Qh5+ uses the gap left by the f-pawn. After ...g6, Qxe5+ forks the king and the rook on h8; after ...Ke7, Qxe5+ drives the king into the open.",
+          "pattern": "blind-tactics"
+        },
+        {
+          "id": "s7u05-l4-e5",
+          "type": "findMove",
+          "fen": "r3k3/7p/8/8/3N4/8/7P/4K3 w - - 0 1",
+          "prompt": "Remember the position. Then picture the moves and find White's winning move.",
+          "blind": {
+            "showFor": 6,
+            "moves": [
+              "e1d2",
+              "a8a5",
+              "d2c3",
+              "e8e7"
+            ]
+          },
+          "solutions": [
+            "d4c6"
+          ],
+          "hints": [
+            "Where did Black's king and rook end up?"
+          ],
+          "explain": "Nc6+ forks the king on e7 and the rook on a5. The king must move and White takes the rook.",
+          "pattern": "blind-tactics"
+        },
+        {
+          "id": "s7u05-l4-e6",
+          "type": "findMove",
+          "fen": "r5k1/5ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1",
+          "prompt": "Remember the position. Then picture the moves: White mates in two.",
+          "blind": {
+            "showFor": 6,
+            "moves": [
+              "h2h3",
+              "a8e8",
+              "g1h2",
+              "e8e2"
+            ]
+          },
+          "line": [
+            "b1b8",
+            "e2e8",
+            "b8e8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Black's rook has left the back row. What does that allow?"
+          ],
+          "explain": "Rb8+ forces the rook back to e8 to block, and Rxe8 is mate. Black's own pawns trap the king.",
+          "pattern": "back-rank-mate"
+        }
+      ]
+    },
+    {
+      "id": "s7u05-l5",
+      "title": "Mixed review",
+      "goal": "Mix square colours, knight routes and pictured lines.",
+      "exercises": [
+        {
+          "id": "s7u05-l5-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "A short mix of everything in this unit. Take your time to picture each position.",
+          "orientation": "white"
+        },
+        {
+          "id": "s7u05-l5-e2",
+          "type": "quiz",
+          "prompt": "Picture the board.",
+          "question": "Which pair are both dark squares?",
+          "choices": [
+            "h3 and c7",
+            "c7 and f2",
+            "b1 and g8"
+          ],
+          "answer": 1,
+          "explain": "c7 is 3 + 7 = 10 and f2 is 6 + 2 = 8, both even, so both dark. h3, b1 and g8 are light.",
+          "pattern": "square-colours"
+        },
+        {
+          "id": "s7u05-l5-e3",
+          "type": "quiz",
+          "prompt": "A knight on e1 wants to reach e3.",
+          "question": "How many moves does it need?",
+          "choices": [
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 0,
+          "hints": [
+            "Try going through d3, c2, f3 or g2."
+          ],
+          "explain": "Two: for example e1-c2-e3 or e1-g2-e3. Both squares are dark, so an even number is possible.",
+          "pattern": "knight-routes"
+        },
+        {
+          "id": "s7u05-l5-e4",
+          "type": "tapSquare",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves. Then tap the black piece White's bishop pins.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "d2d4",
+              "d7d5",
+              "c2c4",
+              "e7e6",
+              "b1c3",
+              "g8f6",
+              "c1g5"
+            ]
+          },
+          "squares": [
+            "f6"
+          ],
+          "hints": [
+            "Follow the bishop's diagonal from g5 towards Black's queen."
+          ],
+          "explain": "The bishop on g5 pins the knight on f6 to the queen on d8. If the knight moves, the queen is lost.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u05-l5-e5",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves. White to move: win Black's queen.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "e7e5",
+              "g1f3",
+              "g8f6",
+              "f3e5",
+              "f6e4",
+              "d1e2",
+              "e4f6"
+            ]
+          },
+          "solutions": [
+            "e5c6"
+          ],
+          "hints": [
+            "Both queens stand on the e-file. What happens if White's knight leaves it?"
+          ],
+          "explain": "Nc6+ is a discovered check from the queen on e2, and the knight attacks Black's queen on d8. Black must deal with the check.",
+          "pattern": "blind-tactics"
+        }
+      ]
+    }
+  ]
+}

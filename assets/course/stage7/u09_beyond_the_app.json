@@ -1,0 +1,288 @@
+{
+  "id": "s7u09",
+  "title": "Beyond the app",
+  "subtitle": "Coaches, clubs, tournaments and a long, happy chess life",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s7u09-l1",
+      "title": "What this app can and can't do",
+      "goal": "See where the app helps and where people and real games take over.",
+      "intro": "You have come a long way. This unit is about the next steps, most of which happen away from this screen.",
+      "exercises": [
+        {
+          "id": "s7u09-l1-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "This app is good at drills: patterns, endings, calculation, and bringing back what you start to forget."
+        },
+        {
+          "id": "s7u09-l1-e2",
+          "type": "show",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10",
+          "prompt": "It can't sit across the board from you, feel your nerves, or know your habits the way a good coach does."
+        },
+        {
+          "id": "s7u09-l1-e3",
+          "type": "quiz",
+          "prompt": "Think about what each kind of practice needs.",
+          "question": "Which of these needs real opponents, not an app?",
+          "choices": [
+            "Drilling a tactic pattern",
+            "Reviewing a rook ending",
+            "Playing long games under tournament pressure"
+          ],
+          "answer": 2,
+          "explain": "Drills work well on a screen. Handling the clock, nerves and a long, tense fight only comes from playing real games.",
+          "pattern": "beyond-app"
+        },
+        {
+          "id": "s7u09-l1-e4",
+          "type": "quiz",
+          "prompt": "Suppose you finish every lesson here.",
+          "question": "What is the most useful next step?",
+          "choices": [
+            "Stop studying: the course is done",
+            "Keep short reviews here, and add long games with careful analysis",
+            "Only play very fast games online"
+          ],
+          "answer": 1,
+          "explain": "Reviews keep patterns fresh, and long games you study afterwards show you what to work on next.",
+          "pattern": "beyond-app"
+        },
+        {
+          "id": "s7u09-l1-e5",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Think of the app as your daily gym: short, regular sessions keep what you've learned sharp."
+        },
+        {
+          "id": "s7u09-l1-e6",
+          "type": "quiz",
+          "prompt": "Be honest with yourself here.",
+          "question": "Which practice rhythm tends to stick best?",
+          "choices": [
+            "A little on most days",
+            "One huge session a month",
+            "Only before a tournament"
+          ],
+          "answer": 0,
+          "explain": "Short, spaced sessions are how memory works best. That's why this app brings old ideas back for review.",
+          "pattern": "beyond-app"
+        }
+      ]
+    },
+    {
+      "id": "s7u09-l2",
+      "title": "Coaches, partners and clubs",
+      "goal": "Find people to learn and play with.",
+      "intro": "Players who keep improving almost always have people around them: a coach, a training partner, a club.",
+      "exercises": [
+        {
+          "id": "s7u09-l2-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10",
+          "prompt": "A coach studies your own games and spots habits you can't see yourself."
+        },
+        {
+          "id": "s7u09-l2-e2",
+          "type": "quiz",
+          "prompt": "You're meeting a new coach for the first time.",
+          "question": "What is most useful to bring?",
+          "choices": [
+            "A few recent long games, losses included",
+            "Only your best wins",
+            "Nothing: let them decide"
+          ],
+          "answer": 0,
+          "explain": "Losses show a coach what to fix. Your honest games are the best starting point for a training plan.",
+          "pattern": "beyond-app"
+        },
+        {
+          "id": "s7u09-l2-e3",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "A training partner near your strength is ideal for playing out positions and analysing together."
+        },
+        {
+          "id": "s7u09-l2-e4",
+          "type": "quiz",
+          "prompt": "You want people to play with in person.",
+          "question": "Which is a good way to start?",
+          "choices": [
+            "Look up local clubs through your chess federation or community listings",
+            "Wait until someone invites you",
+            "Only play against the computer"
+          ],
+          "answer": 0,
+          "explain": "Clubs are usually welcoming to new members, and a club evening is the easiest way to meet partners and coaches.",
+          "pattern": "beyond-app"
+        },
+        {
+          "id": "s7u09-l2-e5",
+          "type": "quiz",
+          "prompt": "Think about what makes a training partner helpful.",
+          "question": "Which partner helps you grow most?",
+          "choices": [
+            "Someone near your strength who likes to analyse",
+            "Someone much weaker you always beat",
+            "Someone who never discusses games"
+          ],
+          "answer": 0,
+          "explain": "Close games and honest analysis push you both. Easy wins feel nice but teach little.",
+          "pattern": "beyond-app"
+        }
+      ]
+    },
+    {
+      "id": "s7u09-l3",
+      "title": "Tournaments and checking your games",
+      "goal": "Play over the board, then study your games well.",
+      "intro": "Over-the-board tournaments give you long games, an official rating and opponents who fight for every point.",
+      "exercises": [
+        {
+          "id": "s7u09-l3-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "In a tournament you write every move on a scoresheet. Afterwards, that record is your best study material."
+        },
+        {
+          "id": "s7u09-l3-e2",
+          "type": "quiz",
+          "prompt": "Your first over-the-board tournament.",
+          "question": "What's a sensible goal?",
+          "choices": [
+            "Play carefully, record every move, and learn from each game",
+            "Win every game",
+            "Play as fast as possible"
+          ],
+          "answer": 0,
+          "explain": "Results come and go. A clear routine and a lesson from every game keep you improving.",
+          "pattern": "beyond-app"
+        },
+        {
+          "id": "s7u09-l3-e3",
+          "type": "show",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10",
+          "prompt": "After a game, analyse it yourself first. Then check your ideas with a strong chess engine."
+        },
+        {
+          "id": "s7u09-l3-e4",
+          "type": "quiz",
+          "prompt": "You've just finished a long game.",
+          "question": "When should you turn on the engine?",
+          "choices": [
+            "After you've written down your own thoughts",
+            "Before you look at the game",
+            "Never"
+          ],
+          "answer": 0,
+          "explain": "Your own analysis shows how you think. The engine then tells you where that thinking went wrong.",
+          "pattern": "beyond-app"
+        },
+        {
+          "id": "s7u09-l3-e5",
+          "type": "quiz",
+          "prompt": "The engine says one of your moves was a mistake.",
+          "question": "What's the most useful question to ask?",
+          "choices": [
+            "What did I miss, and what kind of mistake was it?",
+            "Is the engine broken?",
+            "Who cares, next game"
+          ],
+          "answer": 0,
+          "explain": "An engine gives a number, not a reason. Naming the kind of mistake turns it into something you can train.",
+          "pattern": "beyond-app"
+        },
+        {
+          "id": "s7u09-l3-e6",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "A training log is a few lines after each session or game. This app is adding one; a notebook works too."
+        },
+        {
+          "id": "s7u09-l3-e7",
+          "type": "quiz",
+          "prompt": "You're writing in your training log.",
+          "question": "Which note is most useful?",
+          "choices": [
+            "Lost again.",
+            "Missed a knight fork on move 23: I didn't check my opponent's checks.",
+            "Bad day."
+          ],
+          "answer": 1,
+          "explain": "A specific note shows a pattern you can fix. Read your log every few weeks and look for repeats.",
+          "pattern": "beyond-app"
+        }
+      ]
+    },
+    {
+      "id": "s7u09-l4",
+      "title": "Healthy and happy at the board",
+      "goal": "Look after yourself and keep enjoying chess.",
+      "intro": "Chess is a long journey. The players who go furthest look after themselves and still love the game.",
+      "exercises": [
+        {
+          "id": "s7u09-l4-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Long games are tiring. Sleep, water, food and a short walk between rounds help you think clearly."
+        },
+        {
+          "id": "s7u09-l4-e2",
+          "type": "quiz",
+          "prompt": "The night before a long tournament game.",
+          "question": "What helps most?",
+          "choices": [
+            "A good night's sleep",
+            "Studying new openings until 3 a.m.",
+            "Playing fast games all night"
+          ],
+          "answer": 0,
+          "explain": "A rested mind calculates better than one stuffed with last-minute lines.",
+          "pattern": "beyond-app"
+        },
+        {
+          "id": "s7u09-l4-e3",
+          "type": "show",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10",
+          "prompt": "Every player loses games. Rest first, then look at the game with curiosity rather than anger."
+        },
+        {
+          "id": "s7u09-l4-e4",
+          "type": "quiz",
+          "prompt": "You've just lost a painful game.",
+          "question": "What is a healthy first step?",
+          "choices": [
+            "Take a break, then review it calmly later",
+            "Play twenty fast games right away to win it back",
+            "Decide you're bad at chess"
+          ],
+          "answer": 0,
+          "explain": "Rushing back in while upset tends to bring more losses. A calm review later turns the loss into a lesson.",
+          "pattern": "beyond-app"
+        },
+        {
+          "id": "s7u09-l4-e5",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Remember why you started: the joy of a good idea on the board. Play some games just for fun."
+        },
+        {
+          "id": "s7u09-l4-e6",
+          "type": "quiz",
+          "prompt": "Looking years ahead.",
+          "question": "What keeps a player improving for a long time?",
+          "choices": [
+            "Enjoying the game and practising steadily",
+            "Forcing yourself through hours you hate",
+            "Only caring about rating points"
+          ],
+          "answer": 0,
+          "explain": "Steady practice you look forward to beats bursts of effort you dread. Enjoyment is what keeps you coming back.",
+          "pattern": "beyond-app"
+        }
+      ]
+    }
+  ]
+}

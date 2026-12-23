@@ -1,0 +1,196 @@
+{
+  "id": "s7u10",
+  "title": "Stage check",
+  "subtitle": "Show what you've learned",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s7u10-l1",
+      "title": "Stage check",
+      "goal": "Show what you've learned in this stage.",
+      "intro": "A mix of everything from this stage: deep calculation, endgame theory, blindfold vision and master thinking. Take your time.",
+      "checkpoint": true,
+      "exercises": [
+        {
+          "id": "s7u10-l1-e1",
+          "type": "findMove",
+          "fen": "3r3k/6pp/8/6N1/2Q5/8/6PP/6K1 w - - 0 1",
+          "prompt": "White to move. Mate in four: see the whole line before you touch a piece.",
+          "think": 30,
+          "line": [
+            "g5f7",
+            "h8g8",
+            "f7h6",
+            "g8h8",
+            "c4g8",
+            "d8g8",
+            "h6f7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Start with a knight check. Where can the king go?",
+            "A double check comes next, then a queen sacrifice."
+          ],
+          "explain": "Nf7+, then Nh6+ is a double check. After ...Kh8, Qg8+ forces Rxg8 and Nf7 is a smothered mate.",
+          "pattern": "smothered-mate"
+        },
+        {
+          "id": "s7u10-l1-e2",
+          "type": "findMove",
+          "fen": "2kr1b1r/pp1nqppp/2n1p3/8/2Q2B2/8/PPP2PPP/R3KB1R w - - 0 1",
+          "prompt": "White to move. Mate in two.",
+          "think": 20,
+          "line": [
+            "c4c6",
+            "b7c6",
+            "f1a6"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which squares around Black's king does the bishop on f4 already cover?"
+          ],
+          "explain": "Qxc6+ bxc6 opens b7, and Ba6 is mate: the two bishops cover every square around the king.",
+          "pattern": "boden-mate"
+        },
+        {
+          "id": "s7u10-l1-e3",
+          "type": "quiz",
+          "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "prompt": "The Lucena position, White to move.",
+          "question": "What is White's winning plan?",
+          "choices": [
+            "Rook to the 4th rank, then step the king out and block checks with the rook",
+            "Push the pawn at once",
+            "Check Black's king from behind"
+          ],
+          "answer": 0,
+          "explain": "After Rd1+ and Rd4, White's king steps out. When Black's rook starts checking, White's rook blocks on the 4th rank: the bridge.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s7u10-l1-e4",
+          "type": "quiz",
+          "fen": "4k3/1R6/r7/4PK2/8/8/8/8 w - - 0 1",
+          "prompt": "Black holds with the Philidor defence: the rook guards the 6th rank.",
+          "question": "When should Black's rook leave the 6th rank to check from behind?",
+          "choices": [
+            "As soon as the pawn moves to the 6th",
+            "Right now",
+            "Never"
+          ],
+          "answer": 0,
+          "explain": "Once the pawn reaches the 6th, White's king has no shelter in front of it, so checks from behind can't be escaped.",
+          "pattern": "philidor"
+        },
+        {
+          "id": "s7u10-l1-e5",
+          "type": "quiz",
+          "fen": "R7/6k1/P4r2/8/8/8/8/6K1 b - - 0 1",
+          "prompt": "Rook and a-pawn against rook, Black to move.",
+          "question": "Why does Black hold this?",
+          "choices": [
+            "The rook attacks the pawn from the side and checks if White's king comes near",
+            "Black's king will reach a8 in time",
+            "White's rook can never move"
+          ],
+          "answer": 0,
+          "explain": "This is the Vancura idea: the rook ties White to the pawn from the side, and Black's king waits safely on g7 and h7.",
+          "pattern": "vancura"
+        },
+        {
+          "id": "s7u10-l1-e6",
+          "type": "findMove",
+          "fen": "8/8/8/3k3q/8/8/8/2K1Q3 w - - 0 1",
+          "prompt": "Queen against queen, White to move. Win Black's queen.",
+          "solutions": [
+            "e1a5"
+          ],
+          "hints": [
+            "Are Black's king and queen on one line?"
+          ],
+          "explain": "Qa5+ checks along the 5th row. The king must step off it, and then White takes the queen on h5.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s7u10-l1-e7",
+          "type": "tapSquare",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Picture these moves. Then tap the loose black piece that White's queen attacks.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "d2d4",
+              "d7d5",
+              "c2c4",
+              "d5c4",
+              "e2e3",
+              "b7b5",
+              "a2a4",
+              "c7c6",
+              "a4b5",
+              "c6b5",
+              "d1f3"
+            ]
+          },
+          "squares": [
+            "a8"
+          ],
+          "hints": [
+            "Two black pawns left the long diagonal. Where does it lead?"
+          ],
+          "explain": "Qf3 looks down the long diagonal to the rook on a8. With the b- and c-pawns gone, nothing stands in the way.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u10-l1-e8",
+          "type": "findMove",
+          "fen": "5rk1/5p1p/6pB/8/8/2Q5/5PPP/6K1 w - - 0 1",
+          "prompt": "Remember the position. Then find the mate in one.",
+          "blind": {
+            "showFor": 5
+          },
+          "solutions": [
+            "c3g7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which square does the bishop on h6 guard?"
+          ],
+          "explain": "Qg7 is mate along the long diagonal. The bishop on h6 guards the queen.",
+          "pattern": "blindfold"
+        },
+        {
+          "id": "s7u10-l1-e9",
+          "type": "quiz",
+          "fen": "3r2k1/5ppp/8/8/2R5/8/5PPP/6K1 w - - 0 1",
+          "prompt": "White to move. Before choosing a move, ask what your opponent wants.",
+          "think": 10,
+          "question": "What is Black threatening?",
+          "choices": [
+            "Rd1, mate on the back row",
+            "To win the rook on c4",
+            "Nothing at all"
+          ],
+          "answer": 0,
+          "explain": "Your king is stuck behind its own pawns, and no rook guards the first row. Rd1 would be mate.",
+          "pattern": "opponent-threats"
+        },
+        {
+          "id": "s7u10-l1-e10",
+          "type": "quiz",
+          "prompt": "You have found a combination that seems to win.",
+          "question": "What do you do before you play it?",
+          "choices": [
+            "Check your opponent's best reply at every step, especially checks and captures",
+            "Play it fast before you lose your nerve",
+            "Look only at the first move"
+          ],
+          "answer": 0,
+          "explain": "Most combinations fail on one reply nobody looked at. A last blunder check is the habit that wins games.",
+          "pattern": "blunder-check"
+        }
+      ]
+    }
+  ]
+}
