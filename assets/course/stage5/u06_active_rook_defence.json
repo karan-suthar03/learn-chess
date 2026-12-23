@@ -1,0 +1,341 @@
+{
+  "id": "s5u06",
+  "title": "Active rook defence",
+  "subtitle": "Defend by attacking",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s5u06-l1",
+      "title": "Keep your rook active",
+      "goal": "In rook endings, keep your rook attacking, even if it costs a pawn.",
+      "intro": "In rook endings the side with the more active rook often does better than the side with the extra pawn.",
+      "exercises": [
+        {
+          "id": "s5u06-l1-e1",
+          "type": "show",
+          "fen": "R7/5pk1/P5p1/7p/7P/6P1/5PK1/r7 w - - 0 1",
+          "prompt": "Black's rook attacks White's passed pawn from behind and stays free. White's rook is stuck in front of it.",
+          "highlights": [
+            {
+              "square": "a1",
+              "kind": "good"
+            },
+            {
+              "square": "a8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s5u06-l1-e2",
+          "type": "quiz",
+          "fen": "R7/5pk1/P5p1/7p/7P/6P1/5PK1/r7 w - - 0 1",
+          "prompt": "Compare the two rooks.",
+          "question": "Which rook is more active here?",
+          "choices": [
+            "Black's, behind the pawn",
+            "White's, in front of the pawn",
+            "They are equally active"
+          ],
+          "answer": 0,
+          "explain": "White's rook must stay in front of the pawn to guard it, and the pawn blocks its path. Black's rook watches the pawn and can still move freely.",
+          "pattern": "active-rook"
+        },
+        {
+          "id": "s5u06-l1-e3",
+          "type": "findMove",
+          "fen": "8/R4pk1/6p1/P6p/7P/6P1/5PK1/2r5 b - - 0 1",
+          "prompt": "Black to move. Put your rook behind White's passed pawn.",
+          "solutions": [
+            "c1a1"
+          ],
+          "hints": [
+            "Which file is the passed pawn on?",
+            "Behind the pawn means on its side of the board, closer to White's first row."
+          ],
+          "explain": "From a1 the rook attacks the pawn from behind. The further the pawn goes, the more room the rook has, and White's rook must babysit it.",
+          "pattern": "active-rook"
+        },
+        {
+          "id": "s5u06-l1-e4",
+          "type": "quiz",
+          "prompt": "Your rook guards a weak pawn from a passive square. White's king and rook keep improving.",
+          "question": "What is often the best practical choice?",
+          "choices": [
+            "Give up the pawn to make your rook active",
+            "Keep guarding the pawn no matter what",
+            "Bring your king to guard it instead"
+          ],
+          "answer": 0,
+          "explain": "A passive rook tends to lose slowly. An active rook makes threats, and with fewer pawns left the defender's drawing chances often grow.",
+          "pattern": "active-rook"
+        },
+        {
+          "id": "s5u06-l1-e5",
+          "type": "quiz",
+          "prompt": "Think about the usual material in rook endings.",
+          "question": "Why are rook endings a pawn down often still drawn?",
+          "choices": [
+            "Active defence often holds, and few pawns are left",
+            "The rook can always win back the pawn",
+            "Pawns are worth nothing in rook endings"
+          ],
+          "answer": 0,
+          "explain": "With one or two pawns gone, an active rook and king can often stop the last ones. That's why activity can be worth a pawn.",
+          "pattern": "active-rook"
+        }
+      ]
+    },
+    {
+      "id": "s5u06-l2",
+      "title": "Checking distance",
+      "goal": "Give checks from far away, where the king can't chase your rook.",
+      "intro": "To give checks from the side, a rook needs room. As a rule, keep three files or more between your rook and the enemy pawn.",
+      "exercises": [
+        {
+          "id": "s5u06-l2-e1",
+          "type": "show",
+          "fen": "5k2/7R/4K3/4P3/8/8/8/r7 b - - 0 1",
+          "prompt": "Black's king is on the short side (f, g, h). So the rook goes to the long side and checks from far away.",
+          "arrows": [
+            [
+              "a1",
+              "a6"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "e5",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s5u06-l2-e2",
+          "type": "quiz",
+          "fen": "5k2/7R/4K3/4P3/8/8/8/r7 b - - 0 1",
+          "prompt": "Black's king is on the short side of the pawn.",
+          "question": "Where should Black's rook give checks from?",
+          "choices": [
+            "From the long side, far from the pawn",
+            "From the short side, next to its king",
+            "From in front of the pawn"
+          ],
+          "answer": 0,
+          "explain": "Close checks run out: the king walks up to the rook. From the long side the rook keeps its distance, and the king can't chase it without dropping the pawn.",
+          "pattern": "checking-distance"
+        },
+        {
+          "id": "s5u06-l2-e3",
+          "type": "findMove",
+          "fen": "5k2/7R/4K3/4P3/8/8/8/r7 b - - 0 1",
+          "prompt": "Black to move. Start checking from the long side.",
+          "solutions": [
+            "a1a6"
+          ],
+          "hints": [
+            "Which row is White's king on?",
+            "Use the file furthest from the pawn."
+          ],
+          "explain": "Ra6+ checks from four files away. If the king walks toward the rook, it leaves the e5 pawn behind.",
+          "pattern": "checking-distance"
+        },
+        {
+          "id": "s5u06-l2-e4",
+          "type": "findMove",
+          "fen": "4k3/R7/1r2P3/4K3/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move. The pawn reached the sixth row. Get ready to check from behind.",
+          "solutions": [
+            "b6b1",
+            "b6b2",
+            "b6b3"
+          ],
+          "hints": [
+            "Can your rook still stop the king from coming forward?",
+            "Where can the rook check from, out of the king's reach?"
+          ],
+          "explain": "With the pawn on e6, White's king has no shelter in front of it. From far back the rook checks it again and again. This is the Philidor defence.",
+          "pattern": "checking-distance"
+        },
+        {
+          "id": "s5u06-l2-e5",
+          "type": "quiz",
+          "prompt": "Recall the last position.",
+          "question": "Why does the rook drop back once the pawn reaches the sixth row?",
+          "choices": [
+            "To check from behind: the king can't hide",
+            "To guard the queening square",
+            "To trap White's rook"
+          ],
+          "answer": 0,
+          "explain": "Before, the pawn on the fifth gave the king a roof against checks. Once it stands on the sixth, the king has no shelter from checks from behind.",
+          "pattern": "checking-distance"
+        }
+      ]
+    },
+    {
+      "id": "s5u06-l3",
+      "title": "The Vancura defence",
+      "goal": "Hold rook and a-pawn against rook with the Vancura set-up.",
+      "intro": "Rook and a-pawn against rook, with White's rook in front of the pawn on a8, is often drawn. The Vancura defence shows how.",
+      "exercises": [
+        {
+          "id": "s5u06-l3-e1",
+          "type": "show",
+          "fen": "R7/6k1/P4r2/8/8/1K6/8/8 w - - 0 1",
+          "prompt": "The Vancura position: Black's rook hits the pawn from the side, from f6. White's rook is tied to a8.",
+          "arrows": [
+            [
+              "f6",
+              "a6"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "f6",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s5u06-l3-e2",
+          "type": "quiz",
+          "fen": "R7/6k1/P4r2/8/8/1K6/8/8 w - - 0 1",
+          "prompt": "Black's king waits on g7 or h7.",
+          "question": "Why does the king stay on g7 or h7?",
+          "choices": [
+            "It covers h8, so White's rook can't leave a8 with a trick",
+            "It wants to reach the a-pawn",
+            "It is safe there from all checks"
+          ],
+          "answer": 0,
+          "explain": "With the pawn on a7 and Black's king on e7 or f7, Rh8 wins: if ...Rxa7, Rh7+ skewers king and rook. From g7 or h7 the king guards h8.",
+          "pattern": "vancura"
+        },
+        {
+          "id": "s5u06-l3-e3",
+          "type": "findMove",
+          "fen": "R7/6k1/P7/8/8/1K6/5r2/8 b - - 0 1",
+          "prompt": "Black to move. Set up the Vancura defence.",
+          "solutions": [
+            "f2f6"
+          ],
+          "hints": [
+            "Attack the pawn, but from far away.",
+            "Which row is the pawn on?"
+          ],
+          "explain": "Rf6 attacks the pawn from the side. White's rook can't leave a8, and if the king walks to the pawn it gets checked from the side.",
+          "pattern": "vancura"
+        },
+        {
+          "id": "s5u06-l3-e4",
+          "type": "findMove",
+          "fen": "R7/P5k1/5r2/8/8/1K6/8/8 b - - 0 1",
+          "prompt": "Black to move. The pawn stepped to a7. What now?",
+          "solutions": [
+            "f6a6",
+            "f6b6"
+          ],
+          "hints": [
+            "The pawn moved off the sixth row. Where can your rook attack it from now?"
+          ],
+          "explain": "Now the rook goes behind the pawn: ...Ra6 (a check first is fine too). With the king on g7, White's rook is locked on a8.",
+          "pattern": "vancura"
+        },
+        {
+          "id": "s5u06-l3-e5",
+          "type": "quiz",
+          "prompt": "In the Vancura set-up, White's king walks over to help the pawn.",
+          "question": "What does Black's rook do?",
+          "choices": [
+            "Checks from the side, from far away",
+            "Goes to the back row at once",
+            "Waits and does nothing"
+          ],
+          "answer": 0,
+          "explain": "From the side the rook checks the king again and again. When the checks run out, the king has left its shelter or the pawn is lost.",
+          "pattern": "vancura"
+        }
+      ]
+    },
+    {
+      "id": "s5u06-l4",
+      "title": "Review: active rook defence",
+      "goal": "Mix active rooks, checking distance and the Vancura defence.",
+      "exercises": [
+        {
+          "id": "s5u06-l4-e1",
+          "type": "quiz",
+          "prompt": "Your king is cut off on the short side of the enemy pawn.",
+          "question": "Where does your rook belong?",
+          "choices": [
+            "On the long side, ready to check from far",
+            "Right next to your king",
+            "Behind your king"
+          ],
+          "answer": 0,
+          "explain": "From the long side the rook keeps three files or more between itself and the pawn, so its checks don't run out.",
+          "pattern": "checking-distance"
+        },
+        {
+          "id": "s5u06-l4-e2",
+          "type": "findMove",
+          "fen": "3k4/7R/3P2r1/3K4/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move. The pawn is on the sixth row. Defend.",
+          "solutions": [
+            "g6g1",
+            "g6g2",
+            "g6g3"
+          ],
+          "hints": [
+            "Can the king still hide from checks from behind?"
+          ],
+          "explain": "The rook drops back and checks from behind. With the pawn on d6, White's king has nowhere to hide.",
+          "pattern": "checking-distance"
+        },
+        {
+          "id": "s5u06-l4-e3",
+          "type": "findMove",
+          "fen": "7R/1k6/7P/8/8/6K1/2r5/8 b - - 0 1",
+          "prompt": "Black to move. Same defence, other side of the board.",
+          "solutions": [
+            "c2c6"
+          ],
+          "hints": [
+            "Attack the pawn from the side, from far away."
+          ],
+          "explain": "Rc6 attacks the h-pawn from the side, far away. White's rook is tied to h8, and the king on b7 covers a8.",
+          "pattern": "vancura"
+        },
+        {
+          "id": "s5u06-l4-e4",
+          "type": "quiz",
+          "prompt": "You can keep a pawn with a passive rook, or give it and activate your rook.",
+          "question": "Which is usually wiser in a rook ending?",
+          "choices": [
+            "Give the pawn and activate the rook",
+            "Keep the pawn, stay passive",
+            "Trade rooks at any price"
+          ],
+          "answer": 0,
+          "explain": "An active rook often saves the game even a pawn down. A passive one waits while the opponent improves everything.",
+          "pattern": "active-rook"
+        },
+        {
+          "id": "s5u06-l4-e5",
+          "type": "findMove",
+          "fen": "2k5/R7/3K4/3P4/8/8/8/7r b - - 0 1",
+          "prompt": "Black to move. Check from the long side.",
+          "solutions": [
+            "h1h6"
+          ],
+          "hints": [
+            "Which side of the pawn has more files?"
+          ],
+          "explain": "Rh6+ checks from four files away. If White's king walks to the rook, the d5 pawn is left alone.",
+          "pattern": "checking-distance"
+        }
+      ]
+    }
+  ]
+}
