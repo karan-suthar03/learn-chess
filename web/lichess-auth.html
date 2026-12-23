@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signed in with Lichess</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           background: #F5EFE3; color: #2A2823; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    p { max-width: 28em; padding: 2em; text-align: center; font-size: 1.1rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <p>Signing you in. This window closes by itself; if it doesn't, you can close it and go back to Learn Chess.</p>
+  <script>
+    // Hands the address Lichess sent us back to the app (flutter_web_auth_2).
+    (function () {
+      var message = { 'flutter-web-auth-2': window.location.href };
+      if (window.opener) {
+        window.opener.postMessage(message, window.location.origin);
+        window.close();
+      } else if (window.parent && window.parent !== window) {
+        window.parent.postMessage(message, window.location.origin);
+      } else {
+        localStorage.setItem('flutter-web-auth-2', window.location.href);
+        window.close();
+      }
+    })();
+  </script>
+</body>
+</html>

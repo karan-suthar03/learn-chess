@@ -176,3 +176,28 @@ More on the answers:
   app's review screen.
 - Chat: only the app's preset lines are sent; lines from Lichess opponents
   are hidden unless the player turns them on.
+
+### How the Lichess part is built
+
+- `lib/lichess/lichess_api.dart`: the HTTP client (package:http; on the web
+  its BrowserClient streams with fetch). Long answers are ndjson streams;
+  cancelling a stream closes the request, which is also how a seek or a
+  kept-alive challenge (`keepAliveStream=true`) is called off. A stream that
+  sends nothing, not even a keep-alive line, for 45 s counts as lost.
+- `lib/lichess/lichess_auth.dart`: PKCE sign-in through flutter_web_auth_2.
+  The token and username are kept in shared preferences under `lichess.`,
+  apart from the synced progress. Signing out revokes the token
+  (`DELETE /api/token`).
+- `lib/lichess/lichess_game.dart`: `LichessGame`, the `LiveGame` for a
+  Lichess game. Clocks come from `wtime`/`btime` and count down locally from
+  when the state arrived; they run once both sides have moved. A dropped
+  stream reconnects after 1, 2, 4 ... up to 30 s. Rematches aren't offered
+  (the Board API has no rematch call to rely on). The rating change comes
+  from the event stream's `gameFinish` when it carries `ratingDiff`, else
+  from the game export.
+- `lib/lichess/lichess_screen.dart`: `LichessScreen` (sign in, find a game,
+  challenge someone, answer challenges, games in progress, recent games).
+  Seeks offer 10+0, 10+5, 15+10 and 30+0, casual unless the player turns
+  rating on.
+- Android: `CallbackActivity` for `learnchess://lichess-auth` in the
+  manifest. Web: `web/lichess-auth.html` hands the redirect back to the app.
