@@ -1,7 +1,7 @@
 name: learn_chess
 description: "A calm chess course from your first move toward master level."
 publish_to: 'none'
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   sdk: ^3.14.4
