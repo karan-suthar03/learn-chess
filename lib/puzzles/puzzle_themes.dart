@@ -319,12 +319,84 @@ List<String> detectExtraThemes(
   if (solverIdx.length == 3) out.add('long');
   if (solverIdx.length >= 4) out.add('veryLong');
 
+  // Wider versions of the first packs' fork, pin, skewer and
+  // capturing-defender rules: in a longer line the payoff may come a move
+  // or two later.
+  final fork = _laterFork(pos, moves);
+  if (fork != null) {
+    out.add('fork');
+    if (fork == PieceType.knight) out.add('knightFork');
+  }
+  if (_laterLineWin(pos, moves, Motif.pin)) out.add('pin');
+  if (_laterLineWin(pos, moves, Motif.skewer)) out.add('skewer');
+  if (_laterDefenderWin(pos, moves, solver)) out.add('capturingDefender');
+
   if (_isDeflection(pos, moves, solver)) out.add('deflection');
   if (_isAttraction(pos, moves, solver)) out.add('attraction');
   if (_isClearance(pos, moves, solver)) out.add('clearance');
   if (_isInterference(pos, moves, solver)) out.add('interference');
   if (_isIntermezzo(pos, moves, previous, lastMove)) out.add('intermezzo');
   return out;
+}
+
+/// A solver move forks two targets ([forkFrom]) and a later solver move
+/// takes one of them, still on its square. Returns the forking piece's
+/// type, or null.
+PieceType? _laterFork(List<Position> pos, List<Move> moves) {
+  for (var i = 0; i + 2 < moves.length; i += 2) {
+    final f = forkFrom(pos[i + 1], moves[i].to);
+    if (f == null) continue;
+    for (var k = i + 2; k < moves.length; k += 2) {
+      final t = moves[k].to;
+      if (!f.targets.contains(t) || !pos[k].isCapture(moves[k])) continue;
+      final victim = pos[k].board[t];
+      if (victim == null || victim != pos[i + 1].board[t]) continue;
+      if (victim.type == PieceType.pawn) continue;
+      return f.piece.type;
+    }
+  }
+  return null;
+}
+
+/// A solver move makes a pin (or skewer) and a later solver move takes the
+/// pinned piece on its square (or the piece behind the skewered one).
+bool _laterLineWin(List<Position> pos, List<Move> moves, Motif motif) {
+  for (var i = 0; i + 2 < moves.length; i += 2) {
+    for (final t in lineTacticsFrom(pos[i + 1], moves[i].to)) {
+      if (t.motif != motif) continue;
+      final target = motif == Motif.pin ? t.front : t.back;
+      final piece = pos[i + 1].board[target];
+      if (piece == null || piece.type == PieceType.king) continue;
+      for (var k = i + 2; k < moves.length; k += 2) {
+        if (moves[k].to == target &&
+            pos[k].isCapture(moves[k]) &&
+            pos[k].board[target] == piece) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+/// The solver takes a piece that guarded another (not a pawn), and a later
+/// solver move takes that other piece, now unguarded.
+bool _laterDefenderWin(List<Position> pos, List<Move> moves, Side solver) {
+  final opp = solver.opposite;
+  for (var i = 0; i + 2 < moves.length; i += 2) {
+    if (!pos[i].isCapture(moves[i])) continue;
+    final ds = moves[i].to;
+    for (var k = i + 2; k < moves.length; k += 2) {
+      final ts = moves[k].to;
+      if (ts == ds || !pos[k].isCapture(moves[k])) continue;
+      final target = pos[k].board[ts];
+      if (target == null || target != pos[i].board[ts]) continue;
+      if (target.type == PieceType.pawn) continue;
+      if (pos[k].attackersOf(ts, opp).isNotEmpty) continue;
+      if (pos[i].attackersOf(ts, opp).contains(ds)) return true;
+    }
+  }
+  return false;
 }
 
 /// The solver's follow-up at [k] cashes in: it captures a piece (not a

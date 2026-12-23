@@ -66,6 +66,30 @@ void main() {
           isNot(contains('intermezzo')));
     });
 
+    test('a fork, pin or skewer that pays off a move later', () {
+      expect(_extra('r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1',
+          'd5c7 e8d7 e1f2 d7e7 c7a8'), containsAll(['fork', 'knightFork']));
+      expect(_extra('4k3/7p/2n5/8/8/3B4/8/4K3 w - - 0 1',
+          'd3b5 h7h6 e1f2 h6h5 b5c6'), contains('pin'));
+      expect(_extra('8/8/8/8/4k2r/8/8/RK6 w - - 0 1',
+          'a1a4 e4e3 b1b2 e3e2 a4h4'), contains('skewer'));
+      // The base rules need the payoff on the very next move.
+      final start = Position.fromFen('8/8/8/8/4k2r/8/8/RK6 w - - 0 1');
+      expect(detectThemes(start, _moves('a1a4 e4e3 b1b2 e3e2 a4h4')),
+          isNot(contains('skewer')));
+    });
+
+    test('taking a defender, then the piece it guarded later on', () {
+      // Without taking the guard first there is no such tag.
+      final t = _extra('3k4/3r4/5n2/8/8/1B3B2/8/3QK3 w - - 0 1',
+          'f3e4 f6e4 b3a4 e4f6 d1d7');
+      expect(t, isNot(contains('capturingDefender')));
+      // Bxf6 takes the knight that guarded d7, and Qxd7 follows later.
+      final t2 = _extra('3k4/3r4/5n2/6B1/8/8/8/3QK3 w - - 0 1',
+          'g5f6 d8c7 e1f2 c7b6 d1d7');
+      expect(t2, contains('capturingDefender'));
+    });
+
     test('plain captures and checks get none of the new motifs', () {
       // A simple fork line: Nc7+ and Nxa8.
       final t = _extra('r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1', 'd5c7 e8d7 c7a8');
