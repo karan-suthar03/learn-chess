@@ -7,9 +7,12 @@ import '../board/chess_board.dart';
 import '../chess/position.dart';
 import '../lessons/model.dart';
 import '../progress/progress.dart';
+import '../ui/deferred.dart';
 import '../ui/widgets.dart';
-import 'play_screen.dart';
-import 'progress_screen.dart';
+// The Play and Progress tabs (with the bots, puzzles and drills behind them)
+// are downloaded the first time they're opened.
+import 'play_screen.dart' deferred as play;
+import 'progress_screen.dart' deferred as stats;
 import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -26,7 +29,11 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final p = context.palette;
     final wide = MediaQuery.sizeOf(context).width > 900;
-    final pages = const [LearnTab(), PlayTab(), ProgressTab()];
+    final pages = [
+      const LearnTab(),
+      DeferredWidget(load: play.loadLibrary, builder: () => play.PlayTab()),
+      DeferredWidget(load: stats.loadLibrary, builder: () => stats.ProgressTab()),
+    ];
     final destinations = const [
       (Icons.auto_stories_rounded, Icons.auto_stories_outlined, 'Learn'),
       (Icons.sports_esports_rounded, Icons.sports_esports_outlined, 'Play'),

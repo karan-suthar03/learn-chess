@@ -4,7 +4,8 @@ import '../lessons/model.dart';
 import '../lessons/session.dart';
 import '../progress/progress.dart';
 import '../screens/lesson_complete_screen.dart';
-import '../screens/lesson_screen.dart';
+// The lesson screen is downloaded with the first lesson.
+import '../screens/lesson_screen.dart' deferred as lessons;
 import 'app_scope.dart';
 
 /// Builds sessions and records their results.
@@ -17,6 +18,7 @@ abstract final class Flows {
     final warmup = withWarmup && !app.progress.isDone(lesson.id);
     // Lessons are fetched when first opened (on the web, one small file).
     if (!await _fetch(context, [
+      lessons.loadLibrary(),
       app.course.loadLesson(lesson),
       if (warmup) _loadDuePatterns(app, limit: 3),
     ])) {
@@ -31,7 +33,9 @@ abstract final class Flows {
   /// A review-only session.
   static Future<void> startReview(BuildContext context, {int limit = 8}) async {
     final app = AppScope.read(context);
-    if (!await _fetch(context, [_loadDuePatterns(app, limit: limit)])) return;
+    if (!await _fetch(context, [lessons.loadLibrary(), _loadDuePatterns(app, limit: limit)])) {
+      return;
+    }
     if (!context.mounted) return;
     final items = _reviewItems(app, limit: limit);
     if (items.isEmpty) return;
@@ -88,7 +92,7 @@ abstract final class Flows {
     final app = AppScope.read(context);
     final result = await Navigator.of(context).push<SessionResult>(
       MaterialPageRoute(
-        builder: (_) => LessonScreen(
+        builder: (_) => lessons.LessonScreen(
           title: title,
           items: items,
           lesson: lesson,
