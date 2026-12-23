@@ -279,3 +279,11 @@ then the thinking pause starts.
 
 The test checks the allowed exercise types and ranges, that `showFor: 0`
 comes with `moves`, and that the moves are legal from `fen`.
+
+## The outline
+
+The app opens with `assets/course/outline.json` (every lesson's title, goal,
+step counts and review patterns) and fetches a unit file only when one of its
+lessons opens. After adding or changing a unit, run
+`python3 tool/make_outline.py`; `test/course_outline_test.dart` fails while
+the outline is out of date.

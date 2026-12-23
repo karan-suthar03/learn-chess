@@ -14,6 +14,7 @@ import 'package:learn_chess/board/chess_board.dart';
 import 'package:learn_chess/chess/position.dart';
 import 'package:learn_chess/lessons/model.dart';
 import 'package:learn_chess/main.dart';
+import 'package:learn_chess/screens/home_screen.dart' show preloadScreens;
 import 'package:learn_chess/progress/progress.dart';
 import 'package:learn_chess/puzzles/puzzle.dart';
 import 'package:learn_chess/screens/puzzle_screen.dart';
@@ -163,6 +164,7 @@ Widget scoped({
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
+    await preloadScreens();
     if (outDir != null) Directory(outDir!).createSync(recursive: true);
     await loadFonts();
   });

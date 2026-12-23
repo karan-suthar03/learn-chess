@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:learn_chess/app/sound.dart';
 import 'package:learn_chess/lessons/model.dart';
 import 'package:learn_chess/main.dart';
+import 'package:learn_chess/screens/home_screen.dart' show preloadScreens;
 import 'package:learn_chess/progress/progress.dart';
 import 'package:learn_chess/screens/settings_screen.dart';
 import 'package:learn_chess/sync/api.dart';
@@ -59,6 +60,7 @@ void main() {
   late Course course;
 
   setUpAll(() async {
+    await preloadScreens();
     course = await Course.load(rootBundle);
     if (outDir == null) return;
     Directory(outDir!).createSync(recursive: true);

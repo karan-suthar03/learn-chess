@@ -6,10 +6,14 @@ import '../progress/progress.dart';
 import '../screens/lesson_complete_screen.dart';
 // The lesson screen is downloaded with the first lesson.
 import '../screens/lesson_screen.dart' deferred as lessons;
+import '../ui/deferred.dart';
 import 'app_scope.dart';
 
 /// Builds sessions and records their results.
 abstract final class Flows {
+  /// Fetches the lesson screen's code ahead of time (tests).
+  static Future<void> preload() => loadDeferred('lessons', lessons.loadLibrary);
+
   /// Warm-up reviews (if any are due) followed by [lesson].
   static Future<void> startLesson(BuildContext context, Lesson lesson,
       {bool withWarmup = true}) async {
@@ -18,7 +22,7 @@ abstract final class Flows {
     final warmup = withWarmup && !app.progress.isDone(lesson.id);
     // Lessons are fetched when first opened (on the web, one small file).
     if (!await _fetch(context, [
-      lessons.loadLibrary(),
+      loadDeferred('lessons', lessons.loadLibrary),
       app.course.loadLesson(lesson),
       if (warmup) _loadDuePatterns(app, limit: 3),
     ])) {
@@ -33,7 +37,7 @@ abstract final class Flows {
   /// A review-only session.
   static Future<void> startReview(BuildContext context, {int limit = 8}) async {
     final app = AppScope.read(context);
-    if (!await _fetch(context, [lessons.loadLibrary(), _loadDuePatterns(app, limit: limit)])) {
+    if (!await _fetch(context, [loadDeferred('lessons', lessons.loadLibrary), _loadDuePatterns(app, limit: limit)])) {
       return;
     }
     if (!context.mounted) return;

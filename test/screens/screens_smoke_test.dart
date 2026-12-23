@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:learn_chess/app/sound.dart';
 import 'package:learn_chess/lessons/model.dart';
 import 'package:learn_chess/main.dart';
+import 'package:learn_chess/screens/home_screen.dart' show preloadScreens;
 import 'package:learn_chess/progress/progress.dart';
 import 'package:learn_chess/puzzles/puzzle.dart';
 import 'package:material_ui/material_ui.dart';
@@ -66,6 +67,7 @@ Widget wrap(Course c, Progress p) => RepaintBoundary(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
+    await preloadScreens();
     if (outDir == null) return; // Fonts only matter for saved pictures.
     Directory(outDir!).createSync(recursive: true);
     await loadFonts();

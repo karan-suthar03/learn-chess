@@ -483,7 +483,8 @@ class Course {
     return _loading[unit] ??= () async {
       try {
         final full = Unit.fromJson(
-            jsonDecode(await b.loadString('assets/course/$file')) as Map<String, dynamic>);
+            jsonDecode(await b.loadString('assets/course/$file', cache: false))
+                as Map<String, dynamic>);
         final byId = {for (final l in full.lessons) l.id: l};
         for (final l in unit.lessons) {
           final f = byId[l.id];

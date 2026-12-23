@@ -31,8 +31,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final wide = MediaQuery.sizeOf(context).width > 900;
     final pages = [
       const LearnTab(),
-      DeferredWidget(load: play.loadLibrary, builder: () => play.PlayTab()),
-      DeferredWidget(load: stats.loadLibrary, builder: () => stats.ProgressTab()),
+      DeferredWidget(name: 'play', load: play.loadLibrary, builder: () => play.PlayTab()),
+      DeferredWidget(name: 'stats', load: stats.loadLibrary, builder: () => stats.ProgressTab()),
     ];
     final destinations = const [
       (Icons.auto_stories_rounded, Icons.auto_stories_outlined, 'Learn'),
@@ -104,6 +104,14 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+
+/// Fetches the code of every screen that is otherwise downloaded on first
+/// use (tests, which can't wait for it inside a fake clock).
+Future<void> preloadScreens() => Future.wait([
+      loadDeferred('play', play.loadLibrary),
+      loadDeferred('stats', stats.loadLibrary),
+      Flows.preload(),
+    ]);
 
 void openSettings(BuildContext context) => Navigator.of(context)
     .push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
