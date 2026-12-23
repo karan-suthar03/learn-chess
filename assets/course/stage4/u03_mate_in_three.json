@@ -1,0 +1,523 @@
+{
+  "id": "s4u03",
+  "title": "Mating patterns",
+  "subtitle": "Arabian, Anastasia, Boden, Greco, Damiano and mates in three",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s4u03-l1",
+      "title": "Arabian and Anastasia",
+      "goal": "Mate a cornered king with a rook or queen helped by a knight.",
+      "intro": "Some mates come up again and again. Learn their shapes and you will spot them in your own games.",
+      "exercises": [
+        {
+          "id": "s4u03-l1-e1",
+          "type": "show",
+          "fen": "r2r2k1/pp2R2p/2p4B/8/4N3/8/PP3PPP/6K1 w - - 0 25",
+          "prompt": "The Arabian mate: a knight on f6 guards g8 and h7, so a rook on h7 mates a king on h8.",
+          "arrows": [
+            [
+              "e4",
+              "f6",
+              "good"
+            ],
+            [
+              "e7",
+              "h7"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "g8",
+              "kind": "bad"
+            },
+            {
+              "square": "h7",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s4u03-l1-e2",
+          "type": "findMove",
+          "fen": "r2r2k1/pp2R2p/2p4B/8/4N3/8/PP3PPP/6K1 w - - 0 25",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "e4f6",
+            "g8h8",
+            "e7h7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which knight check takes g8 away?",
+            "The bishop already covers g7 and f8."
+          ],
+          "explain": "Nf6+ forces Kh8, because the bishop covers g7 and f8. Then Rxh7 is mate: the knight guards the rook and g8.",
+          "pattern": "arabian-mate"
+        },
+        {
+          "id": "s4u03-l1-e3",
+          "type": "findMove",
+          "fen": "r2r3k/p3R2p/1p6/2p5/4N3/1B5P/PPP2PP1/6K1 w - - 0 28",
+          "prompt": "White to move. Set up the Arabian mate.",
+          "solutions": [
+            "e4f6"
+          ],
+          "hints": [
+            "Which square lets the knight guard both g8 and h7?",
+            "Then the rook on e7 has a target."
+          ],
+          "explain": "Nf6 guards g8 and h7 and threatens Rxh7 mate. Black can only stop it by giving up a lot of material.",
+          "pattern": "arabian-mate"
+        },
+        {
+          "id": "s4u03-l1-e4",
+          "type": "show",
+          "fen": "rq3rk1/pb3ppp/1p1p4/3N3Q/8/5R2/PPP2PPP/2B3K1 w - - 0 16",
+          "prompt": "Anastasia's mate: a knight on e7 guards g8 and g6, and a rook or queen mates on the h-file.",
+          "arrows": [
+            [
+              "d5",
+              "e7",
+              "good"
+            ],
+            [
+              "f3",
+              "h3"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "g8",
+              "kind": "bad"
+            },
+            {
+              "square": "g6",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s4u03-l1-e5",
+          "type": "findMove",
+          "fen": "rq3rk1/pb3ppp/1p1p4/3N3Q/8/5R2/PPP2PPP/2B3K1 w - - 0 16",
+          "prompt": "White to move. Mate in three.",
+          "line": [
+            "d5e7",
+            "g8h8",
+            "h5h7",
+            "h8h7",
+            "f3h3"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Start with a knight check.",
+            "Then a queen sacrifice opens the h-file for your rook."
+          ],
+          "explain": "Ne7+ drives the king to h8 and guards g6 and g8. Qxh7+ drags the king to h7, and Rh3 is mate.",
+          "pattern": "anastasia-mate"
+        },
+        {
+          "id": "s4u03-l1-e6",
+          "type": "quiz",
+          "prompt": "The Arabian mate.",
+          "question": "In the Arabian mate, what does the knight on f6 do?",
+          "choices": [
+            "It guards the rook on h7 and the escape square g8",
+            "It gives the checkmate",
+            "It blocks Black's pawns"
+          ],
+          "answer": 0,
+          "explain": "The rook gives the check. The knight protects it and takes away g8, so the cornered king has nowhere to go.",
+          "pattern": "arabian-mate"
+        }
+      ]
+    },
+    {
+      "id": "s4u03-l2",
+      "title": "Boden, Greco and Damiano",
+      "goal": "Recognise three more classic mates and the sacrifices that set them up.",
+      "intro": "Each of these mates has a shape. Once you know it, the sacrifice that leads to it becomes easy to see.",
+      "exercises": [
+        {
+          "id": "s4u03-l2-e1",
+          "type": "show",
+          "fen": "2kr3r/pp1n1ppp/2b1p3/8/5B1q/5Q2/PPP1BPPP/6K1 w - - 0 18",
+          "prompt": "Boden's mate: two bishops on crossing diagonals trap a king on c8. A queen sacrifice opens the way.",
+          "arrows": [
+            [
+              "f3",
+              "c6",
+              "good"
+            ],
+            [
+              "e2",
+              "a6"
+            ],
+            [
+              "f4",
+              "b8"
+            ]
+          ]
+        },
+        {
+          "id": "s4u03-l2-e2",
+          "type": "findMove",
+          "fen": "2kr3r/pp1n1ppp/2b1p3/8/5B1q/5Q2/PPP1BPPP/6K1 w - - 0 18",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "f3c6",
+            "b7c6",
+            "e2a6"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which capture forces the b7 pawn to move?",
+            "Your f4 bishop already covers b8 and c7."
+          ],
+          "explain": "Qxc6+ forces bxc6 and opens the diagonal to c8. Ba6 is mate: the f4 bishop covers b8 and c7, and Black's own pieces block d7 and d8.",
+          "pattern": "boden-mate"
+        },
+        {
+          "id": "s4u03-l2-e3",
+          "type": "findMove",
+          "fen": "r4r1k/pbq3pp/1ppp4/4N3/2B5/2PQ4/PP3PPP/R1B3K1 w - - 0 15",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "e5g6",
+            "h7g6",
+            "d3h3"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Your bishop on c4 already covers g8.",
+            "Which knight check forces the h-pawn to open the file?"
+          ],
+          "explain": "Ng6+ forces hxg6, since g8 is covered by the bishop. The h-file is now open, and Qh3 is mate. This is Greco's mate.",
+          "pattern": "greco-mate"
+        },
+        {
+          "id": "s4u03-l2-e4",
+          "type": "findMove",
+          "fen": "r4rk1/pb2q1p1/1p2p1P1/8/8/2P4R/PP3P1P/3Q2K1 w - - 0 25",
+          "prompt": "White to move. Mate in three.",
+          "line": [
+            "h3h8",
+            "g8h8",
+            "d1h5",
+            "h8g8",
+            "h5h7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Your pawn on g6 guards f7 and h7.",
+            "A rook sacrifice brings the king to the corner."
+          ],
+          "explain": "Rh8+ drags the king to h8. Qh5+ drives it back to g8, and Qh7 is mate: the g6 pawn guards the queen and f7. This is Damiano's mate.",
+          "pattern": "damiano-mate"
+        },
+        {
+          "id": "s4u03-l2-e5",
+          "type": "quiz",
+          "prompt": "Boden's mate.",
+          "question": "Which pieces give Boden's mate?",
+          "choices": [
+            "Two bishops on crossing diagonals",
+            "Two rooks on the back row",
+            "A queen and a knight"
+          ],
+          "answer": 0,
+          "explain": "In Boden's mate one bishop gives check and the other covers the escape squares on the crossing diagonal.",
+          "pattern": "boden-mate"
+        }
+      ]
+    },
+    {
+      "id": "s4u03-l3",
+      "title": "Queen sacrifices",
+      "goal": "Give up your queen when the pieces left behind can mate.",
+      "intro": "The queen is your strongest piece, but checkmate ends the game. If a queen sacrifice forces mate, it is the best move on the board.",
+      "exercises": [
+        {
+          "id": "s4u03-l3-e1",
+          "type": "show",
+          "fen": "r1b2r1k/pp4pp/1q1p3N/3Q4/8/8/PPP2PPP/5RK1 w - - 0 20",
+          "prompt": "The knight guards g8, so only the rook can take a queen on g8, and then it walls in its own king.",
+          "arrows": [
+            [
+              "d5",
+              "g8",
+              "good"
+            ],
+            [
+              "h6",
+              "f7"
+            ]
+          ]
+        },
+        {
+          "id": "s4u03-l3-e2",
+          "type": "findMove",
+          "fen": "r1b2r1k/pp4pp/1q1p3N/3Q4/8/8/PPP2PPP/5RK1 w - - 0 20",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "d5g8",
+            "f8g8",
+            "h6f7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which check can the king not answer by taking?",
+            "After the rook takes, where does the knight go?"
+          ],
+          "explain": "Qg8+ must be taken by the rook. Then Nf7 is mate: the king is smothered by its own rook and pawns.",
+          "pattern": "smothered-mate"
+        },
+        {
+          "id": "s4u03-l3-e3",
+          "type": "findMove",
+          "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+          "prompt": "White to move. Black just took your queen. Mate in two.",
+          "line": [
+            "c4f7",
+            "e8e7",
+            "c3d5"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which capture gives check and can't be taken back?",
+            "Then one more knight move covers the last squares."
+          ],
+          "explain": "Bxf7+ forces ...Ke7, because the knight on e5 guards f7. Nd5 is mate: every square around the king is covered. This is Legal's mate.",
+          "pattern": "legals-mate"
+        },
+        {
+          "id": "s4u03-l3-e4",
+          "type": "findMove",
+          "fen": "6k1/ppp1bppp/5q2/5b1Q/8/2B1P3/PP1N1PPP/2KR3R b - - 0 18",
+          "prompt": "Black to move. Mate in two.",
+          "line": [
+            "f6c3",
+            "b2c3",
+            "e7a3"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which queen capture opens the diagonal to c1?"
+          ],
+          "explain": "...Qxc3+ forces bxc3. Then ...Ba3 is mate: the f5 bishop covers b1 and c2. Boden's mate again.",
+          "pattern": "boden-mate"
+        },
+        {
+          "id": "s4u03-l3-e5",
+          "type": "quiz",
+          "prompt": "Legal's mate.",
+          "question": "In Legal's mate, why can White let the queen be taken?",
+          "choices": [
+            "Because the minor pieces then give a forced mate",
+            "Because the queen was trapped anyway",
+            "Because it leads to a draw"
+          ],
+          "answer": 0,
+          "explain": "Material doesn't matter once mate is forced. White gives the queen and the bishop and knights finish the game.",
+          "pattern": "legals-mate"
+        }
+      ]
+    },
+    {
+      "id": "s4u03-l4",
+      "title": "Mate in three",
+      "goal": "Find three-move mates where every move is forcing.",
+      "intro": "In a mate in three, each move must leave your opponent no choice. Look at checks first, even ones that give up a big piece.",
+      "exercises": [
+        {
+          "id": "s4u03-l4-e1",
+          "type": "show",
+          "fen": "r4rk1/p1qn1p1p/bp1pp1p1/7Q/8/1P3R2/PBP2PPP/R5K1 w - - 0 18",
+          "prompt": "Qxh7+ drags the king out, Rh3+ chases it back, and the bishop on b2 guards h8 for the final blow.",
+          "arrows": [
+            [
+              "h5",
+              "h7",
+              "good"
+            ],
+            [
+              "f3",
+              "h3"
+            ],
+            [
+              "b2",
+              "h8"
+            ]
+          ]
+        },
+        {
+          "id": "s4u03-l4-e2",
+          "type": "findMove",
+          "fen": "r4rk1/p1qn1p1p/bp1pp1p1/7Q/8/1P3R2/PBP2PPP/R5K1 w - - 0 18",
+          "prompt": "White to move. Mate in three.",
+          "line": [
+            "h5h7",
+            "g8h7",
+            "f3h3",
+            "h7g8",
+            "h3h8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Black just kicked your queen with ...g6. Is there a check?",
+            "The bishop on b2 points at h8."
+          ],
+          "explain": "Qxh7+ drags the king to h7. Rh3+ forces it back to g8, and Rh8 is mate: the bishop on b2 guards h8.",
+          "pattern": "mate-in-three"
+        },
+        {
+          "id": "s4u03-l4-e3",
+          "type": "findMove",
+          "fen": "3q2k1/pp3p1p/2p4r/8/8/1P2P1p1/PB2Q1P1/R4RK1 b - - 0 25",
+          "prompt": "Black to move. Mate in three.",
+          "line": [
+            "h6h1",
+            "g1h1",
+            "d8h4",
+            "h1g1",
+            "h4h2"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Black's pawn on g3 guards f2 and h2.",
+            "Start with a rook sacrifice."
+          ],
+          "explain": "...Rh1+ drags the king to h1. ...Qh4+ drives it back to g1, and ...Qh2 is mate, guarded by the g3 pawn.",
+          "pattern": "damiano-mate"
+        },
+        {
+          "id": "s4u03-l4-e4",
+          "type": "findMove",
+          "fen": "2b3k1/ppp2ppp/5r2/8/3n3q/1P1P4/PB3PPP/RQ3RK1 b - - 0 16",
+          "prompt": "Black to move. Mate in three.",
+          "line": [
+            "d4e2",
+            "g1h1",
+            "h4h2",
+            "h1h2",
+            "f6h6"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Start with a knight check.",
+            "Then give the queen to open the h-file."
+          ],
+          "explain": "...Ne2+ drives the king to h1. ...Qxh2+ drags it to h2, and ...Rh6 is mate: the knight guards g1 and g3.",
+          "pattern": "anastasia-mate"
+        },
+        {
+          "id": "s4u03-l4-e5",
+          "type": "quiz",
+          "prompt": "How to search.",
+          "question": "Looking for a mate in three, which moves do you check first?",
+          "choices": [
+            "Checks, even ones that give up material",
+            "Quiet pawn moves",
+            "Moves that defend your own king"
+          ],
+          "answer": 0,
+          "explain": "Checks leave the opponent the fewest replies, so they are the fastest to calculate. Captures and threats come next.",
+          "pattern": "mate-in-three"
+        }
+      ]
+    },
+    {
+      "id": "s4u03-l5",
+      "title": "Review: mating patterns",
+      "goal": "Find the mate when nobody tells you which pattern it is.",
+      "intro": "Mixed mates, for both colours. Look at where the king can run, and which of your pieces can take those squares away.",
+      "exercises": [
+        {
+          "id": "s4u03-l5-e1",
+          "type": "findMove",
+          "fen": "5rk1/ppp2ppp/8/8/3q4/1Q1P3n/PP4PP/R1B2R1K b - - 0 20",
+          "prompt": "Black to move. Mate in two.",
+          "line": [
+            "d4g1",
+            "f1g1",
+            "h3f2"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which queen check can the king not take?"
+          ],
+          "explain": "...Qg1+ must be taken by the rook, and ...Nf2 is mate. The king is smothered by its own pieces.",
+          "pattern": "smothered-mate"
+        },
+        {
+          "id": "s4u03-l5-e2",
+          "type": "findMove",
+          "fen": "r1b3k1/pp3ppp/2pq4/2b5/4n3/1PPP4/PBQ3PP/R4R1K b - - 0 15",
+          "prompt": "Black to move. Mate in two.",
+          "line": [
+            "e4g3",
+            "h2g3",
+            "d6h6"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Your bishop on c5 covers g1."
+          ],
+          "explain": "...Ng3+ forces hxg3 and opens the h-file. ...Qh6 is mate, because the bishop covers g1.",
+          "pattern": "greco-mate"
+        },
+        {
+          "id": "s4u03-l5-e3",
+          "type": "findMove",
+          "fen": "6k1/pp3ppp/8/4n3/8/2P4b/PP2r2P/R2R2K1 b - - 0 25",
+          "prompt": "Black to move. Mate in two.",
+          "line": [
+            "e5f3",
+            "g1h1",
+            "e2h2"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which knight check takes g1 away?"
+          ],
+          "explain": "...Nf3+ forces Kh1, since the bishop covers g2 and f1. Then ...Rxh2 is mate, with the knight guarding the rook and g1.",
+          "pattern": "arabian-mate"
+        },
+        {
+          "id": "s4u03-l5-e4",
+          "type": "findMove",
+          "fen": "r5k1/pbp2ppp/1p3r2/8/7q/BP1PP1P1/P1QN1P1P/R4RK1 b - - 0 18",
+          "prompt": "Black to move. Mate in three.",
+          "line": [
+            "h4h2",
+            "g1h2",
+            "f6h6",
+            "h2g1",
+            "h6h1"
+          ],
+          "goal": "mate",
+          "hints": [
+            "The bishop on b7 points at h1."
+          ],
+          "explain": "...Qxh2+ drags the king to h2, ...Rh6+ chases it back to g1, and ...Rh1 is mate with the bishop guarding h1.",
+          "pattern": "mate-in-three"
+        },
+        {
+          "id": "s4u03-l5-e5",
+          "type": "quiz",
+          "prompt": "Name the mate.",
+          "question": "King on h8, pawn on g7, your bishop covers g8, and your queen checks down the open h-file. Which mate is it?",
+          "choices": [
+            "Greco's mate",
+            "Boden's mate",
+            "The Arabian mate"
+          ],
+          "answer": 0,
+          "explain": "Greco's mate: the bishop takes g8, the king's own pawn blocks g7, and the queen or rook mates on the h-file.",
+          "pattern": "greco-mate"
+        }
+      ]
+    }
+  ]
+}
