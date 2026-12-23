@@ -159,6 +159,46 @@ More on the answers:
   transaction and checks it (status still `active`, `ply` equal to the
   number of moves), so two requests can't both win.
 
+### How the app side is built (lib/online)
+
+- `online_api.dart`: `OnlineApi`, the client for the `/api/online` routes
+  and the records API reads (a game with `expand=white,black`, a challenge,
+  open challenges, friends, a player). It takes the account's session token
+  from the sync service and uses the same `ApiException` kinds as
+  `lib/sync/api.dart`, with the server's own message when it has one. Every
+  answer's `serverNow` lines up a clock offset (the fastest answer of the
+  last minute wins), so clocks show the server's time.
+- `realtime.dart`: PocketBase realtime over SSE (`GET /api/realtime`, then
+  `POST /api/realtime` with the clientId and topics). Screens `watch` a topic
+  with a way to read it again: `games/{id}`, `games`, `challenges` and
+  `friends` (with `?options={"query":{"expand":...}}`), and `players/{id}`
+  for the opponent's `seenAt`. A dropped stream reconnects after 1, 2, 4 ...
+  up to 30 s and subscribes again; until then each watch is polled (a game
+  every 1.5 s, lists every 10 s). While the stream is up, a slow safety poll
+  still runs in case the connection died quietly.
+- `server_game.dart`: `ServerGame`, the `LiveGame` for a game on the server.
+  Moves show at once and are taken back when refused (a 409 reads the game
+  again); clocks count down from `whiteMs`/`blackMs` and `turnStartedAt`;
+  `moveDeadline` shows the first-move limit and a daily game's days left
+  (from `deadlineAt`); the opponent counts as away 30 s after their last
+  `seenAt`, and the win can be claimed then (live games, both sides moved,
+  their move). It pings every 20 s. Rematch asks, then waits for the
+  challenge to be accepted.
+- `game_screen.dart`: `OnlineGameScreen`, shared with Lichess. No coach
+  hints, evaluations or engine help while playing a person. At the end:
+  result, rating change, "Review with your coach" (the first review of a game
+  saves its mistakes as practice, like games against the computer players),
+  rematch and back. Leaving an active game asks first.
+- `online_screen.dart`: the online page (quick game, play a friend by name,
+  link or code, live or daily, challenges, friends, your games, ratings,
+  leaderboard, and the way to Lichess). `online_entry.dart` opens it after a
+  one-time age check; `play_people_card.dart` is the card in the Play tab.
+- `online_local.dart`: kept on the device only, not synced: the age check
+  answer (asked per device, since a family may share one), which online games
+  were reviewed, and a challenge link the web app was opened with
+  (`?challenge=<id>`), kept until the learner is past the welcome screen,
+  online is open and they're logged in.
+
 ## Lichess (lib/lichess)
 
 - Sign in with OAuth 2 PKCE at lichess.org. Lichess needs no app
