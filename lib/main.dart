@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,6 +7,7 @@ import 'app/smooth_wheel.dart';
 import 'app/sound.dart';
 import 'app/theme.dart';
 import 'lessons/model.dart';
+import 'online/online_local.dart';
 import 'progress/progress.dart';
 import 'puzzles/puzzle.dart';
 import 'screens/account_screen.dart';
@@ -23,6 +25,13 @@ Future<void> main() async {
   final courseFuture = Course.load(rootBundle);
   await progress.load();
   final course = await courseFuture;
+  // A challenge link (https://.../?challenge=<id>) waits until it can be
+  // shown, after the welcome screen.
+  await OnlineLocal.instance.load();
+  if (kIsWeb) {
+    final challenge = readChallengeCode(Uri.base.queryParameters['challenge'] ?? '');
+    if (challenge != null) await OnlineLocal.instance.keepChallenge(challenge);
+  }
   SyncService? sync;
   if (syncUrl.isNotEmpty) {
     sync = SyncService(api: ChessApi(syncUrl), progress: progress);

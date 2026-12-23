@@ -6,6 +6,7 @@ import '../app/theme.dart';
 import '../board/chess_board.dart';
 import '../chess/position.dart';
 import '../lessons/model.dart';
+import '../online/online_local.dart';
 import '../progress/progress.dart';
 import '../ui/deferred.dart';
 import '../ui/widgets.dart';
@@ -24,6 +25,25 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // A challenge link the app was opened with (web) is shown once the
+    // learner is past the welcome screen.
+    if (OnlineLocal.instance.pendingChallenge != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _pendingChallenge());
+    }
+  }
+
+  Future<void> _pendingChallenge() async {
+    try {
+      await loadDeferred('play', play.loadLibrary);
+    } catch (_) {
+      return;
+    }
+    if (mounted) await play.openPendingChallenge(context);
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -11,6 +11,7 @@ import '../chess/position.dart';
 import '../engine/bot.dart';
 import '../engine/club_bot.dart';
 import '../engine/coach.dart' as coach;
+import '../online/play_people_card.dart';
 import '../progress/glicko2.dart';
 import '../progress/progress.dart';
 import '../ui/widgets.dart';
@@ -84,6 +85,10 @@ Opponent recommendedOpponent(Progress progress) {
   return best;
 }
 
+/// Shows a challenge link the app was opened with (see play_people_card.dart).
+/// Here so the home screen can reach it through this deferred library.
+Future<void> openPendingChallenge(BuildContext context) => handlePendingChallenge(context);
+
 class PlayTab extends StatelessWidget {
   const PlayTab({super.key});
 
@@ -136,8 +141,11 @@ class PlayTab extends StatelessWidget {
                         later: !opponentOpen(o, progress),
                       ),
                     ),
+                // People come after the computer players: learning first.
+                const SizedBox(height: Gap.l),
+                const PlayPeopleCard(),
                 if (progress.games.isNotEmpty) ...[
-                  const SizedBox(height: Gap.l),
+                  const SizedBox(height: Gap.xl),
                   Text('Your games', style: context.text.titleMedium),
                   const SizedBox(height: Gap.m),
                   for (final g in progress.games.take(15))
