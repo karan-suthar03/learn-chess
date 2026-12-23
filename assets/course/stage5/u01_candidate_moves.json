@@ -264,7 +264,7 @@
             "Where is the black king?",
             "Is there a check along a file?"
           ],
-          "explain": "Rh1+ forces Bh2, and then Rxh2 is mate. Always check every check before you settle.",
+          "explain": "After Rh1+ the king is lost: Bh2 Rxh2 is mate, and Kg4 runs into mate too. Check every check before you settle.",
           "pattern": "candidate-moves"
         },
         {

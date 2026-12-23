@@ -53,7 +53,7 @@
           ],
           "hints": [
             "Which pawn can attack two black pawns at once?",
-            "Push the middle pawn, even though it can be taken."
+            "Which pawn can you offer so that a neighbour gets through?"
           ],
           "wrong": {
             "a5a6": "After a6 bxa6 White is a pawn down and nothing runs through.",
@@ -75,7 +75,7 @@
             "c5c6"
           ],
           "hints": [
-            "Start with the middle pawn.",
+            "Which pawn starts the breakthrough?",
             "After cxb6, attack the b7 pawn the same way."
           ],
           "explain": "Two pawns were given up, and the c-pawn now has a clear road to c8. The black king is much too far away to stop it.",
@@ -128,7 +128,7 @@
           ],
           "hints": [
             "The same idea works on any three files.",
-            "Push the middle pawn."
+            "Which pawn would attack two white pawns at once?"
           ],
           "explain": "g3 works like b6: if fxg3 then h3, and if hxg3 then f3. One black pawn reaches the first row long before the white king arrives.",
           "pattern": "breakthrough"
