@@ -38,22 +38,22 @@ String dayLabel(DateTime day, DateTime now) {
 }
 
 Color areaColor(Palette p, ActivityArea a) => switch (a) {
-      ActivityArea.lessons => p.moss,
-      ActivityArea.reviews => p.sky,
-      ActivityArea.puzzles => p.amber,
-      ActivityArea.games => p.clay,
-      ActivityArea.drills => p.inkSoft,
-      ActivityArea.other => p.inkFaint,
-    };
+  ActivityArea.lessons => p.moss,
+  ActivityArea.reviews => p.sky,
+  ActivityArea.puzzles => p.amber,
+  ActivityArea.games => p.clay,
+  ActivityArea.drills => p.inkSoft,
+  ActivityArea.other => p.inkFaint,
+};
 
 IconData areaIcon(ActivityArea a) => switch (a) {
-      ActivityArea.lessons => Icons.auto_stories_rounded,
-      ActivityArea.reviews => Icons.autorenew_rounded,
-      ActivityArea.puzzles => Icons.extension_rounded,
-      ActivityArea.games => Icons.sports_esports_rounded,
-      ActivityArea.drills => Icons.visibility_rounded,
-      ActivityArea.other => Icons.timer_outlined,
-    };
+  ActivityArea.lessons => Icons.auto_stories_rounded,
+  ActivityArea.reviews => Icons.autorenew_rounded,
+  ActivityArea.puzzles => Icons.extension_rounded,
+  ActivityArea.games => Icons.sports_esports_rounded,
+  ActivityArea.drills => Icons.visibility_rounded,
+  ActivityArea.other => Icons.timer_outlined,
+};
 
 String _plural(int n, String one, [String? many]) =>
     '$n ${n == 1 ? one : (many ?? '${one}s')}';
@@ -68,8 +68,9 @@ String weekLine(WeekSummary w) {
   return parts.join(' · ');
 }
 
-Future<void> openTrainingLog(BuildContext context) => Navigator.of(context)
-    .push(MaterialPageRoute(builder: (_) => const TrainingLogScreen()));
+Future<void> openTrainingLog(BuildContext context) =>
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const TrainingLogScreen()));
 
 // Progress tab section -----------------------------------------------------------
 
@@ -94,7 +95,8 @@ class TrainingSection extends StatelessWidget {
         const SizedBox(height: Gap.m),
         Semantics(
           button: true,
-          label: 'Your training log. This week ${formatMinutes(week.minutes)}. '
+          label:
+              'Your training log. This week ${formatMinutes(week.minutes)}. '
               '$compare. ${line.isEmpty ? '' : '$line.'}',
           excludeSemantics: true,
           child: Panel(
@@ -108,12 +110,18 @@ class TrainingSection extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('THIS WEEK',
-                              style: context.text.labelSmall!
-                                  .copyWith(color: p.moss, letterSpacing: 0.8)),
+                          Text(
+                            'THIS WEEK',
+                            style: context.text.labelSmall!.copyWith(
+                              color: p.moss,
+                              letterSpacing: 0.8,
+                            ),
+                          ),
                           const SizedBox(height: 2),
-                          Text(formatMinutes(week.minutes),
-                              style: context.text.headlineMedium),
+                          Text(
+                            formatMinutes(week.minutes),
+                            style: context.text.headlineMedium,
+                          ),
                           Text(compare, style: context.text.bodySmall),
                         ],
                       ),
@@ -178,9 +186,9 @@ class WeeklyFocusCard extends StatelessWidget {
     final p = context.palette;
     final app = context.app;
     final theme = themeFor(focus, app.puzzles);
-    final reason =
-        focus.reason[0].toUpperCase() + focus.reason.substring(1);
-    final seen = 'It came up in ${focus.gamesWithIt} of the '
+    final reason = focus.reason[0].toUpperCase() + focus.reason.substring(1);
+    final seen =
+        'It came up in ${focus.gamesWithIt} of the '
         '${_plural(focus.reviewedGames, 'game')} you reviewed this week.';
     return Panel(
       borderColor: p.amber.withValues(alpha: 0.45),
@@ -189,7 +197,8 @@ class WeeklyFocusCard extends StatelessWidget {
         children: [
           Semantics(
             container: true,
-            label: 'Weekly focus. This week, your games were mostly lost to: '
+            label:
+                'Weekly focus. This week, your games were mostly lost to: '
                 '${focus.reason}. $seen',
             excludeSemantics: true,
             child: Column(
@@ -204,19 +213,27 @@ class WeeklyFocusCard extends StatelessWidget {
                         color: p.amberSoft,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Icon(Icons.track_changes_rounded,
-                          size: 18, color: p.amber),
+                      child: Icon(
+                        Icons.track_changes_rounded,
+                        size: 18,
+                        color: p.amber,
+                      ),
                     ),
                     const SizedBox(width: Gap.m),
-                    Text('WEEKLY FOCUS',
-                        style: context.text.labelSmall!
-                            .copyWith(color: p.amber, letterSpacing: 0.8)),
+                    Text(
+                      'WEEKLY FOCUS',
+                      style: context.text.labelSmall!.copyWith(
+                        color: p.amber,
+                        letterSpacing: 0.8,
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: Gap.m),
-                Text('This week, your games were mostly lost to:',
-                    style:
-                        context.text.bodyMedium!.copyWith(color: p.inkSoft)),
+                Text(
+                  'This week, your games were mostly lost to:',
+                  style: context.text.bodyMedium!.copyWith(color: p.inkSoft),
+                ),
                 const SizedBox(height: 2),
                 Text(reason, style: context.text.headlineSmall),
                 const SizedBox(height: Gap.xs),
@@ -244,13 +261,15 @@ class WeeklyFocusCard extends StatelessWidget {
     if (bank == null) return;
     final set = themeSet(app.progress, bank, theme);
     if (set.isEmpty) return;
-    Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => PuzzleScreen(
-        set: PuzzleListSet(patternName(theme), [
-          for (final x in set) PuzzleTask.fromPuzzle(x),
-        ]),
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PuzzleScreen(
+          set: PuzzleListSet(patternName(theme), [
+            for (final x in set) PuzzleTask.fromPuzzle(x),
+          ]),
+        ),
       ),
-    ));
+    );
   }
 }
 
@@ -279,38 +298,42 @@ class AreaSplitBar extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          LayoutBuilder(builder: (context, c) {
-            const gap = 3.0;
-            final usable = c.maxWidth - gap * (parts.length - 1).clamp(0, 9);
-            return ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Container(
-                height: 14,
-                color: p.line,
-                child: Row(
-                  children: [
-                    for (var i = 0; i < parts.length; i++) ...[
-                      if (i > 0) const SizedBox(width: gap),
-                      TweenAnimationBuilder<double>(
-                        tween: Tween(begin: 0, end: 1),
-                        duration: Motion.slow,
-                        curve: Motion.curve,
-                        builder: (_, t, _) => AnimatedContainer(
+          LayoutBuilder(
+            builder: (context, c) {
+              const gap = 3.0;
+              final usable = c.maxWidth - gap * (parts.length - 1).clamp(0, 9);
+              return ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Container(
+                  height: 14,
+                  color: p.line,
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < parts.length; i++) ...[
+                        if (i > 0) const SizedBox(width: gap),
+                        TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0, end: 1),
                           duration: Motion.slow,
                           curve: Motion.curve,
-                          width: total == 0
-                              ? 0
-                              : (usable * parts[i].$2 / total * t)
-                                  .clamp(0, usable),
-                          color: areaColor(p, parts[i].$1),
+                          builder: (_, t, _) => AnimatedContainer(
+                            duration: Motion.slow,
+                            curve: Motion.curve,
+                            width: total == 0
+                                ? 0
+                                : (usable * parts[i].$2 / total * t).clamp(
+                                    0,
+                                    usable,
+                                  ),
+                            color: areaColor(p, parts[i].$1),
+                          ),
                         ),
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-            );
-          }),
+              );
+            },
+          ),
           if (showLegend) ...[
             const SizedBox(height: Gap.m),
             Wrap(
@@ -332,9 +355,12 @@ class AreaSplitBar extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(a.label, style: context.text.labelMedium),
                       const SizedBox(width: 4),
-                      Text(formatMinutes(m),
-                          style: context.text.labelMedium!
-                              .copyWith(color: p.inkFaint)),
+                      Text(
+                        formatMinutes(m),
+                        style: context.text.labelMedium!.copyWith(
+                          color: p.inkFaint,
+                        ),
+                      ),
                     ],
                   ),
               ],
@@ -412,7 +438,8 @@ class _TrainingLogScreenState extends State<TrainingLogScreen> {
     return Scaffold(
       backgroundColor: p.paper,
       appBar: AppBar(
-          title: Text('Your training', style: context.text.headlineSmall)),
+        title: Text('Your training', style: context.text.headlineSmall),
+      ),
       body: SafeArea(
         top: false,
         child: ListView(
@@ -427,8 +454,9 @@ class _TrainingLogScreenState extends State<TrainingLogScreen> {
                     padding: const EdgeInsets.fromLTRB(Gap.s, 0, Gap.s, Gap.l),
                     child: Text(
                       'A quiet record of your practice. Small, steady sessions add up.',
-                      style:
-                          context.text.bodyMedium!.copyWith(color: p.inkSoft),
+                      style: context.text.bodyMedium!.copyWith(
+                        color: p.inkSoft,
+                      ),
                     ),
                   ),
                   _WeekCompare(week: week, last: last),
@@ -437,19 +465,24 @@ class _TrainingLogScreenState extends State<TrainingLogScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Where your time went',
-                            style: context.text.titleMedium),
+                        Text(
+                          'Where your time went',
+                          style: context.text.titleMedium,
+                        ),
                         const SizedBox(height: Gap.xs),
-                        Text('This week, by kind of practice.',
-                            style: context.text.bodySmall),
+                        Text(
+                          'This week, by kind of practice.',
+                          style: context.text.bodySmall,
+                        ),
                         const SizedBox(height: Gap.l),
                         if (week.loggedMinutes > 0)
                           AreaSplitBar(byArea: week.byArea)
                         else
                           Text(
                             'The split fills in as you practise this week.',
-                            style: context.text.bodyMedium!
-                                .copyWith(color: p.inkSoft),
+                            style: context.text.bodyMedium!.copyWith(
+                              color: p.inkSoft,
+                            ),
                           ),
                       ],
                     ),
@@ -475,8 +508,9 @@ class _TrainingLogScreenState extends State<TrainingLogScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: Gap.s),
                       child: Text(
                         'Earlier days will gather here.',
-                        style: context.text.bodyMedium!
-                            .copyWith(color: p.inkSoft),
+                        style: context.text.bodyMedium!.copyWith(
+                          color: p.inkSoft,
+                        ),
                       ),
                     )
                   else ...[
@@ -487,8 +521,10 @@ class _TrainingLogScreenState extends State<TrainingLogScreen> {
                       ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Gap.s),
-                      child: Text('Showing the last two weeks.',
-                          style: context.text.labelSmall),
+                      child: Text(
+                        'Showing the last two weeks.',
+                        style: context.text.labelSmall,
+                      ),
                     ),
                   ],
                 ],
@@ -509,14 +545,34 @@ class _WeekCompare extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stats = [
-      _Stat('Minutes', week.minutes.round(), last.minutes.round(),
-          Icons.schedule_rounded, context.palette.moss),
-      _Stat('Lessons', week.lessons, last.lessons, Icons.auto_stories_rounded,
-          context.palette.moss),
-      _Stat('Puzzles solved', week.puzzlesSolved, last.puzzlesSolved,
-          Icons.extension_rounded, context.palette.amber),
-      _Stat('Games played', week.games, last.games,
-          Icons.sports_esports_rounded, context.palette.clay),
+      _Stat(
+        'Minutes',
+        week.minutes.round(),
+        last.minutes.round(),
+        Icons.schedule_rounded,
+        context.palette.moss,
+      ),
+      _Stat(
+        'Lessons',
+        week.lessons,
+        last.lessons,
+        Icons.auto_stories_rounded,
+        context.palette.moss,
+      ),
+      _Stat(
+        'Puzzles solved',
+        week.puzzlesSolved,
+        last.puzzlesSolved,
+        Icons.extension_rounded,
+        context.palette.amber,
+      ),
+      _Stat(
+        'Games played',
+        week.games,
+        last.games,
+        Icons.sports_esports_rounded,
+        context.palette.clay,
+      ),
     ];
     return Panel(
       child: Column(
@@ -531,17 +587,20 @@ class _WeekCompare extends StatelessWidget {
             ],
           ),
           const SizedBox(height: Gap.l),
-          LayoutBuilder(builder: (context, c) {
-            final perRow = c.maxWidth >= 520 ? 4 : 2;
-            final w = (c.maxWidth - Gap.m * (perRow - 1)) / perRow;
-            return Wrap(
-              spacing: Gap.m,
-              runSpacing: Gap.m,
-              children: [
-                for (final s in stats) SizedBox(width: w, child: _StatTile(s)),
-              ],
-            );
-          }),
+          LayoutBuilder(
+            builder: (context, c) {
+              final perRow = c.maxWidth >= 520 ? 4 : 2;
+              final w = (c.maxWidth - Gap.m * (perRow - 1)) / perRow;
+              return Wrap(
+                spacing: Gap.m,
+                runSpacing: Gap.m,
+                children: [
+                  for (final s in stats)
+                    SizedBox(width: w, child: _StatTile(s)),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );
@@ -568,10 +627,10 @@ class _StatTile extends StatelessWidget {
     final compare = s.before == 0 && s.now == 0
         ? 'Nothing yet'
         : up
-            ? 'Up from ${s.before}'
-            : s.now == s.before
-                ? 'Same as last week'
-                : 'Last week ${s.before}';
+        ? 'Up from ${s.before}'
+        : s.now == s.before
+        ? 'Same as last week'
+        : 'Last week ${s.before}';
     return Semantics(
       label: '${s.label}: ${s.now} this week, ${s.before} last week',
       excludeSemantics: true,
@@ -590,18 +649,21 @@ class _StatTile extends StatelessWidget {
               tween: Tween(begin: 0, end: s.now.toDouble()),
               duration: Motion.slow,
               curve: Motion.curve,
-              builder: (_, v, _) => Text('${v.round()}',
-                  style: context.text.headlineMedium),
+              builder: (_, v, _) =>
+                  Text('${v.round()}', style: context.text.headlineMedium),
             ),
-            Text(s.label,
-                style: context.text.bodySmall,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis),
+            Text(
+              s.label,
+              style: context.text.bodySmall,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             const SizedBox(height: 2),
             Text(
               compare,
-              style: context.text.labelSmall!
-                  .copyWith(color: up ? p.moss : p.inkFaint),
+              style: context.text.labelSmall!.copyWith(
+                color: up ? p.moss : p.inkFaint,
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -639,8 +701,7 @@ class _TodayPanel extends StatelessWidget {
             )
           else ...[
             for (final e in entries) _EntryRow(entry: e),
-            if (entries.isEmpty)
-              _LegacyRow(minutes: log!.minutes),
+            if (entries.isEmpty) _LegacyRow(minutes: log!.minutes),
           ],
           const SizedBox(height: Gap.m),
           const Divider(),
@@ -650,8 +711,8 @@ class _TodayPanel extends StatelessWidget {
               Icon(Icons.edit_note_rounded, color: p.inkSoft, size: 22),
               const SizedBox(width: Gap.s),
               Expanded(
-                  child: Text('A note for today',
-                      style: context.text.titleSmall)),
+                child: Text('A note for today', style: context.text.titleSmall),
+              ),
               AnimatedOpacity(
                 opacity: saved ? 1 : 0,
                 duration: Motion.medium,
@@ -660,9 +721,10 @@ class _TodayPanel extends StatelessWidget {
                   children: [
                     Icon(Icons.check_rounded, size: 16, color: p.moss),
                     const SizedBox(width: 2),
-                    Text('Saved',
-                        style: context.text.labelMedium!
-                            .copyWith(color: p.moss)),
+                    Text(
+                      'Saved',
+                      style: context.text.labelMedium!.copyWith(color: p.moss),
+                    ),
                   ],
                 ),
               ),
@@ -690,9 +752,9 @@ class _NoteField extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     OutlineInputBorder border(Color c) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(Radii.m),
-          borderSide: BorderSide(color: c, width: 1.5),
-        );
+      borderRadius: BorderRadius.circular(Radii.m),
+      borderSide: BorderSide(color: c, width: 1.5),
+    );
     return TextField(
       controller: controller,
       onChanged: onChanged,
@@ -740,8 +802,10 @@ class _DayCard extends StatelessWidget {
                 ),
               ),
               if (log.minutes >= 0.5)
-                Text(formatMinutes(log.minutes),
-                    style: context.text.labelMedium),
+                Text(
+                  formatMinutes(log.minutes),
+                  style: context.text.labelMedium,
+                ),
               IconButton(
                 tooltip: log.note == null
                     ? 'Add a note for $label'
@@ -801,8 +865,10 @@ class _NoteQuote extends StatelessWidget {
               ),
               child: Text(
                 text,
-                style: context.text.bodyMedium!
-                    .copyWith(fontStyle: FontStyle.italic, color: p.inkSoft),
+                style: context.text.bodyMedium!.copyWith(
+                  fontStyle: FontStyle.italic,
+                  color: p.inkSoft,
+                ),
               ),
             ),
           ),
@@ -822,7 +888,8 @@ Future<void> editDayNote(BuildContext context, String day, String label) async {
     backgroundColor: context.palette.surface,
     builder: (ctx) => _NoteSheet(
       initial: progress.dayNote(day),
-      title: 'A note for '
+      title:
+          'A note for '
           '${label == 'Today' || label == 'Yesterday' ? label.toLowerCase() : label}',
     ),
   );
@@ -851,39 +918,38 @@ class _NoteSheetState extends State<_NoteSheet> {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding:
-            EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(Gap.xl, 0, Gap.xl, Gap.xl),
-            child: Readable(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(widget.title, style: context.text.headlineSmall),
-                  const SizedBox(height: Gap.m),
-                  _NoteField(controller: _controller, autofocus: true),
-                  const SizedBox(height: Gap.l),
-                  BigButton(
-                    label: 'Save note',
-                    onPressed: () => Navigator.pop(context, _controller.text),
-                  ),
-                  if (widget.initial != null) ...[
-                    const SizedBox(height: Gap.s),
-                    Center(
-                      child: TextButton(
-                        onPressed: () => Navigator.pop(context, ''),
-                        child: const Text('Remove note'),
-                      ),
-                    ),
-                  ],
-                ],
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    child: SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(Gap.xl, 0, Gap.xl, Gap.xl),
+        child: Readable(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(widget.title, style: context.text.headlineSmall),
+              const SizedBox(height: Gap.m),
+              _NoteField(controller: _controller, autofocus: true),
+              const SizedBox(height: Gap.l),
+              BigButton(
+                label: 'Save note',
+                onPressed: () => Navigator.pop(context, _controller.text),
               ),
-            ),
+              if (widget.initial != null) ...[
+                const SizedBox(height: Gap.s),
+                Center(
+                  child: TextButton(
+                    onPressed: () => Navigator.pop(context, ''),
+                    child: const Text('Remove note'),
+                  ),
+                ),
+              ],
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _EntryRow extends StatelessWidget {
@@ -895,10 +961,7 @@ class _EntryRow extends StatelessWidget {
     switch (e.area) {
       case ActivityArea.lessons:
         final count = e.refs.length;
-        return (
-          e.detail ?? 'Lesson',
-          count > 1 ? '$count lessons' : 'Lesson',
-        );
+        return (e.detail ?? 'Lesson', count > 1 ? '$count lessons' : 'Lesson');
       case ActivityArea.reviews:
         return ('Review', '$g of ${_plural(n, 'idea')} remembered');
       case ActivityArea.puzzles:
@@ -946,10 +1009,12 @@ class _EntryRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title,
-                      style: context.text.titleMedium,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis),
+                  Text(
+                    title,
+                    style: context.text.titleMedium,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   if (subtitle.isNotEmpty)
                     Text(subtitle, style: context.text.bodySmall),
                 ],
@@ -958,9 +1023,10 @@ class _EntryRow extends StatelessWidget {
             const SizedBox(width: Gap.s),
             Padding(
               padding: const EdgeInsets.only(right: Gap.s),
-              child: Text(formatMinutes(entry.minutes),
-                  style: context.text.labelMedium!
-                      .copyWith(color: p.inkFaint)),
+              child: Text(
+                formatMinutes(entry.minutes),
+                style: context.text.labelMedium!.copyWith(color: p.inkFaint),
+              ),
             ),
           ],
         ),
@@ -976,11 +1042,11 @@ class _LegacyRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _EntryRow(
-        entry: ActivityEntry(
-          start: DateTime(2000),
-          end: DateTime(2000),
-          area: ActivityArea.other,
-          minutes: minutes,
-        ),
-      );
+    entry: ActivityEntry(
+      start: DateTime(2000),
+      end: DateTime(2000),
+      area: ActivityArea.other,
+      minutes: minutes,
+    ),
+  );
 }

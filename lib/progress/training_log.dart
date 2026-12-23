@@ -58,15 +58,15 @@ class ActivityEntry {
   List<String> refs;
 
   Map<String, dynamic> toJson() => {
-        's': start.toIso8601String(),
-        'e': end.toIso8601String(),
-        'a': area.name,
-        'm': double.parse(minutes.toStringAsFixed(2)),
-        'n': items,
-        'g': good,
-        if (detail != null) 'd': detail,
-        if (refs.isNotEmpty) 'r': refs,
-      };
+    's': start.toIso8601String(),
+    'e': end.toIso8601String(),
+    'a': area.name,
+    'm': double.parse(minutes.toStringAsFixed(2)),
+    'n': items,
+    'g': good,
+    if (detail != null) 'd': detail,
+    if (refs.isNotEmpty) 'r': refs,
+  };
 
   factory ActivityEntry.fromJson(Map<String, dynamic> j) {
     final end = DateTime.parse(j['e'] as String);
@@ -100,18 +100,18 @@ class ReviewNote {
   final List<String> motifs;
 
   Map<String, dynamic> toJson() => {
-        't': at.toIso8601String(),
-        'o': opponent,
-        'r': result,
-        'm': motifs,
-      };
+    't': at.toIso8601String(),
+    'o': opponent,
+    'r': result,
+    'm': motifs,
+  };
 
   factory ReviewNote.fromJson(Map<String, dynamic> j) => ReviewNote(
-        at: DateTime.parse(j['t'] as String),
-        opponent: (j['o'] as String?) ?? '',
-        result: ((j['r'] as num?) ?? 0).toDouble(),
-        motifs: ((j['m'] as List?) ?? const []).cast<String>().toList(),
-      );
+    at: DateTime.parse(j['t'] as String),
+    opponent: (j['o'] as String?) ?? '',
+    result: ((j['r'] as num?) ?? 0).toDouble(),
+    motifs: ((j['m'] as List?) ?? const []).cast<String>().toList(),
+  );
 }
 
 /// Totals for one calendar week (Monday to Sunday).
@@ -194,7 +194,7 @@ const focusReasons = <String, (String, List<String>)>{
   'mate': ('checkmate threats', ['mate-in-one', 'mate-in-two']),
   'won-material': (
     'missed chances to win material',
-    ['hanging-piece', 'double-attack']
+    ['hanging-piece', 'double-attack'],
   ),
 };
 
@@ -264,8 +264,7 @@ extension TrainingLog on Progress {
     for (var i = 0; i < days; i++) {
       final d = DateTime(today.year, today.month, today.day - i);
       final k = Progress.dayKey(d);
-      final entries = (byDay[k] ?? [])
-        ..sort((a, b) => b.end.compareTo(a.end));
+      final entries = (byDay[k] ?? [])..sort((a, b) => b.end.compareTo(a.end));
       final logged = entries.fold(0.0, (a, e) => a + e.minutes);
       final minutes = math.max(minutesByDay[k] ?? 0, logged);
       final note = dayNotes[k];
@@ -292,12 +291,14 @@ extension TrainingLog on Progress {
       (groups[key] ??= []).add(p);
     }
     for (final g in groups.values) {
-      list.add(ReviewNote(
-        at: g.first.createdAt,
-        opponent: '',
-        result: 0,
-        motifs: [for (final p in g) p.motif],
-      ));
+      list.add(
+        ReviewNote(
+          at: g.first.createdAt,
+          opponent: '',
+          result: 0,
+          motifs: [for (final p in g) p.motif],
+        ),
+      );
     }
     list.sort((a, b) => b.at.compareTo(a.at));
     return list;
@@ -308,8 +309,7 @@ extension TrainingLog on Progress {
   /// clear stands out.
   WeeklyFocus? weeklyFocus({int minGames = 3}) {
     final since = now.subtract(const Duration(days: 7));
-    final recent =
-        reviewedGames().where((r) => r.at.isAfter(since)).toList();
+    final recent = reviewedGames().where((r) => r.at.isAfter(since)).toList();
     if (recent.length < minGames) return null;
     final games = <String, int>{};
     final total = <String, int>{};
