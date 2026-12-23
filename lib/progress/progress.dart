@@ -229,6 +229,16 @@ class Progress extends ChangeNotifier {
 
   SharedPreferences? _prefs;
 
+  /// Called after each [save], so an account can upload the change.
+  VoidCallback? onSaved;
+
+  /// Raised by [reset] and [import]: when two copies are merged, the one with
+  /// the higher epoch replaces the other instead of being merged into it.
+  int epoch = 0;
+
+  /// When this copy was last saved.
+  DateTime? updatedAt;
+
   bool onboarded = false;
   String? startLessonId;
   final Settings settings = Settings();
@@ -295,6 +305,8 @@ class Progress extends ChangeNotifier {
   }
 
   void _fromJson(Map<String, dynamic> j) {
+    epoch = (j['ep'] as num?)?.toInt() ?? 0;
+    updatedAt = j['ua'] == null ? null : DateTime.tryParse(j['ua'] as String);
     onboarded = (j['onboarded'] as bool?) ?? false;
     startLessonId = j['start'] as String?;
     settings.load(Map<String, dynamic>.from((j['settings'] as Map?) ?? {}));
@@ -360,6 +372,8 @@ class Progress extends ChangeNotifier {
   }
 
   Map<String, dynamic> toJson() => {
+        'ep': epoch,
+        'ua': updatedAt?.toUtc().toIso8601String(),
         'onboarded': onboarded,
         'start': startLessonId,
         'settings': settings.toJson(),
@@ -382,6 +396,25 @@ class Progress extends ChangeNotifier {
       };
 
   Future<void> save() async {
+    updatedAt = now;
+    notifyListeners();
+    await _prefs?.setString(_key, jsonEncode(toJson()));
+    onSaved?.call();
+  }
+
+  /// Replaces this copy with [j] (merged with the account's copy) without
+  /// counting it as a new change.
+  Future<void> applySynced(Map<String, dynamic> j) async {
+    _fromJson(j);
+    notifyListeners();
+    await _prefs?.setString(_key, jsonEncode(toJson()));
+  }
+
+  /// Clears this device after logging out. The account keeps its copy.
+  Future<void> clearLocal() async {
+    _clear();
+    epoch = 0;
+    updatedAt = null;
     notifyListeners();
     await _prefs?.setString(_key, jsonEncode(toJson()));
   }
@@ -391,7 +424,10 @@ class Progress extends ChangeNotifier {
 
   Future<bool> import(String text) async {
     try {
+      final before = epoch;
       _fromJson(jsonDecode(text) as Map<String, dynamic>);
+      // A restored backup replaces what the account holds.
+      epoch = math.max(before, epoch) + 1;
       await save();
       return true;
     } catch (_) {
@@ -400,6 +436,13 @@ class Progress extends ChangeNotifier {
   }
 
   Future<void> reset() async {
+    _clear();
+    // Starting over replaces what the account holds too.
+    epoch++;
+    await save();
+  }
+
+  void _clear() {
     onboarded = false;
     startLessonId = null;
     lessons.clear();
@@ -420,7 +463,6 @@ class Progress extends ChangeNotifier {
     dayNotes.clear();
     reviews.clear();
     visionBests.clear();
-    await save();
   }
 
   // Activity and streak ------------------------------------------------------
