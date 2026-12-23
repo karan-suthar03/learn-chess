@@ -63,12 +63,23 @@ also offline, and lasts across reloads on the web. Builds without `SYNC_URL`
 
    It installs the binary in `/opt/learn-chess-server`, keeps data in
    `/var/lib/learn-chess-server`, runs it as the `learn-chess-server` systemd
-   service on `127.0.0.1:8090`, installs `cloudflared`, and creates the
-   tunnel `learn-chess` with a DNS record for the host. The one interactive
-   step is `cloudflared tunnel login`: it prints a link; open it, pick
-   `karansuthar.me` and authorize. If the machine already runs a tunnel from
-   `/etc/cloudflared/config.yml`, the script leaves it alone and prints the
-   lines to add.
+   service on `127.0.0.1:8090`, installs `cloudflared`, and creates a
+   tunnel of its own, `learn-chess`, with a DNS record for the host. The one
+   interactive step is `cloudflared tunnel login`: it prints a link; open it,
+   pick `karansuthar.me` and authorize.
+
+   The tunnel never touches other sites on the machine: its config is
+   `/etc/cloudflared/learn-chess.yml` and it runs as the
+   `cloudflared-learn-chess` service. Another tunnel, such as
+   `/etc/cloudflared/config.yml` with the `cloudflared` service, is never
+   changed or restarted. On a re-run the script also leaves the tunnel alone
+   when any other cloudflared config on the machine (in `/etc/cloudflared`,
+   `/root/.cloudflared` or given to a service with `--config`) already
+   publishes the host, or when `https://<host>/api/health` already answers
+   through a tunnel it didn't set up; it then only updates the server binary.
+   It never overwrites a DNS record: if one exists for the host, it stops
+   and says so. `bash server/deploy/setup_test.sh` checks all of this with
+   stand-ins for `cloudflared` and `systemctl`.
 3. **Make an admin login** (optional, for the dashboard):
 
    ```sh

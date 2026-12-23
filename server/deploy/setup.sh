@@ -15,6 +15,13 @@
 #   --no-tunnel        set up the server only, skip Cloudflare
 #
 # Running it again updates the server binary and keeps all data.
+#
+# The tunnel is its own: tunnel "learn-chess", config
+# /etc/cloudflared/learn-chess.yml, service cloudflared-learn-chess. Any other
+# tunnel on the machine (such as /etc/cloudflared/config.yml and the
+# "cloudflared" service) is never changed. If some other cloudflared config on
+# the machine already publishes the host, the script leaves the tunnel alone.
+# DNS records are never overwritten.
 set -euo pipefail
 
 REPO=karan-suthar03/learn-chess
@@ -25,9 +32,13 @@ VERSION=latest
 TUNNEL=1
 PORT=8090
 TUNNEL_NAME=learn-chess
-INSTALL_DIR=/opt/learn-chess-server
-DATA_DIR=/var/lib/learn-chess-server
 SERVICE_USER=learn-chess
+# Paths can be moved for the tests in setup_test.sh (sudo resets them).
+INSTALL_DIR=${INSTALL_DIR:-/opt/learn-chess-server}
+DATA_DIR=${DATA_DIR:-/var/lib/learn-chess-server}
+SYSTEMD_DIR=${SYSTEMD_DIR:-/etc/systemd/system}
+CF_ETC=${CF_ETC:-/etc/cloudflared}
+CF_HOME=${CF_HOME:-/root/.cloudflared}
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -72,7 +83,7 @@ install -d -m 700 -o "$SERVICE_USER" -g "$SERVICE_USER" "$DATA_DIR"
 
 # 2. A systemd service, listening on this machine only ----------------------
 say "Setting up the learn-chess-server service on 127.0.0.1:$PORT"
-cat > /etc/systemd/system/learn-chess-server.service <<UNIT
+cat > "$SYSTEMD_DIR/learn-chess-server.service" <<UNIT
 [Unit]
 Description=Learn Chess account server
 After=network-online.target
@@ -112,6 +123,39 @@ if [ "$TUNNEL" = 0 ]; then
 fi
 
 # 3. Cloudflare Tunnel --------------------------------------------------------
+# A tunnel of its own, so a tunnel this machine already runs for other sites
+# is never touched.
+CONFIG="$CF_ETC/$TUNNEL_NAME.yml"
+UNIT_NAME="cloudflared-$TUNNEL_NAME"
+
+# Another cloudflared config already publishing this host (set up by hand,
+# or by an older version of this script)? Then that tunnel serves it: leave
+# it as it is, rather than pointing the name somewhere else.
+# Configs passed to cloudflared by any service count too.
+UNIT_CONFIGS=$(grep -ho -- '--config[= ][^ ]*' "$SYSTEMD_DIR"/*.service 2>/dev/null \
+  | sed 's/^--config[= ]//' | sort -u || true)
+OTHER=""
+for f in "$CF_ETC"/*.yml "$CF_ETC"/*.yaml "$CF_HOME"/*.yml "$CF_HOME"/*.yaml $UNIT_CONFIGS; do
+  [ -f "$f" ] || continue
+  [ "$f" = "$CONFIG" ] && continue
+  if grep -Eq "^[[:space:]]*-?[[:space:]]*hostname:[[:space:]]*[\"']?$HOST[\"']?[[:space:]]*$" "$f"; then
+    OTHER="$f"
+    break
+  fi
+done
+if [ -n "$OTHER" ]; then
+  say "$HOST is already published by $OTHER, so I'm leaving the tunnel alone."
+  echo "The server binary is updated. Nothing in Cloudflare or in $OTHER was changed."
+  exit 0
+fi
+# Already live through a tunnel this script didn't set up (for example one
+# configured in the Cloudflare dashboard)? Leave that one alone too.
+if [ ! -f "$CF_ETC/$TUNNEL_NAME.yml" ] && curl -fs --max-time 10 "https://$HOST/api/health" >/dev/null 2>&1; then
+  say "https://$HOST already works through another tunnel, so I'm leaving the tunnel alone."
+  echo "The server binary is updated. Nothing in Cloudflare was changed."
+  exit 0
+fi
+
 if ! command -v cloudflared >/dev/null; then
   say "Installing cloudflared from Cloudflare's package repository"
   install -d -m 755 /usr/share/keyrings
@@ -122,58 +166,90 @@ if ! command -v cloudflared >/dev/null; then
   apt-get install -y -q cloudflared
 fi
 
-if [ ! -f /root/.cloudflared/cert.pem ]; then
+if [ ! -f "$CF_HOME/cert.pem" ]; then
   say "Log in to Cloudflare: open the link below, pick karansuthar.me and authorize"
   cloudflared tunnel login
 fi
 
-if ! cloudflared tunnel info "$TUNNEL_NAME" >/dev/null 2>&1; then
-  say "Creating the tunnel $TUNNEL_NAME"
-  cloudflared tunnel create "$TUNNEL_NAME"
+FIRST_TIME=0
+if [ -f "$CONFIG" ]; then
+  TUNNEL_ID=$(sed -n 's/^tunnel:[[:space:]]*\([0-9a-f-]\{36\}\).*/\1/p' "$CONFIG" | head -1)
+  [ -n "$TUNNEL_ID" ] || { echo "$CONFIG has no tunnel id. Fix or remove it and run this again." >&2; exit 1; }
+else
+  FIRST_TIME=1
+  if ! cloudflared tunnel info "$TUNNEL_NAME" >/dev/null 2>&1; then
+    say "Creating the tunnel $TUNNEL_NAME"
+    cloudflared tunnel create "$TUNNEL_NAME"
+  fi
+  TUNNEL_ID=$(cloudflared tunnel list 2>/dev/null | awk -v n="$TUNNEL_NAME" '$2==n {print $1}' | head -1)
+  [ -n "$TUNNEL_ID" ] || { echo "Couldn't find the id of the tunnel $TUNNEL_NAME" >&2; exit 1; }
 fi
-TUNNEL_ID=$(cloudflared tunnel info --output json "$TUNNEL_NAME" 2>/dev/null \
-  | sed -n 's/.*"id": *"\([0-9a-f-]\{36\}\)".*/\1/p' | head -1)
-[ -n "$TUNNEL_ID" ] || TUNNEL_ID=$(cloudflared tunnel list 2>/dev/null | awk -v n="$TUNNEL_NAME" '$2==n {print $1}')
-[ -n "$TUNNEL_ID" ] || { echo "Couldn't find the tunnel id" >&2; exit 1; }
 
-say "Pointing $HOST at the tunnel"
-cloudflared tunnel route dns "$TUNNEL_NAME" "$HOST" || \
-  echo "(If $HOST already exists in Cloudflare DNS, delete that record and run this again.)"
+# Every other config on the machine must belong to another tunnel.
+for f in "$CF_ETC"/*.yml "$CF_ETC"/*.yaml; do
+  [ -f "$f" ] || continue
+  [ "$f" = "$CONFIG" ] && continue
+  if grep -q "$TUNNEL_ID" "$f"; then
+    echo "$f also uses the tunnel $TUNNEL_NAME ($TUNNEL_ID). Leaving everything as it is." >&2
+    exit 1
+  fi
+done
+
+CREDS="$CF_ETC/$TUNNEL_ID.json"
+if [ ! -f "$CREDS" ]; then
+  [ -f "$CF_HOME/$TUNNEL_ID.json" ] || {
+    echo "The tunnel $TUNNEL_NAME exists, but its credentials file $TUNNEL_ID.json isn't on this machine." >&2
+    echo "Copy it to $CF_ETC from the machine that created the tunnel and run this again." >&2
+    exit 1
+  }
+  install -d -m 755 "$CF_ETC"
+  install -m 600 "$CF_HOME/$TUNNEL_ID.json" "$CREDS"
+fi
+
+if [ "$FIRST_TIME" = 1 ]; then
+  say "Pointing $HOST at the tunnel $TUNNEL_NAME"
+  # Never with --overwrite-dns: an existing record may belong to another site.
+  if ! cloudflared tunnel route dns "$TUNNEL_NAME" "$HOST"; then
+    echo "Couldn't add the DNS record for $HOST. If it already exists, check in" >&2
+    echo "Cloudflare which tunnel it points to; this script won't overwrite it." >&2
+    exit 1
+  fi
+fi
 
 # The admin dashboard and admin logins stay off the internet; open them from
 # the machine itself or over Tailscale (see docs/ACCOUNTS.md).
-INGRESS="  - hostname: $HOST
+install -d -m 755 "$CF_ETC"
+cat > "$CONFIG" <<YAML
+# Managed by learn-chess server/deploy/setup.sh. Only the account server.
+tunnel: $TUNNEL_ID
+credentials-file: $CREDS
+ingress:
+  - hostname: $HOST
     path: ^/(_/|api/collections/_superusers)
     service: http_status:404
   - hostname: $HOST
-    service: http://127.0.0.1:$PORT"
-
-CONFIG=/etc/cloudflared/config.yml
-if [ -f "$CONFIG" ] && ! grep -q "$TUNNEL_ID" "$CONFIG"; then
-  say "You already run another tunnel from $CONFIG, so I'm not changing it."
-  echo "Add these lines under its 'ingress:' list, above the last catch-all rule:"
-  echo "$INGRESS"
-  echo "and route the name to that tunnel instead:"
-  echo "  cloudflared tunnel route dns <that tunnel> $HOST"
-  echo "then: sudo systemctl restart cloudflared"
-  exit 0
-fi
-
-install -d -m 755 /etc/cloudflared
-cp "/root/.cloudflared/$TUNNEL_ID.json" /etc/cloudflared/
-cat > "$CONFIG" <<YAML
-tunnel: $TUNNEL_ID
-credentials-file: /etc/cloudflared/$TUNNEL_ID.json
-ingress:
-$INGRESS
+    service: http://127.0.0.1:$PORT
   - service: http_status:404
 YAML
 
-if ! systemctl cat cloudflared >/dev/null 2>&1; then
-  cloudflared service install
-fi
-systemctl enable cloudflared >/dev/null
-systemctl restart cloudflared
+say "Running the tunnel as the $UNIT_NAME service"
+cat > "$SYSTEMD_DIR/$UNIT_NAME.service" <<UNIT
+[Unit]
+Description=Cloudflare Tunnel for the Learn Chess account server
+After=network-online.target learn-chess-server.service
+Wants=network-online.target
+
+[Service]
+ExecStart=$(command -v cloudflared) --no-autoupdate --config $CONFIG tunnel run $TUNNEL_ID
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable "$UNIT_NAME" >/dev/null
+systemctl restart "$UNIT_NAME"
 
 say "Checking https://$HOST (DNS can take a minute)"
 for _ in $(seq 1 20); do
@@ -183,4 +259,4 @@ for _ in $(seq 1 20); do
   fi
   sleep 3
 done
-echo "Not reachable yet. Check: systemctl status cloudflared; journalctl -u cloudflared -n 50"
+echo "Not reachable yet. Check: systemctl status $UNIT_NAME; journalctl -u $UNIT_NAME -n 50"

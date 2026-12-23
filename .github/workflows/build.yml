@@ -138,6 +138,8 @@ jobs:
           cache-dependency-path: server/go.sum
       - run: go vet ./...
       - run: go test ./...
+      - name: Test the setup script
+        run: bash deploy/setup_test.sh
       - name: Build
         run: |
           for arch in arm64 amd64; do
