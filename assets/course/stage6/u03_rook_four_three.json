@@ -1,0 +1,411 @@
+{
+  "id": "s6u03",
+  "title": "Rook endings: four against three",
+  "subtitle": "An extra pawn on one side",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s6u03-l1",
+      "title": "A hard ending to win",
+      "goal": "See why four pawns against three on one side is often a draw.",
+      "intro": "An extra pawn in a rook ending doesn't always win. When all the pawns are on one side, good defence usually holds.",
+      "exercises": [
+        {
+          "id": "s6u03-l1-e1",
+          "type": "show",
+          "fen": "2r3k1/5ppp/8/8/8/6P1/4PPKP/3R4 w - - 0 1",
+          "prompt": "White has an extra pawn, but every pawn is on the same side. With good defence this is usually a draw."
+        },
+        {
+          "id": "s6u03-l1-e2",
+          "type": "quiz",
+          "fen": "2r3k1/5ppp/8/8/8/6P1/4PPKP/3R4 w - - 0 1",
+          "prompt": "Look at the pawns.",
+          "question": "Why is it hard for White to make progress?",
+          "choices": [
+            "No pawn is passed, and Black's king guards them",
+            "White's rook is badly placed",
+            "White's king is unsafe"
+          ],
+          "answer": 0,
+          "explain": "A pawn only becomes a real threat once it is passed. Here every White pawn has a Black pawn nearby, and Black's king blocks the way.",
+          "pattern": "rook-four-three"
+        },
+        {
+          "id": "s6u03-l1-e3",
+          "type": "quiz",
+          "prompt": "Think about pawn trades in this ending.",
+          "question": "Which side wants pawns to be traded?",
+          "choices": [
+            "The defender",
+            "The side with the extra pawn",
+            "Neither side"
+          ],
+          "answer": 0,
+          "explain": "Each trade brings the defender closer to rook against rook, or rook and pawn against rook, which are often easy draws.",
+          "pattern": "rook-four-three"
+        },
+        {
+          "id": "s6u03-l1-e4",
+          "type": "quiz",
+          "fen": "2r3k1/5ppp/8/8/8/6P1/4PPKP/3R4 w - - 0 1",
+          "prompt": "Imagine both rooks are gone.",
+          "question": "Who is usually better in the king and pawn ending?",
+          "choices": [
+            "White, with the extra pawn",
+            "Black",
+            "It is always a draw"
+          ],
+          "answer": 0,
+          "explain": "A pawn ending a pawn up is usually won, even with all the pawns on one side. So the defender keeps the rooks on.",
+          "pattern": "rook-four-three"
+        },
+        {
+          "id": "s6u03-l1-e5",
+          "type": "quiz",
+          "prompt": "Now think about Black's rook.",
+          "question": "Where should the defender's rook be?",
+          "choices": [
+            "Active: attacking pawns or giving checks",
+            "Passive, guarding its own pawns",
+            "Right next to its own king"
+          ],
+          "answer": 0,
+          "explain": "A passive rook lets White's king and rook take over. An active rook keeps White busy with threats and checks.",
+          "pattern": "rook-activity"
+        }
+      ]
+    },
+    {
+      "id": "s6u03-l2",
+      "title": "How the stronger side tries",
+      "goal": "Learn White's two main tries: making a passed pawn, and mating threats.",
+      "intro": "The stronger side can't force a win, but it can set real problems. Good technique means making the most of them.",
+      "exercises": [
+        {
+          "id": "s6u03-l2-e1",
+          "type": "show",
+          "fen": "6k1/5p2/6p1/7p/4P2P/5PK1/r5P1/2R5 w - - 0 1",
+          "prompt": "White's best try is the e-pawn. No Black pawn stands on the e-file, so it can become a passed pawn.",
+          "highlights": [
+            {
+              "square": "e4",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "e4",
+              "e6"
+            ]
+          ]
+        },
+        {
+          "id": "s6u03-l2-e2",
+          "type": "tapSquare",
+          "fen": "6k1/5p2/6p1/7p/4P2P/5PK1/r5P1/2R5 w - - 0 1",
+          "prompt": "Tap the pawn White hopes to turn into a passed pawn.",
+          "squares": [
+            "e4"
+          ],
+          "explain": "No Black pawn is on the e-file. If the f-pawns get traded, the e-pawn is passed.",
+          "pattern": "rook-four-three",
+          "hints": [
+            "Which White pawn has no Black pawn on its own file?"
+          ]
+        },
+        {
+          "id": "s6u03-l2-e3",
+          "type": "quiz",
+          "fen": "6k1/5p2/6p1/7p/4P2P/5PK1/r5P1/2R5 w - - 0 1",
+          "prompt": "White's king stands close to its pawns.",
+          "question": "How should White push the pawns?",
+          "choices": [
+            "Slowly, with king and rook close behind",
+            "As fast as possible",
+            "Only the h-pawn, on its own"
+          ],
+          "answer": 0,
+          "explain": "Pawns that run ahead alone become targets for the rook. With the king close by, each pawn move gains space safely.",
+          "pattern": "rook-four-three"
+        },
+        {
+          "id": "s6u03-l2-e4",
+          "type": "quiz",
+          "prompt": "There is a second idea.",
+          "question": "Besides a passed pawn, what else does White play for?",
+          "choices": [
+            "Mating threats when Black's king is on the edge",
+            "Trading all the pawns",
+            "Keeping the king at home"
+          ],
+          "answer": 0,
+          "explain": "With king, rook and pawns close to the enemy king, mating nets can appear. The defender must watch for them.",
+          "pattern": "rook-four-three"
+        },
+        {
+          "id": "s6u03-l2-e5",
+          "type": "findMove",
+          "fen": "7k/R6p/5Kp1/6P1/7P/8/5P2/1r6 w - - 0 1",
+          "prompt": "White to move. Black's king is boxed in. Finish the game.",
+          "line": [
+            "a7a8",
+            "b1b8",
+            "a8b8"
+          ],
+          "hints": [
+            "Which squares can Black's king reach?",
+            "Check along the back row."
+          ],
+          "explain": "The rook covers g8 and White's king covers g7, so after Ra8+ Black can only block on b8. Then Rxb8 is mate.",
+          "pattern": "rook-three-two",
+          "goal": "mate"
+        }
+      ]
+    },
+    {
+      "id": "s6u03-l3",
+      "title": "How the defender holds",
+      "goal": "Hold four against three with a sound pawn set-up, an active rook and a close king.",
+      "intro": "The defender's recipe: king in front of the pawns, rook active, and pawns placed where they make few targets.",
+      "exercises": [
+        {
+          "id": "s6u03-l3-e1",
+          "type": "show",
+          "fen": "6k1/5p2/6p1/7p/4P2P/5PK1/r5P1/2R5 w - - 0 1",
+          "prompt": "Black's set-up: pawns on f7, g6 and h5, king close by, rook active. White has few targets to aim at.",
+          "highlights": [
+            {
+              "square": "f7",
+              "kind": "good"
+            },
+            {
+              "square": "g6",
+              "kind": "good"
+            },
+            {
+              "square": "h5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s6u03-l3-e2",
+          "type": "quiz",
+          "fen": "6k1/5p2/6p1/7p/4P2P/5PK1/r5P1/2R5 w - - 0 1",
+          "prompt": "Look at the h-pawns.",
+          "question": "Why is the pawn on h5 useful for Black here?",
+          "choices": [
+            "It fixes White's h-pawn, and g4 would only trade pawns",
+            "It wins White's h-pawn by force",
+            "It protects Black's rook"
+          ],
+          "answer": 0,
+          "explain": "With the h-pawns locked, White's g-pawn can't advance without a trade, and every trade helps the defender.",
+          "pattern": "rook-four-three"
+        },
+        {
+          "id": "s6u03-l3-e3",
+          "type": "quiz",
+          "prompt": "White offers to trade rooks.",
+          "question": "What should Black, a pawn down, usually do?",
+          "choices": [
+            "Keep the rooks on and move the rook away",
+            "Trade: fewer pieces, easier draw",
+            "Give up a pawn instead"
+          ],
+          "answer": 0,
+          "explain": "The pawn ending a pawn down is usually lost. With the rooks on, Black keeps good drawing chances.",
+          "pattern": "rook-four-three"
+        },
+        {
+          "id": "s6u03-l3-e4",
+          "type": "findMove",
+          "fen": "r7/5pk1/6p1/7p/4K2R/4P3/5PPP/8 b - - 0 1",
+          "prompt": "Black to move. White's king and rook stand on the same row. Punish it.",
+          "solutions": [
+            "a8a4"
+          ],
+          "hints": [
+            "Which checks does your rook have?",
+            "What stands behind White's king on that row?"
+          ],
+          "explain": "Ra4+ is a skewer: the king must step off the row, and the rook on h4 falls. An active rook finds chances like this.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s6u03-l3-e5",
+          "type": "quiz",
+          "prompt": "White's king walks toward Black's pawns.",
+          "question": "Where does Black's king belong?",
+          "choices": [
+            "Right in front of White's pawns",
+            "Far away on the other side",
+            "Behind its own rook"
+          ],
+          "answer": 0,
+          "explain": "The king is the best blocker. In front of White's pawns it stops them and guards its own.",
+          "pattern": "rook-four-three"
+        }
+      ]
+    },
+    {
+      "id": "s6u03-l4",
+      "title": "Three against two",
+      "goal": "Know that three against two on one side is a common draw, and how both sides play it.",
+      "intro": "With fewer pawns the defence gets easier still. The ideas stay the same: the defender stays active and trades pawns.",
+      "exercises": [
+        {
+          "id": "s6u03-l4-e1",
+          "type": "show",
+          "fen": "1r4k1/6pp/8/8/8/5PP1/6KP/2R5 w - - 0 1",
+          "prompt": "Three pawns against two, all on one side. With the rooks on and active defence, this is usually a draw."
+        },
+        {
+          "id": "s6u03-l4-e2",
+          "type": "tapSquare",
+          "fen": "1r4k1/6pp/8/8/8/5PP1/6KP/2R5 w - - 0 1",
+          "prompt": "Tap the pawn that can become White's passed pawn.",
+          "squares": [
+            "f3"
+          ],
+          "explain": "No Black pawn is on the f-file. If the g-pawns are traded, the f-pawn becomes passed.",
+          "pattern": "rook-three-two",
+          "hints": [
+            "Which White pawn has no Black pawn on its file?"
+          ]
+        },
+        {
+          "id": "s6u03-l4-e3",
+          "type": "quiz",
+          "prompt": "Suppose the g-pawns are traded.",
+          "question": "Rook with f- and h-pawns against a lone rook is usually...",
+          "choices": [
+            "A draw with good defence",
+            "A win for the side with the pawns",
+            "A win for the lone rook"
+          ],
+          "answer": 0,
+          "explain": "This is a known drawing case: the defending king sits in front of the pawns and the rook gives checks.",
+          "pattern": "rook-three-two"
+        },
+        {
+          "id": "s6u03-l4-e4",
+          "type": "quiz",
+          "prompt": "Black keeps its king near the corner.",
+          "question": "What must Black avoid in these endings?",
+          "choices": [
+            "Letting its king be boxed in on the edge",
+            "Trading pawns",
+            "Giving checks"
+          ],
+          "answer": 0,
+          "explain": "A boxed-in king on the edge can fall to a mating net, like the one you saw earlier in this unit.",
+          "pattern": "rook-three-two"
+        },
+        {
+          "id": "s6u03-l4-e5",
+          "type": "findMove",
+          "fen": "1R6/8/5kp1/7p/4P2P/6PK/5r2/8 w - - 0 1",
+          "prompt": "White to move. Black's king and rook share a file. Win the rook.",
+          "solutions": [
+            "b8f8"
+          ],
+          "hints": [
+            "Which check puts your rook on the same file as both?",
+            "What is behind Black's king on the f-file?"
+          ],
+          "explain": "Rf8+ drives the king off the f-file, and then Rxf2 wins the rook. Look for skewers whenever king and rook line up.",
+          "pattern": "skewer"
+        }
+      ]
+    },
+    {
+      "id": "s6u03-l5",
+      "title": "Review: pawns on one side",
+      "goal": "Mix the ideas: activity, trades and tricks in rook endings with pawns on one side.",
+      "exercises": [
+        {
+          "id": "s6u03-l5-e1",
+          "type": "show",
+          "fen": "6k1/5p2/6p1/7p/4P2P/5PK1/r5P1/2R5 w - - 0 1",
+          "prompt": "Recap: the defender keeps the king in front, the rook active, and trades pawns when it can."
+        },
+        {
+          "id": "s6u03-l5-e2",
+          "type": "quiz",
+          "fen": "2r3k1/5ppp/8/8/8/6P1/4PPKP/3R4 w - - 0 1",
+          "prompt": "Four against three on one side.",
+          "question": "With good defence, what is the usual result?",
+          "choices": [
+            "A draw",
+            "A win for the side with the extra pawn",
+            "A win for the defender"
+          ],
+          "answer": 0,
+          "explain": "The extra pawn can't easily become passed while the defending king guards the pawns, so good defence usually holds.",
+          "pattern": "rook-four-three"
+        },
+        {
+          "id": "s6u03-l5-e3",
+          "type": "quiz",
+          "prompt": "A rook ending, a pawn down.",
+          "question": "Which trades does the defender want?",
+          "choices": [
+            "Pawns, but not rooks",
+            "Rooks, but not pawns",
+            "Both"
+          ],
+          "answer": 0,
+          "explain": "Trading pawns makes a draw more likely. Trading rooks usually gives a lost pawn ending.",
+          "pattern": "rook-four-three"
+        },
+        {
+          "id": "s6u03-l5-e4",
+          "type": "findMove",
+          "fen": "7r/1kp5/1p6/p7/R2K4/3P4/PPP5/8 b - - 0 1",
+          "prompt": "Black to move. Find the tactic.",
+          "solutions": [
+            "h8h4"
+          ],
+          "hints": [
+            "Which piece stands behind White's king?"
+          ],
+          "explain": "Rh4+ skewers the king and the rook on a4. Once the king steps aside, Rxa4 wins the rook.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s6u03-l5-e5",
+          "type": "findMove",
+          "fen": "k7/p6R/1pK5/1P6/P7/8/2P5/6r1 w - - 0 1",
+          "prompt": "White to move. Black's king is stuck in the corner.",
+          "line": [
+            "h7h8",
+            "g1g8",
+            "h8g8"
+          ],
+          "hints": [
+            "Which squares can Black's king go to?"
+          ],
+          "explain": "White's king covers b7 and the rook takes the back row. Blocking on g8 only delays the mate.",
+          "pattern": "rook-three-two",
+          "goal": "mate"
+        },
+        {
+          "id": "s6u03-l5-e6",
+          "type": "quiz",
+          "prompt": "Your rook is passive and your opponent's is active.",
+          "question": "In a rook ending a pawn down, what is often the best fix?",
+          "choices": [
+            "Activate the rook, even at the cost of a pawn",
+            "Keep every pawn, whatever happens",
+            "Trade the rooks"
+          ],
+          "answer": 0,
+          "explain": "A passive rook tends to lose slowly. An active rook gives checks and attacks pawns, and that often saves the game.",
+          "pattern": "rook-activity"
+        }
+      ]
+    }
+  ]
+}

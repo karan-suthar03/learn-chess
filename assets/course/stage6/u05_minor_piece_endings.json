@@ -1,0 +1,359 @@
+{
+  "id": "s6u05",
+  "title": "Minor piece endings",
+  "subtitle": "Bishops, knights and zugzwang",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "s6u05-l1",
+      "title": "Good and bad bishops",
+      "goal": "Tell a good bishop from a bad one, and place your pawns to help your bishop.",
+      "intro": "With bishops of the same colour, the pawns decide a lot. A bishop hemmed in by its own pawns is called a bad bishop.",
+      "exercises": [
+        {
+          "id": "s6u05-l1-e1",
+          "type": "show",
+          "fen": "8/8/2b1k3/1p1p1p1p/1P1P1P1P/3BK3/8/8 w - - 0 1",
+          "prompt": "Black's bishop is bad: its own pawns on light squares block it. White's bishop attacks those pawns.",
+          "highlights": [
+            {
+              "square": "c6",
+              "kind": "bad"
+            },
+            {
+              "square": "d3",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s6u05-l1-e2",
+          "type": "quiz",
+          "fen": "8/8/2b1k3/1p1p1p1p/1P1P1P1P/3BK3/8/8 w - - 0 1",
+          "prompt": "Compare the bishops.",
+          "question": "Which bishop is bad?",
+          "choices": [
+            "Black's: its own pawns block it",
+            "White's",
+            "Neither"
+          ],
+          "answer": 0,
+          "explain": "Black's pawns stand on light squares, the same colour as its bishop. They block it and give White's bishop targets.",
+          "pattern": "good-bad-bishop"
+        },
+        {
+          "id": "s6u05-l1-e3",
+          "type": "quiz",
+          "fen": "8/8/2b1k3/1p1p1p1p/1P1P1P1P/3BK3/8/8 w - - 0 1",
+          "prompt": "White's bishop eyes b5 and f5.",
+          "question": "What is Black's problem here?",
+          "choices": [
+            "Its pieces are tied to guarding pawns",
+            "It has too many pawns",
+            "Its king is in check"
+          ],
+          "answer": 0,
+          "explain": "Black's bishop must guard b5 and its king must guard d5 and f5. Pieces tied to defence can't do anything else.",
+          "pattern": "same-bishops"
+        },
+        {
+          "id": "s6u05-l1-e4",
+          "type": "quiz",
+          "prompt": "Plan your pawns in a bishop ending.",
+          "question": "Where should you put your pawns?",
+          "choices": [
+            "On the opposite colour to your bishop",
+            "On the same colour as your bishop",
+            "It makes no difference"
+          ],
+          "answer": 0,
+          "explain": "Then your bishop guards the squares your pawns can't, and the enemy bishop finds no targets.",
+          "pattern": "same-bishops"
+        },
+        {
+          "id": "s6u05-l1-e5",
+          "type": "quiz",
+          "prompt": "In these endings one move can decide.",
+          "question": "What does zugzwang mean?",
+          "choices": [
+            "Having to move when every move makes things worse",
+            "A check you can't block",
+            "A pawn that can't be stopped"
+          ],
+          "answer": 0,
+          "explain": "With few pieces left, a side can run out of good moves. Then having to move costs ground, a pawn, or the game.",
+          "pattern": "same-bishops"
+        },
+        {
+          "id": "s6u05-l1-e6",
+          "type": "findMove",
+          "fen": "8/3k4/2b5/5K2/4B1P1/8/8/8 w - - 0 1",
+          "prompt": "White to move. Find the trade that wins at once.",
+          "solutions": [
+            "e4c6"
+          ],
+          "hints": [
+            "Which trade leaves only the kings and one pawn?",
+            "After the trade, whose king is closer to the pawn?"
+          ],
+          "explain": "After Bxc6+ Kxc6, Kg6 puts White's king in front of the pawn. That king and pawn ending is a simple win.",
+          "pattern": "trade-when-ahead"
+        }
+      ]
+    },
+    {
+      "id": "s6u05-l2",
+      "title": "Knight endings",
+      "goal": "Play knight endings like pawn endings: active king, outside passed pawns, careful counting.",
+      "intro": "A knight is slow over long distances. That is why knight endings follow the same rules as king and pawn endings.",
+      "exercises": [
+        {
+          "id": "s6u05-l2-e1",
+          "type": "show",
+          "fen": "8/4nppp/4k3/8/P3K3/2N5/5PPP/8 w - - 0 1",
+          "prompt": "White's a-pawn is an outside passed pawn. Black's knight will have to chase it, far from the kingside.",
+          "highlights": [
+            {
+              "square": "a4",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s6u05-l2-e2",
+          "type": "quiz",
+          "fen": "8/4nppp/4k3/8/P3K3/2N5/5PPP/8 w - - 0 1",
+          "prompt": "Think about the knights.",
+          "question": "Why are knight endings said to be like pawn endings?",
+          "choices": [
+            "Knights are slow, so kings and passed pawns decide",
+            "Knights can't move in endings",
+            "Knights can't take pawns"
+          ],
+          "answer": 0,
+          "explain": "A knight needs several moves to cross the board. So, as in pawn endings, an active king and an outside passed pawn win games.",
+          "pattern": "knight-endings"
+        },
+        {
+          "id": "s6u05-l2-e3",
+          "type": "quiz",
+          "prompt": "Some pawns are hard for a knight.",
+          "question": "Which passed pawn gives a knight the most trouble?",
+          "choices": [
+            "A rook pawn, on the a- or h-file",
+            "A centre pawn",
+            "A doubled pawn"
+          ],
+          "answer": 0,
+          "explain": "On the edge of the board a knight has fewer squares, so it struggles to stop a rook pawn.",
+          "pattern": "knight-endings"
+        },
+        {
+          "id": "s6u05-l2-e4",
+          "type": "findMove",
+          "fen": "8/8/P7/2k1n3/7p/8/7N/6K1 w - - 0 1",
+          "prompt": "White to move. Is the a-pawn fast enough?",
+          "solutions": [
+            "a6a7"
+          ],
+          "hints": [
+            "How many moves does Black need to stop the pawn?",
+            "Can the knight reach a square that covers a8 in time?"
+          ],
+          "explain": "After a7 nothing stops a8: the knight can't reach b6 or c7 in one move, and Black's king is a step too slow.",
+          "pattern": "knight-endings"
+        },
+        {
+          "id": "s6u05-l2-e5",
+          "type": "findMove",
+          "fen": "8/2n5/3k4/3N4/5KP1/8/8/8 w - - 0 1",
+          "prompt": "White to move. Turn the knight ending into a won pawn ending.",
+          "solutions": [
+            "d5c7"
+          ],
+          "hints": [
+            "Which trade leaves only the kings and one pawn?",
+            "Who reaches the squares in front of the pawn first?"
+          ],
+          "explain": "After Nxc7 Kxc7, White's king gets to f6 or g6 in front of the pawn first: a won king and pawn ending.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s6u05-l2-e6",
+          "type": "quiz",
+          "prompt": "In knight endings, counting matters.",
+          "question": "Before trading into a pawn ending, what must you do?",
+          "choices": [
+            "Count it out and make sure it wins",
+            "Trade at once: pawn endings are easy",
+            "Never trade"
+          ],
+          "answer": 0,
+          "explain": "Pawn endings are exact: one tempo can decide. Trade only when you have checked that it wins.",
+          "pattern": "knight-endings"
+        }
+      ]
+    },
+    {
+      "id": "s6u05-l3",
+      "title": "Bishop against knight",
+      "goal": "Know when the bishop beats the knight, and when the knight holds.",
+      "intro": "Bishop against knight depends on the pawns. A long-range bishop likes play on both sides; a knight likes everything close together.",
+      "exercises": [
+        {
+          "id": "s6u05-l3-e1",
+          "type": "show",
+          "fen": "8/5pkp/5np1/8/8/6P1/4BPKP/8 w - - 0 1",
+          "prompt": "All the pawns are on one side. The knight is fine here: the bishop's long reach matters little."
+        },
+        {
+          "id": "s6u05-l3-e2",
+          "type": "quiz",
+          "fen": "8/5pkp/5np1/8/8/6P1/4BPKP/8 w - - 0 1",
+          "prompt": "Pawns on one side only.",
+          "question": "Who has the better minor piece?",
+          "choices": [
+            "Neither: the knight is fine here",
+            "The bishop, by far",
+            "The knight, by far"
+          ],
+          "answer": 0,
+          "explain": "With all the pawns in one area, the knight covers them as well as the bishop. Such endings are often drawn.",
+          "pattern": "bishop-vs-knight"
+        },
+        {
+          "id": "s6u05-l3-e3",
+          "type": "show",
+          "fen": "8/p4pkp/5np1/8/8/6P1/P3BPKP/8 w - - 0 1",
+          "prompt": "Now there are pawns on both sides. The bishop can watch both at once; the knight has to walk."
+        },
+        {
+          "id": "s6u05-l3-e4",
+          "type": "quiz",
+          "fen": "8/p4pkp/5np1/8/8/6P1/P3BPKP/8 w - - 0 1",
+          "prompt": "Pawns on both sides.",
+          "question": "Why does this favour the bishop?",
+          "choices": [
+            "It can act on both sides at once",
+            "It can change colour",
+            "It can jump over pawns"
+          ],
+          "answer": 0,
+          "explain": "A bishop can cross the board in one move. A knight may need three or four, so it struggles to defend both sides.",
+          "pattern": "bishop-vs-knight"
+        },
+        {
+          "id": "s6u05-l3-e5",
+          "type": "quiz",
+          "prompt": "Plan your pawns against a knight.",
+          "question": "With a bishop against a knight, where do you want passed pawns?",
+          "choices": [
+            "Far apart, on both sides",
+            "Close together",
+            "Only in the centre"
+          ],
+          "answer": 0,
+          "explain": "Far-apart passed pawns stretch the knight. The bishop can stop one pawn from a distance and still help on the other side.",
+          "pattern": "bishop-vs-knight"
+        },
+        {
+          "id": "s6u05-l3-e6",
+          "type": "quiz",
+          "prompt": "Now the knight's side.",
+          "question": "When is a knight usually better than a bishop?",
+          "choices": [
+            "Blocked pawns and a safe square for the knight",
+            "An open board with pawns on both sides",
+            "When the bishop is a good bishop"
+          ],
+          "answer": 0,
+          "explain": "In closed positions the bishop's lines are cut. A knight on a central square that pawns can't attack is very strong.",
+          "pattern": "bishop-vs-knight"
+        }
+      ]
+    },
+    {
+      "id": "s6u05-l4",
+      "title": "Review: minor pieces",
+      "goal": "Mix the ideas of bishop and knight endings.",
+      "exercises": [
+        {
+          "id": "s6u05-l4-e1",
+          "type": "show",
+          "fen": "8/8/2b1k3/1p1p1p1p/1P1P1P1P/3BK3/8/8 w - - 0 1",
+          "prompt": "Recap: pawns off your bishop's colour, kings and passed pawns first, and count every pawn ending."
+        },
+        {
+          "id": "s6u05-l4-e2",
+          "type": "findMove",
+          "fen": "8/4k3/5b2/2K5/1P1B4/8/8/8 w - - 0 1",
+          "prompt": "White to move. Simplify into a won ending.",
+          "solutions": [
+            "d4f6"
+          ],
+          "hints": [
+            "Which trade leaves only the kings and a pawn?"
+          ],
+          "explain": "After Bxf6+ Kxf6, Kb6 or Kc6 puts White's king in front of the pawn: a won king and pawn ending.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s6u05-l4-e3",
+          "type": "findMove",
+          "fen": "8/8/7P/3n1k2/p7/8/N7/1K6 w - - 0 1",
+          "prompt": "White to move. Black's king and knight are close. Can the pawn make it?",
+          "solutions": [
+            "h6h7"
+          ],
+          "hints": [
+            "Count the moves Black needs to stop the pawn."
+          ],
+          "explain": "After h7 the knight can't reach f7 or g6 in one move to cover h8, and Black's king is a step short.",
+          "pattern": "knight-endings"
+        },
+        {
+          "id": "s6u05-l4-e4",
+          "type": "quiz",
+          "prompt": "Same-coloured bishops.",
+          "question": "Your bishop is light-squared. Where should your pawns go?",
+          "choices": [
+            "On dark squares",
+            "On light squares",
+            "Anywhere"
+          ],
+          "answer": 0,
+          "explain": "Pawns on dark squares don't block your bishop, and together they control both colours.",
+          "pattern": "same-bishops"
+        },
+        {
+          "id": "s6u05-l4-e5",
+          "type": "quiz",
+          "prompt": "Knight endings.",
+          "question": "Which pawn do you most want in a knight ending?",
+          "choices": [
+            "An outside passed pawn",
+            "A pawn in the middle of the others",
+            "A doubled pawn"
+          ],
+          "answer": 0,
+          "explain": "The knight has to run after an outside passed pawn, and then your king wins the pawns it left behind.",
+          "pattern": "knight-endings"
+        },
+        {
+          "id": "s6u05-l4-e6",
+          "type": "quiz",
+          "prompt": "Bishop against knight, with pawns on both wings.",
+          "question": "Who is usually better?",
+          "choices": [
+            "The bishop",
+            "The knight",
+            "It is always equal"
+          ],
+          "answer": 0,
+          "explain": "With play on both sides, the bishop's long reach is a real advantage over the slow knight.",
+          "pattern": "bishop-vs-knight"
+        }
+      ]
+    }
+  ]
+}
