@@ -297,7 +297,7 @@ class _LichessScreenState extends State<LichessScreen> {
         final ch = LichessChallenge.fromJson(c);
         final me = _session?.username.toLowerCase();
         if (ch.challengerId == me) {
-          _outgoingId ??= ch.id;
+          if (_outgoing != null) _outgoingId ??= ch.id;
           return;
         }
         if (ch.destId != me || !ch.standard || !ch.realTime) return;
