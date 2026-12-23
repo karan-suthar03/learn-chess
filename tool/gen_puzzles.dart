@@ -743,7 +743,7 @@ Map<String, Object?>? _tryHardPuzzle(
 
 /// A defensive candidate: the game is roughly level (or the solver a bit
 /// worse) and the opponent's move created a big threat: if the solver
-/// passed, the opponent would gain at least 300 centipawns.
+/// passed, the opponent would gain at least 400 centipawns.
 bool _isDefensiveCandidate(Searcher s, Position p, int now, int before) {
   if (isMateScore(now) || isMateScore(before)) return false;
   if (now < -150 || now > 150 || before < -200) return false;
@@ -753,7 +753,7 @@ bool _isDefensiveCandidate(Searcher s, Position p, int now, int before) {
     final passed = p.withTurn(p.turn.opposite);
     if (passed.legalMoves().isEmpty) return false;
     final threat = s.search(passed, maxDepth: 2, nodeLimit: 40000).score;
-    if (threat < -now + 300) return false;
+    if (threat < -now + 400) return false;
   }
   return true;
 }
