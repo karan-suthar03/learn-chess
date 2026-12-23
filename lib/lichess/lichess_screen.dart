@@ -7,6 +7,7 @@ import 'dart:math' as math;
 
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../app/theme.dart';
 import '../chess/position.dart';
@@ -533,15 +534,34 @@ class _LichessScreenState extends State<LichessScreen> {
     }
   }
 
-  void _review(LichessPastGame g) {
-    Navigator.of(context).push(MaterialPageRoute<void>(
+  /// Lichess games already reviewed on this device. The first review of a
+  /// game turns its mistakes into practice positions, like a game against a
+  /// computer player; later reviews of the same game don't add them again.
+  static const _reviewedKey = 'lichess.reviewed';
+
+  Future<void> _review(LichessPastGame g) async {
+    var first = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final seen = prefs.getStringList(_reviewedKey) ?? <String>[];
+      first = !seen.contains(g.id);
+      if (first) {
+        seen.add(g.id);
+        await prefs.setStringList(
+            _reviewedKey, seen.length > 300 ? seen.sublist(seen.length - 300) : seen);
+      }
+    } catch (_) {
+      first = false;
+    }
+    if (!mounted) return;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => ReviewScreen(
         startFen: startFen,
         moves: g.moves,
         learner: g.mySide,
         opponentName: g.opponentName,
         result: g.myScore,
-        savePuzzles: false,
+        savePuzzles: first,
       ),
     ));
   }
