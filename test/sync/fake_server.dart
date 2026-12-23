@@ -115,7 +115,7 @@ class FakeServer {
     }
     if (path == '/api/collections/progress/records' && req.method == 'GET') {
       final r = uid == null ? null : recordFor(uid);
-      return _json(200, {'items': [if (r != null) r]});
+      return _json(200, {'items': [?r]});
     }
     if (path == '/api/collections/progress/records' && req.method == 'POST') {
       if (uid == null || body['user'] != uid) return _json(400, {'message': 'Failed to create record.'});
