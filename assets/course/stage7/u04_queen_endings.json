@@ -1,0 +1,459 @@
+{
+  "id": "s7u04",
+  "title": "Queen endings",
+  "subtitle": "Checks, shelter and the queen against the rook",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "s7u04-l1",
+      "title": "Queen and pawn against queen",
+      "goal": "Centralise, shelter your king, and look for cross-checks.",
+      "intro": "Queen endings are mostly about checks. The side with the extra pawn wins only if its king can find shelter from them.",
+      "exercises": [
+        {
+          "id": "s7u04-l1-e1",
+          "type": "show",
+          "fen": "8/5PK1/2k5/8/3q4/8/8/5Q2 w - - 0 1",
+          "prompt": "Black checks and checks. White's king hides near its pawn, waiting for a chance to block with check.",
+          "highlights": [
+            {
+              "square": "g7",
+              "kind": "focus"
+            },
+            {
+              "square": "f7",
+              "kind": "good"
+            }
+          ],
+          "arrows": [
+            [
+              "d4",
+              "g7",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s7u04-l1-e2",
+          "type": "quiz",
+          "prompt": "Think about where a queen does the most work.",
+          "question": "Where is a queen best placed in a queen ending?",
+          "choices": [
+            "In the centre",
+            "In a corner",
+            "Next to its own king"
+          ],
+          "answer": 0,
+          "explain": "From the centre the queen reaches both wings fast, so it can give checks, block checks and guard the pawn.",
+          "pattern": "queen-endings"
+        },
+        {
+          "id": "s7u04-l1-e3",
+          "type": "findMove",
+          "fen": "8/5PK1/2k5/8/3q4/8/8/5Q2 w - - 0 1",
+          "prompt": "White to move. End the checks for good.",
+          "solutions": [
+            "f1f6"
+          ],
+          "hints": [
+            "Can you block the check and give one at the same time?",
+            "Which square does your king protect?"
+          ],
+          "explain": "Qf6+ blocks with check: a cross-check. Black must trade queens or lose the queen, and then the pawn queens.",
+          "pattern": "queen-endings"
+        },
+        {
+          "id": "s7u04-l1-e4",
+          "type": "quiz",
+          "prompt": "You just played a cross-check.",
+          "question": "What is a cross-check?",
+          "choices": [
+            "Blocking a check with a move that gives check",
+            "Two checks at once",
+            "Any check along a diagonal"
+          ],
+          "answer": 0,
+          "explain": "Blocking with check turns the tables: now the opponent must answer your check, and often has to trade queens.",
+          "pattern": "queen-endings"
+        },
+        {
+          "id": "s7u04-l1-e5",
+          "type": "quiz",
+          "prompt": "Queen and pawn against queen. The defender's king stands right in front of the pawn.",
+          "question": "What is the usual result?",
+          "choices": [
+            "A draw",
+            "A win for the pawn side",
+            "A win for the defender"
+          ],
+          "answer": 0,
+          "explain": "As in most endings, a king in front of the pawn is the best defence. The pawn can't get past it.",
+          "pattern": "queen-endings"
+        },
+        {
+          "id": "s7u04-l1-e6",
+          "type": "findMove",
+          "fen": "8/1KP5/5k2/8/4q3/8/8/2Q5 w - - 0 1",
+          "prompt": "White to move. Stop the checks.",
+          "solutions": [
+            "c1c6"
+          ],
+          "hints": [
+            "Which square is on the checking line and next to your king?"
+          ],
+          "explain": "Qc6+ blocks the check and gives check. Black has to trade queens, and the pawn walks in.",
+          "pattern": "queen-endings"
+        }
+      ]
+    },
+    {
+      "id": "s7u04-l2",
+      "title": "Queen against rook",
+      "goal": "Use zugzwang to split the rook from its king.",
+      "intro": "A queen beats a lone rook, but it takes technique. The defender keeps the rook next to the king; the attacker uses zugzwang.",
+      "exercises": [
+        {
+          "id": "s7u04-l2-e1",
+          "type": "show",
+          "fen": "1k6/1r6/2K5/Q7/8/8/8/8 b - - 0 1",
+          "prompt": "The Philidor position: Black's rook stands next to its king. With Black to move, the rook has to step away.",
+          "highlights": [
+            {
+              "square": "b7",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s7u04-l2-e2",
+          "type": "quiz",
+          "fen": "1k6/1r6/2K5/Q7/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move.",
+          "question": "Why is Black in trouble?",
+          "choices": [
+            "Every move lets White fork the rook or mate",
+            "The rook is pinned",
+            "Black is in check"
+          ],
+          "answer": 0,
+          "explain": "King moves and rook moves all lose: the queen soon checks the king and attacks the rook at once. Having to move is fatal here, which is zugzwang.",
+          "pattern": "queen-vs-rook"
+        },
+        {
+          "id": "s7u04-l2-e3",
+          "type": "findMove",
+          "fen": "1k6/8/2K5/Q7/8/8/8/1r6 w - - 0 1",
+          "prompt": "White to move. The rook left its king. Win it.",
+          "solutions": [
+            "a5d8",
+            "a5e5",
+            "a5c7"
+          ],
+          "hints": [
+            "Start with a check.",
+            "Look for a later check that also hits b1."
+          ],
+          "explain": "Checks drive the king around until one also attacks the rook. A rook far from its king is easy prey.",
+          "pattern": "queen-vs-rook"
+        },
+        {
+          "id": "s7u04-l2-e4",
+          "type": "show",
+          "fen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
+          "prompt": "White to move passes the move with a queen triangle: Qe5+ Ka8, Qa1+ Kb8, Qa5. Now Black must move.",
+          "arrows": [
+            [
+              "a5",
+              "e5"
+            ],
+            [
+              "e5",
+              "a1"
+            ],
+            [
+              "a1",
+              "a5"
+            ]
+          ]
+        },
+        {
+          "id": "s7u04-l2-e5",
+          "type": "quiz",
+          "fen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
+          "prompt": "White to move in the Philidor position.",
+          "question": "What is White's plan?",
+          "choices": [
+            "Lose a move with the queen, so Black must move",
+            "Trade the queen for the rook",
+            "Push the king forward at once"
+          ],
+          "answer": 0,
+          "explain": "The position is won only with Black to move. A little queen triangle hands the move back to Black.",
+          "pattern": "queen-vs-rook"
+        },
+        {
+          "id": "s7u04-l2-e6",
+          "type": "quiz",
+          "prompt": "Think about the defender's rook.",
+          "question": "In queen against rook, where should the defender keep the rook?",
+          "choices": [
+            "Next to its king",
+            "Far away from its king",
+            "In a corner on its own"
+          ],
+          "answer": 0,
+          "explain": "Next to the king the rook is protected and hard to fork. Once it wanders off, a queen check soon hits king and rook together.",
+          "pattern": "queen-vs-rook"
+        }
+      ]
+    },
+    {
+      "id": "s7u04-l3",
+      "title": "Queen against a pawn on the seventh",
+      "goal": "Know when the stalemate trick saves a rook pawn or bishop pawn.",
+      "intro": "A recap with more depth: a queen usually beats a pawn on the seventh, but rook and bishop pawns have a stalemate trick.",
+      "exercises": [
+        {
+          "id": "s7u04-l3-e1",
+          "type": "show",
+          "fen": "8/6K1/8/8/1Q6/8/1kp5/8 b - - 0 1",
+          "prompt": "Bishop pawn on the seventh, White's king far away. Black's king will hide in the a1 corner.",
+          "highlights": [
+            {
+              "square": "a1",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s7u04-l3-e2",
+          "type": "quiz",
+          "fen": "8/6K1/8/8/1Q6/8/1kp5/8 b - - 0 1",
+          "prompt": "Black plays ...Ka1.",
+          "question": "Why can't White take the c2 pawn now?",
+          "choices": [
+            "It would be stalemate",
+            "The pawn is protected",
+            "The queen would be pinned"
+          ],
+          "answer": 0,
+          "explain": "After Qxc2 Black's king on a1 has no move and is not in check, so it's a draw. White's king is too far away to help.",
+          "pattern": "queen-vs-pawn"
+        },
+        {
+          "id": "s7u04-l3-e3",
+          "type": "quiz",
+          "prompt": "Your king stands next to your pawn on the seventh. The enemy king is far away.",
+          "question": "Which pawns can draw against a queen?",
+          "choices": [
+            "Rook and bishop pawns",
+            "Centre pawns",
+            "Knight pawns"
+          ],
+          "answer": 0,
+          "explain": "Rook and bishop pawns have the stalemate trick. Against centre and knight pawns the queen wins.",
+          "pattern": "queen-vs-pawn"
+        },
+        {
+          "id": "s7u04-l3-e4",
+          "type": "findMove",
+          "fen": "8/8/8/8/8/1K6/2pQ4/k7 w - - 0 1",
+          "prompt": "White to move. Your king arrived in time. Finish the game.",
+          "goal": "mate",
+          "solutions": [
+            "d2c1"
+          ],
+          "hints": [
+            "Watch out: one natural capture is stalemate."
+          ],
+          "explain": "Qc1 is mate. Qxc2 would have been stalemate, a draw.",
+          "pattern": "queen-vs-pawn"
+        },
+        {
+          "id": "s7u04-l3-e5",
+          "type": "quiz",
+          "prompt": "White's king is close to the corner where Black's king hides.",
+          "question": "What changes?",
+          "choices": [
+            "White can win: the king helps build a mate",
+            "Nothing, it's still a draw",
+            "Black wins"
+          ],
+          "answer": 0,
+          "explain": "With its king nearby, White no longer needs to take the pawn at once. King and queen build a mating net or win the pawn safely.",
+          "pattern": "queen-vs-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s7u04-l4",
+      "title": "Perpetual check",
+      "goal": "Save lost positions with checks that never end.",
+      "intro": "Perpetual check: checks the king can't escape. The same position comes back again and again, and the game is drawn.",
+      "exercises": [
+        {
+          "id": "s7u04-l4-e1",
+          "type": "show",
+          "fen": "5rk1/5p1p/8/8/8/q7/3Q2PP/7K w - - 0 1",
+          "prompt": "White is a rook down, but Black's king is open. Endless checks would save the game.",
+          "highlights": [
+            {
+              "square": "g8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s7u04-l4-e2",
+          "type": "findMove",
+          "fen": "5rk1/5p1p/8/8/8/q7/3Q2PP/7K w - - 0 1",
+          "prompt": "White to move. You are a rook down. Save the game.",
+          "solutions": [
+            "d2g5"
+          ],
+          "hints": [
+            "Which check can't be blocked?",
+            "After the king moves, can you check again?"
+          ],
+          "explain": "Qg5+ Kh8, Qf6+ Kg8, Qg5+ and so on. The king can't escape the checks, so the game is drawn.",
+          "pattern": "perpetual-check"
+        },
+        {
+          "id": "s7u04-l4-e3",
+          "type": "quiz",
+          "prompt": "Think about when to look for this idea.",
+          "question": "When should you look for perpetual check?",
+          "choices": [
+            "When you're behind and the enemy king is open",
+            "When you're winning easily",
+            "Only when you have a rook"
+          ],
+          "answer": 0,
+          "explain": "A perpetual turns a lost game into a draw. It needs an open king and checks that keep coming.",
+          "pattern": "perpetual-check"
+        },
+        {
+          "id": "s7u04-l4-e4",
+          "type": "findMove",
+          "fen": "1kr5/p1p5/8/8/8/7q/PP2Q3/K7 w - - 0 1",
+          "prompt": "White to move. Find the checks that never end.",
+          "solutions": [
+            "e2b5"
+          ],
+          "hints": [
+            "Which check leaves the king only one square?"
+          ],
+          "explain": "Qb5+ Ka8, Qc6+ Kb8, Qb5+ again. Black's king shuttles between a8 and b8, and the game is drawn.",
+          "pattern": "perpetual-check"
+        },
+        {
+          "id": "s7u04-l4-e5",
+          "type": "quiz",
+          "prompt": "Queen endings end in perpetual check very often.",
+          "question": "Why?",
+          "choices": [
+            "A queen can check from almost anywhere",
+            "Kings are always safe",
+            "Queens can't capture pawns"
+          ],
+          "answer": 0,
+          "explain": "The queen moves in all directions, so it finds checks easily. That's why the side with the extra pawn must shelter its king.",
+          "pattern": "perpetual-check"
+        }
+      ]
+    },
+    {
+      "id": "s7u04-l5",
+      "title": "Review: queen endings",
+      "goal": "Mix cross-checks, queen against rook, the stalemate trick and perpetual check.",
+      "exercises": [
+        {
+          "id": "s7u04-l5-e1",
+          "type": "findMove",
+          "fen": "5q2/8/8/3Q4/8/2K5/5pk1/8 b - - 0 1",
+          "prompt": "Black to move. End the checks.",
+          "solutions": [
+            "f8f3"
+          ],
+          "hints": [
+            "Can you block and check at once?"
+          ],
+          "explain": "Qf3+ is a cross-check. White must trade queens, and the f-pawn queens.",
+          "pattern": "queen-endings"
+        },
+        {
+          "id": "s7u04-l5-e2",
+          "type": "quiz",
+          "fen": "1k6/1r6/2K5/Q7/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move in the Philidor position.",
+          "question": "What happens next?",
+          "choices": [
+            "Black loses the rook or gets mated",
+            "Black draws by checking",
+            "Black wins the queen"
+          ],
+          "answer": 0,
+          "explain": "It's zugzwang: every rook move gets forked, and king moves leave the rook hanging.",
+          "pattern": "queen-vs-rook"
+        },
+        {
+          "id": "s7u04-l5-e3",
+          "type": "findMove",
+          "fen": "7k/3q2pp/Q7/8/8/8/5P1P/5RK1 b - - 0 1",
+          "prompt": "Black to move. You are a rook down. Save the game.",
+          "solutions": [
+            "d7g4"
+          ],
+          "hints": [
+            "Which check leaves the king one square only?"
+          ],
+          "explain": "Qg4+ Kh1, Qf3+ Kg1, Qg4+ again. White's king can't escape, so it's a draw.",
+          "pattern": "perpetual-check"
+        },
+        {
+          "id": "s7u04-l5-e4",
+          "type": "findMove",
+          "fen": "K7/2Pq4/1k6/8/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move. Mate in one.",
+          "goal": "mate",
+          "solutions": [
+            "d7c8"
+          ],
+          "hints": [
+            "Which check leaves no escape?"
+          ],
+          "explain": "Qc8 is mate. Taking on c7 would have been stalemate.",
+          "pattern": "queen-vs-pawn"
+        },
+        {
+          "id": "s7u04-l5-e5",
+          "type": "quiz",
+          "prompt": "Queen against rook. The defender keeps the rook beside the king.",
+          "question": "How does the queen side make progress?",
+          "choices": [
+            "By zugzwang: forcing the rook to leave its king",
+            "By trading queen for rook",
+            "By giving endless checks"
+          ],
+          "answer": 0,
+          "explain": "Next to the king the rook is safe. Zugzwang forces it away, and then a fork wins it.",
+          "pattern": "queen-vs-rook"
+        },
+        {
+          "id": "s7u04-l5-e6",
+          "type": "quiz",
+          "prompt": "Queen and pawn against queen.",
+          "question": "What does the side with the pawn need most?",
+          "choices": [
+            "Shelter for its king from checks",
+            "A second queen at once",
+            "To trade queens at any price"
+          ],
+          "answer": 0,
+          "explain": "Without shelter, the defending queen checks forever. With it, the pawn can advance, often with a cross-check at the end.",
+          "pattern": "queen-endings"
+        }
+      ]
+    }
+  ]
+}

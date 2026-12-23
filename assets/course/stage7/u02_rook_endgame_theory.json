@@ -1,0 +1,509 @@
+{
+  "id": "s7u02",
+  "title": "Rook endgame theory",
+  "subtitle": "Exact defence when the pawn runs far",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s7u02-l1",
+      "title": "The Vancura in depth",
+      "goal": "Know where Black's king belongs in the Vancura, and the rook trick that punishes a wrong square.",
+      "intro": "Rook and rook pawn against rook, White's rook in front of the pawn: the Vancura holds, but only if Black's king stands on the right squares.",
+      "exercises": [
+        {
+          "id": "s7u02-l1-e1",
+          "type": "show",
+          "fen": "R7/6k1/P4r2/8/8/1K6/8/8 w - - 0 1",
+          "prompt": "The Vancura set-up: Black's rook hits the a6 pawn from the side, and the king waits on g7.",
+          "highlights": [
+            {
+              "square": "f6",
+              "kind": "good"
+            },
+            {
+              "square": "g7",
+              "kind": "good"
+            }
+          ],
+          "arrows": [
+            [
+              "f6",
+              "a6"
+            ]
+          ]
+        },
+        {
+          "id": "s7u02-l1-e2",
+          "type": "findMove",
+          "fen": "R7/P4k2/8/2K5/8/8/r7/8 w - - 0 1",
+          "prompt": "White to move. Black's king stands on f7. Win the rook.",
+          "solutions": [
+            "a8h8"
+          ],
+          "hints": [
+            "Can White's rook leave a8 with a threat?",
+            "If Black takes on a7, which check follows?"
+          ],
+          "explain": "Rh8 threatens to queen. If ...Rxa7, Rh7+ skewers king and rook. This trick is why Black's king must stay on g7 or h7.",
+          "pattern": "vancura"
+        },
+        {
+          "id": "s7u02-l1-e3",
+          "type": "findMove",
+          "fen": "R7/P4k2/8/2K5/8/8/r7/8 b - - 0 1",
+          "prompt": "Black to move. Put your king where that trick fails.",
+          "solutions": [
+            "f7g7"
+          ],
+          "hints": [
+            "Which square does White's rook want to use?",
+            "Which king squares guard h7 and h8?"
+          ],
+          "explain": "From g7 the king guards h7 and h8, so White's rook can't swing to the h-file. It stays stuck on a8.",
+          "pattern": "vancura"
+        },
+        {
+          "id": "s7u02-l1-e4",
+          "type": "quiz",
+          "fen": "R7/P5k1/8/2K5/8/8/r7/8 w - - 0 1",
+          "prompt": "Pawn on a7, Black's rook behind it, Black's king on g7.",
+          "question": "What is the usual result?",
+          "choices": [
+            "A draw",
+            "A win for White",
+            "A win for Black"
+          ],
+          "answer": 0,
+          "explain": "White's rook is stuck on a8, and White's king can't shelter from the rook's checks without leaving the pawn. This is a known draw.",
+          "pattern": "vancura"
+        },
+        {
+          "id": "s7u02-l1-e5",
+          "type": "quiz",
+          "fen": "R7/6k1/P4r2/8/8/1K6/8/8 w - - 0 1",
+          "prompt": "Think about the set-up with the pawn on a6.",
+          "question": "Why does Black's rook attack the pawn from the side, from f6?",
+          "choices": [
+            "It keeps White's rook tied to a8 and can check the king from afar",
+            "From behind it would be captured",
+            "The rule says so, for no reason"
+          ],
+          "answer": 0,
+          "explain": "On the sixth row the rook keeps hitting the pawn, so White's rook must guard it, and it is ready to check White's king from far away.",
+          "pattern": "vancura"
+        },
+        {
+          "id": "s7u02-l1-e6",
+          "type": "quiz",
+          "prompt": "Black's king has wandered to e7. White's pawn is on a7 and White's rook on a8.",
+          "question": "What should worry Black most?",
+          "choices": [
+            "Rh8, and the skewer on the seventh row",
+            "A mate on the back row",
+            "Nothing: the rook behind the pawn holds"
+          ],
+          "answer": 0,
+          "explain": "With the king on the seventh row, Rh8 and Rh7+ wins Black's rook. The king belongs on g7 or h7.",
+          "pattern": "vancura"
+        }
+      ]
+    },
+    {
+      "id": "s7u02-l2",
+      "title": "Pawn on the sixth and seventh",
+      "goal": "Defend with the king in front, checks from behind, and checks from the side.",
+      "intro": "When the pawn reaches the sixth or seventh row, the defence must be exact. Three tools: the king in front, checks from behind, checks from the side.",
+      "exercises": [
+        {
+          "id": "s7u02-l2-e1",
+          "type": "show",
+          "fen": "4k3/R7/1r6/4PK2/8/8/8/8 b - - 0 1",
+          "prompt": "Frontal defence: Black's king stands right in front of the pawn. That is the best place a defender can have.",
+          "highlights": [
+            {
+              "square": "e8",
+              "kind": "good"
+            },
+            {
+              "square": "b6",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s7u02-l2-e2",
+          "type": "quiz",
+          "fen": "4k3/R7/1r6/4PK2/8/8/8/8 b - - 0 1",
+          "prompt": "Black's rook waits on the sixth row.",
+          "question": "What does it do there?",
+          "choices": [
+            "Keeps White's king from reaching the sixth row",
+            "Attacks the pawn from behind",
+            "Waits to trade rooks"
+          ],
+          "answer": 0,
+          "explain": "Without its king on the sixth row, White can't push the pawn with support. When the pawn itself steps to the sixth, the rook drops back.",
+          "pattern": "philidor"
+        },
+        {
+          "id": "s7u02-l2-e3",
+          "type": "findMove",
+          "fen": "4k3/7R/r3P3/5K2/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move. The pawn came to e6. Where does your rook go now?",
+          "solutions": [
+            "a6a1",
+            "a6a2",
+            "a6a3"
+          ],
+          "hints": [
+            "Can White's king still hide behind the e6 pawn?",
+            "Go far back, ready to check from behind."
+          ],
+          "explain": "Now White's king has no roof against checks from behind. The rook goes far back and checks, and Black's king in front blocks the pawn.",
+          "pattern": "philidor"
+        },
+        {
+          "id": "s7u02-l2-e4",
+          "type": "quiz",
+          "prompt": "Your king stands right in front of the enemy pawn.",
+          "question": "Why is that the best defence?",
+          "choices": [
+            "The pawn can't get past, and the rook is free for checks",
+            "Your king will win the pawn at once",
+            "It stops the enemy rook from moving"
+          ],
+          "answer": 0,
+          "explain": "The king in front blocks the pawn's path. The rook can then check or cut off the enemy king.",
+          "pattern": "frontal-defence"
+        },
+        {
+          "id": "s7u02-l2-e5",
+          "type": "show",
+          "fen": "3K4/4P1k1/8/8/8/8/7R/r7 b - - 0 1",
+          "prompt": "The pawn is on the seventh and White's king is stuck in front of it. Black's rook has the long side.",
+          "highlights": [
+            {
+              "square": "a1",
+              "kind": "good"
+            },
+            {
+              "square": "d8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s7u02-l2-e6",
+          "type": "findMove",
+          "fen": "3K4/4P1k1/8/8/8/8/7R/r7 b - - 0 1",
+          "prompt": "Black to move. Use your rook before White's rook can shield the king.",
+          "solutions": [
+            "a1a8",
+            "a1d1"
+          ],
+          "hints": [
+            "Can White's king hide from checks?",
+            "If the king steps away from its pawn, which square can your king reach?"
+          ],
+          "explain": "Checks start at once. If White's king walks away from the pawn, Black's king comes to f7 and attacks it.",
+          "pattern": "side-checks"
+        },
+        {
+          "id": "s7u02-l2-e7",
+          "type": "quiz",
+          "prompt": "Your rook gives checks from the side.",
+          "question": "How far from the pawn should it stand?",
+          "choices": [
+            "At least three files away",
+            "Right next to the pawn",
+            "Distance doesn't matter"
+          ],
+          "answer": 0,
+          "explain": "Close by, the enemy king walks up to the rook and the checks end. From three files or more, the king can't chase it without leaving the pawn.",
+          "pattern": "side-checks"
+        }
+      ]
+    },
+    {
+      "id": "s7u02-l3",
+      "title": "Tarrasch's rule",
+      "goal": "Put rooks behind passed pawns, your own and your opponent's.",
+      "intro": "A rule named after the master Siegbert Tarrasch: rooks belong behind passed pawns. It holds far more often than not.",
+      "exercises": [
+        {
+          "id": "s7u02-l3-e1",
+          "type": "show",
+          "fen": "r5k1/5ppp/8/P7/8/8/5PPP/R5K1 w - - 0 1",
+          "prompt": "White's rook is behind its passed pawn, so each pawn step gives it more room. Black's rook in front gets less.",
+          "arrows": [
+            [
+              "a1",
+              "a4"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "a1",
+              "kind": "good"
+            },
+            {
+              "square": "a8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s7u02-l3-e2",
+          "type": "quiz",
+          "fen": "r5k1/5ppp/8/P7/8/8/5PPP/R5K1 w - - 0 1",
+          "prompt": "Compare the two rooks.",
+          "question": "Which rook is better placed?",
+          "choices": [
+            "White's, behind the pawn",
+            "Black's, in front of the pawn",
+            "Both are equally good"
+          ],
+          "answer": 0,
+          "explain": "As the pawn advances, White's rook still supports it. Black's rook is pushed back and must stay passive.",
+          "pattern": "tarrasch-rule"
+        },
+        {
+          "id": "s7u02-l3-e3",
+          "type": "findMove",
+          "fen": "8/1R3pk1/6p1/1P5p/7P/6P1/5PK1/3r4 b - - 0 1",
+          "prompt": "Black to move. Where does your rook belong?",
+          "solutions": [
+            "d1b1"
+          ],
+          "hints": [
+            "Which pawn is passed?",
+            "Behind it means on the side it came from."
+          ],
+          "explain": "From b1 the rook attacks the pawn from behind. White's rook must stay in front of its own pawn, where it does little.",
+          "pattern": "tarrasch-rule"
+        },
+        {
+          "id": "s7u02-l3-e4",
+          "type": "tapSquare",
+          "fen": "r5k1/5ppp/8/3P4/8/8/5PPP/4R1K1 w - - 0 1",
+          "prompt": "Tap a square where White's rook would stand behind the passed pawn.",
+          "squares": [
+            "d1",
+            "d2",
+            "d3",
+            "d4"
+          ],
+          "hints": [
+            "Which file is the passed pawn on?"
+          ],
+          "explain": "Behind the d-pawn, the rook pushes it forward and keeps its freedom.",
+          "pattern": "tarrasch-rule"
+        },
+        {
+          "id": "s7u02-l3-e5",
+          "type": "quiz",
+          "prompt": "Your opponent has a passed pawn and you have a rook.",
+          "question": "Where is your rook usually most active?",
+          "choices": [
+            "Behind the pawn",
+            "In front of the pawn, blocking it",
+            "Next to your king"
+          ],
+          "answer": 0,
+          "explain": "From behind, the rook keeps attacking the pawn as it moves and stays free. In front, it gets pushed back and becomes passive.",
+          "pattern": "tarrasch-rule"
+        },
+        {
+          "id": "s7u02-l3-e6",
+          "type": "quiz",
+          "prompt": "Rook and f- and h-pawns against a rook. The defender's king stands in front of the pawns.",
+          "question": "What is the usual result?",
+          "choices": [
+            "A draw",
+            "A win for the pawns",
+            "It depends only on who moves"
+          ],
+          "answer": 0,
+          "explain": "Even two pawns up, this ending is drawn more often than not. The king blocks the pawns, and pushing them leaves the attacking king open to checks.",
+          "pattern": "f-and-h-pawns"
+        }
+      ]
+    },
+    {
+      "id": "s7u02-l4",
+      "title": "Rook against pawns",
+      "goal": "Know when connected pawns beat a rook, and when the rook wins.",
+      "intro": "A rook is worth more than two pawns, but connected passed pawns far up the board can be faster than it.",
+      "exercises": [
+        {
+          "id": "s7u02-l4-e1",
+          "type": "show",
+          "fen": "7k/8/8/8/8/1pp5/8/4R1K1 w - - 0 1",
+          "prompt": "Two connected passed pawns on the sixth row: the rook alone can't stop them both.",
+          "highlights": [
+            {
+              "square": "b3",
+              "kind": "focus"
+            },
+            {
+              "square": "c3",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s7u02-l4-e2",
+          "type": "quiz",
+          "fen": "7k/8/8/8/8/1pp5/8/4R1K1 w - - 0 1",
+          "prompt": "White to move. The kings are too far away to help.",
+          "question": "Who comes out on top?",
+          "choices": [
+            "Black: one pawn will queen",
+            "White: the rook stops both",
+            "It's a draw"
+          ],
+          "answer": 0,
+          "explain": "Whatever the rook does, a pawn steps forward with a threat and the other one queens. The rook can take one pawn at most.",
+          "pattern": "rook-vs-pawns"
+        },
+        {
+          "id": "s7u02-l4-e3",
+          "type": "findMove",
+          "fen": "7k/8/8/8/8/1pp5/8/1R4K1 b - - 0 1",
+          "prompt": "Black to move. Push on so that one pawn gets through.",
+          "solutions": [
+            "c3c2",
+            "b3b2"
+          ],
+          "hints": [
+            "Which pawn move makes a threat?"
+          ],
+          "explain": "Either push works: each one makes a new threat, and the rook can't cover b1 and c1 at once.",
+          "pattern": "rook-vs-pawns"
+        },
+        {
+          "id": "s7u02-l4-e4",
+          "type": "quiz",
+          "prompt": "Connected pawns only on the fourth row, and the rook's king is close.",
+          "question": "Who usually does better?",
+          "choices": [
+            "The side with the rook",
+            "The side with the pawns",
+            "It's always a draw"
+          ],
+          "answer": 0,
+          "explain": "Pawns that haven't gone far are easier to stop: the rook attacks them while its king comes up to collect them.",
+          "pattern": "rook-vs-pawns"
+        },
+        {
+          "id": "s7u02-l4-e5",
+          "type": "quiz",
+          "prompt": "Think about why the pawns got so strong.",
+          "question": "Why are connected pawns on the sixth row so dangerous?",
+          "choices": [
+            "Each push makes a threat, and the rook runs out of time",
+            "They protect their king",
+            "They trap the rook"
+          ],
+          "answer": 0,
+          "explain": "One step from queening, every pawn move is a threat. The rook can answer one threat, not two.",
+          "pattern": "rook-vs-pawns"
+        }
+      ]
+    },
+    {
+      "id": "s7u02-l5",
+      "title": "Review: rook endgame theory",
+      "goal": "Mix the Vancura, the defence of far-advanced pawns, Tarrasch's rule and rook against pawns.",
+      "exercises": [
+        {
+          "id": "s7u02-l5-e1",
+          "type": "findMove",
+          "fen": "7R/2k4P/8/5K2/8/8/7r/8 w - - 0 1",
+          "prompt": "White to move. Black's king stands on c7. Win the rook.",
+          "solutions": [
+            "h8a8"
+          ],
+          "hints": [
+            "Can your rook leave h8 with a threat?"
+          ],
+          "explain": "Ra8 threatens to queen. If ...Rxh7, Ra7+ skewers king and rook.",
+          "pattern": "vancura"
+        },
+        {
+          "id": "s7u02-l5-e2",
+          "type": "findMove",
+          "fen": "7R/2k4P/8/5K2/8/8/7r/8 b - - 0 1",
+          "prompt": "Black to move. Stop that trick before it happens.",
+          "solutions": [
+            "c7b7"
+          ],
+          "hints": [
+            "Which king square guards a7 and a8?"
+          ],
+          "explain": "From b7 the king guards a7 and a8. White's rook stays tied to h8.",
+          "pattern": "vancura"
+        },
+        {
+          "id": "s7u02-l5-e3",
+          "type": "findMove",
+          "fen": "4K3/1k1P4/8/8/8/8/R7/7r b - - 0 1",
+          "prompt": "Black to move. Use your rook before White's rook can shield the king.",
+          "solutions": [
+            "h1h8",
+            "h1e1"
+          ],
+          "hints": [
+            "Which checks can't White's king avoid?"
+          ],
+          "explain": "The checks start at once. If White's king leaves its pawn, Black's king comes to c7 and attacks it.",
+          "pattern": "side-checks"
+        },
+        {
+          "id": "s7u02-l5-e4",
+          "type": "findMove",
+          "fen": "3k4/R7/3P3r/2K5/8/8/8/8 b - - 0 1",
+          "prompt": "Black to move. The pawn reached d6. Where does your rook go?",
+          "solutions": [
+            "h6h1",
+            "h6h2",
+            "h6h3"
+          ],
+          "hints": [
+            "Is the pawn still a roof for White's king?"
+          ],
+          "explain": "With the pawn on d6, the king has no cover against checks from behind. Black's king in front blocks the pawn.",
+          "pattern": "philidor"
+        },
+        {
+          "id": "s7u02-l5-e5",
+          "type": "quiz",
+          "prompt": "You defend against a passed pawn with your rook.",
+          "question": "Which placement follows Tarrasch's rule?",
+          "choices": [
+            "Behind the pawn",
+            "In front of it",
+            "On the same row as the pawn"
+          ],
+          "answer": 0,
+          "explain": "Behind the pawn the rook keeps attacking it as it advances, and it never gets pushed back.",
+          "pattern": "tarrasch-rule"
+        },
+        {
+          "id": "s7u02-l5-e6",
+          "type": "quiz",
+          "prompt": "Rook against two connected passed pawns on the sixth row, kings far away.",
+          "question": "What usually happens?",
+          "choices": [
+            "One pawn queens",
+            "The rook stops both",
+            "The pawns get stuck"
+          ],
+          "answer": 0,
+          "explain": "Every push is a threat. The rook can stop one pawn, not both.",
+          "pattern": "rook-vs-pawns"
+        }
+      ]
+    }
+  ]
+}
