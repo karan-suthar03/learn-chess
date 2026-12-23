@@ -97,7 +97,7 @@ class RatedPuzzleSet extends PuzzleSet {
 
   @override
   PuzzleTask? next(AppScope app, int finished) {
-    final bank = app.puzzles;
+    final bank = app.puzzlesOnDemand;
     if (bank == null) return null;
     final rating = app.progress.puzzleRating.rating.round();
     final p =

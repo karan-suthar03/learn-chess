@@ -16,9 +16,8 @@ import 'sync/sync_service.dart';
 Future<void> main() async {
   // Like WidgetsFlutterBinding, with smooth mouse-wheel scrolling.
   SmoothWheelBinding.ensureInitialized();
-  // The course and the saved progress are needed for the first screen; load
-  // them side by side. Puzzles (2 MB) are only needed on the Play tab, so the
-  // app starts without them and picks them up when they arrive.
+  // The first screen needs the saved progress and the course outline (one
+  // small file); a lesson's exercises are fetched when it is opened.
   final progress = Progress();
   final courseFuture = Course.load(rootBundle);
   await progress.load();
@@ -33,16 +32,25 @@ Future<void> main() async {
     ..haptics = progress.settings.haptics;
   // Not awaited: sounds load in the background.
   sounds.init();
-  Widget app(PuzzleBank? puzzles) => LearnChessApp(
+  // Puzzles (2 MB) are fetched the first time a screen needs them, such as
+  // the Play tab; the same widget tree is then shown again with them, so
+  // screens keep their state.
+  Future<void>? puzzlesLoading;
+  late Widget Function(PuzzleBank?) app;
+  void loadPuzzles() {
+    puzzlesLoading ??= _loadPuzzles().then((bank) {
+      if (bank != null) runApp(app(bank));
+    });
+  }
+
+  app = (puzzles) => LearnChessApp(
       course: course,
       progress: progress,
       sounds: sounds,
       puzzles: puzzles,
-      sync: sync);
+      sync: sync,
+      loadPuzzles: loadPuzzles);
   runApp(app(null));
-  // Same widget tree with the puzzles added: screens keep their state.
-  final puzzles = await _loadPuzzles();
-  if (puzzles != null) runApp(app(puzzles));
 }
 
 /// Puzzles are optional: if the packs are missing or broken the app still
@@ -66,6 +74,7 @@ class LearnChessApp extends StatelessWidget {
     required this.sounds,
     this.puzzles,
     this.sync,
+    this.loadPuzzles,
   });
 
   final Course course;
@@ -73,6 +82,7 @@ class LearnChessApp extends StatelessWidget {
   final Sounds sounds;
   final PuzzleBank? puzzles;
   final SyncService? sync;
+  final VoidCallback? loadPuzzles;
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +92,7 @@ class LearnChessApp extends StatelessWidget {
       sounds: sounds,
       puzzles: puzzles,
       sync: sync,
+      loadPuzzles: loadPuzzles,
       child: ListenableBuilder(
         listenable: progress,
         builder: (context, _) {

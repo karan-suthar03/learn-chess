@@ -14,9 +14,16 @@ abstract final class Flows {
       {bool withWarmup = true}) async {
     final app = AppScope.read(context);
     final items = <SessionItem>[];
-    if (withWarmup && !app.progress.isDone(lesson.id)) {
-      items.addAll(_reviewItems(app, limit: 3));
+    final warmup = withWarmup && !app.progress.isDone(lesson.id);
+    // Lessons are fetched when first opened (on the web, one small file).
+    if (!await _fetch(context, [
+      app.course.loadLesson(lesson),
+      if (warmup) _loadDuePatterns(app, limit: 3),
+    ])) {
+      return;
     }
+    if (!context.mounted) return;
+    if (warmup) items.addAll(_reviewItems(app, limit: 3));
     items.addAll(lesson.exercises.map(SessionItem.new));
     await _run(context, title: lesson.title, items: items, lesson: lesson);
   }
@@ -24,9 +31,31 @@ abstract final class Flows {
   /// A review-only session.
   static Future<void> startReview(BuildContext context, {int limit = 8}) async {
     final app = AppScope.read(context);
+    if (!await _fetch(context, [_loadDuePatterns(app, limit: limit)])) return;
+    if (!context.mounted) return;
     final items = _reviewItems(app, limit: limit);
     if (items.isEmpty) return;
     await _run(context, title: 'Review', items: items);
+  }
+
+  /// Fetches the lessons that hold the patterns due for review.
+  static Future<void> _loadDuePatterns(AppScope app, {required int limit}) =>
+      app.course.loadPatterns(
+          app.progress.dueCards(limit: limit * 2).map((c) => c.pattern));
+
+  /// Waits for [loads]; says so and returns false when they fail (offline).
+  static Future<bool> _fetch(BuildContext context, List<Future<void>> loads) async {
+    try {
+      await Future.wait(loads);
+      return true;
+    } catch (e) {
+      debugPrint('Could not load lesson content: $e');
+      if (context.mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(
+            content: Text('Couldn\'t load this lesson. Check your connection and try again.')));
+      }
+      return false;
+    }
   }
 
   /// "Continue": the next lesson on the path, with a warm-up.

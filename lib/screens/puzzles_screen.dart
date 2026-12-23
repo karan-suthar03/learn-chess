@@ -156,7 +156,7 @@ class PuzzlesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final app = context.app;
-    final dailyReady = _hasPuzzles(app.puzzles) && !app.progress.dailyDoneToday;
+    final dailyReady = _hasPuzzles(app.puzzlesOnDemand) && !app.progress.dailyDoneToday;
     return Semantics(
       button: true,
       label: 'Puzzles. Short positions to sharpen your eye.',
@@ -222,7 +222,7 @@ class PuzzlesScreen extends StatelessWidget {
     final p = context.palette;
     final app = context.app;
     final progress = app.progress;
-    final bank = app.puzzles;
+    final bank = app.puzzlesOnDemand;
     final hasBank = _hasPuzzles(bank);
     final themes = practiceThemes(progress, bank);
     final daily = hasBank ? dailyPuzzle(progress, bank) : null;

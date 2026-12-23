@@ -185,7 +185,7 @@ class WeeklyFocusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final app = context.app;
-    final theme = themeFor(focus, app.puzzles);
+    final theme = themeFor(focus, app.puzzlesOnDemand);
     final reason = focus.reason[0].toUpperCase() + focus.reason.substring(1);
     final seen =
         'It came up in ${focus.gamesWithIt} of the '
@@ -257,7 +257,7 @@ class WeeklyFocusCard extends StatelessWidget {
 
   void _practise(BuildContext context, String theme) {
     final app = AppScope.read(context);
-    final bank = app.puzzles;
+    final bank = app.puzzlesOnDemand;
     if (bank == null) return;
     final set = themeSet(app.progress, bank, theme);
     if (set.isEmpty) return;

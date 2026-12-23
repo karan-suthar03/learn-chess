@@ -271,14 +271,36 @@ class Exercise {
 }
 
 class Lesson {
+  /// A lesson with its exercises.
   Lesson({
     required this.id,
     required this.title,
     required this.goal,
     this.intro,
-    required this.exercises,
+    required List<Exercise> exercises,
     this.isCheckpoint = false,
-  });
+  })  : _exercises = exercises,
+        _loaded = true,
+        _steps = exercises.length,
+        _tasks = exercises.where((e) => e.isTask).length,
+        patterns = {
+          for (final e in exercises)
+            if (e.isTask && e.pattern != null) e.pattern!,
+        };
+
+  /// A lesson from the course outline: titles, counts and review patterns,
+  /// with its exercises fetched later ([Course.loadLesson]).
+  Lesson.outline({
+    required this.id,
+    required this.title,
+    required this.goal,
+    this.intro,
+    this.isCheckpoint = false,
+    required this._steps,
+    required this._tasks,
+    required this.patterns,
+  })  : _exercises = const [],
+        _loaded = false;
 
   final String id;
   final String title;
@@ -286,8 +308,33 @@ class Lesson {
   /// One sentence: what the learner will be able to do.
   final String goal;
   final String? intro;
-  final List<Exercise> exercises;
   final bool isCheckpoint;
+
+  /// Review patterns this lesson's tasks practise.
+  final Set<String> patterns;
+
+  List<Exercise> _exercises;
+  bool _loaded;
+  final int _steps;
+  final int _tasks;
+
+  /// Whether the exercises are here (see [Course.loadLesson]).
+  bool get loaded => _loaded;
+
+  List<Exercise> get exercises {
+    if (!_loaded) {
+      throw StateError('Lesson $id is not loaded yet: call Course.loadLesson first');
+    }
+    return _exercises;
+  }
+
+  int get stepCount => _loaded ? _exercises.length : _steps;
+  int get taskCount => _loaded ? _exercises.where((e) => e.isTask).length : _tasks;
+
+  void _fill(Lesson full) {
+    _exercises = full._exercises;
+    _loaded = true;
+  }
 
   factory Lesson.fromJson(Map<String, dynamic> j) => Lesson(
         id: j['id'] as String,
@@ -300,7 +347,16 @@ class Lesson {
             .toList(),
       );
 
-  int get taskCount => exercises.where((e) => e.isTask).length;
+  factory Lesson.fromOutline(Map<String, dynamic> j) => Lesson.outline(
+        id: j['id'] as String,
+        title: j['title'] as String,
+        goal: j['goal'] as String,
+        intro: j['intro'] as String?,
+        isCheckpoint: (j['checkpoint'] as bool?) ?? false,
+        steps: j['steps'] as int,
+        tasks: j['tasks'] as int,
+        patterns: {for (final p in j['patterns'] as List) p as String},
+      );
 }
 
 class Unit {
@@ -310,6 +366,7 @@ class Unit {
     required this.subtitle,
     required this.icon,
     required this.lessons,
+    this.file,
   });
 
   final String id;
@@ -320,6 +377,11 @@ class Unit {
   final String icon;
   final List<Lesson> lessons;
 
+  /// Where the unit's exercises are, under assets/course/ (outline units).
+  final String? file;
+
+  bool get loaded => lessons.every((l) => l.loaded);
+
   factory Unit.fromJson(Map<String, dynamic> j) => Unit(
         id: j['id'] as String,
         title: j['title'] as String,
@@ -327,6 +389,17 @@ class Unit {
         icon: (j['icon'] as String?) ?? 'p',
         lessons: (j['lessons'] as List)
             .map((e) => Lesson.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
+
+  factory Unit.fromOutline(Map<String, dynamic> j) => Unit(
+        id: j['id'] as String,
+        title: j['title'] as String,
+        subtitle: (j['subtitle'] as String?) ?? '',
+        icon: (j['icon'] as String?) ?? 'p',
+        file: j['file'] as String,
+        lessons: (j['lessons'] as List)
+            .map((e) => Lesson.fromOutline(e as Map<String, dynamic>))
             .toList(),
       );
 }
@@ -349,11 +422,29 @@ class Stage {
   final String band;
   final String description;
   final List<Unit> units;
+
+  factory Stage.fromOutline(Map<String, dynamic> j) => Stage(
+        id: j['id'] as String,
+        number: j['number'] as int,
+        title: j['title'] as String,
+        band: j['band'] as String,
+        description: j['description'] as String,
+        units: [
+          for (final u in j['units'] as List) Unit.fromOutline(u as Map<String, dynamic>),
+        ],
+      );
 }
 
+/// The whole course. It opens from a small outline (titles and counts) and
+/// fetches each unit's exercises the first time one of its lessons, or a
+/// review of one of its patterns, needs them.
 class Course {
-  Course(this.stages);
+  Course(this.stages, {this.bundle});
   final List<Stage> stages;
+
+  /// Where unit files come from; null when every lesson is already loaded.
+  final AssetBundle? bundle;
+  final Map<Unit, Future<void>> _loading = {};
 
   Iterable<Unit> get units => stages.expand((s) => s.units);
   Iterable<Lesson> get lessons => units.expand((u) => u.lessons);
@@ -370,10 +461,12 @@ class Course {
 
   Stage stageOf(Unit unit) => stages.firstWhere((s) => s.units.contains(unit));
 
-  /// All exercises tagged with a pattern, for spaced review.
+  /// Exercises tagged with a pattern, for spaced review, from the lessons
+  /// loaded so far (see [loadPatterns]).
   Map<String, List<Exercise>> get patterns {
     final map = <String, List<Exercise>>{};
     for (final l in lessons) {
+      if (!l.loaded) continue;
       for (final e in l.exercises) {
         final p = e.pattern;
         if (p != null && e.isTask) (map[p] ??= []).add(e);
@@ -382,39 +475,47 @@ class Course {
     return map;
   }
 
-  static Future<Course> load(AssetBundle bundle) async {
-    final index = jsonDecode(await bundle.loadString('assets/course/index.json'))
-        as Map<String, dynamic>;
-    final available =
-        (await AssetManifest.loadFromAssetBundle(bundle)).listAssets().toSet();
-    // Fetch every unit file at once: on the web each file is a download, and
-    // one after the other they kept the app on a blank screen for seconds.
-    final stageList = [for (final s in index['stages'] as List) s as Map<String, dynamic>];
-    final unitsByStage = await Future.wait([
-      for (final sj in stageList)
-        Future.wait([
-          for (final file in sj['units'] as List)
-            // Skip a unit listed in the index but not written yet.
-            if (available.contains('assets/course/$file'))
-              bundle
-                  .loadString('assets/course/$file')
-                  .then((raw) => Unit.fromJson(jsonDecode(raw) as Map<String, dynamic>)),
-        ]),
+  /// Fetches a unit's exercises (once; later calls wait for the same fetch).
+  Future<void> loadUnit(Unit unit) {
+    if (unit.loaded) return Future.value();
+    final b = bundle, file = unit.file;
+    if (b == null || file == null) return Future.value();
+    return _loading[unit] ??= () async {
+      try {
+        final full = Unit.fromJson(
+            jsonDecode(await b.loadString('assets/course/$file')) as Map<String, dynamic>);
+        final byId = {for (final l in full.lessons) l.id: l};
+        for (final l in unit.lessons) {
+          final f = byId[l.id];
+          if (f != null) l._fill(f);
+        }
+      } catch (_) {
+        _loading.remove(unit); // let a later call try again
+        rethrow;
+      }
+    }();
+  }
+
+  Future<void> loadLesson(Lesson lesson) => loadUnit(unitOf(lesson));
+
+  /// Fetches every unit with exercises for these review patterns.
+  Future<void> loadPatterns(Iterable<String> patterns) {
+    final want = patterns.toSet();
+    return Future.wait([
+      for (final u in units)
+        if (u.lessons.any((l) => l.patterns.any(want.contains))) loadUnit(u),
     ]);
-    final stages = <Stage>[];
-    for (var i = 0; i < stageList.length; i++) {
-      final sj = stageList[i];
-      final units = unitsByStage[i];
-      if (units.isEmpty) continue;
-      stages.add(Stage(
-        id: sj['id'] as String,
-        number: sj['number'] as int,
-        title: sj['title'] as String,
-        band: sj['band'] as String,
-        description: sj['description'] as String,
-        units: units,
-      ));
-    }
-    return Course(stages);
+  }
+
+  /// Fetches everything (tests and tools).
+  Future<void> loadAll() => Future.wait([for (final u in units) loadUnit(u)]);
+
+  /// Opens the course from assets/course/outline.json (one small file).
+  static Future<Course> load(AssetBundle bundle) async {
+    final outline =
+        jsonDecode(await bundle.loadString('assets/course/outline.json')) as Map<String, dynamic>;
+    return Course([
+      for (final s in outline['stages'] as List) Stage.fromOutline(s as Map<String, dynamic>),
+    ], bundle: bundle);
   }
 }

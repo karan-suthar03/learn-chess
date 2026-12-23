@@ -15,6 +15,7 @@ class AppScope extends InheritedNotifier<Progress> {
     required this.sounds,
     this.puzzles,
     this.sync,
+    this.loadPuzzles,
     required super.child,
   }) : super(notifier: progress);
 
@@ -27,6 +28,15 @@ class AppScope extends InheritedNotifier<Progress> {
   /// Accounts and syncing, or null when the app was built without a server
   /// address (progress then stays on this device only).
   final SyncService? sync;
+
+  /// Starts fetching the puzzles (once); the app rebuilds when they arrive.
+  final VoidCallback? loadPuzzles;
+
+  /// The puzzles, fetched the first time a screen asks for them.
+  PuzzleBank? get puzzlesOnDemand {
+    if (puzzles == null) loadPuzzles?.call();
+    return puzzles;
+  }
 
   Progress get progress => notifier!;
 

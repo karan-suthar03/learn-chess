@@ -576,7 +576,7 @@ class _LessonNode extends StatelessWidget {
                 ],
                 const SizedBox(height: Gap.s),
                 Text(
-                    '${lesson.exercises.length} steps · about ${(lesson.exercises.length * 0.5).ceil()} min',
+                    '${lesson.stepCount} steps · about ${(lesson.stepCount * 0.5).ceil()} min',
                     style: ctx.text.bodySmall),
                 const SizedBox(height: Gap.xl),
                 if (unlocked)

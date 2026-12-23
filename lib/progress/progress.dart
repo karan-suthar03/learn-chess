@@ -699,10 +699,10 @@ class Progress extends ChangeNotifier {
     if (pool == null || pool.isEmpty) return null;
     final done = <Exercise>[];
     for (final e in pool) {
-      final lesson = course.lessons.firstWhere(
-          (l) => l.exercises.contains(e),
-          orElse: () => course.lessons.first);
-      if (isDone(lesson.id) && !e.isLong) done.add(e);
+      final lesson = course.lessons
+          .where((l) => l.loaded && l.exercises.contains(e))
+          .firstOrNull;
+      if (lesson != null && isDone(lesson.id) && !e.isLong) done.add(e);
     }
     final candidates = done.isNotEmpty
         ? done
