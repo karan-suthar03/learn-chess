@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  release:
+    types: [published]
   pull_request:
   workflow_dispatch:
 
@@ -51,9 +53,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk "learn-chess-${GITHUB_REF_NAME}.apk"
-          gh release create "$GITHUB_REF_NAME" "learn-chess-${GITHUB_REF_NAME}.apk" \
-            --title "Learn Chess ${GITHUB_REF_NAME}" \
-            --notes "Android app for Learn Chess ${GITHUB_REF_NAME}. Download the .apk on your phone and tap it to install."
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "learn-chess-${GITHUB_REF_NAME}.apk" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "learn-chess-${GITHUB_REF_NAME}.apk" \
+              --title "Learn Chess ${GITHUB_REF_NAME}" \
+              --notes "Android app for Learn Chess ${GITHUB_REF_NAME}. Download the .apk on your phone and tap it to install."
+          fi
 
   web:
     needs: test
