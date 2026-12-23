@@ -106,8 +106,6 @@ class PlayPeopleCard extends StatelessWidget {
       );
 }
 
-bool _explained = false;
-
 /// Shows the challenge the app was opened with (a link), once the learner is
 /// past the welcome screen: the online page opens on it when online play is
 /// open and they're logged in. Otherwise it stays kept, and a short note says
@@ -129,8 +127,9 @@ Future<void> handlePendingChallenge(BuildContext context) async {
     await openOnline(context, challengeId: id);
     return;
   }
-  if (_explained) return;
-  _explained = true;
+  // Said once a session; the challenge stays kept.
+  if (local.pendingNoteShown) return;
+  local.pendingNoteShown = true;
   final canLogIn = unlocked && sync != null;
   final logIn = await showModalBottomSheet<bool>(
     context: context,

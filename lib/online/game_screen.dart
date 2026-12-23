@@ -19,6 +19,7 @@ import '../screens/review_screen.dart';
 import '../ui/widgets.dart';
 import 'live_game.dart';
 import 'online_local.dart';
+import 'server_game.dart';
 
 /// Low time: the clock turns this colour below it.
 const lowTime = Duration(seconds: 20);
@@ -39,7 +40,8 @@ String clockText(Duration d) {
 
 /// Time left to move, in words: "2 days left", "5 hours left", "3 min left".
 String deadlineText(Duration d) {
-  if (d.inDays >= 2) return '${d.inDays} days left';
+  // A fresh 2-day turn reads "2 days left", not "47 hours left".
+  if (d.inHours >= 47) return '${(d.inMinutes / 1440).round()} days left';
   if (d.inHours >= 2) return '${d.inHours} hours left';
   if (d.inHours == 1) return '1 hour left';
   if (d.inMinutes >= 1) return '${d.inMinutes} min left';
@@ -58,7 +60,7 @@ class OnlineGameScreen extends StatefulWidget {
   State<OnlineGameScreen> createState() => _OnlineGameScreenState();
 }
 
-class _OnlineGameScreenState extends State<OnlineGameScreen> {
+class _OnlineGameScreenState extends State<OnlineGameScreen> with WidgetsBindingObserver {
   late LiveGame _game = widget.game;
 
   /// Rematch games this screen started (it closes them).
@@ -76,6 +78,18 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     super.initState();
     _game.addListener(_onChange);
     _startTick();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Back from the background: catch up at once.
+    if (state != AppLifecycleState.resumed) return;
+    final g = _game;
+    if (g is ServerGame) {
+      g.realtime?.reconnect();
+      g.refresh();
+    }
   }
 
   @override
@@ -86,6 +100,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _tick?.cancel();
     _game.removeListener(_onChange);
     for (final g in _owned) {

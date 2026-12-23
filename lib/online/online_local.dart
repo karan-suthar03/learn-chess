@@ -32,6 +32,7 @@ class OnlineLocal {
   static const _maxKept = 200;
 
   SharedPreferences? _prefs;
+  bool _loaded = false;
   AgeAnswer? _age;
   final List<String> _reviewed = [];
   final List<String> _handled = [];
@@ -47,9 +48,14 @@ class OnlineLocal {
       ..clear()
       ..addAll(prefs.getStringList(_handledKey) ?? const []);
     _pending = prefs.getString(_pendingKey);
+    _loaded = true;
   }
 
-  Future<SharedPreferences> _p() async => _prefs ?? (await load().then((_) => _prefs!));
+  /// Reads what is saved, the first time it is needed.
+  Future<SharedPreferences> _p() async {
+    if (!_loaded) await load();
+    return _prefs!;
+  }
 
   // Age check -------------------------------------------------------------------
 
@@ -75,13 +81,20 @@ class OnlineLocal {
   Future<void> markReviewed(String key) async {
     if (_reviewed.contains(key)) return;
     _reviewed.add(key);
+    if (!_loaded) {
+      await load();
+      if (!_reviewed.contains(key)) _reviewed.add(key);
+    }
     while (_reviewed.length > _maxKept) {
       _reviewed.removeAt(0);
     }
-    await (await _p()).setStringList(_reviewedKey, _reviewed);
+    await _prefs!.setStringList(_reviewedKey, _reviewed);
   }
 
   // A challenge link ----------------------------------------------------------------
+
+  /// The note about a kept challenge was shown in this session.
+  bool pendingNoteShown = false;
 
   /// The challenge the app was opened with and hasn't shown yet.
   String? get pendingChallenge => _pending;
@@ -112,6 +125,8 @@ class OnlineLocal {
   /// Forgets everything (tests).
   void reset() {
     _prefs = null;
+    _loaded = false;
+    pendingNoteShown = false;
     _age = null;
     _reviewed.clear();
     _handled.clear();
