@@ -25,18 +25,12 @@ class ProgressTab extends StatelessWidget {
     final strong = progress.strongPatterns;
     final dropped = progress.droppedPerGame();
     return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.all(Gap.l),
-        children: [
-          Readable(
-            maxWidth: 640,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(Gap.s, Gap.s, Gap.s, Gap.l),
-                  child: Text('Your progress', style: context.text.displaySmall),
-                ),
+      child: TwoColumns(
+        header: Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.s, Gap.s, Gap.s, Gap.l),
+          child: Text('Your progress', style: context.text.displaySmall),
+        ),
+        left: [
                 Row(
                   children: [
                     Expanded(
@@ -63,6 +57,8 @@ class ProgressTab extends StatelessWidget {
                 const SizedBox(height: Gap.xl),
                 const TrainingSection(),
                 const SizedBox(height: Gap.xl),
+        ],
+        right: [
                 Text('What you know', style: context.text.titleMedium),
                 const SizedBox(height: Gap.m),
                 Panel(
@@ -132,9 +128,7 @@ class ProgressTab extends StatelessWidget {
                 ),
                 const SizedBox(height: Gap.xl),
                 _RatingCard(progress: progress),
-              ],
-            ),
-          ),
+                const SizedBox(height: Gap.xl),
         ],
       ),
     );

@@ -402,6 +402,9 @@ class Progress extends ChangeNotifier {
     onSaved?.call();
   }
 
+  /// A copy read from [j] for showing what it holds (not saved anywhere).
+  static Progress preview(Map<String, dynamic> j) => Progress().._fromJson(j);
+
   /// Replaces this copy with [j] (merged with the account's copy) without
   /// counting it as a new change.
   Future<void> applySynced(Map<String, dynamic> j) async {
@@ -636,8 +639,23 @@ class Progress extends ChangeNotifier {
   bool isUnlocked(Course course, Lesson lesson) {
     final next = nextLesson(course);
     if (isDone(lesson.id)) return true;
-    return next == null || lesson.id == next.id;
+    return next == null || lesson.id == next.id || isSkipped(course, lesson);
   }
+
+  /// Not done, and before the point the learner chose to start from (they
+  /// said they already know it). Open at any time, never in the way.
+  bool isSkipped(Course course, Lesson lesson) {
+    final start = startLessonId;
+    if (start == null || isDone(lesson.id)) return false;
+    for (final l in course.lessons) {
+      if (l.id == start) return false;
+      if (l.id == lesson.id) return true;
+    }
+    return false;
+  }
+
+  /// No lesson finished yet: the very start.
+  bool get freshStart => lessons.isEmpty;
 
   // Spaced review --------------------------------------------------------------
 

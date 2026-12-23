@@ -93,59 +93,51 @@ class PlayTab extends StatelessWidget {
     final progress = context.app.progress;
     final rec = recommendedOpponent(progress);
     return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.all(Gap.l),
-        children: [
-          Readable(
-            maxWidth: 640,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(Gap.s, Gap.s, Gap.s, Gap.l),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Play', style: context.text.displaySmall),
-                      const SizedBox(height: Gap.xs),
-                      Text(
-                        'Games against friendly computer players. No clock, no pressure. Your coach watches with you.',
-                        style: context.text.bodyMedium!.copyWith(color: p.inkSoft),
-                      ),
-                    ],
-                  ),
-                ),
-                // Puzzle trainer entry.
-                const PuzzlesCard(),
-                const SizedBox(height: Gap.m),
-                // Board vision drills.
-                const VisionCard(),
-                const SizedBox(height: Gap.xl),
-                Text('Games', style: context.text.titleMedium),
-                const SizedBox(height: Gap.m),
-                _OpponentCard(opponent: rec, recommended: true),
-                const SizedBox(height: Gap.xl),
-                Text('Everyone', style: context.text.titleMedium),
-                const SizedBox(height: Gap.m),
-                for (final o in opponents)
-                  if (o != rec)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: Gap.m),
-                      child: _OpponentCard(
-                        opponent: o,
-                        later: !opponentOpen(o, progress),
-                      ),
-                    ),
-                if (progress.games.isNotEmpty) ...[
-                  const SizedBox(height: Gap.l),
-                  Text('Your games', style: context.text.titleMedium),
-                  const SizedBox(height: Gap.m),
-                  for (final g in progress.games.take(15))
-                    _GameTile(game: g),
-                ],
-              ],
-            ),
+      child: TwoColumns(
+        header: Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.s, Gap.s, Gap.s, Gap.l),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Play', style: context.text.displaySmall),
+              const SizedBox(height: Gap.xs),
+              Text(
+                'Games against friendly computer players. No clock, no pressure. Your coach watches with you.',
+                style: context.text.bodyMedium!.copyWith(color: p.inkSoft),
+              ),
+            ],
           ),
+        ),
+        left: [
+          // Puzzle trainer entry.
+          const PuzzlesCard(),
+          const SizedBox(height: Gap.m),
+          // Board vision drills.
+          const VisionCard(),
+          const SizedBox(height: Gap.xl),
+          Text('Games', style: context.text.titleMedium),
+          const SizedBox(height: Gap.m),
+          _OpponentCard(opponent: rec, recommended: true),
+          if (progress.games.isNotEmpty) ...[
+            const SizedBox(height: Gap.xl),
+            Text('Your games', style: context.text.titleMedium),
+            const SizedBox(height: Gap.m),
+            for (final g in progress.games.take(15)) _GameTile(game: g),
+          ],
+          const SizedBox(height: Gap.xl),
+        ],
+        right: [
+          Text('Everyone', style: context.text.titleMedium),
+          const SizedBox(height: Gap.m),
+          for (final o in opponents)
+            if (o != rec)
+              Padding(
+                padding: const EdgeInsets.only(bottom: Gap.m),
+                child: _OpponentCard(
+                  opponent: o,
+                  later: !opponentOpen(o, progress),
+                ),
+              ),
         ],
       ),
     );

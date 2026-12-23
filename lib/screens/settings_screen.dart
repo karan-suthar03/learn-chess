@@ -6,8 +6,10 @@ import '../app/theme.dart';
 import '../progress/progress.dart';
 import '../sync/api.dart';
 import '../sync/sync_service.dart';
-import 'account_screen.dart';
 import '../ui/widgets.dart';
+import '../update/update_prompt.dart';
+import '../update/updater.dart';
+import 'account_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -130,6 +132,15 @@ class SettingsScreen extends StatelessWidget {
                       style: context.text.bodySmall),
                   onTap: () => showLicensePage(context: context, applicationName: 'Learn Chess'),
                 ),
+                if (Updater.instance != null)
+                  ListTile(
+                    key: const Key('check-updates'),
+                    leading: Icon(Icons.system_update_rounded, color: context.palette.moss),
+                    title: Text('Check for updates', style: context.text.titleMedium),
+                    subtitle: Text('The app also checks once a day by itself',
+                        style: context.text.bodySmall),
+                    onTap: () => checkForUpdatesNow(context),
+                  ),
                 const SizedBox(height: Gap.xl),
               ],
             ),
@@ -266,6 +277,16 @@ class _AccountSection extends StatelessWidget {
                       onPressed: sync.state == SyncState.syncing ? null : sync.syncNow,
                     ),
             ),
+            if (sync.replacedCopy() case final b?)
+              ListTile(
+                key: const Key('account-restore-replaced'),
+                leading: Icon(Icons.history_rounded, color: p.inkSoft),
+                title: Text('Bring back the replaced progress', style: context.text.titleMedium),
+                subtitle: Text(
+                    'The progress ${b.from == 'account' ? 'your account had' : 'this device had'} before you chose at log in',
+                    style: context.text.bodySmall),
+                onTap: () => _restoreReplaced(context),
+              ),
             ListTile(
               key: const Key('account-logout'),
               leading: Icon(Icons.logout_rounded, color: p.inkSoft),
@@ -301,6 +322,27 @@ class _AccountSection extends StatelessWidget {
     if (ok == true && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(create ? 'Account created. Your progress is saved.' : 'Logged in. Your progress is back.')));
+    }
+  }
+
+  Future<void> _restoreReplaced(BuildContext context) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: ctx.palette.surface,
+        title: const Text('Bring back the replaced progress?'),
+        content: const Text(
+            'It replaces your current progress here and in your account. Your current progress is kept as a copy, so you can switch back the same way.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Bring it back')),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    if (await sync.restoreReplaced()) {
+      messenger.showSnackBar(const SnackBar(content: Text('Your earlier progress is back.')));
     }
   }
 

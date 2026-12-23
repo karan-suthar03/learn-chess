@@ -425,3 +425,63 @@ class Pill extends StatelessWidget {
     );
   }
 }
+
+/// A page's content as one column on phones and two side by side on wide
+/// screens, so a desktop window isn't a narrow strip in the middle.
+class TwoColumns extends StatelessWidget {
+  const TwoColumns({
+    super.key,
+    this.header,
+    required this.left,
+    required this.right,
+    this.breakpoint = 1100,
+  });
+
+  /// Spans the full width above both columns.
+  final Widget? header;
+  final List<Widget> left;
+  final List<Widget> right;
+  final double breakpoint;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, c) {
+      if (c.maxWidth < breakpoint) {
+        return ListView(
+          padding: const EdgeInsets.all(Gap.l),
+          children: [
+            Readable(
+              maxWidth: 640,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [?header, ...left, ...right],
+              ),
+            ),
+          ],
+        );
+      }
+      return ListView(
+        padding: const EdgeInsets.symmetric(horizontal: Gap.xl, vertical: Gap.l),
+        children: [
+          Readable(
+            maxWidth: 1240,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ?header,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: left)),
+                    const SizedBox(width: Gap.xl),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: right)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    });
+  }
+}

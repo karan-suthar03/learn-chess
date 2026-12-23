@@ -89,11 +89,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk "learn-chess-${GITHUB_REF_NAME}.apk"
+          APK="learn-chess-${GITHUB_REF_NAME}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$APK"
+          # The app's updater checks downloads against this file.
+          sha256sum "$APK" > "$APK.sha256"
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "learn-chess-${GITHUB_REF_NAME}.apk" --clobber
+            gh release upload "$GITHUB_REF_NAME" "$APK" "$APK.sha256" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" "learn-chess-${GITHUB_REF_NAME}.apk" \
+            gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" \
               --title "Learn Chess ${GITHUB_REF_NAME}" \
               --notes "Android app for Learn Chess ${GITHUB_REF_NAME}. Download the .apk on your phone and tap it to install."
           fi

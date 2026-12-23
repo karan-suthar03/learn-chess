@@ -18,12 +18,18 @@ import 'settings_screen.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
+  /// Switches to a tab (0 Learn, 1 Play, 2 Progress) from inside the home screen.
+  static void goToTab(BuildContext context, int tab) =>
+      context.findAncestorStateOfType<_HomeScreenState>()?._go(tab);
+
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
+
+  void _go(int tab) => setState(() => _tab = tab);
 
   @override
   Widget build(BuildContext context) {
@@ -125,67 +131,255 @@ class LearnTab extends StatefulWidget {
 }
 
 class _LearnTabState extends State<LearnTab> {
-  /// Finished stages the learner chose to open again.
+  /// Folded stages (finished or skipped) the learner chose to open again.
   final Set<String> _opened = {};
 
-  /// A stage is folded away once every lesson in it is done.
-  bool _folded(Stage stage, Progress progress) =>
-      stage.units.expand((u) => u.lessons).every((l) => progress.isDone(l.id));
+  /// Every lesson in it is done or was skipped (the learner started later).
+  bool _settled(Iterable<Lesson> lessons, Progress progress, Course course) =>
+      lessons.every((l) => progress.isDone(l.id) || progress.isSkipped(course, l));
+
+  bool _allSkipped(Iterable<Lesson> lessons, Progress progress, Course course) =>
+      lessons.every((l) => progress.isSkipped(course, l));
+
+  void _toggle(String id) =>
+      setState(() => _opened.contains(id) ? _opened.remove(id) : _opened.add(id));
+
+  /// The stages and units of the path, as slivers.
+  List<Widget> _path(BuildContext context, double maxWidth) {
+    final app = context.app;
+    final course = app.course;
+    final progress = app.progress;
+    Widget box(Widget child) => SliverToBoxAdapter(child: Readable(maxWidth: maxWidth, child: child));
+    final out = <Widget>[];
+    for (final stage in course.stages) {
+      final lessons = stage.units.expand((u) => u.lessons);
+      final settled = _settled(lessons, progress, course);
+      final skipped = _allSkipped(lessons, progress, course);
+      final open = !settled || _opened.contains(stage.id);
+      out.add(box(_StageHeader(
+        stage: stage,
+        folded: settled && !_opened.contains(stage.id),
+        skipped: skipped,
+        onToggle: settled ? () => _toggle(stage.id) : null,
+      )));
+      if (!open) continue;
+      // Units the learner skipped at the start sit behind one row, so the
+      // lesson to do next isn't pushed down the screen.
+      final skippedUnits = [
+        for (final u in stage.units)
+          if (_allSkipped(u.lessons, progress, course)) u
+      ];
+      final showSkipped = _opened.contains('${stage.id}/skipped') || skipped;
+      if (skippedUnits.isNotEmpty && !skipped) {
+        out.add(box(_SkippedRow(
+          lessons: skippedUnits.fold(0, (n, u) => n + u.lessons.length),
+          open: showSkipped,
+          onToggle: () => _toggle('${stage.id}/skipped'),
+        )));
+      }
+      for (final unit in stage.units) {
+        if (skippedUnits.contains(unit) && !showSkipped) continue;
+        out.add(box(_UnitPath(unit: unit)));
+      }
+    }
+    out.add(box(_ComingNext()));
+    out.add(const SliverToBoxAdapter(child: SizedBox(height: Gap.huge)));
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
     final app = context.app;
-    final course = app.course;
     final progress = app.progress;
-    final next = progress.nextLesson(course);
-    final wide = MediaQuery.sizeOf(context).width > 900;
+    final next = progress.nextLesson(app.course);
+    final screenWide = MediaQuery.sizeOf(context).width > 900;
     return SafeArea(
-      child: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Readable(
-              maxWidth: 640,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(Gap.xl, Gap.l, Gap.l, 0),
-                child: _TopBar(showSettings: !wide),
+      child: LayoutBuilder(builder: (context, c) {
+        // Wide windows: the path in the middle, today's plan beside it.
+        if (c.maxWidth >= 1000) {
+          final side = c.maxWidth >= 1500 ? 440.0 : 380.0;
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: CustomScrollView(
+                  slivers: [
+                    const SliverToBoxAdapter(child: SizedBox(height: Gap.l)),
+                    ..._path(context, 720),
+                  ],
+                ),
               ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: Readable(
-              maxWidth: 640,
-              child: Padding(
-                padding: const EdgeInsets.all(Gap.l),
-                child: _TodayCard(next: next),
+              Container(
+                width: side,
+                decoration: BoxDecoration(
+                  border: Border(left: BorderSide(color: context.palette.line)),
+                ),
+                child: ListView(
+                  padding: const EdgeInsets.all(Gap.xl),
+                  children: [
+                    const _TopBar(showSettings: false),
+                    const SizedBox(height: Gap.l),
+                    _TodayCard(next: next),
+                    const SizedBox(height: Gap.l),
+                    const _GoalCard(),
+                    const SizedBox(height: Gap.l),
+                    const _PracticeCard(),
+                  ],
+                ),
               ),
-            ),
-          ),
-          for (final stage in course.stages) ...[
+            ],
+          );
+        }
+        return CustomScrollView(
+          slivers: [
             SliverToBoxAdapter(
               child: Readable(
                 maxWidth: 640,
-                child: _StageHeader(
-                  stage: stage,
-                  folded: _folded(stage, progress) && !_opened.contains(stage.id),
-                  onToggle: _folded(stage, progress)
-                      ? () => setState(() => _opened.contains(stage.id)
-                          ? _opened.remove(stage.id)
-                          : _opened.add(stage.id))
-                      : null,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(Gap.xl, Gap.l, Gap.l, 0),
+                  child: _TopBar(showSettings: !screenWide),
                 ),
               ),
             ),
-            if (!_folded(stage, progress) || _opened.contains(stage.id))
-              for (final unit in stage.units)
-                SliverToBoxAdapter(
-                  child: Readable(maxWidth: 640, child: _UnitPath(unit: unit)),
+            SliverToBoxAdapter(
+              child: Readable(
+                maxWidth: 640,
+                child: Padding(
+                  padding: const EdgeInsets.all(Gap.l),
+                  child: _TodayCard(next: next),
                 ),
+              ),
+            ),
+            ..._path(context, 640),
           ],
-          SliverToBoxAdapter(
-            child: Readable(maxWidth: 640, child: _ComingNext()),
+        );
+      }),
+    );
+  }
+}
+
+/// Stands for the units the learner skipped by starting further on.
+class _SkippedRow extends StatelessWidget {
+  const _SkippedRow({required this.lessons, required this.open, required this.onToggle});
+  final int lessons;
+  final bool open;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, 0),
+      child: Panel(
+        key: const Key('home-skipped'),
+        color: p.paper,
+        onTap: onToggle,
+        child: Row(
+          children: [
+            Icon(Icons.fast_forward_rounded, color: p.inkFaint),
+            const SizedBox(width: Gap.m),
+            Expanded(
+              child: Text(
+                'You started further on, so $lessons earlier lessons are skipped. They stay open if you want them.',
+                style: context.text.bodyMedium!.copyWith(color: p.inkSoft),
+              ),
+            ),
+            const SizedBox(width: Gap.s),
+            Text(open ? 'Hide' : 'Show', style: context.text.labelMedium!.copyWith(color: p.moss)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Today's goal, the streak and the reviews waiting (wide screens).
+class _GoalCard extends StatelessWidget {
+  const _GoalCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final progress = context.app.progress;
+    final goal = progress.settings.dailyMinutes;
+    final today = progress.minutesToday;
+    final due = progress.dueCount;
+    final streak = progress.streak;
+    return Panel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Today', style: context.text.labelMedium),
+          const SizedBox(height: Gap.s),
+          Row(
+            children: [
+              Expanded(child: SoftProgress(value: (today / goal).clamp(0, 1).toDouble(), height: 10)),
+              const SizedBox(width: Gap.m),
+              Text('${today.round()} of $goal min', style: context.text.titleSmall),
+            ],
           ),
-          const SliverToBoxAdapter(child: SizedBox(height: Gap.huge)),
+          const SizedBox(height: Gap.m),
+          Row(
+            children: [
+              Icon(Icons.local_fire_department_rounded, size: 20, color: streak > 0 ? p.amber : p.inkFaint),
+              const SizedBox(width: Gap.s),
+              Expanded(
+                child: Text(
+                  streak == 0 ? 'Practise today to start a streak' : '$streak day streak',
+                  style: context.text.bodyMedium,
+                ),
+              ),
+            ],
+          ),
+          if (due > 0) ...[
+            const SizedBox(height: Gap.m),
+            Row(
+              children: [
+                Icon(Icons.replay_rounded, size: 20, color: p.sky),
+                const SizedBox(width: Gap.s),
+                Expanded(
+                  child: Text('$due idea${due == 1 ? '' : 's'} ready to review',
+                      style: context.text.bodyMedium),
+                ),
+                TextButton(
+                  onPressed: () => Flows.startReview(context),
+                  child: Text('Review', style: TextStyle(color: p.sky)),
+                ),
+              ],
+            ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+/// Ways to practise beside the path (wide screens).
+class _PracticeCard extends StatelessWidget {
+  const _PracticeCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    Widget row(IconData icon, String title, String sub, int tab) => ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: Icon(icon, color: p.moss),
+          title: Text(title, style: context.text.titleMedium),
+          subtitle: Text(sub, style: context.text.bodySmall),
+          trailing: Icon(Icons.chevron_right_rounded, color: p.inkFaint),
+          onTap: () => HomeScreen.goToTab(context, tab),
+        );
+    return Panel(
+      padding: const EdgeInsets.symmetric(horizontal: Gap.l, vertical: Gap.s),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(
+        children: [
+          row(Icons.sports_esports_outlined, 'Play a game', 'Against a coach who matches your level', 1),
+          row(Icons.extension_outlined, 'Puzzles', 'Today\'s puzzle and practice sets', 1),
+          row(Icons.insights_outlined, 'Your progress', 'Ratings, reviews and your training log', 2),
+        ],
+        ),
       ),
     );
   }
@@ -272,7 +466,9 @@ class _TodayCard extends StatelessWidget {
     final due = app.progress.dueCount;
     final course = app.course;
     final unit = next == null ? null : course.unitOf(next!);
+    final fresh = app.progress.freshStart;
     return Panel(
+      borderColor: fresh ? p.moss : null,
       padding: const EdgeInsets.all(Gap.xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -290,8 +486,8 @@ class _TodayCard extends StatelessWidget {
                     Text(
                         next == null
                             ? 'Stage complete'
-                            : 'Up next · ${unit!.title}',
-                        style: context.text.labelMedium),
+                            : '${fresh ? 'Start here' : 'Up next'} · ${unit!.title}',
+                        style: context.text.labelMedium!.copyWith(color: fresh ? p.moss : null)),
                     const SizedBox(height: 2),
                     Text(next?.title ?? 'Keep your skills fresh',
                         style: context.text.headlineSmall),
@@ -322,9 +518,12 @@ class _TodayCard extends StatelessWidget {
             const SizedBox(height: Gap.m),
           ],
           BigButton(
+            key: const Key('home-start'),
             label: next == null
                 ? (due > 0 ? 'Review $due ideas' : 'Play a game')
-                : 'Continue',
+                : fresh
+                    ? 'Start lesson'
+                    : 'Continue',
             onPressed: () => Flows.continuePath(context),
           ),
           if (due > 3) ...[
@@ -344,9 +543,10 @@ class _TodayCard extends StatelessWidget {
 }
 
 class _StageHeader extends StatelessWidget {
-  const _StageHeader({required this.stage, this.folded = false, this.onToggle});
+  const _StageHeader({required this.stage, this.folded = false, this.skipped = false, this.onToggle});
   final Stage stage;
   final bool folded;
+  final bool skipped;
   final VoidCallback? onToggle;
 
   @override
@@ -381,7 +581,9 @@ class _StageHeader extends StatelessWidget {
               child: TextButton.icon(
                 onPressed: onToggle,
                 icon: Icon(folded ? Icons.expand_more_rounded : Icons.expand_less_rounded),
-                label: Text(folded ? 'Finished. Show the lessons again' : 'Hide these lessons'),
+                label: Text(folded
+                    ? (skipped ? 'Skipped, you know this. Show the lessons' : 'Finished. Show the lessons again')
+                    : 'Hide these lessons'),
               ),
             ),
         ],
@@ -454,7 +656,9 @@ class _UnitPath extends StatelessWidget {
           LayoutBuilder(builder: (context, c) {
             const node = 64.0;
             final amplitude = (c.maxWidth - node) / 2 * 0.45;
-            return Column(
+            return SizedBox(
+              width: c.maxWidth,
+              child: Column(
               children: [
                 for (var i = 0; i < unit.lessons.length; i++)
                   Padding(
@@ -468,6 +672,7 @@ class _UnitPath extends StatelessWidget {
                     ),
                   ),
               ],
+              ),
             );
           }),
         ],
@@ -489,6 +694,7 @@ class _LessonNode extends StatelessWidget {
     final done = progress.isDone(lesson.id);
     final next = progress.nextLesson(app.course)?.id == lesson.id;
     final unlocked = progress.isUnlocked(app.course, lesson);
+    final skipped = progress.isSkipped(app.course, lesson);
     final result = progress.lessons[lesson.id];
     final color = done
         ? p.moss
@@ -501,11 +707,13 @@ class _LessonNode extends StatelessWidget {
             ? Icons.check_rounded
             : next
                 ? Icons.play_arrow_rounded
-                : Icons.lock_outline_rounded;
+                : skipped
+                    ? Icons.fast_forward_rounded
+                    : Icons.lock_outline_rounded;
     return Semantics(
       button: true,
       label:
-          '${lesson.title}. ${done ? 'Done' : next ? 'Next lesson' : unlocked ? 'Open' : 'Locked'}',
+          '${lesson.title}. ${done ? 'Done' : next ? 'Next lesson' : skipped ? 'Skipped, open' : unlocked ? 'Open' : 'Locked'}',
       child: Tappable(
         onTap: () => _openLesson(context, lesson, unlocked),
         builder: (context, hover) => Column(

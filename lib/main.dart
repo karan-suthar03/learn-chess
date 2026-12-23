@@ -11,8 +11,11 @@ import 'puzzles/puzzle.dart';
 import 'screens/account_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/progress_choice_screen.dart';
 import 'sync/api.dart';
 import 'sync/sync_service.dart';
+import 'update/update_prompt.dart';
+import 'update/updater.dart';
 
 Future<void> main() async {
   // Like WidgetsFlutterBinding, with smooth mouse-wheel scrolling.
@@ -28,6 +31,8 @@ Future<void> main() async {
     sync = SyncService(api: ChessApi(syncUrl), progress: progress);
     await sync.start();
   }
+  // The Android app updates itself from GitHub Releases (not on the web).
+  if (updatesSupported) Updater.instance = Updater(platform: AndroidUpdatePlatform());
   final sounds = Sounds.instance
     ..enabled = progress.settings.sound
     ..haptics = progress.settings.haptics;
@@ -145,6 +150,13 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _offerUpdate());
+  }
+
+  /// At most once a day, on launch or when the app comes back.
+  void _offerUpdate() {
+    final ctx = _navigator.currentContext;
+    if (ctx != null && ctx.mounted) offerUpdateIfDue(ctx);
   }
 
   @override
@@ -159,11 +171,15 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
     sync?.addListener(_syncChanged);
   }
 
+  bool _choosing = false;
+
   void _syncChanged() {
+    final sync = _sync;
+    if (sync == null) return;
     // Logged out or the account was deleted: back to the sign-in screen.
-    if (_admitted && _sync != null && !_sync!.signedIn) {
-      setState(() => _admitted = false);
-    }
+    if (_admitted && !sync.signedIn) setState(() => _admitted = false);
+    // Logged in with progress on both sides: the learner picks first.
+    if ((sync.choice != null) != _choosing) setState(() => _choosing = sync.choice != null);
   }
 
   @override
@@ -176,7 +192,10 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Pick up what another device saved while this one was in the background.
-    if (state == AppLifecycleState.resumed) AppScope.read(context).sync?.resumed();
+    if (state == AppLifecycleState.resumed) {
+      AppScope.read(context).sync?.resumed();
+      _offerUpdate();
+    }
   }
 
   @override
@@ -187,6 +206,8 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
       // has come down), so a returning learner goes straight home.
       return AccountScreen(onDone: () => setState(() => _admitted = true));
     }
+    final choice = _sync?.choice;
+    if (choice != null) return ProgressChoiceScreen(choice: choice);
     if (!progress.onboarded) {
       return OnboardingScreen(onDone: () => setState(() {}));
     }
