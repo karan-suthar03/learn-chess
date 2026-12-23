@@ -1,0 +1,321 @@
+{
+  "id": "s4u02",
+  "title": "Clearance and interference",
+  "subtitle": "Open lines, cut lines, and moves in between",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s4u02-l1",
+      "title": "Clearance",
+      "goal": "Move a piece out of the way so another piece can use its square or line.",
+      "intro": "Sometimes your own piece is in the way. Clearance moves it off with a threat, so another piece can use the square it left.",
+      "exercises": [
+        {
+          "id": "s4u02-l1-e1",
+          "type": "show",
+          "fen": "R7/P4k2/6p1/7p/7P/6P1/6K1/r7 w - - 0 50",
+          "prompt": "The rook on a8 blocks its own pawn. Moving it along the back row frees a8, and sets a trap on the 7th row.",
+          "arrows": [
+            [
+              "a8",
+              "h8"
+            ],
+            [
+              "h8",
+              "h7",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s4u02-l1-e2",
+          "type": "findMove",
+          "fen": "R7/P4k2/6p1/7p/7P/6P1/6K1/r7 w - - 0 50",
+          "prompt": "White to move. Win the rook.",
+          "solutions": [
+            "a8h8"
+          ],
+          "hints": [
+            "Your rook stands in front of your own pawn. Where can it go?",
+            "If Black's rook takes on a7, which check lines up king and rook?"
+          ],
+          "explain": "Rh8 frees a8 for the pawn. If ...Rxa7, Rh7+ skewers king and rook. Otherwise a8=Q, and the rook can't stop it.",
+          "wrong": {
+            "a8b8": "After ...Rxa7, a check from b7 is right next to the rook, which simply takes it."
+          },
+          "pattern": "clearance"
+        },
+        {
+          "id": "s4u02-l1-e3",
+          "type": "findMove",
+          "fen": "R7/6k1/6p1/7p/7P/6P1/p4K2/r7 b - - 0 50",
+          "prompt": "Black to move. Win the rook.",
+          "solutions": [
+            "a1h1"
+          ],
+          "hints": [
+            "The black rook blocks its own pawn.",
+            "Which rook move sets up a check along the 2nd row?"
+          ],
+          "explain": "...Rh1 clears a1 for the pawn. If Rxa2, ...Rh2+ skewers king and rook. Otherwise ...a1=Q follows.",
+          "pattern": "clearance"
+        },
+        {
+          "id": "s4u02-l1-e4",
+          "type": "quiz",
+          "prompt": "Name the idea.",
+          "question": "What does a clearance move do?",
+          "choices": [
+            "It moves your own piece out of the way, so another piece can use that square or line",
+            "It removes an enemy defender",
+            "It blocks an enemy line"
+          ],
+          "answer": 0,
+          "explain": "Clearance is about your own pieces getting in each other's way. Move the blocker, ideally with a threat.",
+          "pattern": "clearance"
+        }
+      ]
+    },
+    {
+      "id": "s4u02-l2",
+      "title": "Interference",
+      "goal": "Put a piece between a defender and the square it guards.",
+      "intro": "A defender guards a square along a line. Drop a piece onto that line and the guard is cut off.",
+      "exercises": [
+        {
+          "id": "s4u02-l2-e1",
+          "type": "show",
+          "fen": "1r6/3P1p1p/B5k1/8/7P/6P1/5PK1/8 w - - 0 40",
+          "prompt": "The rook on b8 guards d8 along the back row. A piece on c8 would cut that line.",
+          "arrows": [
+            [
+              "a6",
+              "c8",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "b8",
+              "kind": "focus"
+            },
+            {
+              "square": "d8",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s4u02-l2-e2",
+          "type": "findMove",
+          "fen": "1r6/3P1p1p/B5k1/8/7P/6P1/5PK1/8 w - - 0 40",
+          "prompt": "White to move. Make a queen.",
+          "solutions": [
+            "a6c8"
+          ],
+          "hints": [
+            "Which square lies between the rook and d8?",
+            "If the rook takes your piece, can the pawn take back?"
+          ],
+          "explain": "Bc8 cuts the rook off from d8. If ...Rxc8, then dxc8=Q. Either way the pawn becomes a queen.",
+          "pattern": "interference"
+        },
+        {
+          "id": "s4u02-l2-e3",
+          "type": "findMove",
+          "fen": "7r/3P2p1/p5k1/8/1b6/6P1/1P3PKP/4R3 w - - 0 38",
+          "prompt": "White to move. Win material.",
+          "solutions": [
+            "e1e8"
+          ],
+          "hints": [
+            "The rook on h8 guards d8 along the back row.",
+            "Put a piece in its way that the pawn can protect."
+          ],
+          "explain": "Re8 blocks the back row. If ...Rxe8, dxe8=Q gives you a queen for your rook. If not, d8=Q comes next.",
+          "pattern": "interference"
+        },
+        {
+          "id": "s4u02-l2-e4",
+          "type": "findMove",
+          "fen": "8/5pk1/6p1/7p/8/b5K1/3p1P1P/1R6 b - - 0 40",
+          "prompt": "Black to move. Make a queen.",
+          "solutions": [
+            "a3c1"
+          ],
+          "hints": [
+            "Which square lies between the white rook and d1?"
+          ],
+          "explain": "...Bc1 cuts the rook off from d1. If Rxc1, then ...dxc1=Q. The pawn queens either way.",
+          "pattern": "interference"
+        },
+        {
+          "id": "s4u02-l2-e5",
+          "type": "quiz",
+          "prompt": "Compare the two ideas.",
+          "question": "How is interference different from deflection?",
+          "choices": [
+            "Interference blocks the defender's line; deflection pulls the defender away",
+            "They are the same thing",
+            "Interference only works with checks"
+          ],
+          "answer": 0,
+          "explain": "Deflection moves the defender. Interference leaves it where it is but cuts the line it guards along.",
+          "pattern": "interference"
+        }
+      ]
+    },
+    {
+      "id": "s4u02-l3",
+      "title": "Moves in between",
+      "goal": "Before you recapture, look for a stronger move first.",
+      "intro": "A zwischenzug (German for 'in-between move') is a forcing move played before the expected reply, usually a check or a capture.",
+      "exercises": [
+        {
+          "id": "s4u02-l3-e1",
+          "type": "show",
+          "fen": "4r1k1/pp3ppp/2pb4/8/8/2P2N2/PP1q1PPP/3RR1K1 w - - 0 20",
+          "prompt": "Black has just taken your queen. Taking back is natural, but a check comes first: Rxe8+.",
+          "arrows": [
+            [
+              "e1",
+              "e8",
+              "good"
+            ],
+            [
+              "f3",
+              "d2"
+            ]
+          ]
+        },
+        {
+          "id": "s4u02-l3-e2",
+          "type": "findMove",
+          "fen": "4r1k1/pp3ppp/2pb4/8/8/2P2N2/PP1q1PPP/3RR1K1 w - - 0 20",
+          "prompt": "White to move. Black just took on d2. Find the best move.",
+          "solutions": [
+            "e1e8"
+          ],
+          "hints": [
+            "Is there a check before you take back?",
+            "Black's queen on d2 is not going anywhere."
+          ],
+          "explain": "Rxe8+ takes a rook with check. Black must block with ...Bf8, and only then do you take the queen on d2. You end up a rook ahead.",
+          "wrong": {
+            "f3d2": "Taking back is fine, but ...Rxe1+ then trades rooks. Look for a check first.",
+            "d1d2": "After ...Rxe1+ the rooks come off. A check first wins more."
+          },
+          "pattern": "zwischenzug"
+        },
+        {
+          "id": "s4u02-l3-e3",
+          "type": "findMove",
+          "fen": "3r2k1/pp3pbp/2p1p1p1/8/8/2N5/PPP1qPPP/3R2K1 w - - 0 22",
+          "prompt": "White to move. Black just took on e2. Find the best move.",
+          "solutions": [
+            "d1d8"
+          ],
+          "hints": [
+            "Before taking the queen back, look at the d-file.",
+            "Which capture comes with check?"
+          ],
+          "explain": "Rxd8+ takes the rook with check first. After Black answers it, Nxe2 takes the queen back, and you have won a whole rook.",
+          "pattern": "zwischenzug"
+        },
+        {
+          "id": "s4u02-l3-e4",
+          "type": "quiz",
+          "prompt": "A piece that is lost anyway.",
+          "question": "Your knight is attacked and cannot be saved. What is a desperado move?",
+          "choices": [
+            "Use the knight to capture something before it is taken",
+            "Move a different piece and hope",
+            "Give up and offer a draw"
+          ],
+          "answer": 0,
+          "explain": "A desperado is a doomed piece that sells itself dearly: it takes the most it can before it is lost.",
+          "pattern": "desperado"
+        },
+        {
+          "id": "s4u02-l3-e5",
+          "type": "quiz",
+          "fen": "4r1k1/pp3ppp/2pb4/8/8/2P2N2/PP1q1PPP/3RR1K1 w - - 0 20",
+          "prompt": "Black just took your queen.",
+          "question": "Why play Rxe8+ before taking back on d2?",
+          "choices": [
+            "The black queen can't escape while Black answers the check, so you win a rook too",
+            "Taking back would lose a piece",
+            "Rooks should always take rooks"
+          ],
+          "answer": 0,
+          "explain": "A forcing in-between move gains time. Black must deal with the check, and the queen is still yours to take.",
+          "pattern": "zwischenzug"
+        }
+      ]
+    },
+    {
+      "id": "s4u02-l4",
+      "title": "Review: clearance and interference",
+      "goal": "Find clearance, interference and in-between moves on your own.",
+      "intro": "Mixed positions. Before every capture, ask: is there a check or a bigger capture first?",
+      "exercises": [
+        {
+          "id": "s4u02-l4-e1",
+          "type": "findMove",
+          "fen": "3rr1k1/pp1Q1ppp/2p2n2/8/8/2PB4/PP3PPP/4R1K1 b - - 0 20",
+          "prompt": "Black to move. White just took on d7. Find the best move.",
+          "solutions": [
+            "e8e1"
+          ],
+          "hints": [
+            "Is there a check before you take back?"
+          ],
+          "explain": "...Rxe1+ takes a rook with check. After Bf1 blocks, ...Nxd7 takes the queen back. You win a rook.",
+          "pattern": "zwischenzug"
+        },
+        {
+          "id": "s4u02-l4-e2",
+          "type": "findMove",
+          "fen": "4r3/1p3pkp/6p1/1B6/8/P5K1/3p2P1/7R b - - 0 38",
+          "prompt": "Black to move. Win material.",
+          "solutions": [
+            "e8e1"
+          ],
+          "hints": [
+            "The white rook on h1 guards d1 along the back row."
+          ],
+          "explain": "...Re1 blocks the rook's line. If Rxe1, ...dxe1=Q. If not, ...d1=Q next.",
+          "pattern": "interference"
+        },
+        {
+          "id": "s4u02-l4-e3",
+          "type": "findMove",
+          "fen": "3r2k1/ppp1Qppp/2n5/8/8/2P1P1P1/PP3PBP/3R2K1 b - - 0 22",
+          "prompt": "Black to move. White just took on e7. Find the best move.",
+          "solutions": [
+            "d8d1"
+          ],
+          "hints": [
+            "Look at the d-file before you take back."
+          ],
+          "explain": "...Rxd1+ takes the rook with check. After White answers it, ...Nxe7 takes the queen back, a rook up.",
+          "pattern": "zwischenzug"
+        },
+        {
+          "id": "s4u02-l4-e4",
+          "type": "quiz",
+          "prompt": "Name the idea.",
+          "question": "You move your own rook off a square so your pawn can use it. That is...",
+          "choices": [
+            "Clearance",
+            "Interference",
+            "A desperado"
+          ],
+          "answer": 0,
+          "explain": "Clearance moves your own piece out of the way. Interference puts a piece in the enemy's way.",
+          "pattern": "clearance"
+        }
+      ]
+    }
+  ]
+}
