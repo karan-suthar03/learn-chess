@@ -32,6 +32,8 @@ class BigButton extends StatefulWidget {
 
 class _BigButtonState extends State<BigButton> {
   bool _down = false;
+  bool _hover = false;
+  bool _focus = false;
 
   @override
   Widget build(BuildContext context) {
@@ -66,34 +68,109 @@ class _BigButtonState extends State<BigButton> {
         ),
       ],
     );
+    // Hover lightens the face a little; a keyboard focus ring shows where
+    // Tab has landed. Enter or Space presses the button.
+    final face = !enabled
+        ? p.line
+        : _hover
+            ? Color.lerp(base, widget.outlined ? p.mossSoft : Colors.white, 0.08)!
+            : base;
     return Semantics(
       button: true,
       enabled: enabled,
       label: widget.label,
-      child: GestureDetector(
-        onTapDown: enabled ? (_) => setState(() => _down = true) : null,
-        onTapCancel: enabled ? () => setState(() => _down = false) : null,
-        onTapUp: enabled
-            ? (_) {
-                setState(() => _down = false);
-                HapticFeedback.selectionClick();
-                widget.onPressed!();
-              }
-            : null,
-        child: AnimatedContainer(
-          duration: Motion.fast,
-          margin: EdgeInsets.only(top: _down ? depth : 0),
-          padding: const EdgeInsets.symmetric(horizontal: Gap.xl, vertical: 15),
-          decoration: BoxDecoration(
-            color: enabled ? base : p.line,
-            borderRadius: BorderRadius.circular(Radii.m),
-            border: widget.outlined ? Border.all(color: p.line, width: 2) : null,
-            boxShadow: [
-              if (!_down && enabled)
-                BoxShadow(color: shadow, offset: const Offset(0, depth)),
-            ],
+      child: FocusableActionDetector(
+        enabled: enabled,
+        mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden,
+        onShowHoverHighlight: (v) => setState(() => _hover = v),
+        onShowFocusHighlight: (v) => setState(() => _focus = v),
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
+            widget.onPressed?.call();
+            return null;
+          }),
+        },
+        child: GestureDetector(
+          onTapDown: enabled ? (_) => setState(() => _down = true) : null,
+          onTapCancel: enabled ? () => setState(() => _down = false) : null,
+          onTapUp: enabled
+              ? (_) {
+                  setState(() => _down = false);
+                  HapticFeedback.selectionClick();
+                  widget.onPressed!();
+                }
+              : null,
+          child: AnimatedContainer(
+            duration: Motion.fast,
+            margin: EdgeInsets.only(top: _down ? depth : 0),
+            padding: const EdgeInsets.symmetric(horizontal: Gap.xl, vertical: 15),
+            decoration: BoxDecoration(
+              color: face,
+              borderRadius: BorderRadius.circular(Radii.m),
+              border: _focus
+                  ? Border.all(color: p.ink, width: 2)
+                  : widget.outlined
+                      ? Border.all(color: p.line, width: 2)
+                      : null,
+              boxShadow: [
+                if (!_down && enabled)
+                  BoxShadow(color: shadow, offset: const Offset(0, depth)),
+              ],
+            ),
+            child: child,
           ),
-          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+/// Makes any widget behave like a button on desktop and the web as well as
+/// on phones: a hand cursor, Tab focus with a visible ring, Enter or Space
+/// to press. [builder] gets whether the mouse is over it, to show hover.
+class Tappable extends StatefulWidget {
+  const Tappable({
+    super.key,
+    required this.onTap,
+    required this.builder,
+    this.focusRadius = Radii.m,
+  });
+
+  final VoidCallback? onTap;
+  final Widget Function(BuildContext context, bool hover) builder;
+  final double focusRadius;
+
+  @override
+  State<Tappable> createState() => _TappableState();
+}
+
+class _TappableState extends State<Tappable> {
+  bool _hover = false;
+  bool _focus = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = widget.onTap != null;
+    return FocusableActionDetector(
+      enabled: enabled,
+      mouseCursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
+      onShowHoverHighlight: (v) => setState(() => _hover = v),
+      onShowFocusHighlight: (v) => setState(() => _focus = v),
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
+          widget.onTap?.call();
+          return null;
+        }),
+      },
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(widget.focusRadius),
+            border: _focus ? Border.all(color: context.palette.ink, width: 2) : null,
+          ),
+          child: widget.builder(context, _hover && enabled),
         ),
       ),
     );

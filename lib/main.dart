@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app_scope.dart';
+import 'app/smooth_wheel.dart';
 import 'app/sound.dart';
 import 'app/theme.dart';
 import 'lessons/model.dart';
@@ -13,7 +14,8 @@ import 'sync/api.dart';
 import 'sync/sync_service.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  // Like WidgetsFlutterBinding, with smooth mouse-wheel scrolling.
+  SmoothWheelBinding.ensureInitialized();
   // The course and the saved progress are needed for the first screen; load
   // them side by side. Puzzles (2 MB) are only needed on the Play tab, so the
   // app starts without them and picks them up when they arrive.
@@ -54,6 +56,8 @@ Future<PuzzleBank?> _loadPuzzles() async {
   }
 }
 
+final _navigator = GlobalKey<NavigatorState>();
+
 class LearnChessApp extends StatelessWidget {
   const LearnChessApp({
     super.key,
@@ -92,6 +96,16 @@ class LearnChessApp extends StatelessWidget {
             theme: buildTheme(Brightness.light),
             darkTheme: buildTheme(Brightness.dark),
             themeMode: mode,
+            navigatorKey: _navigator,
+            // Esc goes back a screen on desktop and the web (dialogs and
+            // sheets close first, as they handle Esc themselves).
+            builder: (context, child) => Actions(
+              actions: {
+                DismissIntent: CallbackAction<DismissIntent>(
+                    onInvoke: (_) => _navigator.currentState?.maybePop()),
+              },
+              child: child!,
+            ),
             home: const _Root(),
           );
         },

@@ -106,6 +106,9 @@ class ChessBoard extends StatefulWidget {
 class _ChessBoardState extends State<ChessBoard>
     with SingleTickerProviderStateMixin {
   int? _selected;
+
+  /// The square under the mouse (desktop and web), for the cursor.
+  int? _hover;
   int? _dragFrom;
   Offset? _dragPos;
   Move? _pendingPromotion;
@@ -414,7 +417,16 @@ class _ChessBoardState extends State<ChessBoard>
 
     return Semantics(
       label: _describeBoard(),
-      child: GestureDetector(
+      child: MouseRegion(
+        cursor: _cursor(),
+        onHover: (e) {
+          final sq = _squareAtOffset(e.localPosition, cell);
+          if (sq != _hover) setState(() => _hover = sq);
+        },
+        onExit: (_) {
+          if (_hover != null) setState(() => _hover = null);
+        },
+        child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapUp: (d) {
           final sq = _squareAtOffset(d.localPosition, cell);
@@ -462,7 +474,24 @@ class _ChessBoardState extends State<ChessBoard>
           child: Stack(clipBehavior: Clip.none, children: children),
         ),
       ),
+      ),
     );
+  }
+
+  /// A hand over pieces that can move and squares they can move to, a
+  /// closed hand while dragging, the arrow everywhere else.
+  MouseCursor _cursor() {
+    if (_dragFrom != null) return SystemMouseCursors.grabbing;
+    final sq = _hover;
+    if (sq == null) return SystemMouseCursors.basic;
+    if (widget.onSquareTap != null) return SystemMouseCursors.click;
+    if (!widget.interactive || _pendingPromotion != null) return SystemMouseCursors.basic;
+    final sel = _selected;
+    if (sel != null && sq != sel && _moves(sel).any((m) => m.to == sq)) {
+      return SystemMouseCursors.click;
+    }
+    if (_moves(sq).isNotEmpty) return SystemMouseCursors.grab;
+    return SystemMouseCursors.basic;
   }
 
   String _describeBoard() {

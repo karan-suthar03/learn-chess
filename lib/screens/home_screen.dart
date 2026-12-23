@@ -491,9 +491,9 @@ class _LessonNode extends StatelessWidget {
       button: true,
       label:
           '${lesson.title}. ${done ? 'Done' : next ? 'Next lesson' : unlocked ? 'Open' : 'Locked'}',
-      child: GestureDetector(
+      child: Tappable(
         onTap: () => _openLesson(context, lesson, unlocked),
-        child: Column(
+        builder: (context, hover) => Column(
           children: [
             if (next)
               _Bounce(
@@ -509,7 +509,10 @@ class _LessonNode extends StatelessWidget {
                   child: Text('START', style: context.text.labelMedium!.copyWith(color: p.amber)),
                 ),
               ),
-            Container(
+            AnimatedScale(
+              scale: hover ? 1.06 : 1,
+              duration: Motion.fast,
+              child: Container(
               width: size,
               height: size,
               decoration: BoxDecoration(
@@ -530,6 +533,7 @@ class _LessonNode extends StatelessWidget {
               child: Icon(icon,
                   size: size * 0.45,
                   color: done || next ? p.paper : p.inkFaint),
+            ),
             ),
             const SizedBox(height: Gap.s),
             SizedBox(
