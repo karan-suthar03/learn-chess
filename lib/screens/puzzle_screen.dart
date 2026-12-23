@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../app/active_clock.dart';
 import '../app/app_scope.dart';
 import '../app/theme.dart';
 import '../board/chess_board.dart';
@@ -286,7 +287,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   int _clean = 0;
   int _streak = 0;
   int _gen = 0;
-  final Stopwatch _clock = Stopwatch();
+  final ActiveClock _clock = ActiveClock();
 
   late Position _pos;
   Move? _last;
@@ -311,6 +312,12 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   void initState() {
     super.initState();
     _load(first: true);
+  }
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    super.dispose();
   }
 
   void _load({bool first = false}) {

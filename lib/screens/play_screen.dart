@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../app/active_clock.dart';
 import '../app/app_scope.dart';
 import '../app/theme.dart';
 import '../board/chess_board.dart';
@@ -382,7 +383,7 @@ class _GameScreenState extends State<GameScreen> {
   final List<Position> _history = [Position.initial()];
   final List<Move> _moves = [];
   late final Bot _bot = botForRating(widget.opponent.rating);
-  final Stopwatch _clock = Stopwatch()..start();
+  final ActiveClock _clock = ActiveClock()..start();
   bool _thinking = false;
   bool _over = false;
   double? _result;
@@ -403,6 +404,12 @@ class _GameScreenState extends State<GameScreen> {
     if (widget.learner == Side.black) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _botMove());
     }
+  }
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    super.dispose();
   }
 
   bool get _coachOn => context.app.progress.settings.coach;

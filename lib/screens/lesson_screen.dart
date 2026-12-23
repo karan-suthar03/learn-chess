@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../app/active_clock.dart';
 import '../app/app_scope.dart';
 import '../app/theme.dart';
 import '../board/chess_board.dart';
@@ -50,7 +51,7 @@ enum _Phase {
 class _LessonScreenState extends State<LessonScreen> {
   late final List<SessionItem> _queue = List.of(widget.items);
   final List<ItemOutcome> _outcomes = [];
-  final Stopwatch _clock = Stopwatch()..start();
+  final ActiveClock _clock = ActiveClock()..start();
   int _index = 0;
 
   // Per-exercise state.
@@ -128,6 +129,7 @@ class _LessonScreenState extends State<LessonScreen> {
   void dispose() {
     _hintTimer?.cancel();
     _peekTimer?.cancel();
+    _clock.dispose();
     super.dispose();
   }
 
@@ -141,6 +143,7 @@ class _LessonScreenState extends State<LessonScreen> {
     _lastMove = null;
     _phase = _Phase.playing;
     _starsLeft = e.stars.map(parseSquare).toSet();
+    _collectPiece = null; // Start over puts the piece back on its square.
     _movesUsed = 0;
     _playoutHistory
       ..clear()
