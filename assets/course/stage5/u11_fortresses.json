@@ -1,0 +1,459 @@
+{
+  "id": "s5u11",
+  "title": "Fortresses",
+  "subtitle": "Hold the draw when you have less",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s5u11-l1",
+      "title": "The wrong bishop",
+      "goal": "Hold a bishop and rook pawn with your king in the corner.",
+      "intro": "A fortress is a position where the side with less material can't be broken down. The simplest one: a rook pawn and the wrong bishop.",
+      "exercises": [
+        {
+          "id": "s5u11-l1-e1",
+          "type": "show",
+          "fen": "7k/8/5K2/7P/2B5/8/8/8 b - - 0 1",
+          "prompt": "A bishop and pawn up, yet it's a draw: the bishop can never control h8, so the king can't be driven out.",
+          "highlights": [
+            {
+              "square": "h8",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s5u11-l1-e2",
+          "type": "quiz",
+          "fen": "7k/8/5K2/7P/2B5/8/8/8 b - - 0 1",
+          "prompt": "The h-pawn promotes on h8, a dark square.",
+          "question": "Which bishop would win this?",
+          "choices": [
+            "A dark-squared bishop",
+            "A light-squared bishop",
+            "Neither: it's always a draw"
+          ],
+          "answer": 0,
+          "explain": "A dark-squared bishop could take h8 away from the king. The light-squared one never can, so it's called the wrong bishop.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l1-e3",
+          "type": "tapSquare",
+          "fen": "7k/8/5K2/7P/2B5/8/8/8 b - - 0 1",
+          "prompt": "Tap the square the defending king wants to reach in this ending.",
+          "squares": [
+            "h8"
+          ],
+          "explain": "With the king on h8, or next to it, the pawn can never promote. Black just shuffles between h8 and the squares around it.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l1-e4",
+          "type": "findMove",
+          "fen": "8/4k3/8/7P/4K3/1B6/8/8 b - - 0 1",
+          "prompt": "Black to move. Only one king move holds the draw. Find it.",
+          "solutions": [
+            "e7f6"
+          ],
+          "hints": [
+            "Which squares near h8 can the bishop never control?",
+            "Watch out for the pawn taking g7 away."
+          ],
+          "explain": "...Kf6 heads for g7 at once. After ...Kf8? h6 the pawn takes g7 and the bishop covers g8, so the king is shut out of the corner.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l1-e5",
+          "type": "findMove",
+          "fen": "8/8/8/3k3P/B7/8/8/3K4 b - - 0 1",
+          "prompt": "Black to move. Race your king to the corner.",
+          "solutions": [
+            "d5e6"
+          ],
+          "hints": [
+            "Count the moves to g7 for each route."
+          ],
+          "explain": "Only ...Ke6 reaches f7 and g7 in time. Every other move lets White's king or bishop cut you off from the corner.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l1-e6",
+          "type": "findMove",
+          "fen": "3n4/1P4k1/8/3B3P/8/8/5K2/8 b - - 0 1",
+          "prompt": "Black to move. The b-pawn is about to promote. Save the game.",
+          "solutions": [
+            "d8b7"
+          ],
+          "hints": [
+            "Which pawn would leave White with the wrong bishop?"
+          ],
+          "explain": "...Nxb7 Bxb7 leaves White with only the h-pawn and the wrong bishop. Your king is already next to h8, so it's a draw.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l1-e7",
+          "type": "playout",
+          "fen": "8/8/3k4/7P/6B1/8/8/1K6 b - - 0 1",
+          "prompt": "You are Black. Get to the corner and hold the draw.",
+          "goal": "draw",
+          "maxMoves": 20,
+          "hints": [
+            "Head for g7 by the shortest safe route."
+          ],
+          "explain": "Once the king reaches g7, h7, g8 or h8, the light-squared bishop can never drive it away.",
+          "pattern": "fortress"
+        }
+      ]
+    },
+    {
+      "id": "s5u11-l2",
+      "title": "Queen against a far-advanced pawn",
+      "goal": "Hold a rook or bishop pawn on the seventh row against a queen.",
+      "intro": "You met queen against pawn earlier. Now the defender's side: with a rook or bishop pawn, stalemate can save the day.",
+      "exercises": [
+        {
+          "id": "s5u11-l2-e1",
+          "type": "show",
+          "fen": "8/8/8/8/8/1Q6/p7/k1K5 b - - 0 1",
+          "prompt": "With the king on a1, taking b1 and b2 away gives stalemate. So the queen can't gain time to bring her king.",
+          "highlights": [
+            {
+              "square": "a1",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s5u11-l2-e2",
+          "type": "quiz",
+          "fen": "8/8/8/8/8/1Q6/p7/k1K5 b - - 0 1",
+          "prompt": "Think about which pawns allow stalemate tricks.",
+          "question": "Which pawns on the seventh can draw against a queen?",
+          "choices": [
+            "Rook and bishop pawns, when the strong king is far",
+            "Only centre pawns",
+            "None: the queen always wins"
+          ],
+          "answer": 0,
+          "explain": "With an a-, c-, f- or h-pawn the defending king can hide in the corner, and the queen has no time to bring her king.",
+          "pattern": "queen-vs-pawn"
+        },
+        {
+          "id": "s5u11-l2-e3",
+          "type": "quiz",
+          "fen": "7K/8/8/8/2Q5/8/2p5/k7 w - - 0 1",
+          "prompt": "Black has a c-pawn and the king is on a1.",
+          "question": "If White takes on c2, what happens?",
+          "choices": [
+            "It's stalemate",
+            "White wins easily",
+            "Black promotes"
+          ],
+          "answer": 0,
+          "explain": "After Qxc2 the black king on a1 has no moves and isn't in check. That trick is why a bishop pawn can draw.",
+          "pattern": "queen-vs-pawn"
+        },
+        {
+          "id": "s5u11-l2-e4",
+          "type": "quiz",
+          "fen": "7K/8/8/8/8/8/3pk3/7Q w - - 0 1",
+          "prompt": "Now Black has a d-pawn on the seventh.",
+          "question": "Can Black hold this one?",
+          "choices": [
+            "No: a centre pawn loses to the queen",
+            "Yes, by stalemate",
+            "Yes, it always promotes"
+          ],
+          "answer": 0,
+          "explain": "With a centre pawn there's no corner trick. The queen forces the king in front of the pawn and her own king walks up to help.",
+          "pattern": "queen-vs-pawn"
+        },
+        {
+          "id": "s5u11-l2-e5",
+          "type": "playout",
+          "fen": "7K/8/8/8/8/8/pk6/6Q1 b - - 0 1",
+          "prompt": "You are Black. Keep your a-pawn and hold the draw.",
+          "goal": "draw",
+          "maxMoves": 20,
+          "hints": [
+            "Never let the king wander away from the pawn.",
+            "When checked, step towards a1 or b1."
+          ],
+          "explain": "Keep the king next to the pawn. When you're forced to a1, the queen can't take her time without giving stalemate.",
+          "pattern": "queen-vs-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s5u11-l3",
+      "title": "Walls and blockades",
+      "goal": "Spot positions where extra material can't get through.",
+      "intro": "Some fortresses are made of pawns. If the stronger side has no way in, the extra material doesn't matter.",
+      "exercises": [
+        {
+          "id": "s5u11-l3-e1",
+          "type": "show",
+          "fen": "8/4k3/p1p1p1p1/PpPpPpPp/1P1P1P1P/4K3/8/R7 w - - 0 50",
+          "prompt": "White is a whole rook up, but every file is blocked and each square the king could use is guarded.",
+          "highlights": [
+            {
+              "square": "a4",
+              "kind": "bad"
+            },
+            {
+              "square": "c4",
+              "kind": "bad"
+            },
+            {
+              "square": "e4",
+              "kind": "bad"
+            },
+            {
+              "square": "g4",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s5u11-l3-e2",
+          "type": "quiz",
+          "fen": "8/4k3/p1p1p1p1/PpPpPpPp/1P1P1P1P/4K3/8/R7 w - - 0 50",
+          "prompt": "Look for any way through the pawn wall.",
+          "question": "Can White win this?",
+          "choices": [
+            "No: neither the rook nor the king can get through",
+            "Yes, the rook breaks in on the a-file",
+            "Yes, the king walks to e4 and in"
+          ],
+          "answer": 0,
+          "explain": "The rook can't pass its own blocked pawns, and a4, c4, e4 and g4 are all covered. Black just moves the king back and forth.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l3-e3",
+          "type": "quiz",
+          "fen": "8/4k3/p1p1p1p1/PpPpPpPp/1P1P1P1P/4K3/8/R7 w - - 0 50",
+          "prompt": "Same position, but suppose White had a knight instead of the rook.",
+          "question": "Why might a knight do better?",
+          "choices": [
+            "A knight can jump over the pawn wall",
+            "A knight moves faster than a rook",
+            "It makes no difference"
+          ],
+          "answer": 0,
+          "explain": "Knights hop over pawns, so a locked wall doesn't stop them. Always check which pieces can actually get in.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l3-e4",
+          "type": "show",
+          "fen": "8/8/3b1k2/7p/2B1P2P/5K2/8/8 b - - 0 1",
+          "prompt": "Opposite-coloured bishops: White's is light, Black's is dark. Black blocks the e-pawn on dark squares.",
+          "highlights": [
+            {
+              "square": "e5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s5u11-l3-e5",
+          "type": "quiz",
+          "fen": "8/8/3b1k2/7p/2B1P2P/5K2/8/8 b - - 0 1",
+          "prompt": "White is a pawn up.",
+          "question": "What is the likely result with good defence?",
+          "choices": [
+            "A draw: Black blocks the pawn on dark squares",
+            "An easy win for White",
+            "A win for Black"
+          ],
+          "answer": 0,
+          "explain": "White's bishop can never challenge a dark square. If Black's king and bishop control e5 and e7, the pawn can't advance.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l3-e6",
+          "type": "tapSquare",
+          "fen": "8/8/3b1k2/7p/2B1P2P/5K2/8/8 b - - 0 1",
+          "prompt": "Tap the dark square in front of White's e-pawn that Black must control.",
+          "squares": [
+            "e5"
+          ],
+          "explain": "e5 is a dark square, so only Black's bishop and king can fight for it. Holding e5 stops the pawn for good.",
+          "pattern": "blockade"
+        }
+      ]
+    },
+    {
+      "id": "s5u11-l4",
+      "title": "Save the half point",
+      "goal": "When you're worse, steer the game towards a known draw.",
+      "intro": "Strong players know which endings are draws. When you are worse, that knowledge tells you which trades to make.",
+      "exercises": [
+        {
+          "id": "s5u11-l4-e1",
+          "type": "show",
+          "fen": "8/8/3k4/8/3B4/4K3/r7/6R1 w - - 0 1",
+          "prompt": "Rook and bishop against rook. With the defending king in the middle, the rook holds without much trouble.",
+          "highlights": [
+            {
+              "square": "d6",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s5u11-l4-e2",
+          "type": "quiz",
+          "fen": "8/8/3k4/8/3B4/4K3/r7/6R1 w - - 0 1",
+          "prompt": "Rook and bishop against rook comes up quite often.",
+          "question": "What is the usual result?",
+          "choices": [
+            "Mostly a draw, if the defender keeps the king off the edge",
+            "Always a win",
+            "Always a loss for the bishop's side"
+          ],
+          "answer": 0,
+          "explain": "Most positions are drawn, but the defence takes care. A defending king pushed to the edge can be mated, so keep it central.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l4-e3",
+          "type": "quiz",
+          "fen": "8/8/3b1k2/7p/2B1P2P/5K2/8/8 b - - 0 1",
+          "prompt": "You're a pawn down and can choose which minor pieces to keep.",
+          "question": "Which ending gives you the best drawing chances?",
+          "choices": [
+            "Opposite-coloured bishops",
+            "Bishops of the same colour",
+            "A king and pawn ending"
+          ],
+          "answer": 0,
+          "explain": "Opposite-coloured bishops are famous for drawing, even a pawn or two down. A pawn ending a pawn down is usually lost.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l4-e4",
+          "type": "findMove",
+          "fen": "8/3k4/8/7P/8/8/B7/3K4 b - - 0 1",
+          "prompt": "Black to move. Head for the drawing corner.",
+          "solutions": [
+            "d7e7"
+          ],
+          "hints": [
+            "Which corner can the bishop never control?"
+          ],
+          "explain": "...Ke7 starts the walk to f7 and g7. Any other move is too slow or lets White's king block the way.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l4-e5",
+          "type": "findMove",
+          "fen": "8/5k2/8/8/3b3p/8/1p4K1/3N4 w - - 0 1",
+          "prompt": "White to move. Black's pawn is about to promote. Save the game.",
+          "solutions": [
+            "d1b2"
+          ],
+          "hints": [
+            "Which capture leaves Black with a useless bishop?"
+          ],
+          "explain": "Nxb2 Bxb2 leaves only the h-pawn and the wrong bishop. Your king already guards h1, so the game is drawn.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l4-e6",
+          "type": "quiz",
+          "fen": "8/3k4/8/7P/8/8/B7/3K4 b - - 0 1",
+          "prompt": "A practical question.",
+          "question": "Why is it worth knowing these drawn endings?",
+          "choices": [
+            "They show which trades save a worse game",
+            "They let you win every game",
+            "They are only for computers"
+          ],
+          "answer": 0,
+          "explain": "If you know a position is a fortress, you can aim for it, even by giving back material. That saves many half points.",
+          "pattern": "fortress"
+        }
+      ]
+    },
+    {
+      "id": "s5u11-l5",
+      "title": "Review: fortresses",
+      "goal": "Hold a draw in a mix of fortress endings.",
+      "intro": "A mixed set of fortress positions. Ask first: can the stronger side ever get in?",
+      "exercises": [
+        {
+          "id": "s5u11-l5-e1",
+          "type": "findMove",
+          "fen": "8/8/8/4k2P/6B1/8/8/6K1 b - - 0 1",
+          "prompt": "Black to move. Only one move holds.",
+          "solutions": [
+            "e5f6"
+          ],
+          "hints": [
+            "Where must the king go, and which route is shortest?"
+          ],
+          "explain": "...Kf6 makes for g7 at once. Other moves give White time to keep your king away from the corner.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l5-e2",
+          "type": "quiz",
+          "fen": "7k/8/5K2/7P/2B5/8/8/8 b - - 0 1",
+          "prompt": "Imagine the white pawn on the g-file instead of the h-file.",
+          "question": "Would it still be a draw?",
+          "choices": [
+            "No: the trick only works with a rook pawn",
+            "Yes, always",
+            "Only if Black is to move"
+          ],
+          "answer": 0,
+          "explain": "With a g-pawn the king can be pushed away from the queening square. The corner fortress needs a rook pawn.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l5-e3",
+          "type": "playout",
+          "fen": "8/8/8/4k2P/6B1/8/8/6K1 b - - 0 1",
+          "prompt": "You are Black. Hold the draw.",
+          "goal": "draw",
+          "maxMoves": 20,
+          "hints": [
+            "Aim for g7 first."
+          ],
+          "explain": "The king in the corner can't be driven away by a light-squared bishop.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u11-l5-e4",
+          "type": "quiz",
+          "fen": "7K/8/8/8/8/8/pk6/6Q1 b - - 0 1",
+          "prompt": "Black's pawn is on a2 and White's king is far away.",
+          "question": "Where should Black's king go when checked?",
+          "choices": [
+            "Towards a1 or b1, next to the pawn",
+            "Far away to the kingside",
+            "In front of the queen"
+          ],
+          "answer": 0,
+          "explain": "Staying next to the pawn is everything. On a1 the stalemate trick keeps the queen from making progress.",
+          "pattern": "queen-vs-pawn"
+        },
+        {
+          "id": "s5u11-l5-e5",
+          "type": "playout",
+          "fen": "7K/8/8/8/8/8/pk6/6Q1 b - - 0 1",
+          "prompt": "You are Black. Hold the draw once more.",
+          "goal": "draw",
+          "maxMoves": 20,
+          "hints": [
+            "Keep the king touching the pawn."
+          ],
+          "pattern": "queen-vs-pawn"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "id": "s5u13",
+  "title": "Stage check",
+  "subtitle": "Show what you've learned",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s5u13-l1",
+      "title": "Stage check",
+      "goal": "Show what you've learned in this stage.",
+      "intro": "A mix of everything from this stage: calculation, endings, structures and plans. No hints about the idea; look, think and decide.",
+      "checkpoint": true,
+      "exercises": [
+        {
+          "id": "s5u13-l1-e1",
+          "type": "quiz",
+          "fen": "r2q1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10",
+          "prompt": "A quiet position, White to move.",
+          "question": "Which moves should you look at first when you calculate?",
+          "choices": [
+            "Checks, captures and threats, for both sides",
+            "Only the move you played last game",
+            "Pawn moves on the edge"
+          ],
+          "answer": 0,
+          "explain": "Forcing moves narrow the tree. List them first, then compare a few quiet candidates.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u13-l1-e2",
+          "type": "findMove",
+          "fen": "8/ppp3k1/8/PPP5/8/8/6K1/8 w - - 0 1",
+          "prompt": "White to move. Break through and make a queen.",
+          "solutions": [
+            "b5b6"
+          ],
+          "explain": "b6 opens the way: after ...cxb6 a6 or ...axb6 c6, one white pawn runs through, and Black's king is too far away.",
+          "pattern": "breakthrough"
+        },
+        {
+          "id": "s5u13-l1-e3",
+          "type": "findMove",
+          "fen": "2rqr1k1/pp1bbppp/2n1pn2/6B1/3P4/P1NB1N2/1PQ2PPP/3RR1K1 w - - 0 16",
+          "prompt": "White to move. Use the IQP setup against Black's king.",
+          "solutions": [
+            "g5f6"
+          ],
+          "explain": "Bxf6 removes the knight that guards h7. After ...Bxf6, Bxh7+ wins a pawn and strips the king's cover.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s5u13-l1-e4",
+          "type": "quiz",
+          "prompt": "Triangulation comes up in king and pawn endings.",
+          "question": "What is triangulation for?",
+          "choices": [
+            "Losing a move with the king so the opponent must move",
+            "Promoting two pawns at once",
+            "Getting the king to the corner"
+          ],
+          "answer": 0,
+          "explain": "By walking around a small triangle of squares, the king hands the move to the opponent, whose king then has to give way.",
+          "pattern": "triangulation"
+        },
+        {
+          "id": "s5u13-l1-e5",
+          "type": "quiz",
+          "fen": "r5k1/pp1R1ppp/8/8/8/8/PP3PPP/6K1 b - - 0 30",
+          "prompt": "White's rook has reached the seventh row.",
+          "question": "Why is this rook so strong?",
+          "choices": [
+            "It attacks pawns from the side and keeps the king on the back row",
+            "It can't be attacked by anything",
+            "It guards White's own king"
+          ],
+          "answer": 0,
+          "explain": "On the seventh the rook hits pawns that can only be defended by pieces, and it shuts the king in. That's worth more than a pawn sometimes.",
+          "pattern": "rook-seventh"
+        },
+        {
+          "id": "s5u13-l1-e6",
+          "type": "quiz",
+          "fen": "8/5pkp/6p1/8/P7/6P1/r4PKP/1R6 w - - 0 40",
+          "prompt": "A rook ending: Black is a pawn down, but the rook on a2 is active.",
+          "question": "What should Black's rook do?",
+          "choices": [
+            "Stay active and attack pawns, rather than defend passively",
+            "Go back to the eighth row and wait",
+            "Swap itself for the a-pawn at once"
+          ],
+          "answer": 0,
+          "explain": "An active rook is the best defender in rook endings. A passive one loses slowly.",
+          "pattern": "active-rook-defence"
+        },
+        {
+          "id": "s5u13-l1-e7",
+          "type": "findMove",
+          "fen": "8/3k4/8/3B3P/8/8/K7/8 b - - 0 1",
+          "prompt": "Black to move. Save the half point.",
+          "solutions": [
+            "d7e7"
+          ],
+          "explain": "...Ke7 heads for f7 and g7. With the wrong bishop, a king in the corner can never be driven out.",
+          "pattern": "fortress"
+        },
+        {
+          "id": "s5u13-l1-e8",
+          "type": "quiz",
+          "fen": "2r2rk1/pp2qppp/2n1p3/3pP3/3P4/P2Q1N2/1P3PPP/2R2RK1 w - - 0 16",
+          "prompt": "White's pawn on a3 looks modest.",
+          "question": "Why did White play a3 earlier?",
+          "choices": [
+            "To take b4 away from Black's knight",
+            "To attack Black's king",
+            "To open the a-file for the rook"
+          ],
+          "answer": 0,
+          "explain": "Without a3, ...Nb4 would hit the queen and land on d3. Stopping the opponent's idea before it happens is prophylaxis.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u13-l1-e9",
+          "type": "quiz",
+          "fen": "8/p4pk1/6p1/1PK5/8/6P1/5P1P/8 w - - 0 40",
+          "prompt": "White is a pawn up with an active king. Black's a-pawn is weak.",
+          "question": "What is the usual winning method?",
+          "choices": [
+            "Create a second weakness on the other wing, then switch between them",
+            "Attack the a-pawn only, forever",
+            "Trade all the pawns"
+          ],
+          "answer": 0,
+          "explain": "One weakness can be defended. A second one far away stretches the defence until it breaks.",
+          "pattern": "two-weaknesses"
+        },
+        {
+          "id": "s5u13-l1-e10",
+          "type": "quiz",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "The Carlsbad structure again.",
+          "question": "Which plan is typical for White here?",
+          "choices": [
+            "The minority attack: b4 and b5 against c6",
+            "Castling queenside and pushing the h-pawn",
+            "Trading all the minor pieces at once"
+          ],
+          "answer": 0,
+          "explain": "With fewer queenside pawns, White pushes them to make a weakness on c6 that the pieces can attack.",
+          "pattern": "minority-attack"
+        },
+        {
+          "id": "s5u13-l1-e11",
+          "type": "findMove",
+          "fen": "3rr1k1/ppq2ppp/2nb1n2/3p4/6b1/2N1PN2/PP1BBPPP/2RQR1K1 b - - 0 15",
+          "prompt": "Black to move. Use the same attacking idea from the other side.",
+          "solutions": [
+            "g4f3"
+          ],
+          "explain": "...Bxf3 Bxf3 and then ...Bxh2+ wins a pawn. Taking away h2's defender opens the way.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s5u13-l1-e12",
+          "type": "playout",
+          "fen": "8/8/6B1/4k2P/8/8/7K/8 b - - 0 1",
+          "prompt": "You are Black. Hold the draw.",
+          "goal": "draw",
+          "maxMoves": 20,
+          "explain": "With the wrong bishop, a king in the corner can't be driven away.",
+          "pattern": "fortress"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,514 @@
+{
+  "id": "s5u12",
+  "title": "Your openings, deeper",
+  "subtitle": "Move orders, plans and surprises",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "s5u12-l1",
+      "title": "Italian: the slow plan",
+      "goal": "Know the moves after 3...Bc5 and the idea behind each one.",
+      "intro": "You already know the Italian Game's first moves. Strong players often go slowly after 3...Bc5: c3, d3, castle, and build up.",
+      "exercises": [
+        {
+          "id": "s5u12-l1-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 w - - 2 9",
+          "prompt": "A typical slow Italian: pawns on c3 and d3, the bishop tucked on b3, and the rook on e1 guarding e4.",
+          "highlights": [
+            {
+              "square": "c3",
+              "kind": "focus"
+            },
+            {
+              "square": "d3",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "b3",
+              "f7"
+            ]
+          ]
+        },
+        {
+          "id": "s5u12-l1-e2",
+          "type": "findMove",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "Play the slow setup: c3, then d3, then castle.",
+          "line": [
+            "c2c3",
+            "g8f6",
+            "d2d3",
+            "d7d6",
+            "e1g1"
+          ],
+          "hints": [
+            "Start with the c-pawn."
+          ],
+          "explain": "c3 prepares d4 one day and gives the bishop a retreat. d3 guards e4 calmly, and castling makes the king safe before any fight.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s5u12-l1-e3",
+          "type": "quiz",
+          "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 w - - 2 9",
+          "prompt": "White chose d3 rather than d4.",
+          "question": "Why play d3 first?",
+          "choices": [
+            "It guards e4 and keeps the position calm while White develops",
+            "It wins a pawn",
+            "It attacks Black's king"
+          ],
+          "answer": 0,
+          "explain": "d3 makes e4 solid and avoids early tactics. White keeps d3-d4 in reserve for when the pieces are ready.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s5u12-l1-e4",
+          "type": "quiz",
+          "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 w - - 2 9",
+          "prompt": "White's knight on b1 often travels to d2, f1 and g3.",
+          "question": "What is the point of that trip?",
+          "choices": [
+            "The knight reaches g3, eyeing f5 and the kingside",
+            "It defends the a2 pawn",
+            "It wants to swap itself for the bishop on a7"
+          ],
+          "answer": 0,
+          "explain": "From g3 the knight eyes f5 and h5 and helps a kingside attack. It also clears d2 so the bishop on c1 can come out.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s5u12-l1-e5",
+          "type": "quiz",
+          "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 w - - 2 9",
+          "prompt": "Black's bishop on c8 would like to go to g4.",
+          "question": "Which small move stops that?",
+          "choices": [
+            "h3",
+            "a4",
+            "Kh1"
+          ],
+          "answer": 0,
+          "explain": "h3 takes g4 away from the bishop, so the knight on f3 can't be pinned. It's a common quiet move in this setup.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s5u12-l1-e6",
+          "type": "quiz",
+          "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 w - - 2 9",
+          "prompt": "The slow Italian is a long game of manoeuvres.",
+          "question": "What matters more than memorising moves here?",
+          "choices": [
+            "Knowing the plans: d4 at the right time, the knight to g3, a4 for space",
+            "Knowing every move to move 25",
+            "Playing as fast as possible"
+          ],
+          "answer": 0,
+          "explain": "Positions like this are about plans, not tricks. If you know where your pieces belong, you can find good moves yourself.",
+          "pattern": "italian-game"
+        }
+      ]
+    },
+    {
+      "id": "s5u12-l2",
+      "title": "Italian: when Black plays something else",
+      "goal": "Answer Black's other third moves with the same ideas.",
+      "intro": "Not everyone plays 3...Bc5. When Black chooses something else, ask what the move allows and fall back on centre, development and king safety.",
+      "exercises": [
+        {
+          "id": "s5u12-l2-e1",
+          "type": "show",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "3...Nf6 attacks e4. You can guard it with Nc3 or d3, or simply castle: it isn't a real threat yet.",
+          "highlights": [
+            {
+              "square": "e4",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u12-l2-e2",
+          "type": "findMove",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "Black attacked e4 with 3...Nf6. Choose a calm developing move.",
+          "solutions": [
+            "b1c3",
+            "e1g1",
+            "d2d3",
+            "d1e2",
+            "d2d4"
+          ],
+          "hints": [
+            "Which developing move also defends e4?"
+          ],
+          "explain": "Nc3 or d3 guard e4 calmly, and castling gets the king safe. d4 opens the centre at once and is fine too.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s5u12-l2-e3",
+          "type": "findMove",
+          "fen": "r1bqk1nr/ppppbppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "Black chose the quiet 3...Be7. Take your chance in the centre.",
+          "solutions": [
+            "d2d4",
+            "b1c3",
+            "e1g1",
+            "d2d3"
+          ],
+          "hints": [
+            "A passive reply gives you time. What would you like to do with it?"
+          ],
+          "explain": "With the bishop passive on e7, White can claim the centre with d4 or keep developing. Both follow the opening rules.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s5u12-l2-e4",
+          "type": "quiz",
+          "fen": "r1bqk1nr/ppppbppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "Compare 3...Be7 with 3...Bc5.",
+          "question": "What's the drawback of 3...Be7?",
+          "choices": [
+            "The bishop is passive and doesn't hit f2",
+            "It loses a piece",
+            "It blocks the d-pawn"
+          ],
+          "answer": 0,
+          "explain": "On e7 the bishop is solid but does little. White gets a free hand in the centre, often with d4.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s5u12-l2-e5",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+          "prompt": "Black can also leave the main roads early.",
+          "question": "What should you do when the opponent plays an unknown move?",
+          "choices": [
+            "Ask what it threatens, then follow centre, development and king safety",
+            "Spend ten minutes trying to remember theory",
+            "Copy the opponent's moves"
+          ],
+          "answer": 0,
+          "explain": "You don't need theory to play well after a surprise. Check for threats, then use the opening principles.",
+          "pattern": "opening-principles"
+        }
+      ]
+    },
+    {
+      "id": "s5u12-l3",
+      "title": "Black's ...e5: the main answers",
+      "goal": "Know a sound setup against the Italian, the Spanish and the Scotch.",
+      "intro": "As Black after 1.e4 e5 you'll meet three common systems. A short, sound setup and its ideas are enough for each.",
+      "exercises": [
+        {
+          "id": "s5u12-l3-e1",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "prompt": "Against the Italian, set up with ...Bc5, ...Nf6 and ...d6.",
+          "line": [
+            "f8c5",
+            "c2c3",
+            "g8f6",
+            "d2d3",
+            "d7d6"
+          ],
+          "hints": [
+            "Put the bishop on its most active square first."
+          ],
+          "explain": "...Bc5 aims at f2, ...Nf6 develops and hits e4, and ...d6 makes e5 solid. Black mirrors White's slow plan.",
+          "pattern": "e5-repertoire"
+        },
+        {
+          "id": "s5u12-l3-e2",
+          "type": "show",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "prompt": "This is the Spanish (or Ruy Lopez): the bishop pressures the knight that defends e5.",
+          "arrows": [
+            [
+              "b5",
+              "c6"
+            ],
+            [
+              "c6",
+              "e5"
+            ]
+          ]
+        },
+        {
+          "id": "s5u12-l3-e3",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "prompt": "Play a solid setup: ...a6, then ...Nf6, then ...Be7.",
+          "line": [
+            "a7a6",
+            "b5a4",
+            "g8f6",
+            "e1g1",
+            "f8e7"
+          ],
+          "hints": [
+            "Question the bishop with a pawn."
+          ],
+          "explain": "...a6 asks the bishop what it wants, ...Nf6 develops with pressure on e4, and ...Be7 gets ready to castle.",
+          "pattern": "e5-repertoire"
+        },
+        {
+          "id": "s5u12-l3-e4",
+          "type": "quiz",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "prompt": "Look at the bishop on b5 and the e5 pawn.",
+          "question": "Is ...e5 already in danger?",
+          "choices": [
+            "Not yet: Bxc6 dxc6 Nxe5 runs into ...Qd4",
+            "Yes, Black must defend it at once",
+            "Yes, and it can't be defended"
+          ],
+          "answer": 0,
+          "explain": "After Bxc6 dxc6 Nxe5, ...Qd4 hits the knight and e4 and wins the pawn back. So ...a6 is safe even before e5 is guarded again.",
+          "pattern": "e5-repertoire"
+        },
+        {
+          "id": "s5u12-l3-e5",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+          "prompt": "The Scotch: White opened the centre early. Develop with a threat.",
+          "solutions": [
+            "g8f6",
+            "f8c5",
+            "f8b4",
+            "c6d4",
+            "d7d5"
+          ],
+          "hints": [
+            "Which developing moves attack something?"
+          ],
+          "explain": "...Nf6 hits e4, ...Bc5 hits the knight on d4, and ...Bb4+ develops with check. Developing with tempo is the answer to an early open centre.",
+          "pattern": "e5-repertoire"
+        },
+        {
+          "id": "s5u12-l3-e6",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "prompt": "White's queen came out early and threatens Qxf7 mate. Defend calmly.",
+          "solutions": [
+            "g7g6",
+            "d8e7"
+          ],
+          "hints": [
+            "Which square is under double attack?"
+          ],
+          "wrong": {
+            "d8f6": "...Qf6 stops the mate too, but it takes f6 from your knight. ...g6 or ...Qe7 keep that square free."
+          },
+          "explain": "...g6 or ...Qe7 stops the mate. Next you develop with ...Nf6, and the early queen becomes a target.",
+          "pattern": "early-queen"
+        }
+      ]
+    },
+    {
+      "id": "s5u12-l4",
+      "title": "The QGD a little deeper",
+      "goal": "Know the main QGD setup, its freeing breaks and common transpositions.",
+      "intro": "The Queen's Gambit Declined is a fortress-like setup for Black. Its main ideas carry over to many move orders.",
+      "exercises": [
+        {
+          "id": "s5u12-l4-e1",
+          "type": "findMove",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "prompt": "White pinned your knight. Unpin and castle: ...Be7, then ...O-O.",
+          "line": [
+            "f8e7",
+            "e2e3",
+            "e8g8",
+            "g1f3",
+            "h7h6"
+          ],
+          "hints": [
+            "Which piece can step between the bishop and your queen?"
+          ],
+          "explain": "...Be7 breaks the pin on f6, and castling tucks the king away. Black's position is solid and very hard to attack.",
+          "pattern": "qgd-setup"
+        },
+        {
+          "id": "s5u12-l4-e2",
+          "type": "quiz",
+          "fen": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7",
+          "prompt": "Black's bishop on c8 is hemmed in by the e6 pawn.",
+          "question": "How does Black usually solve that?",
+          "choices": [
+            "With ...b6 and ...Bb7, or by freeing the position with ...c5 or ...e5",
+            "By pushing ...g5 and ...g4",
+            "It can't be solved"
+          ],
+          "answer": 0,
+          "explain": "The light-squared bishop is the QGD's problem piece. ...b6 and ...Bb7 develops it; the breaks ...c5 and ...e5 open lines for it.",
+          "pattern": "qgd-setup"
+        },
+        {
+          "id": "s5u12-l4-e3",
+          "type": "quiz",
+          "fen": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+          "prompt": "White played cxd5 and Black took back with the e-pawn.",
+          "question": "Which structure have you reached?",
+          "choices": [
+            "The Carlsbad structure, with the minority attack ahead",
+            "An isolated queen's pawn",
+            "Hanging pawns"
+          ],
+          "answer": 0,
+          "explain": "The exchange on d5 gives the Carlsbad pawns from the last unit. Black's plans: ...c6, quick development and kingside play.",
+          "pattern": "transposition"
+        },
+        {
+          "id": "s5u12-l4-e4",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+          "prompt": "White opened 1.Nf3. Steer towards your QGD: ...d5, ...e6, ...Nf6.",
+          "line": [
+            "d7d5",
+            "c2c4",
+            "e7e6",
+            "d2d4",
+            "g8f6"
+          ],
+          "hints": [
+            "Start with the pawn you'd play against 1.d4."
+          ],
+          "explain": "After 1.Nf3 d5 2.c4 e6 3.d4 Nf6 you're in the QGD by a different road. Your usual setup works against many move orders.",
+          "pattern": "transposition"
+        },
+        {
+          "id": "s5u12-l4-e5",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
+          "prompt": "Suppose the game goes 1.c4 e6 2.Nc3 d5 3.d4.",
+          "question": "What has happened?",
+          "choices": [
+            "It has transposed to the QGD",
+            "It's a completely new opening",
+            "Black has lost a tempo"
+          ],
+          "answer": 0,
+          "explain": "Different move orders often reach the same position. Recognising it means you can use what you already know.",
+          "pattern": "transposition"
+        },
+        {
+          "id": "s5u12-l4-e6",
+          "type": "findMove",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 0 4",
+          "prompt": "White chose the London System with Bf4. Keep developing sensibly.",
+          "solutions": [
+            "f8d6",
+            "b8c6",
+            "f8b4"
+          ],
+          "hints": [
+            "Which of White's pieces is the most annoying? Can you challenge it?"
+          ],
+          "explain": "...Bd6 offers to trade White's best bishop, and ...Nc6 or ...Bb4+ develop. Later ...c5 hits the centre.",
+          "pattern": "qgd-setup"
+        }
+      ]
+    },
+    {
+      "id": "s5u12-l5",
+      "title": "Review: your openings, deeper",
+      "goal": "Mix move orders, plans and surprises from your repertoire.",
+      "intro": "A mixed set. For each position, first name the opening, then remember the plan.",
+      "exercises": [
+        {
+          "id": "s5u12-l5-e1",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+          "prompt": "White plays the early 2.Qh5. Develop and defend e5 at the same time.",
+          "solutions": [
+            "b8c6"
+          ],
+          "hints": [
+            "Which developing move protects e5?"
+          ],
+          "explain": "...Nc6 develops and guards e5. If the queen keeps attacking, more developing moves follow with tempo.",
+          "pattern": "early-queen"
+        },
+        {
+          "id": "s5u12-l5-e2",
+          "type": "quiz",
+          "fen": "r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 w - - 2 9",
+          "prompt": "Name the setup: white pawns on c3, d3 and e4, bishop on b3.",
+          "question": "What is White's long-term pawn break?",
+          "choices": [
+            "d3-d4 when the pieces are ready",
+            "f2-f4 at once",
+            "b2-b4-b5 to attack the king"
+          ],
+          "answer": 0,
+          "explain": "The slow Italian keeps d4 in reserve. When White's pieces are developed, d4 opens the centre on good terms.",
+          "pattern": "italian-game"
+        },
+        {
+          "id": "s5u12-l5-e3",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+          "prompt": "1.e4 e5 2.Bc4 Nc6 3.Nf3 is a move order you might meet.",
+          "question": "Which opening is it?",
+          "choices": [
+            "The Italian Game",
+            "The Spanish",
+            "The Scotch"
+          ],
+          "answer": 0,
+          "explain": "Bishop to c4 and knight to f3 against ...e5 and ...Nc6 is the Italian, whatever the order of the moves.",
+          "pattern": "transposition"
+        },
+        {
+          "id": "s5u12-l5-e4",
+          "type": "quiz",
+          "fen": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7",
+          "prompt": "Your QGD is set up and you're castled.",
+          "question": "Which pawn moves free Black's game later?",
+          "choices": [
+            "...c5 or ...e5",
+            "...g5 and ...h5",
+            "...a5 and ...b5"
+          ],
+          "answer": 0,
+          "explain": "The breaks ...c5 and ...e5 challenge White's centre and open lines for Black's pieces, especially the c8 bishop.",
+          "pattern": "qgd-setup"
+        },
+        {
+          "id": "s5u12-l5-e5",
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+          "prompt": "The Scotch again. Develop with a threat.",
+          "solutions": [
+            "g8f6",
+            "f8c5",
+            "f8b4",
+            "c6d4",
+            "d7d5"
+          ],
+          "explain": "Attack something as you develop: ...Nf6 hits e4, ...Bc5 hits d4, ...Bb4+ gives check.",
+          "pattern": "e5-repertoire"
+        },
+        {
+          "id": "s5u12-l5-e6",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+          "prompt": "Last one, about study habits.",
+          "question": "What is the best way to deepen a repertoire?",
+          "choices": [
+            "Learn the plans and play the openings, then check your games",
+            "Memorise as many moves as possible",
+            "Switch openings every week"
+          ],
+          "answer": 0,
+          "explain": "Plans travel with you into positions you have never seen. Playing and reviewing your own games shows what to learn next.",
+          "pattern": "opening-principles"
+        }
+      ]
+    }
+  ]
+}
