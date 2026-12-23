@@ -34,6 +34,7 @@ import 'dart:math' as math;
 
 import 'package:learn_chess/chess/position.dart';
 import 'package:learn_chess/engine/bot.dart';
+import 'package:learn_chess/engine/club_bot.dart';
 import 'package:learn_chess/engine/motifs.dart';
 import 'package:learn_chess/engine/search.dart';
 import 'package:learn_chess/puzzles/puzzle_themes.dart';
@@ -48,6 +49,9 @@ Future<void> main(List<String> args) async {
   var mergeOnly = false;
   var fresh = false;
   var minutes = 0;
+  var hard = false;
+  int? appendAfter;
+  var minRating = 0;
   for (var i = 0; i < args.length; i++) {
     String next() => args[++i];
     switch (args[i]) {
@@ -69,12 +73,19 @@ Future<void> main(List<String> args) async {
         mergeOnly = true;
       case '--fresh':
         fresh = true;
+      case '--hard':
+        hard = true;
+      case '--append-after':
+        appendAfter = int.parse(next());
+      case '--min-rating':
+        minRating = int.parse(next());
       default:
         stderr.writeln('Unknown argument ${args[i]}');
         stderr.writeln(
           'Usage: dart run tool/gen_puzzles.dart [--count N] [--seed S] '
           '[--out DIR] [--workers W] [--raw DIR] [--pack-size N] '
-          '[--minutes M] [--merge-only] [--fresh]',
+          '[--minutes M] [--merge-only] [--fresh] [--hard] '
+          '[--append-after K] [--min-rating R]',
         );
         exit(64);
     }
@@ -89,20 +100,29 @@ Future<void> main(List<String> args) async {
     final deadline = minutes > 0
         ? DateTime.now().add(Duration(minutes: minutes)).millisecondsSinceEpoch
         : 0;
-    stdout.writeln('Generating $count puzzles with $workers workers '
-        '(seed $seed)...');
+    stdout.writeln('Generating $count ${hard ? 'hard ' : ''}puzzles with '
+        '$workers workers (seed $seed)...');
     final sw = Stopwatch()..start();
     final jobs = <Future<int>>[];
     for (var w = 0; w < workers; w++) {
       final wSeed = seed * 1000 + w;
-      final path = '${rawDir.path}/raw_${seed}_$w.jsonl';
-      jobs.add(Isolate.run(() => _worker(w, wSeed, per, path, deadline)));
+      final path =
+          '${rawDir.path}/raw_${hard ? 'hard_' : ''}${seed}_$w.jsonl';
+      jobs.add(
+        Isolate.run(() => _worker(w, wSeed, per, path, deadline, hard)),
+      );
     }
     final found = await Future.wait(jobs);
     stdout.writeln('Found ${found.fold<int>(0, (a, b) => a + b)} puzzles in '
         '${sw.elapsed.inMinutes} min.');
   }
-  _merge(rawDir, Directory(out), packSize);
+  _merge(
+    rawDir,
+    Directory(out),
+    packSize,
+    appendAfter: appendAfter,
+    minRating: minRating,
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -114,7 +134,9 @@ Future<int> _worker(
   int target,
   String path,
   int deadlineMs,
+  bool hard,
 ) async {
+  _cfg = hard ? _Config.hardMode : _Config.standard;
   final rng = math.Random(seed);
   final file = File(path).openSync(mode: FileMode.append);
   final evalSearcher = Searcher(ttBits: 18);
@@ -125,18 +147,87 @@ Future<int> _worker(
       break;
     }
     games++;
-    await _playGame(rng, evalSearcher, (puzzle) {
+    if (_cfg.hard && games % 5 == 0) {
+      stdout.writeln('worker $id: $found puzzles, $games games, '
+          '${sw.elapsed.inMinutes} min (play ${_swPlay.elapsed.inSeconds} s, '
+          'eval ${_swEval.elapsed.inSeconds} s, verify '
+          '${_swVerify.elapsed.inSeconds} s, $_candidates candidates) $_rejects');
+    }
+    await _playGame(rng, evalSearcher, deadlineMs, (puzzle) {
       file.writeStringSync('${jsonEncode(puzzle)}\n');
       file.flushSync();
       found++;
-      if (found % 25 == 0 || found == target) {
+      if (found % (_cfg.hard ? 5 : 25) == 0 || found == target) {
         stdout.writeln('worker $id: $found/$target puzzles, $games games, '
-            '${sw.elapsed.inMinutes} min');
+            '${sw.elapsed.inMinutes} min (play ${_swPlay.elapsed.inSeconds} s, '
+            'eval ${_swEval.elapsed.inSeconds} s, verify '
+            '${_swVerify.elapsed.inSeconds} s, $_candidates candidates)');
       }
     });
   }
   file.closeSync();
   return found;
+}
+
+/// Settings for one generation mode. The standard mode is the original
+/// generator; --hard looks for longer, quieter and defensive puzzles among
+/// stronger players and verifies them more deeply (docs/PUZZLES.md).
+class _Config {
+  const _Config({
+    required this.hard,
+    required this.evalDepth,
+    required this.evalNodes,
+    required this.verifyDepth,
+    required this.verifyNodes,
+    required this.maxSolverMoves,
+    required this.maxMate,
+  });
+
+  final bool hard;
+
+  /// Depth and node budget of the per-move swing search.
+  final int evalDepth;
+  final int evalNodes;
+
+  /// Depth (exact root scores) at which every solver move must be the only
+  /// good move.
+  final int verifyDepth;
+  final int verifyNodes;
+
+  /// Longest non-mate line (solver moves) and longest mate.
+  final int maxSolverMoves;
+  final int maxMate;
+
+  static const standard = _Config(
+    hard: false,
+    evalDepth: 3,
+    evalNodes: 100000,
+    verifyDepth: 5,
+    verifyNodes: 2500000,
+    maxSolverMoves: 4,
+    maxMate: 3,
+  );
+
+  static const hardMode = _Config(
+    hard: true,
+    evalDepth: 4,
+    evalNodes: 150000,
+    verifyDepth: 6,
+    verifyNodes: 5000000,
+    maxSolverMoves: 5,
+    maxMate: 5,
+  );
+}
+
+var _cfg = _Config.standard;
+
+// Per-isolate timing (milliseconds) for the progress lines.
+final _swPlay = Stopwatch(), _swEval = Stopwatch(), _swVerify = Stopwatch();
+var _candidates = 0;
+final _rejects = <String, int>{};
+Null _reject(String why) {
+  _rejects[why] = (_rejects[why] ?? 0) + 1;
+  return null;
 }
 
 abstract class _Player {
@@ -166,7 +257,11 @@ class _SearchPlayer implements _Player {
     final legal = p.legalMoves();
     if (legal.length == 1) return legal.first;
     if (depth >= 3 && rng.nextDouble() > 0.15) {
-      final r = searcher.search(p, maxDepth: depth, nodeLimit: 150000);
+      final r = searcher.search(
+        p,
+        maxDepth: depth,
+        nodeLimit: depth >= 4 ? 120000 : 150000,
+      );
       return r.bestMove!;
     }
     final r = searcher.search(
@@ -192,7 +287,34 @@ class _SearchPlayer implements _Player {
   }
 }
 
+class _Club implements _Player {
+  _Club(int rating, int seed)
+    : bot = ClubBot(rating: rating, seed: seed, maxThinkTime: null);
+  final ClubBot bot;
+  @override
+  Future<Move> choose(Position p) => bot.chooseMove(p);
+}
+
+/// Hard mode: ClubBot from 1200 to 1800, a depth-2 softmax searcher, or a
+/// depth 3-4 searcher that now and then plays a depth-2 softmax pick.
+/// Players that see two plies or more leave subtler mistakes than the
+/// gentle bots, so the tactics they allow are deeper.
+_Player _hardPlayer(math.Random rng) {
+  final x = rng.nextDouble();
+  if (x < 0.3) {
+    return _Club(1200 + rng.nextInt(601), rng.nextInt(1 << 30));
+  }
+  // Depth-2 players make the mistakes that need depth 3 to 6 to punish.
+  final depth = x < 0.75 ? 2 : 3 + rng.nextInt(2);
+  return _SearchPlayer(
+    depth,
+    15 + rng.nextDouble() * 35,
+    math.Random(rng.nextInt(1 << 30)),
+  );
+}
+
 _Player _randomPlayer(math.Random rng) {
+  if (_cfg.hard) return _hardPlayer(rng);
   if (rng.nextDouble() < 0.45) {
     return _Gentle(150 + rng.nextInt(651), rng.nextInt(1 << 30));
   }
@@ -216,12 +338,15 @@ Move _weighted(math.Random rng, Map<Move, int> w) {
 
 int _quickEval(Searcher s, Position p) {
   if (p.legalMoves().isEmpty) return p.inCheck() ? -mateValue : 0;
-  return s.search(p, maxDepth: 3, nodeLimit: 100000).score;
+  return s
+      .search(p, maxDepth: _cfg.evalDepth, nodeLimit: _cfg.evalNodes)
+      .score;
 }
 
 Future<void> _playGame(
   math.Random rng,
   Searcher evalSearcher,
+  int deadlineMs,
   void Function(Map<String, Object?>) emit,
 ) async {
   final white = _randomPlayer(rng), black = _randomPlayer(rng);
@@ -246,22 +371,46 @@ Future<void> _playGame(
   var prevEval = _quickEval(evalSearcher, p);
   var skipUntil = 0, found = 0, decided = 0;
   for (var ply = 0; ply < 130; ply++) {
+    if (deadlineMs > 0 &&
+        DateTime.now().millisecondsSinceEpoch > deadlineMs) {
+      break;
+    }
     if (p.legalMoves().isEmpty ||
         p.hasInsufficientMaterial ||
         p.halfmoveClock >= 100) {
       break;
     }
     final player = p.turn == Side.white ? white : black;
+    _swPlay.start();
     final m = await player.choose(p);
+    _swPlay.stop();
     final before = p;
     p = p.play(m);
+    _swEval.start();
     final ev = _quickEval(evalSearcher, p);
+    _swEval.stop();
     if (ply >= skipUntil && found < 4 && _isCandidate(ev, -prevEval)) {
+      _candidates++;
+      _swVerify.start();
       final puzzle = _tryPuzzle(before, m, p);
+      _swVerify.stop();
       if (puzzle != null) {
         emit(puzzle);
         found++;
         skipUntil = ply + (puzzle['moves'] as List).length + 1;
+      }
+    } else if (_cfg.hard &&
+        ply >= skipUntil &&
+        found < 4 &&
+        _isDefensiveCandidate(evalSearcher, p, ev, -prevEval)) {
+      _candidates++;
+      _swVerify.start();
+      final puzzle = _tryDefensive(before, m, p);
+      _swVerify.stop();
+      if (puzzle != null) {
+        emit(puzzle);
+        found++;
+        skipUntil = ply + 2;
       }
     }
     prevEval = ev;
@@ -276,8 +425,12 @@ Future<void> _playGame(
 /// [now] is the solver's score after the opponent's move, [before] the
 /// solver's score before it (both from the solver's point of view).
 bool _isCandidate(int now, int before) {
-  if (isMateScore(now) && now > 0 && mateInMoves(now)! <= 3) {
+  if (isMateScore(now) && now > 0 && mateInMoves(now)! <= _cfg.maxMate) {
     return !(isMateScore(before) && before > 0);
+  }
+  if (_cfg.hard) {
+    // Also a blunder that turns a small edge into a big one.
+    return now >= 250 && before <= 400 && now - before >= 250;
   }
   return now >= 250 && before <= 150;
 }
@@ -302,8 +455,13 @@ class _Step {
 /// mating move; otherwise the move must win (>= +200) and every other move
 /// must be at least 200 centipawns and 0.3 win chance worse.
 _Step? _onlyMove(Position p, {required bool mateLine}) {
-  final r = search(p, maxDepth: 5, exactRootScores: true, nodeLimit: 2500000);
-  if (r.depth < 5 || r.rootMoves.isEmpty) return null;
+  final r = search(
+    p,
+    maxDepth: _cfg.verifyDepth,
+    exactRootScores: true,
+    nodeLimit: _cfg.verifyNodes,
+  );
+  if (r.depth < _cfg.verifyDepth || r.rootMoves.isEmpty) return null;
   final best = r.rootMoves.first;
   final second = r.rootMoves.length > 1 ? r.rootMoves[1].score : null;
   if (isMateScore(best.score) && best.score > 0) {
@@ -336,8 +494,8 @@ List<Move>? _buildLine(Position prev, Position start) {
   final solver = start.turn;
   final first = _onlyMove(start, mateLine: false);
   if (first == null) return null;
-  final mateLine = first.mateIn != null && first.mateIn! <= 3;
-  final maxSolver = mateLine ? first.mateIn! : 4;
+  final mateLine = first.mateIn != null && first.mateIn! <= _cfg.maxMate;
+  final maxSolver = mateLine ? first.mateIn! : _cfg.maxSolverMoves;
   final moves = <Move>[];
   var p = start;
   var step = first;
@@ -350,14 +508,23 @@ List<Move>? _buildLine(Position prev, Position start) {
       }
       step = s;
     }
-    if (!mateLine && matesInOne(p).isNotEmpty) return null;
-    moves.add(step.move);
     final after = p.play(step.move);
-    if (after.isCheckmate) return mateLine ? moves : null;
+    // Hard mode lets a winning line end in mate (the mate is then the
+    // only good move, checked above); standard mode drops such lines.
+    final mates = after.isCheckmate;
+    if (!mateLine && !(_cfg.hard && mates) && matesInOne(p).isNotEmpty) {
+      return null;
+    }
+    moves.add(step.move);
+    if (mates) return mateLine || _cfg.hard ? moves : null;
     if (!mateLine && _gain(prev, after, solver) >= 2) return moves;
     if (k + 1 >= maxSolver) return null;
     if (after.legalMoves().isEmpty) return null;
-    final reply = search(after, maxDepth: 5, nodeLimit: 1500000).bestMove;
+    final reply = search(
+      after,
+      maxDepth: _cfg.hard ? 6 : 5,
+      nodeLimit: _cfg.hard ? 3000000 : 1500000,
+    ).bestMove;
     if (reply == null) return null;
     moves.add(reply);
     p = after.play(reply);
@@ -383,6 +550,7 @@ Move? _depth4Best(Position start) {
 }
 
 Map<String, Object?>? _tryPuzzle(Position prev, Move lastMove, Position start) {
+  if (_cfg.hard) return _tryHardPuzzle(prev, lastMove, start);
   if (start.legalMoves().length < 2) return null;
   // Cheap check first: the depth-4 search must already see a clear best.
   final d4 = _depth4Best(start);
@@ -446,6 +614,180 @@ Map<String, Object?>? _tryPuzzle(Position prev, Move lastMove, Position start) {
   };
 }
 
+// ---------------------------------------------------------------------------
+// Hard mode.
+
+/// Shallowest depth (1..[maxDepth]) at which a plain search plays a move
+/// that [ok] accepts (with [scoreOk] on its score); [maxDepth] + 1 if none.
+int _findDepth(
+  Position start,
+  bool Function(Move) ok,
+  bool Function(int) scoreOk,
+  int maxDepth,
+) {
+  for (var d = 1; d <= maxDepth; d++) {
+    final r = search(start, maxDepth: d, nodeLimit: d >= 6 ? 2500000 : 600000);
+    final b = r.bestMove;
+    if (b == null) break;
+    if (r.depth < d) break;
+    if (ok(b) && scoreOk(r.score)) return d;
+  }
+  return maxDepth + 1;
+}
+
+int _forcingAlternatives(Position start, Move first) {
+  var forcing = 0;
+  for (final m in start.legalMoves()) {
+    if (m == first) continue;
+    if (start.isCapture(m) || start.play(m).inCheck()) forcing++;
+  }
+  return forcing;
+}
+
+/// Hard mode: every solver move is the only good move at depth 6 (exact
+/// root scores), lines run up to 5 solver moves (mates up to 5), and a
+/// depth-7 search must agree on the first move. Mate in one and lines that
+/// would rate below 900 are skipped.
+Map<String, Object?>? _tryHardPuzzle(
+  Position prev,
+  Move lastMove,
+  Position start,
+) {
+  if (start.legalMoves().length < 2) return null;
+  // Cheap filters: depth-4 and depth-5 exact searches must see a win with
+  // some margin.
+  final r4 = search(start, maxDepth: 4, exactRootScores: true, nodeLimit: 400000);
+  if (r4.rootMoves.isEmpty) return null;
+  if (start.play(r4.rootMoves.first.move).isCheckmate) return null;
+  if (r4.rootMoves.first.score < 150) return _reject('t4');
+  final r5 = search(start, maxDepth: 5, exactRootScores: true, nodeLimit: 1500000);
+  if (r5.rootMoves.isEmpty || r5.depth < 5) return _reject('t5');
+  final b5 = r5.rootMoves.first;
+  if (start.play(b5.move).isCheckmate) return _reject('m1');
+  final s5 = r5.rootMoves.length > 1 ? r5.rootMoves[1].score : -mateValue;
+  if (isMateScore(b5.score) && b5.score > 0) {
+    if (isMateScore(s5) && s5 > 0 && mateInMoves(s5)! <= mateInMoves(b5.score)!) {
+      return _reject('t5');
+    }
+  } else if (b5.score < 200 || b5.score - s5 < 100) {
+    return _reject('t5');
+  }
+
+  final moves = _buildLine(prev, start);
+  if (moves == null) return _reject('line');
+  final first = moves.first;
+  final positions = linePositions(start, moves);
+  final isMate = positions.last.isCheckmate;
+  if (isMate && moves.length == 1) return null;
+  if (!isMate &&
+      moves.length == 1 &&
+      prev.isCapture(lastMove) &&
+      first.to == lastMove.to) {
+    return null;
+  }
+
+  final findDepth = _findDepth(start, (b) => b == first, (s) => s >= 200, 6);
+  final sacrifice = staticExchange(start, first) <= -200;
+  // Too easy for the hard packs: skip the expensive last check.
+  final provisional = estimateRating(
+    RatingFeatures(
+      solverMoves: (moves.length + 1) ~/ 2,
+      mateIn: isMate ? (moves.length + 1) ~/ 2 : null,
+      findDepth: findDepth,
+      firstIsCapture: start.isCapture(first),
+      firstIsCheck: positions[1].inCheck(),
+      firstIsSacrifice: sacrifice,
+      forcingAlternatives: 0,
+      pieceCount: 10,
+      freeCapture: false,
+    ),
+    maxRating: extendedMaxRating,
+  );
+  if (provisional < 900) return _reject('easy');
+
+  // A deeper look must agree (when it gets to depth 7 within its budget).
+  final r7 = search(start, maxDepth: 7, nodeLimit: 2500000);
+  if (r7.bestMove == null) return null;
+  if (r7.bestMove != first) return _reject('d7');
+  if (r7.score < 200) return _reject('d7');
+
+  return {
+    'fen': start.fen,
+    'moves': [for (final m in moves) m.uci],
+    'findDepth': findDepth,
+    'sacrifice': sacrifice,
+    'forcing': _forcingAlternatives(start, first),
+    'prev': prev.fen,
+    'last': lastMove.uci,
+    'mode': 'hard',
+  };
+}
+
+/// A defensive candidate: the game is roughly level (or the solver a bit
+/// worse) and the opponent's move created a big threat: if the solver
+/// passed, the opponent would gain at least 300 centipawns.
+bool _isDefensiveCandidate(Searcher s, Position p, int now, int before) {
+  if (isMateScore(now) || isMateScore(before)) return false;
+  if (now < -150 || now > 150 || before < -200) return false;
+  if (p.inCheck()) {
+    // A check counts as a threat; enough choice is checked later.
+  } else {
+    final passed = p.withTurn(p.turn.opposite);
+    if (passed.legalMoves().isEmpty) return false;
+    final threat = s.search(passed, maxDepth: 2, nodeLimit: 40000).score;
+    if (threat < -now + 300) return false;
+  }
+  return true;
+}
+
+/// "Only move" puzzle: one move holds the balance, every other move loses
+/// at least 250 centipawns (and 0.3 win chance) at depth 6, exact scores.
+Map<String, Object?>? _tryDefensive(Position prev, Move lastMove, Position start) {
+  final legal = start.legalMoves();
+  if (legal.length < 4) return null;
+  // Cheap filter at depth 4 first.
+  final r4 = search(start, maxDepth: 4, exactRootScores: true, nodeLimit: 400000);
+  if (r4.rootMoves.length < 2) return null;
+  final b4 = r4.rootMoves.first.score;
+  if (isMateScore(b4) || b4 < -200 || b4 >= 250) return null;
+  if (b4 - r4.rootMoves[1].score < 180) return _reject('D4');
+  final r = search(
+    start,
+    maxDepth: _cfg.verifyDepth,
+    exactRootScores: true,
+    nodeLimit: _cfg.verifyNodes,
+  );
+  if (r.depth < _cfg.verifyDepth || r.rootMoves.length < 2) return null;
+  final best = r.rootMoves.first, second = r.rootMoves[1].score;
+  if (isMateScore(best.score)) return null;
+  if (best.score < -150 || best.score >= 200) return null;
+  if (best.score - second < 250) return _reject('D6');
+  if (_winChance(best.score) - _winChance(second) < 0.3) return null;
+  final m = best.move;
+  // Not just taking back what was taken, or a capture that wins material.
+  if (prev.isCapture(lastMove) && m.to == lastMove.to) return null;
+  if (start.isCapture(m) && staticExchange(start, m) >= 100) return null;
+  // A move that a depth-1 search already finds is too easy.
+  final findDepth = _findDepth(start, (b) => b == m, (_) => true, 6);
+  if (findDepth <= 1) return _reject('Deasy');
+  // A deeper look must agree.
+  final r7 = search(start, maxDepth: 7, nodeLimit: 2500000);
+  if (r7.bestMove != m) return null;
+  if (r7.score < -200 || isMateScore(r7.score)) return null;
+  return {
+    'fen': start.fen,
+    'moves': [m.uci],
+    'findDepth': findDepth,
+    'sacrifice': false,
+    'forcing': _forcingAlternatives(start, m),
+    'prev': prev.fen,
+    'last': lastMove.uci,
+    'mode': 'hard',
+    'defensive': true,
+    'gap': best.score - second,
+  };
+}
+
 /// Final puzzle fields (themes, patterns, rating) for a raw record.
 Map<String, Object?> _finish(Map<String, Object?> raw) {
   final start = Position.fromFen(raw['fen'] as String);
@@ -454,8 +796,29 @@ Map<String, Object?> _finish(Map<String, Object?> raw) {
   ];
   final positions = linePositions(start, moves);
   final isMate = positions.last.isCheckmate;
-  final themes = detectThemes(start, moves);
+  final hard = raw['mode'] == 'hard';
+  final defensive = raw['defensive'] == true;
+  final themes = hard
+      ? detectThemes(
+          start,
+          moves,
+          previous: raw['prev'] == null
+              ? null
+              : Position.fromFen(raw['prev'] as String),
+          lastMove: raw['last'] == null
+              ? null
+              : Move.parseUci(raw['last'] as String),
+          defensive: defensive,
+          firstIsSacrifice: raw['sacrifice'] as bool,
+        )
+      : detectThemes(start, moves);
   final solverMoves = (moves.length + 1) ~/ 2;
+  var laterQuiet = 0;
+  for (var i = 2; i < moves.length; i += 2) {
+    if (!positions[i].isCapture(moves[i]) && !positions[i + 1].inCheck()) {
+      laterQuiet++;
+    }
+  }
   var pieces = 0;
   for (final pc in start.board) {
     if (pc != null) pieces++;
@@ -470,11 +833,16 @@ Map<String, Object?> _finish(Map<String, Object?> raw) {
     forcingAlternatives: raw['forcing'] as int,
     pieceCount: pieces,
     freeCapture: themes.contains('hangingPiece'),
+    laterQuietMoves: hard ? laterQuiet : 0,
+    defensive: defensive,
   );
   return {
     'fen': raw['fen'],
     'moves': raw['moves'],
-    'rating': estimateRating(features),
+    'rating': estimateRating(
+      features,
+      maxRating: hard ? extendedMaxRating : 2000,
+    ),
     'themes': themes,
     'patterns': patternsForThemes(themes),
   };
@@ -483,8 +851,55 @@ Map<String, Object?> _finish(Map<String, Object?> raw) {
 // ---------------------------------------------------------------------------
 // Merge.
 
-void _merge(Directory rawDir, Directory outDir, int packSize) {
+/// Patterns that the first packs have few of. In append mode with
+/// --min-rating, puzzles that carry one are kept down to 300 below it.
+const _thinPatterns = {
+  'pin',
+  'skewer',
+  'double-attack',
+  'remove-defender',
+  'double-check',
+  'deflection',
+  'decoy',
+  'clearance',
+  'interference',
+  'zwischenzug',
+};
+
+String _positionKey(String fen) => fen.split(' ').take(4).join(' ');
+
+void _merge(
+  Directory rawDir,
+  Directory outDir,
+  int packSize, {
+  int? appendAfter,
+  int minRating = 0,
+}) {
   final seen = <String>{};
+  // Append mode: packs 1..appendAfter stay exactly as they are; their
+  // positions are skipped and the new ids continue after them.
+  final keptPacks = <Map<String, Object?>>[];
+  var idOffset = 0;
+  if (appendAfter != null) {
+    final index = jsonDecode(
+      File('${outDir.path}/index.json').readAsStringSync(),
+    ) as Map;
+    final packs = (index['packs'] as List).cast<Map>();
+    for (final pk in packs.take(appendAfter)) {
+      keptPacks.add(pk.cast<String, Object?>());
+      final j = jsonDecode(
+        File('${outDir.path}/${pk['file']}').readAsStringSync(),
+      ) as Map;
+      for (final pz in (j['puzzles'] as List).cast<Map>()) {
+        seen.add(_positionKey(pz['fen'] as String));
+        idOffset++;
+      }
+    }
+    if (keptPacks.length != appendAfter) {
+      stderr.writeln('index.json has only ${keptPacks.length} packs');
+      exit(1);
+    }
+  }
   final puzzles = <Map<String, Object?>>[];
   final files = rawDir
       .listSync()
@@ -504,13 +919,19 @@ void _merge(Directory rawDir, Directory outDir, int packSize) {
         continue;
       }
       final fen = j['fen'] as String;
-      final key = fen.split(' ').take(4).join(' ');
+      final key = _positionKey(fen);
       if (!seen.add(key)) continue;
       if (!_valid(j)) {
         bad++;
         continue;
       }
-      puzzles.add(_finish(j));
+      final done = _finish(j);
+      final rating = done['rating'] as int;
+      if (rating < minRating) {
+        final thin = (done['patterns'] as List).any(_thinPatterns.contains);
+        if (!thin || rating < minRating - 300) continue;
+      }
+      puzzles.add(done);
     }
   }
   puzzles.sort((a, b) {
@@ -519,12 +940,16 @@ void _merge(Directory rawDir, Directory outDir, int packSize) {
   });
 
   outDir.createSync(recursive: true);
+  final firstPack = keptPacks.length + 1;
   for (final f in outDir.listSync().whereType<File>()) {
     final name = f.uri.pathSegments.last;
-    if (RegExp(r'^gen_\d+\.json$').hasMatch(name)) f.deleteSync();
+    final m = RegExp(r'^gen_(\d+)\.json$').firstMatch(name);
+    if (m != null && int.parse(m.group(1)!) >= firstPack) f.deleteSync();
   }
-  final packs = <Map<String, Object?>>[];
-  for (var start = 0, n = 1; start < puzzles.length; start += packSize, n++) {
+  final packs = <Map<String, Object?>>[...keptPacks];
+  for (var start = 0, n = firstPack;
+      start < puzzles.length;
+      start += packSize, n++) {
     final chunk = puzzles.sublist(
       start,
       math.min(puzzles.length, start + packSize),
@@ -533,7 +958,7 @@ void _merge(Directory rawDir, Directory outDir, int packSize) {
     for (var i = 0; i < chunk.length; i++) {
       final p = chunk[i];
       list.add({
-        'id': 'g${(start + i + 1).toString().padLeft(6, '0')}',
+        'id': 'g${(idOffset + start + i + 1).toString().padLeft(6, '0')}',
         'fen': p['fen'],
         'moves': p['moves'],
         'rating': p['rating'],
@@ -563,7 +988,8 @@ void _merge(Directory rawDir, Directory outDir, int packSize) {
       byTheme[t] = (byTheme[t] ?? 0) + 1;
     }
   }
-  stdout.writeln('Wrote ${puzzles.length} puzzles in ${packs.length} packs '
+  stdout.writeln('Wrote ${puzzles.length} puzzles in '
+      '${packs.length - keptPacks.length} packs '
       'to ${outDir.path} ($bad rejected while merging).');
   final bands = byBand.keys.toList()..sort();
   stdout.writeln('Ratings: ${[for (final b in bands) '$b+: ${byBand[b]}'].join(', ')}');
