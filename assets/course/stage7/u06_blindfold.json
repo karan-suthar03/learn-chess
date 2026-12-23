@@ -1,0 +1,588 @@
+{
+  "id": "s7u06",
+  "title": "Blindfold puzzles",
+  "subtitle": "Look, remember, then solve",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s7u06-l1",
+      "title": "Ten seconds to look",
+      "goal": "Remember a position for ten seconds and solve it from memory.",
+      "intro": "You see each position for ten seconds. Then the pieces fade and you solve it on the empty board. Peek if you must.",
+      "exercises": [
+        {
+          "id": "s7u06-l1-e1",
+          "type": "show",
+          "fen": "r3k3/pp3ppp/8/1N6/8/8/PP3PPP/4K3 w - - 0 1",
+          "prompt": "Look at the board for a while, name each piece and its square, then let the picture stay in your mind."
+        },
+        {
+          "id": "s7u06-l1-e2",
+          "type": "tapSquare",
+          "fen": "r3k3/pp3ppp/8/1N6/8/8/PP3PPP/4K3 w - - 0 1",
+          "prompt": "Remember the position. When the pieces fade, tap the square of White's knight.",
+          "blind": {
+            "showFor": 10
+          },
+          "squares": [
+            "b5"
+          ],
+          "hints": [
+            "Was it on the queen's side or the king's side?"
+          ],
+          "explain": "The knight is on b5, close to Black's king and rook.",
+          "pattern": "blindfold"
+        },
+        {
+          "id": "s7u06-l1-e3",
+          "type": "findMove",
+          "fen": "r3k3/pp3ppp/8/1N6/8/8/PP3PPP/4K3 w - - 0 1",
+          "prompt": "Same position. Remember it, then win material when the pieces fade.",
+          "blind": {
+            "showFor": 10
+          },
+          "solutions": [
+            "b5c7"
+          ],
+          "hints": [
+            "Which knight jump checks the king?"
+          ],
+          "explain": "Nc7+ forks the king on e8 and the rook on a8. After the king moves, the rook falls.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s7u06-l1-e4",
+          "type": "findMove",
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "prompt": "Remember the position. Then find the mate in one.",
+          "blind": {
+            "showFor": 10
+          },
+          "solutions": [
+            "d1d8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Can the black king leave its back row?"
+          ],
+          "explain": "Rd8 is mate. Black's own pawns block every escape square.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "s7u06-l1-e5",
+          "type": "findMove",
+          "fen": "7k/5Q2/6K1/8/8/8/8/8 w - - 0 1",
+          "prompt": "Remember the position. Then find a mate in one.",
+          "blind": {
+            "showFor": 10
+          },
+          "goal": "mate",
+          "solutions": [
+            "f7g7"
+          ],
+          "hints": [
+            "Which squares does White's king already cover?"
+          ],
+          "explain": "Qg7 is mate, guarded by the king. Qf8, Qe8 and Qh7 mate too: the king on g6 takes away the escape squares.",
+          "pattern": "queen-king-mate"
+        },
+        {
+          "id": "s7u06-l1-e6",
+          "type": "findMove",
+          "fen": "8/1q4p1/8/3k4/8/8/4B1P1/6K1 w - - 0 1",
+          "prompt": "Remember the position. Then win Black's queen.",
+          "blind": {
+            "showFor": 10
+          },
+          "solutions": [
+            "e2f3"
+          ],
+          "hints": [
+            "Is Black's queen on the same diagonal as the king?"
+          ],
+          "explain": "Bf3+ is a skewer: it checks the king on d5, and when the king steps aside the bishop takes the queen on b7.",
+          "pattern": "skewer"
+        }
+      ]
+    },
+    {
+      "id": "s7u06-l2",
+      "title": "Six seconds",
+      "goal": "Remember a position in six seconds and solve it.",
+      "intro": "Less time to look now. Scan in the same order every time: kings first, then queens and rooks, then the rest.",
+      "exercises": [
+        {
+          "id": "s7u06-l2-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pp3ppp/2n2n2/3p4/3P4/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+          "prompt": "A routine helps: find both kings, then the big pieces, then the minor pieces and pawns.",
+          "highlights": [
+            {
+              "square": "g1",
+              "kind": "focus"
+            },
+            {
+              "square": "g8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s7u06-l2-e2",
+          "type": "quiz",
+          "fen": "r1bq1rk1/pp3ppp/2n2n2/3p4/3P4/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+          "prompt": "Look for six seconds, then answer from memory.",
+          "blind": {
+            "showFor": 6
+          },
+          "question": "Which white piece points at Black's king's side?",
+          "choices": [
+            "The bishop on d3",
+            "The rook on a1",
+            "The knight on c3"
+          ],
+          "answer": 0,
+          "explain": "The bishop on d3 aims at h7, next to Black's castled king.",
+          "pattern": "blindfold"
+        },
+        {
+          "id": "s7u06-l2-e3",
+          "type": "findMove",
+          "fen": "8/r4pk1/6p1/8/8/8/5PPP/3Q2K1 w - - 0 1",
+          "prompt": "Remember the position. Then win Black's rook.",
+          "blind": {
+            "showFor": 6
+          },
+          "solutions": [
+            "d1d4"
+          ],
+          "hints": [
+            "Find a queen check that also hits the rook."
+          ],
+          "explain": "Qd4+ checks along the diagonal to g7 and attacks the rook on a7 at the same time.",
+          "pattern": "queen-fork"
+        },
+        {
+          "id": "s7u06-l2-e4",
+          "type": "findMove",
+          "fen": "4k3/p4ppp/2q5/4N3/8/8/PP3PPP/4R1K1 w - - 0 1",
+          "prompt": "Remember the position. Then win Black's queen.",
+          "blind": {
+            "showFor": 6
+          },
+          "solutions": [
+            "e5c6"
+          ],
+          "hints": [
+            "What stands behind the knight on the e-file?"
+          ],
+          "explain": "Nxc6+ takes the queen and opens the e-file: the rook gives check, so Black has no time to take back.",
+          "pattern": "discovered-check"
+        },
+        {
+          "id": "s7u06-l2-e5",
+          "type": "findMove",
+          "fen": "7k/7p/5N2/8/8/8/8/6RK w - - 0 1",
+          "prompt": "Remember the position. Then find the mate in one.",
+          "blind": {
+            "showFor": 6
+          },
+          "solutions": [
+            "g1g8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which square next to the king does the knight guard?"
+          ],
+          "explain": "Rg8 is mate: the knight guards g8, so the king can't take, and its own pawn blocks h7.",
+          "pattern": "arabian-mate"
+        }
+      ]
+    },
+    {
+      "id": "s7u06-l3",
+      "title": "A three-second glance",
+      "goal": "Take in a small position at a glance and solve it.",
+      "intro": "Three seconds is enough for a few pieces if you look in your routine order.",
+      "exercises": [
+        {
+          "id": "s7u06-l3-e1",
+          "type": "show",
+          "fen": "k7/8/1K6/8/8/8/8/7R w - - 0 1",
+          "prompt": "Small positions can be taken in at a glance. Kings first, then the rest."
+        },
+        {
+          "id": "s7u06-l3-e2",
+          "type": "findMove",
+          "fen": "k7/8/1K6/8/8/8/8/7R w - - 0 1",
+          "prompt": "Glance at the position. Then mate in one.",
+          "blind": {
+            "showFor": 3
+          },
+          "goal": "mate",
+          "solutions": [
+            "h1h8"
+          ],
+          "hints": [
+            "The king covers a7 and b7. What covers the back row?"
+          ],
+          "explain": "Rh8 is mate. White's king covers a7 and b7, and the rook covers the whole back row.",
+          "pattern": "rook-mate"
+        },
+        {
+          "id": "s7u06-l3-e3",
+          "type": "findMove",
+          "fen": "8/2q1k1p1/8/8/1N6/8/6PP/6K1 w - - 0 1",
+          "prompt": "Glance at the position. Then win Black's queen.",
+          "blind": {
+            "showFor": 3
+          },
+          "solutions": [
+            "b4d5"
+          ],
+          "hints": [
+            "Which knight jump checks the king?"
+          ],
+          "explain": "Nd5+ forks the king on e7 and the queen on c7.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s7u06-l3-e4",
+          "type": "findMove",
+          "fen": "8/3k3r/8/8/8/8/8/R5K1 w - - 0 1",
+          "prompt": "Glance at the position. Then win Black's rook.",
+          "blind": {
+            "showFor": 3
+          },
+          "solutions": [
+            "a1a7"
+          ],
+          "hints": [
+            "King and rook share a row. Can you check along it?"
+          ],
+          "explain": "Ra7+ skewers: the king must leave the 7th row, and then White takes the rook on h7.",
+          "pattern": "skewer"
+        },
+        {
+          "id": "s7u06-l3-e5",
+          "type": "findMove",
+          "fen": "6k1/6pp/8/8/8/8/1B6/6QK w - - 0 1",
+          "prompt": "Glance at the position. Then mate in one.",
+          "blind": {
+            "showFor": 3
+          },
+          "goal": "mate",
+          "solutions": [
+            "g1g7"
+          ],
+          "hints": [
+            "The bishop's long diagonal ends near the king."
+          ],
+          "explain": "Qxg7 is mate. The bishop on b2 guards the queen along the long diagonal.",
+          "pattern": "blindfold"
+        }
+      ]
+    },
+    {
+      "id": "s7u06-l4",
+      "title": "Longer lines",
+      "goal": "Follow six to ten moves read as text, then answer.",
+      "intro": "Lines get longer. Read slowly, picture each move, and use Read again whenever the picture blurs.",
+      "exercises": [
+        {
+          "id": "s7u06-l4-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Longer lines from the start. Say each move to yourself and see the piece land before reading the next.",
+          "orientation": "white"
+        },
+        {
+          "id": "s7u06-l4-e2",
+          "type": "tapSquare",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Ten moves. Picture them, then tap the square of White's light-squared bishop.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "e7e5",
+              "g1f3",
+              "b8c6",
+              "f1b5",
+              "a7a6",
+              "b5a4",
+              "g8f6",
+              "e1g1",
+              "f8e7"
+            ]
+          },
+          "squares": [
+            "a4"
+          ],
+          "hints": [
+            "It went to b5 first. Was it chased?"
+          ],
+          "explain": "The bishop went to b5, was chased by ...a6, and stepped back to a4. It still eyes the knight on c6.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u06-l4-e3",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Ten moves. Picture them carefully.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "e7e5",
+              "g1f3",
+              "b8c6",
+              "f1c4",
+              "f8c5",
+              "c2c3",
+              "g8f6",
+              "d2d4",
+              "e5d4"
+            ]
+          },
+          "question": "How many white pieces can take on d4?",
+          "choices": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "answer": 2,
+          "hints": [
+            "Check the pawn on c3, the knight, and the queen's file."
+          ],
+          "explain": "Three: the pawn on c3, the knight on f3, and the queen on d1, whose file is open now that the d-pawn has gone.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u06-l4-e4",
+          "type": "tapSquare",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Eight moves. Picture them, then tap the white pawn that Black's knight attacks.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "c7c5",
+              "g1f3",
+              "d7d6",
+              "d2d4",
+              "c5d4",
+              "f3d4",
+              "g8f6"
+            ]
+          },
+          "squares": [
+            "e4"
+          ],
+          "explain": "The knight on f6 attacks the pawn on e4. White usually guards it with Nc3.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u06-l4-e5",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Ten moves. Picture them, captures too.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "e7e5",
+              "g1f3",
+              "b8c6",
+              "d2d4",
+              "e5d4",
+              "f3d4",
+              "g8f6",
+              "d4c6",
+              "b7c6"
+            ]
+          },
+          "question": "Which black pawn took back on c6?",
+          "choices": [
+            "The b-pawn",
+            "The d-pawn"
+          ],
+          "answer": 0,
+          "explain": "Black took back with the b-pawn, towards the centre. The d-pawn is still on d7.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u06-l4-e6",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Eleven moves. Picture them. White has just grabbed a pawn: punish it.",
+          "orientation": "black",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "d2d4",
+              "d7d5",
+              "c2c4",
+              "e7e6",
+              "b1c3",
+              "g8f6",
+              "c1g5",
+              "b8d7",
+              "c4d5",
+              "e6d5",
+              "c3d5"
+            ]
+          },
+          "solutions": [
+            "f6d5"
+          ],
+          "hints": [
+            "Is the knight on d5 really safe? What if White takes your queen?"
+          ],
+          "explain": "Nxd5 wins a piece. If Bxd8, then Bb4+ forces Qd2, Bxd2+ Kxd2 Kxd8, and Black is a knight up.",
+          "pattern": "blind-tactics"
+        }
+      ]
+    },
+    {
+      "id": "s7u06-l5",
+      "title": "Mixed review",
+      "goal": "Solve blindfold puzzles of every kind, from a glance to a long line.",
+      "exercises": [
+        {
+          "id": "s7u06-l5-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "The last set mixes short looks and long lines. Peeking is fine: it just counts as a hint.",
+          "orientation": "white"
+        },
+        {
+          "id": "s7u06-l5-e2",
+          "type": "findMove",
+          "fen": "6k1/5p1p/6p1/8/8/2B5/5PPP/3Q2K1 w - - 0 1",
+          "prompt": "Glance at the position. Then mate in one.",
+          "blind": {
+            "showFor": 3
+          },
+          "goal": "mate",
+          "solutions": [
+            "d1d8"
+          ],
+          "hints": [
+            "Which square next to the king does the bishop guard?"
+          ],
+          "explain": "Qd8 is mate: the queen covers the back row, and the bishop on c3 covers g7.",
+          "pattern": "blindfold"
+        },
+        {
+          "id": "s7u06-l5-e3",
+          "type": "quiz",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Eight moves. Picture them.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "e7e6",
+              "d2d4",
+              "d7d5",
+              "b1c3",
+              "f8b4",
+              "e4e5",
+              "c7c5"
+            ]
+          },
+          "question": "Which white piece is pinned to its king?",
+          "choices": [
+            "The knight on c3",
+            "The pawn on e5",
+            "Nothing is pinned"
+          ],
+          "answer": 0,
+          "explain": "The bishop on b4 looks through c3 and d2 to the king on e1. The d-pawn has moved, so the knight is pinned.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u06-l5-e4",
+          "type": "tapSquare",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Ten moves. Picture them, then tap the square of Black's king.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "d2d4",
+              "g8f6",
+              "c2c4",
+              "g7g6",
+              "b1c3",
+              "f8g7",
+              "e2e4",
+              "d7d6",
+              "g1f3",
+              "e8g8"
+            ]
+          },
+          "squares": [
+            "g8"
+          ],
+          "explain": "Black castled on the king's side with ...O-O, so the king is on g8 behind the bishop on g7.",
+          "pattern": "visualise-moves"
+        },
+        {
+          "id": "s7u06-l5-e5",
+          "type": "findMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Ten moves. Picture them. White to move: find the mate.",
+          "orientation": "white",
+          "blind": {
+            "showFor": 0,
+            "moves": [
+              "e2e4",
+              "c7c6",
+              "d2d4",
+              "d7d5",
+              "b1c3",
+              "d5e4",
+              "c3e4",
+              "b8d7",
+              "d1e2",
+              "g8f6"
+            ]
+          },
+          "solutions": [
+            "e4d6"
+          ],
+          "goal": "mate",
+          "hints": [
+            "The queen on e2 faces Black's e-pawn. Is that pawn free to capture?"
+          ],
+          "explain": "Nd6 is mate. The e-pawn can't take the knight because the queen on e2 pins it, and Black's own pieces fill every escape square.",
+          "pattern": "blind-tactics"
+        },
+        {
+          "id": "s7u06-l5-e6",
+          "type": "findMove",
+          "fen": "4r1k1/3q1p1p/6p1/8/4N3/8/5PPP/R5K1 w - - 0 1",
+          "prompt": "Glance at the position. Then win Black's queen.",
+          "blind": {
+            "showFor": 3
+          },
+          "solutions": [
+            "e4f6"
+          ],
+          "hints": [
+            "Which knight jump checks the king?"
+          ],
+          "explain": "Nf6+ forks the king, the queen on d7 and the rook on e8.",
+          "pattern": "knight-fork"
+        }
+      ]
+    }
+  ]
+}
