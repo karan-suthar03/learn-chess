@@ -29,6 +29,10 @@ flutter:
     - assets/course/stage1/
     - assets/course/stage2/
     - assets/course/stage3/
+    - assets/course/stage4/
+    - assets/course/stage5/
+    - assets/course/stage6/
+    - assets/course/stage7/
     - assets/puzzles/
   fonts:
     - family: Nunito

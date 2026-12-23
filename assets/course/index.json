@@ -67,6 +67,89 @@
         "stage3/u12_learn_from_games.json",
         "stage3/u13_checkpoint.json"
       ]
+    },
+    {
+      "id": "s4",
+      "number": 4,
+      "title": "Club player",
+      "band": "1200-1600",
+      "description": "Two-step tactics, threats, the key rook endings, and plans built on weak squares and pawns.",
+      "units": [
+        "stage4/u01_decoy_deflection.json",
+        "stage4/u02_clearance_interference.json",
+        "stage4/u03_mate_in_three.json",
+        "stage4/u04_threats.json",
+        "stage4/u05_pawn_endings.json",
+        "stage4/u06_lucena.json",
+        "stage4/u07_philidor.json",
+        "stage4/u08_bishop_endings.json",
+        "stage4/u09_outposts.json",
+        "stage4/u10_pawn_weaknesses.json",
+        "stage4/u11_good_bad_trades.json",
+        "stage4/u12_repertoire_plans.json",
+        "stage4/u13_checkpoint.json"
+      ]
+    },
+    {
+      "id": "s5",
+      "number": 5,
+      "title": "Strong club",
+      "band": "1600-2000",
+      "description": "Calculate in quiet positions, make plans, and handle the pawn structures and endings strong players know.",
+      "units": [
+        "stage5/u01_candidate_moves.json",
+        "stage5/u02_calculation.json",
+        "stage5/u03_triangulation.json",
+        "stage5/u04_breakthroughs.json",
+        "stage5/u05_rook_seventh.json",
+        "stage5/u06_active_rook_defence.json",
+        "stage5/u07_prophylaxis.json",
+        "stage5/u08_two_weaknesses.json",
+        "stage5/u09_iqp.json",
+        "stage5/u10_carlsbad_hanging.json",
+        "stage5/u11_fortresses.json",
+        "stage5/u12_repertoire_deeper.json",
+        "stage5/u13_checkpoint.json"
+      ]
+    },
+    {
+      "id": "s6",
+      "number": 6,
+      "title": "Expert",
+      "band": "2000-2200",
+      "description": "Deep calculation, exact rook endings, converting advantages, and learning from classic games.",
+      "units": [
+        "stage6/u01_elimination.json",
+        "stage6/u02_deep_calculation.json",
+        "stage6/u03_rook_four_three.json",
+        "stage6/u04_rook_three_two.json",
+        "stage6/u05_minor_piece_endings.json",
+        "stage6/u06_converting.json",
+        "stage6/u07_guess_capablanca.json",
+        "stage6/u08_guess_rubinstein.json",
+        "stage6/u09_guess_classics.json",
+        "stage6/u10_time_management.json",
+        "stage6/u11_checkpoint.json"
+      ]
+    },
+    {
+      "id": "s7",
+      "number": 7,
+      "title": "Master path",
+      "band": "2200+",
+      "description": "Hard problem sets, deep endgame theory, blindfold vision, and how to keep growing beyond the app.",
+      "units": [
+        "stage7/u01_hard_calculation.json",
+        "stage7/u02_rook_endgame_theory.json",
+        "stage7/u03_minor_endgame_theory.json",
+        "stage7/u04_queen_endings.json",
+        "stage7/u05_visualization.json",
+        "stage7/u06_blindfold.json",
+        "stage7/u07_master_thinking.json",
+        "stage7/u08_preparation.json",
+        "stage7/u09_beyond_the_app.json",
+        "stage7/u10_checkpoint.json"
+      ]
     }
   ]
 }

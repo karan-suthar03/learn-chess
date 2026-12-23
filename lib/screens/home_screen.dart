@@ -655,7 +655,7 @@ class _ComingNext extends StatelessWidget {
             const SizedBox(width: Gap.m),
             Expanded(
               child: Text(
-                'More stages are on the way: club play, deeper calculation, master endgames, and the long climb after that.',
+                'Each stage opens as you finish the one before it. The climb is long, and every step of it counts.',
                 style: context.text.bodyMedium!.copyWith(color: p.inkSoft),
               ),
             ),
