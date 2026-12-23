@@ -459,9 +459,10 @@ class _UnitPath extends StatelessWidget {
                 for (var i = 0; i < unit.lessons.length; i++)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: Gap.s),
-                    child: Transform.translate(
-                      offset: Offset(
-                          amplitude *
+                    child: Align(
+                      // Align (not Transform) so taps land where the node is drawn.
+                      alignment: Alignment(
+                          (c.maxWidth > node ? 2 * amplitude / (c.maxWidth - node) : 0) *
                               [0.0, 0.6, 1.0, 0.6, 0.0, -0.6, -1.0, -0.6][i % 8],
                           0),
                       child: _LessonNode(lesson: unit.lessons[i], size: node),
