@@ -461,6 +461,7 @@ _Step? _onlyMove(Position p, {required bool mateLine}) {
     exactRootScores: true,
     nodeLimit: _cfg.verifyNodes,
   );
+  _lastBest = r.rootMoves.isEmpty ? null : r.rootMoves.first.score;
   if (r.depth < _cfg.verifyDepth || r.rootMoves.isEmpty) return null;
   final best = r.rootMoves.first;
   final second = r.rootMoves.length > 1 ? r.rootMoves[1].score : null;
@@ -477,6 +478,9 @@ _Step? _onlyMove(Position p, {required bool mateLine}) {
   }
   return _Step(best.move, best.score, null);
 }
+
+/// Best score of the last [_onlyMove] search (solver's point of view).
+int? _lastBest;
 
 int _diff(Position p, Side s) => p.material(s) - p.material(s.opposite);
 
@@ -502,7 +506,21 @@ List<Move>? _buildLine(Position prev, Position start) {
   for (var k = 0;; k++) {
     if (k > 0) {
       final s = _onlyMove(p, mateLine: mateLine);
-      if (s == null) return null;
+      if (s == null) {
+        // Hard mode: when several moves now win clearly (+500 or more, or
+        // +300 with a pawn already won), the puzzle ends with the solver's
+        // previous move, as lichess-puzzler ends a line that stops being
+        // forced.
+        final b = _lastBest;
+        if (_cfg.hard &&
+            !mateLine &&
+            b != null &&
+            !(isMateScore(b) && b < 0) &&
+            (b >= 500 || (b >= 300 && _gain(prev, p, solver) >= 1))) {
+          return moves.sublist(0, moves.length - 1);
+        }
+        return null;
+      }
       if (mateLine && (s.mateIn == null || s.mateIn! > first.mateIn! - k)) {
         return null;
       }
