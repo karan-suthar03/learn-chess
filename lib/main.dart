@@ -9,6 +9,8 @@ import 'progress/progress.dart';
 import 'puzzles/puzzle.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'sync/api.dart';
+import 'sync/sync_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,13 +19,22 @@ Future<void> main() async {
   final puzzles = await puzzlesFuture;
   final progress = Progress();
   await progress.load();
+  SyncService? sync;
+  if (syncUrl.isNotEmpty) {
+    sync = SyncService(api: ChessApi(syncUrl), progress: progress);
+    await sync.start();
+  }
   final sounds = Sounds.instance
     ..enabled = progress.settings.sound
     ..haptics = progress.settings.haptics;
   // Not awaited: sounds load in the background.
   sounds.init();
   runApp(LearnChessApp(
-      course: course, progress: progress, sounds: sounds, puzzles: puzzles));
+      course: course,
+      progress: progress,
+      sounds: sounds,
+      puzzles: puzzles,
+      sync: sync));
 }
 
 /// Puzzles are optional: if the packs are missing or broken the app still
@@ -44,12 +55,14 @@ class LearnChessApp extends StatelessWidget {
     required this.progress,
     required this.sounds,
     this.puzzles,
+    this.sync,
   });
 
   final Course course;
   final Progress progress;
   final Sounds sounds;
   final PuzzleBank? puzzles;
+  final SyncService? sync;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +71,7 @@ class LearnChessApp extends StatelessWidget {
       progress: progress,
       sounds: sounds,
       puzzles: puzzles,
+      sync: sync,
       child: ListenableBuilder(
         listenable: progress,
         builder: (context, _) {
@@ -87,7 +101,25 @@ class _Root extends StatefulWidget {
   State<_Root> createState() => _RootState();
 }
 
-class _RootState extends State<_Root> {
+class _RootState extends State<_Root> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Pick up what another device saved while this one was in the background.
+    if (state == AppLifecycleState.resumed) AppScope.read(context).sync?.resumed();
+  }
+
   @override
   Widget build(BuildContext context) {
     final progress = context.app.progress;

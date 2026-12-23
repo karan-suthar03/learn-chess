@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../app/app_scope.dart';
 import '../app/theme.dart';
 import '../progress/progress.dart';
+import '../sync/api.dart';
+import '../sync/sync_service.dart';
+import 'account_screen.dart';
 import '../ui/widgets.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -42,6 +45,7 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (app.sync != null) _AccountSection(app.sync!),
                 _Section('Learning'),
                 ListTile(
                   title: Text('Daily goal', style: context.text.titleMedium),
@@ -90,7 +94,10 @@ class SettingsScreen extends StatelessWidget {
                 ListTile(
                   leading: Icon(Icons.download_rounded, color: p.inkSoft),
                   title: Text('Copy a backup', style: context.text.titleMedium),
-                  subtitle: Text('Everything is stored on this device. Keep a copy to move it.',
+                  subtitle: Text(
+                      app.sync?.signedIn == true
+                          ? 'Saved on this device and in your account. A copy is handy too.'
+                          : 'Everything is stored on this device. Keep a copy to move it.',
                       style: context.text.bodySmall),
                   onTap: () async {
                     await Clipboard.setData(ClipboardData(text: progress.export()));
@@ -108,7 +115,11 @@ class SettingsScreen extends StatelessWidget {
                 ListTile(
                   leading: Icon(Icons.delete_outline_rounded, color: p.clay),
                   title: Text('Start over', style: context.text.titleMedium!.copyWith(color: p.clay)),
-                  subtitle: Text('Deletes all progress on this device', style: context.text.bodySmall),
+                  subtitle: Text(
+                      app.sync?.signedIn == true
+                          ? 'Deletes all progress on this device and in your account'
+                          : 'Deletes all progress on this device',
+                      style: context.text.bodySmall),
                   onTap: () => _reset(context),
                 ),
                 _Section('About'),
@@ -160,7 +171,9 @@ class SettingsScreen extends StatelessWidget {
       builder: (ctx) => AlertDialog(
         backgroundColor: ctx.palette.surface,
         title: const Text('Start over?'),
-        content: const Text('This deletes your lessons, reviews, games and streak on this device. It can\'t be undone.'),
+        content: Text(context.app.sync?.signedIn == true
+            ? 'This deletes your lessons, reviews, games and streak on this device and in your account, on every device you use. It can\'t be undone.'
+            : 'This deletes your lessons, reviews, games and streak on this device. It can\'t be undone.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
           TextButton(
@@ -172,6 +185,177 @@ class SettingsScreen extends StatelessWidget {
     if (ok == true && context.mounted) {
       await context.app.progress.reset();
       if (context.mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+    }
+  }
+}
+
+/// Logged out: an invitation to save progress to an account. Logged in: the
+/// account, whether it's up to date, and ways to log out or delete it.
+class _AccountSection extends StatelessWidget {
+  const _AccountSection(this.sync);
+  final SyncService sync;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: sync,
+      builder: (context, _) {
+        final p = context.palette;
+        if (!sync.signedIn) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _Section('Account'),
+              ListTile(
+                key: const Key('account-create'),
+                leading: Icon(Icons.cloud_upload_outlined, color: p.moss),
+                title: Text('Save your progress to an account', style: context.text.titleMedium),
+                subtitle: Text('Then carry on from the web or another phone',
+                    style: context.text.bodySmall),
+                onTap: () => _open(context, create: true),
+              ),
+              ListTile(
+                key: const Key('account-login'),
+                leading: Icon(Icons.login_rounded, color: p.inkSoft),
+                title: Text('Log in', style: context.text.titleMedium),
+                onTap: () => _open(context, create: false),
+              ),
+            ],
+          );
+        }
+        final (status, icon, color) = switch (sync.state) {
+          SyncState.syncing => ('Saving to your account…', Icons.sync_rounded, p.inkSoft),
+          SyncState.offline => (
+              'Saved on this device. It goes to your account when you\'re back online.',
+              Icons.cloud_off_rounded,
+              p.amber
+            ),
+          SyncState.needsLogin => (
+              'Log in again to keep saving to your account.',
+              Icons.cloud_off_rounded,
+              p.clay
+            ),
+          SyncState.error => (
+              sync.message ?? 'Couldn\'t save to your account.',
+              Icons.error_outline_rounded,
+              p.clay
+            ),
+          _ => (
+              sync.lastSynced == null ? 'Saved to your account' : 'Saved to your account ${_ago(sync.lastSynced!)}',
+              Icons.cloud_done_outlined,
+              p.moss
+            ),
+        };
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _Section('Account'),
+            ListTile(
+              key: const Key('account-status'),
+              leading: Icon(icon, color: color),
+              title: Text(sync.email ?? '', style: context.text.titleMedium),
+              subtitle: Text(status, style: context.text.bodySmall),
+              trailing: sync.state == SyncState.needsLogin
+                  ? TextButton(
+                      onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => AccountScreen(createAccount: false, email: sync.email))),
+                      child: const Text('Log in'))
+                  : IconButton(
+                      tooltip: 'Save now',
+                      icon: Icon(Icons.refresh_rounded, color: p.inkSoft),
+                      onPressed: sync.state == SyncState.syncing ? null : sync.syncNow,
+                    ),
+            ),
+            ListTile(
+              key: const Key('account-logout'),
+              leading: Icon(Icons.logout_rounded, color: p.inkSoft),
+              title: Text('Log out', style: context.text.titleMedium),
+              subtitle: Text('Your progress stays in your account', style: context.text.bodySmall),
+              onTap: () => _logOut(context),
+            ),
+            ListTile(
+              key: const Key('account-delete'),
+              leading: Icon(Icons.person_remove_outlined, color: p.clay),
+              title: Text('Delete account', style: context.text.titleMedium!.copyWith(color: p.clay)),
+              subtitle: Text('Removes your account and its saved progress from the server',
+                  style: context.text.bodySmall),
+              onTap: () => _delete(context),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  static String _ago(DateTime t) {
+    final d = DateTime.now().difference(t);
+    if (d.inMinutes < 1) return 'just now';
+    if (d.inMinutes < 60) return '${d.inMinutes} min ago';
+    if (d.inHours < 24) return '${d.inHours} h ago';
+    return '${d.inDays} d ago';
+  }
+
+  Future<void> _open(BuildContext context, {required bool create}) async {
+    final ok = await Navigator.of(context)
+        .push<bool>(MaterialPageRoute(builder: (_) => AccountScreen(createAccount: create)));
+    if (ok == true && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(create ? 'Account created. Your progress is saved.' : 'Logged in. Your progress is back.')));
+    }
+  }
+
+  Future<void> _logOut(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    if (await sync.logOut()) {
+      messenger.showSnackBar(const SnackBar(content: Text('Logged out. Your progress is safe in your account.')));
+      if (context.mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+      return;
+    }
+    if (!context.mounted) return;
+    final force = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: ctx.palette.surface,
+        title: const Text('Log out anyway?'),
+        content: const Text(
+            'Your latest progress hasn\'t reached your account yet, because the server can\'t be reached. If you log out now, what you did since the last save stays behind.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Stay logged in')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text('Log out', style: TextStyle(color: ctx.palette.clay))),
+        ],
+      ),
+    );
+    if (force == true) {
+      await sync.logOut(force: true);
+      if (context.mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+    }
+  }
+
+  Future<void> _delete(BuildContext context) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: ctx.palette.surface,
+        title: const Text('Delete your account?'),
+        content: Text(
+            'This removes ${sync.email} and its saved progress from the server, for every device. Progress on this device stays here. It can\'t be undone.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text('Delete account', style: TextStyle(color: ctx.palette.clay))),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await sync.deleteAccount();
+      messenger.showSnackBar(const SnackBar(content: Text('Account deleted')));
+    } on ApiException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 }

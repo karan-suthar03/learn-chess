@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Accounts: logging in and saving progress to the server. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="Learn Chess"
         android:name="${applicationName}"
