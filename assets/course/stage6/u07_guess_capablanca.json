@@ -1,0 +1,352 @@
+{
+  "id": "s6u07",
+  "title": "Guess the move: Capablanca",
+  "subtitle": "Simple moves, clear plans",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s6u07-l1",
+      "title": "Trading into a good ending",
+      "goal": "Follow Capablanca as he swaps queens to reach an ending that suits him.",
+      "intro": "José Raúl Capablanca was world champion from 1921 to 1927. He liked simple positions and was a master of the endgame. In this unit you guess his moves.",
+      "exercises": [
+        {
+          "id": "s6u07-l1-e1",
+          "type": "show",
+          "fen": "4rk2/p1pq1r1p/1p1pp1p1/n7/P1PPQP2/2PB2P1/6KP/R3R3 w - - 3 23",
+          "prompt": "Capablanca (White) against Tartakower, New York 1924. Watch how he steers the game into an ending."
+        },
+        {
+          "id": "s6u07-l1-e2",
+          "type": "guessMove",
+          "fen": "4rk2/p1pq1r1p/1p1pp1p1/n7/P1PPQP2/2PB2P1/6KP/R3R3 w - - 3 23",
+          "prompt": "You are White. Guess each of Capablanca's moves.",
+          "side": "white",
+          "game": [
+            "h2h4",
+            "d6d5",
+            "c4d5",
+            "e6d5",
+            "e4e8",
+            "d7e8",
+            "e1e8",
+            "f8e8",
+            "h4h5",
+            "f7f6",
+            "h5g6",
+            "h7g6",
+            "a1h1"
+          ],
+          "notes": {
+            "0": "The h-pawn marches to loosen Black's kingside pawns, especially the one on g6.",
+            "1": "Black's pawn attacks White's queen.",
+            "2": "Taking means Black must recapture with the e-pawn, which opens the e-file.",
+            "4": "White swaps queens. In the ending White's king and rook will be more active.",
+            "6": "A second swap. With fewer pieces left, Black's weak pawns matter more.",
+            "8": "The pawn hits g6, so the h-file will open for White's rook.",
+            "12": "The rook takes the open file. From there it will head for h7, deep in Black's camp."
+          },
+          "explain": "Capablanca chose the swaps that left him with the more active rook and king. Simple, and very hard to meet.",
+          "pattern": "guess-capablanca"
+        },
+        {
+          "id": "s6u07-l1-e3",
+          "type": "quiz",
+          "fen": "4rk2/p1pq1r1p/1p2p1p1/n2p4/P1PPQP1P/2PB2P1/6K1/R3R3 w - - 0 24",
+          "prompt": "From the game: Black's pawn has just attacked the queen.",
+          "question": "Why does taking with cxd5 suit White?",
+          "choices": [
+            "After ...exd5 the e-file opens and White can swap the heavy pieces",
+            "It wins a piece at once",
+            "It protects White's king from checks"
+          ],
+          "answer": 0,
+          "explain": "After cxd5 exd5 the e-file is open, and Qxe8+ followed by Rxe8+ swaps queens and a pair of rooks on White's terms.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "s6u07-l1-e4",
+          "type": "quiz",
+          "fen": "4k3/p1p5/1p3rp1/n2p4/P2P1P2/2PB2P1/6K1/7R b - - 1 29",
+          "prompt": "The position after Capablanca's swaps.",
+          "question": "Why is this ending good for White?",
+          "choices": [
+            "White's rook owns the open h-file and Black's pawns are weak",
+            "White has two extra pawns",
+            "Black's king is in check"
+          ],
+          "answer": 0,
+          "explain": "Material is level, but White's rook can reach h7 and Black's pawns on c7, a7 and g6 are easy targets.",
+          "pattern": "active-rook"
+        }
+      ]
+    },
+    {
+      "id": "s6u07-l2",
+      "title": "The king marches in",
+      "goal": "Watch Capablanca give up pawns so his king and rook can attack together.",
+      "intro": "In rook endings, activity often matters more than a pawn. Capablanca shows how: rook on the seventh row, king marching forward, passed pawn rolling.",
+      "exercises": [
+        {
+          "id": "s6u07-l2-e1",
+          "type": "show",
+          "fen": "5k2/p1p5/1p3rp1/n2p4/P2P1P2/2PB2P1/6K1/7R w - - 2 30",
+          "prompt": "The same game, a few moves later. White's rook is about to reach the seventh row."
+        },
+        {
+          "id": "s6u07-l2-e2",
+          "type": "guessMove",
+          "fen": "5k2/p1p5/1p3rp1/n2p4/P2P1P2/2PB2P1/6K1/7R w - - 2 30",
+          "prompt": "You are White. Guess each move as Capablanca brings his pieces forward.",
+          "side": "white",
+          "game": [
+            "h1h7",
+            "f6c6",
+            "g3g4",
+            "a5c4",
+            "g4g5",
+            "c4e3",
+            "g2f3",
+            "e3f5",
+            "d3f5",
+            "g6f5"
+          ],
+          "notes": {
+            "0": "From h7 the rook attacks c7 and keeps Black's king on the back row.",
+            "1": "Black has to defend c7 with the rook, which becomes passive.",
+            "2": "White's kingside pawns start to roll forward.",
+            "4": "The pawn gains more space. It will support the king and may become passed.",
+            "6": "The king steps forward towards the action.",
+            "8": "White swaps bishop for knight. In the rook ending that follows, White is far more active.",
+            "9": "White's g-pawn is now passed: no black pawn can ever stop it."
+          },
+          "explain": "The rook on the seventh, the kingside pawns and the king all work together. The swap on f5 leaves a rook ending where White is the active side.",
+          "pattern": "guess-capablanca"
+        },
+        {
+          "id": "s6u07-l2-e3",
+          "type": "guessMove",
+          "fen": "5k2/p1p4R/1pr5/3p1pP1/P2P1P2/2P2K2/8/8 w - - 0 35",
+          "prompt": "Keep going. Capablanca now gives up pawns to march his king forward.",
+          "side": "white",
+          "game": [
+            "f3g3",
+            "c6c3",
+            "g3h4",
+            "c3f3",
+            "g5g6",
+            "f3f4",
+            "h4g5",
+            "f4e4",
+            "g5f6",
+            "f8g8",
+            "h7g7",
+            "g8h8",
+            "g7c7"
+          ],
+          "notes": {
+            "0": "The key idea: White lets the c-pawn go so the king can walk to h4 and g5.",
+            "2": "The king heads for g5 and f6 to escort the g-pawn.",
+            "4": "The pawn steps forward, supported by the rook on h7. Black's king is boxed in.",
+            "5": "Black grabs a second pawn, but time matters more than pawns here.",
+            "8": "Now Rh8 would be mate, so Black's king must step to g8.",
+            "12": "White picks up a pawn. King, rook and g-pawn together are too much for Black."
+          },
+          "accept": {
+            "10": [
+              "h7c7"
+            ]
+          },
+          "explain": "Capablanca gave two pawns to get his king to f6. With Black's king stuck in the corner, the g-pawn and rook decide the game.",
+          "pattern": "guess-capablanca"
+        },
+        {
+          "id": "s6u07-l2-e4",
+          "type": "quiz",
+          "fen": "7k/p1R5/1p3KP1/3p1p2/P2Pr3/8/8/8 b - - 0 41",
+          "prompt": "White gave up the c3 and f4 pawns on the way here.",
+          "question": "What did White get for them?",
+          "choices": [
+            "A king on f6 that helps the rook and pawn trap Black's king",
+            "Nothing: it was a mistake",
+            "A second queen"
+          ],
+          "answer": 0,
+          "explain": "White's king, rook and g-pawn now work as a team. Black's king can barely move, while Black's rook can't stop everything.",
+          "pattern": "active-rook"
+        }
+      ]
+    },
+    {
+      "id": "s6u07-l3",
+      "title": "One quiet move",
+      "goal": "Follow Capablanca's play with a passed pawn and spot the queen move that ended the game.",
+      "intro": "Capablanca often won with calm, precise moves rather than long attacks. Here he presses with a passed pawn until White's back row gives way.",
+      "exercises": [
+        {
+          "id": "s6u07-l3-e1",
+          "type": "show",
+          "fen": "2rr2k1/p4ppp/1q6/3n4/2pN4/4P3/P1R1QPPP/3R2K1 b - - 2 22",
+          "prompt": "Ossip Bernstein (White) against Capablanca (Black), Moscow 1914. Black's passed c-pawn ties White down."
+        },
+        {
+          "id": "s6u07-l3-e2",
+          "type": "guessMove",
+          "fen": "2rr2k1/p4ppp/1q6/3n4/2pN4/4P3/P1R1QPPP/3R2K1 b - - 2 22",
+          "prompt": "You are Black. Guess each of Capablanca's moves.",
+          "side": "black",
+          "game": [
+            "c4c3",
+            "d1c1",
+            "c8c5",
+            "d4b3",
+            "c5c6",
+            "b3d4",
+            "c6c7",
+            "d4b5",
+            "c7c5",
+            "b5c3",
+            "d5c3",
+            "c2c3",
+            "c5c3",
+            "c1c3",
+            "b6b2"
+          ],
+          "notes": {
+            "0": "The passed pawn moves forward. The knight on d5 supports it.",
+            "1": "White doubles rooks to win the pawn.",
+            "2": "Black guards the pawn and lines up the rooks on the c-file.",
+            "7": "The knight attacks the pawn on c3 and the rook on c7.",
+            "8": "The rook steps to c5 and attacks the knight.",
+            "9": "White wins the pawn back, or so it seems.",
+            "14": "A brilliant quiet move. The queen attacks the rook on c3 and the queen on e2."
+          },
+          "explain": "Black kept pressing on the c-pawn until White grabbed it. Then one quiet queen move used White's weak back row.",
+          "pattern": "guess-capablanca"
+        },
+        {
+          "id": "s6u07-l3-e3",
+          "type": "findMove",
+          "fen": "3r2k1/p4ppp/8/8/8/2R1P3/PQ3PPP/6K1 b - - 0 30",
+          "prompt": "Suppose White takes the queen with 30.Qxb2. Black to move.",
+          "solutions": [
+            "d8d1"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which row can't White's king leave?"
+          ],
+          "explain": "...Rd1 is mate. White's king is shut in by its own pawns, so the queen can't be taken.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "s6u07-l3-e4",
+          "type": "findMove",
+          "fen": "3r2k1/p4ppp/8/8/8/2R1P3/Pq3PPP/4Q1K1 b - - 2 30",
+          "prompt": "Or White guards the rook with 30.Qe1. Black to move: win material.",
+          "solutions": [
+            "b2c3"
+          ],
+          "hints": [
+            "What does White's queen have to guard besides c3?"
+          ],
+          "explain": "...Qxc3 wins the rook: if Qxc3, then ...Rd1+ and mate. The white queen can't guard both c3 and the back row.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s6u07-l3-e5",
+          "type": "findMove",
+          "fen": "3r2k1/p4ppp/8/8/8/4P3/PqR1QPPP/6K1 b - - 2 30",
+          "prompt": "Or White moves the rook with 30.Rc2. Black to move: win material.",
+          "solutions": [
+            "b2b1"
+          ],
+          "hints": [
+            "Which check leaves White only one way out?"
+          ],
+          "explain": "...Qb1+ wins material: however White blocks the check, the rook on c2 or the back row falls. The weak back row costs White again.",
+          "pattern": "forcing-line"
+        }
+      ]
+    },
+    {
+      "id": "s6u07-l4",
+      "title": "Calm defence",
+      "goal": "See Capablanca meet a fierce attack by giving material back and walking his king to safety.",
+      "intro": "Under attack, Capablanca kept calm. He gave back material when it helped, moved his king to a safe corner and brought out his pieces.",
+      "exercises": [
+        {
+          "id": "s6u07-l4-e1",
+          "type": "show",
+          "fen": "r4rk1/2p2ppp/p7/1p6/3P2Pq/1BP2Qb1/PP2RnP1/RNB2K2 w - - 3 19",
+          "prompt": "Capablanca (White) against Marshall, New York 1918. Black gave up material to attack White's king."
+        },
+        {
+          "id": "s6u07-l4-e2",
+          "type": "guessMove",
+          "fen": "r4rk1/2p2ppp/p7/1p6/3P2Pq/1BP2Qb1/PP2RnP1/RNB2K2 w - - 3 19",
+          "prompt": "You are White. Guess each move as Capablanca defends.",
+          "side": "white",
+          "game": [
+            "e2f2",
+            "h4h1",
+            "f1e2",
+            "g3f2",
+            "c1d2",
+            "f2h4",
+            "f3h3",
+            "a8e8",
+            "e2d3",
+            "h1f1",
+            "d3c2",
+            "h4f2",
+            "h3f3",
+            "f1g1",
+            "b3d5"
+          ],
+          "notes": {
+            "0": "White takes the knight. Black has given a lot of material, so White can return some to stay safe.",
+            "2": "The king runs towards the queenside, away from Black's pieces.",
+            "4": "A calm developing move. The bishop joins the defence.",
+            "6": "The queen blocks the h-file and attacks the bishop on h4.",
+            "8": "The king keeps walking towards c2, where its pawns will shelter it.",
+            "10": "The king is safe at last. Black's attack is running out of steam.",
+            "12": "The queen comes back to attack the bishop on f2.",
+            "14": "With the king safe, White's extra piece starts to count. The bishop takes a strong central square."
+          },
+          "explain": "Capablanca gave back some material, tucked his king away on c2 and developed. After that his extra piece began to count.",
+          "pattern": "guess-capablanca"
+        },
+        {
+          "id": "s6u07-l4-e3",
+          "type": "findMove",
+          "fen": "4rrk1/2p2ppp/p7/1p6/3P2Pb/1BP4Q/PP1BK1P1/RN5q w - - 4 23",
+          "prompt": "From the game: White's king is in check. Where should it go?",
+          "solutions": [
+            "e2d3"
+          ],
+          "hints": [
+            "Which side of the board is safer for White's king?"
+          ],
+          "explain": "Kd3 heads for c2, where White's pawns shelter the king. Other moves leave it open to Black's queen and rooks.",
+          "pattern": "guess-capablanca"
+        },
+        {
+          "id": "s6u07-l4-e4",
+          "type": "quiz",
+          "fen": "4rrk1/2p2ppp/p7/1p1B4/3P2P1/2P2Q2/PPKB1bP1/RN4q1 b - - 11 26",
+          "prompt": "The position after Capablanca's defence.",
+          "question": "Why is White better now?",
+          "choices": [
+            "White has two minor pieces for a rook and the king is safe",
+            "White has an extra queen",
+            "Black's king is in check"
+          ],
+          "answer": 0,
+          "explain": "Two pieces usually beat a rook in the middlegame, and with White's king tucked away on c2, Black has no attack left.",
+          "pattern": "guess-capablanca"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "id": "s6u09",
+  "title": "Guess the move: classics",
+  "subtitle": "Ideas from the great games",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "s6u09-l1",
+      "title": "Morphy: development first",
+      "goal": "Follow Morphy as he develops fast and opens lines against a king left in the centre.",
+      "intro": "Paul Morphy, an American who played in the 1850s, showed how strong fast development and open lines can be. This short game is one of the most famous ever played.",
+      "exercises": [
+        {
+          "id": "s6u09-l1-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Morphy (White) played this game in Paris in 1858 against two amateurs playing together."
+        },
+        {
+          "id": "s6u09-l1-e2",
+          "type": "guessMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "You are White. Guess each of Morphy's opening moves.",
+          "side": "white",
+          "game": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "d7d6",
+            "d2d4",
+            "c8g4",
+            "d4e5",
+            "g4f3",
+            "d1f3",
+            "d6e5",
+            "f1c4",
+            "g8f6",
+            "f3b3",
+            "d8e7",
+            "b1c3",
+            "c7c6"
+          ],
+          "notes": {
+            "2": "The knight comes out and attacks the pawn on e5.",
+            "4": "Morphy opens the centre while Black is slow.",
+            "5": "Black pins the knight to the queen.",
+            "7": "Black gives up the bishop to avoid losing a pawn.",
+            "10": "Another piece comes out, aiming at f7.",
+            "12": "The queen backs up the bishop against f7 and attacks b7.",
+            "13": "Black guards f7, but the queen now blocks the bishop on f8.",
+            "14": "Morphy develops instead of grabbing b7: getting pieces out matters more than one pawn."
+          },
+          "accept": {
+            "14": [
+              "e1g1"
+            ]
+          },
+          "explain": "Every White move brought a piece into play or opened the centre. Black spent moves on the queen and the bishop swap.",
+          "pattern": "guess-classics"
+        },
+        {
+          "id": "s6u09-l1-e3",
+          "type": "quiz",
+          "fen": "rn2kb1r/pp2qppp/2p2n2/4p3/2B1P3/1QN5/PPP2PPP/R1B1K2R w KQkq - 0 9",
+          "prompt": "The position after eight moves each.",
+          "question": "Who is better prepared for a fight?",
+          "choices": [
+            "White: more pieces out, and Black's king can't castle soon",
+            "Black: the extra bishop makes up for everything",
+            "Neither side has developed anything"
+          ],
+          "answer": 0,
+          "explain": "White has queen, knight and bishop out and can castle either way. Black's queen blocks the f8-bishop, so the king is stuck in the centre.",
+          "pattern": "develop-pieces"
+        },
+        {
+          "id": "s6u09-l1-e4",
+          "type": "guessMove",
+          "fen": "rn2kb1r/pp2qppp/2p2n2/4p3/2B1P3/1QN5/PPP2PPP/R1B1K2R w KQkq - 0 9",
+          "prompt": "Now the attack. Guess each of Morphy's moves.",
+          "side": "white",
+          "game": [
+            "c1g5",
+            "b7b5",
+            "c3b5",
+            "c6b5",
+            "c4b5",
+            "b8d7",
+            "e1c1",
+            "a8d8",
+            "d1d7",
+            "d8d7",
+            "h1d1",
+            "e7e6",
+            "b5d7",
+            "f6d7",
+            "b3b8",
+            "d7b8",
+            "d1d8"
+          ],
+          "notes": {
+            "0": "The bishop pins the knight on f6 to Black's queen.",
+            "2": "Morphy gives the knight to open lines against the king in the centre.",
+            "6": "Castling brings the rook straight to the open d-file.",
+            "8": "Giving up the rook keeps the attack going: Black's pieces on the d-file stay pinned.",
+            "10": "The second rook joins. The rook on d7 is pinned and attacked again.",
+            "14": "A queen sacrifice: the knight must take, and then d8 is left unguarded.",
+            "16": "Checkmate with a rook and a bishop, while most of Black's army is still at home."
+          },
+          "explain": "Morphy gave up piece after piece because his active pieces were worth more than Black's sleeping ones.",
+          "pattern": "guess-classics"
+        },
+        {
+          "id": "s6u09-l1-e5",
+          "type": "quiz",
+          "fen": "1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5 b k - 1 17",
+          "prompt": "The final position: checkmate.",
+          "question": "What won this game?",
+          "choices": [
+            "Fast development and open lines against a king stuck in the centre",
+            "White simply had more pieces",
+            "A pawn that made a new queen"
+          ],
+          "answer": 0,
+          "explain": "Morphy ended with less material, but his pieces were all in play. Black's rook on h8 and bishop on f8 never moved.",
+          "pattern": "develop-pieces"
+        }
+      ]
+    },
+    {
+      "id": "s6u09-l2",
+      "title": "Steinitz: punish the king in the centre",
+      "goal": "Follow Steinitz as he keeps Black's king from castling and opens the lines towards it.",
+      "intro": "Wilhelm Steinitz, the first official world champion (1886), taught that an attack must rest on a real advantage, such as better development or a weak king.",
+      "exercises": [
+        {
+          "id": "s6u09-l2-e1",
+          "type": "show",
+          "fen": "r3k2r/ppp1nppp/8/3q4/3P4/5N2/PP3PPP/R2Q1RK1 w kq - 0 14",
+          "prompt": "Steinitz (White) against von Bardeleben, Hastings 1895. Black's king has not castled yet."
+        },
+        {
+          "id": "s6u09-l2-e2",
+          "type": "guessMove",
+          "fen": "r3k2r/ppp1nppp/8/3q4/3P4/5N2/PP3PPP/R2Q1RK1 w kq - 0 14",
+          "prompt": "You are White. Guess each of Steinitz's moves.",
+          "side": "white",
+          "game": [
+            "f1e1",
+            "f7f6",
+            "d1e2",
+            "d5d7",
+            "a1c1",
+            "c7c6",
+            "d4d5",
+            "c6d5",
+            "f3d4",
+            "e8f7",
+            "d4e6",
+            "h8c8",
+            "e2g4",
+            "g7g6",
+            "e6g5",
+            "f7e8",
+            "e1e7"
+          ],
+          "notes": {
+            "0": "The rook takes the open e-file and pins the knight on e7 to Black's king.",
+            "1": "Black plans ...Kf7, walking the king to safety by hand.",
+            "2": "More pressure on the pinned knight.",
+            "4": "The last rook comes to the open c-file.",
+            "6": "A pawn sacrifice to open lines and free d4 for the knight before Black's king escapes.",
+            "8": "The knight heads for e6, close to Black's king.",
+            "10": "The knight lands on a superb square, hitting c7, d8 and g7.",
+            "12": "The queen joins the attack, aiming at g7.",
+            "14": "The knight checks, and Black's king has to go back to e8.",
+            "16": "A famous rook offer. Every way of taking it loses for Black."
+          },
+          "explain": "Steinitz kept Black's king in the centre, gave a pawn to open lines, and brought every piece to the attack.",
+          "pattern": "guess-classics"
+        },
+        {
+          "id": "s6u09-l2-e3",
+          "type": "findMove",
+          "fen": "r1r1k3/pp2q2p/5pp1/3p2N1/6Q1/8/PP3PPP/2R3K1 w - - 0 23",
+          "prompt": "If Black takes the rook with the queen, 22...Qxe7, what wins?",
+          "solutions": [
+            "c1c8"
+          ],
+          "hints": [
+            "Which black piece stopped guarding a rook?"
+          ],
+          "explain": "Rxc8+ Rxc8 Qxc8+ wins a rook. The black queen used to guard c8 from d7, and it has just left.",
+          "pattern": "overloaded-defender"
+        },
+        {
+          "id": "s6u09-l2-e4",
+          "type": "quiz",
+          "fen": "r3k2r/ppp1nppp/8/3q4/3P4/5N2/PP3PPP/R2Q1RK1 w kq - 0 14",
+          "prompt": "Look back at 17.d5, the pawn sacrifice.",
+          "question": "Why did Steinitz give up the d-pawn?",
+          "choices": [
+            "To open lines and win the d4 and e6 squares while Black's king was still in the centre",
+            "To win Black's queen at once",
+            "To swap queens"
+          ],
+          "answer": 0,
+          "explain": "A pawn is a small price for open lines against an uncastled king. The knight used d4 to jump to e6.",
+          "pattern": "open-file"
+        }
+      ]
+    },
+    {
+      "id": "s6u09-l3",
+      "title": "Nimzowitsch: restrict, then strike",
+      "goal": "Squeeze White's pieces until they run out of good moves.",
+      "intro": "Aron Nimzowitsch wrote about restraint: first limit what the opponent's pieces can do, then strike. This game is often called the Immortal Zugzwang.",
+      "exercises": [
+        {
+          "id": "s6u09-l3-e1",
+          "type": "show",
+          "fen": "r4rk1/3qb1pp/p1b1p3/1p1p1p1n/3P4/2N3PP/PP1BPPBK/2RQ1R2 b - - 1 17",
+          "prompt": "Sämisch (White) against Nimzowitsch (Black), Copenhagen 1923. You play Black.",
+          "orientation": "black"
+        },
+        {
+          "id": "s6u09-l3-e2",
+          "type": "guessMove",
+          "fen": "r4rk1/3qb1pp/p1b1p3/1p1p1p1n/3P4/2N3PP/PP1BPPBK/2RQ1R2 b - - 1 17",
+          "prompt": "You are Black. Guess each of Nimzowitsch's moves.",
+          "side": "black",
+          "game": [
+            "b5b4",
+            "c3b1",
+            "c6b5",
+            "f1g1",
+            "e7d6",
+            "e2e4",
+            "f5e4",
+            "d1h5",
+            "f8f2",
+            "h5g5",
+            "a8f8",
+            "h2h1",
+            "f8f5",
+            "g5e3",
+            "b5d3",
+            "c1e1",
+            "h7h6"
+          ],
+          "notes": {
+            "0": "Black gains space and pushes White's knight back.",
+            "1": "The knight has to retreat to a poor square.",
+            "2": "The bishop aims at e2 and the light squares in White's camp.",
+            "4": "The other bishop moves to a better diagonal.",
+            "5": "White tries to break free in the centre.",
+            "6": "Black lets the knight go: two pawns and an attack are worth more.",
+            "8": "Black takes a second pawn, and the rook lands deep in White's camp.",
+            "10": "Doubling rooks on the f-file. White's pieces are more and more tied up.",
+            "12": "The rook drives the queen away and keeps control of the f-file.",
+            "14": "The bishop takes d3, cutting White's position in two.",
+            "16": "A quiet waiting move. White is almost out of useful moves."
+          },
+          "explain": "Black gave a knight for two pawns and a grip so tight that White's pieces could hardly move.",
+          "pattern": "guess-classics"
+        },
+        {
+          "id": "s6u09-l3-e3",
+          "type": "quiz",
+          "fen": "r5k1/3q2pp/p2bp3/1b1p3Q/1p1Pp3/6PP/PP1B1rBK/1NR3R1 w - - 0 22",
+          "prompt": "Black has given a knight for two pawns.",
+          "question": "What did Black get for the knight?",
+          "choices": [
+            "A rook on White's second row and pieces that control the position",
+            "A forced mate in one",
+            "Nothing at all"
+          ],
+          "answer": 0,
+          "explain": "The rook on f2 attacks along the second row, and Black's bishops and other rook join in. White's pieces have little room.",
+          "pattern": "guess-classics"
+        },
+        {
+          "id": "s6u09-l3-e4",
+          "type": "quiz",
+          "fen": "6k1/3q2p1/p2bp2p/3p1r2/1p1Pp3/3bQ1PP/PP1B1rB1/1N2R1RK w - - 0 26",
+          "prompt": "White resigned here, with no immediate threat on the board.",
+          "question": "Why did White give up?",
+          "choices": [
+            "White is almost out of safe moves: soon any move will lose material",
+            "White is checkmated",
+            "Black is about to make a new queen"
+          ],
+          "answer": 0,
+          "explain": "This is zugzwang: having to move when every move makes things worse. A few pawn moves only delay it.",
+          "pattern": "zugzwang"
+        }
+      ]
+    },
+    {
+      "id": "s6u09-l4",
+      "title": "Fischer: a model game",
+      "goal": "Follow Fischer as he fixes Black's centre pawns and then attacks the king.",
+      "intro": "Bobby Fischer was world champion from 1972 to 1975. This is game 6 of his 1972 match with Boris Spassky in Reykjavik, a model of clear positional play.",
+      "exercises": [
+        {
+          "id": "s6u09-l4-e1",
+          "type": "show",
+          "fen": "2r2qk1/r2n2p1/p3p2p/2pp4/8/Q3P3/PP2BPPP/2R2RK1 w - - 0 20",
+          "prompt": "Fischer (White) against Spassky, Reykjavik 1972. Black's c5 and d5 pawns are hanging pawns, with no pawns beside them."
+        },
+        {
+          "id": "s6u09-l4-e2",
+          "type": "guessMove",
+          "fen": "2r2qk1/r2n2p1/p3p2p/2pp4/8/Q3P3/PP2BPPP/2R2RK1 w - - 0 20",
+          "prompt": "You are White. Guess each of Fischer's moves.",
+          "side": "white",
+          "game": [
+            "e3e4",
+            "d5d4",
+            "f2f4",
+            "f8e7",
+            "e4e5",
+            "c8b8",
+            "e2c4",
+            "g8h8",
+            "a3h3",
+            "d7f8",
+            "b2b3",
+            "a6a5",
+            "f4f5",
+            "e6f5",
+            "f1f5",
+            "f8h7"
+          ],
+          "notes": {
+            "0": "White strikes at the d5 pawn, the front of Black's centre.",
+            "1": "Black avoids the swap and gets a passed pawn, but it is now fixed on d4.",
+            "2": "White's kingside pawns start to roll.",
+            "4": "The pawn gains space and takes d6 and f6 away from Black's pieces.",
+            "6": "The bishop finds a fine square, hitting the pawn on e6. No black pawn can chase it away.",
+            "8": "The queen swings to the kingside and also hits e6.",
+            "10": "A calm move that makes the bishop on c4 rock solid.",
+            "12": "The pawn break: the f-file opens towards Black's king.",
+            "14": "The rook comes to life on the open f-file."
+          },
+          "explain": "Fischer fixed Black's pawns, put his bishop on a square no pawn could attack, and only then opened the f-file.",
+          "pattern": "guess-classics"
+        },
+        {
+          "id": "s6u09-l4-e3",
+          "type": "guessMove",
+          "fen": "3q3k/2r1r1pn/4P2p/p1p1QR2/P1Bp3P/1P3R2/6P1/6K1 w - - 5 36",
+          "prompt": "Later in the game. Guess Fischer's moves as he finishes the attack.",
+          "side": "white",
+          "game": [
+            "c4d3",
+            "d8e8",
+            "e5e4",
+            "h7f6",
+            "f5f6",
+            "g7f6",
+            "f3f6",
+            "h8g8",
+            "d3c4",
+            "g8h8",
+            "e4f4"
+          ],
+          "notes": {
+            "0": "The bishop turns towards h7 and Black's king.",
+            "2": "The queen joins on the same diagonal, aiming at h7.",
+            "3": "Black blocks the f-file with the knight.",
+            "4": "A rook sacrifice to tear open the cover around Black's king.",
+            "6": "The rook is back on f6, and Black's king has no shelter.",
+            "8": "The bishop returns to c4 to guard the pawn on e6.",
+            "10": "Rf8+ with mate is threatened, and h6 is attacked too. Black resigned."
+          },
+          "explain": "Fischer's pieces were ready, so a rook sacrifice was enough to break through. Preparation first, then the blow.",
+          "pattern": "guess-classics"
+        },
+        {
+          "id": "s6u09-l4-e4",
+          "type": "quiz",
+          "fen": "1r5k/r3q1pn/7p/p1p1PR2/2Bp4/1P5Q/P5PP/2R3K1 w - - 1 28",
+          "prompt": "The position after Fischer opened the f-file.",
+          "question": "Which is the biggest change since the hanging pawns stood on c5 and d5?",
+          "choices": [
+            "The d-pawn is fixed on d4, and White's pieces control the light squares and the f-file",
+            "Black has won a pawn",
+            "White's king is now under attack"
+          ],
+          "answer": 0,
+          "explain": "Once the d-pawn went to d4, it stopped being flexible. White's bishop, queen and rook took over the squares in front of it and on the kingside.",
+          "pattern": "hanging-pawns"
+        }
+      ]
+    }
+  ]
+}

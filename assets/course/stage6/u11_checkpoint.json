@@ -1,0 +1,185 @@
+{
+  "id": "s6u11",
+  "title": "Stage check",
+  "subtitle": "Show what you've learned",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s6u11-l1",
+      "title": "Stage check",
+      "goal": "Show what you've learned in this stage.",
+      "intro": "A mix of everything from this stage: calculation, choosing between candidates, rook and minor-piece endings, converting, and guessing the moves of great players.",
+      "checkpoint": true,
+      "exercises": [
+        {
+          "id": "s6u11-l1-e1",
+          "type": "findMove",
+          "fen": "4r1k1/p4ppp/2q5/8/8/1P6/P3QPPP/4R1K1 w - - 0 1",
+          "prompt": "White to move. Work out the whole line before you move.",
+          "line": [
+            "e2e8",
+            "c6e8",
+            "e1e8"
+          ],
+          "goal": "mate",
+          "think": 15,
+          "explain": "Qxe8+ Qxe8 Rxe8 is mate. The black queen is the only guard of e8, and the back row is sealed by Black's own pawns.",
+          "pattern": "forcing-line"
+        },
+        {
+          "id": "s6u11-l1-e2",
+          "type": "quiz",
+          "fen": "r1b2rk1/pp1n1ppp/2p1p3/q2p3Q/3P4/2PB1N2/PP3PPP/R3R1K1 b - - 0 13",
+          "prompt": "Black to move. White threatens Qxh7 mate.",
+          "question": "Which of these three moves holds?",
+          "choices": [
+            "...Nf6",
+            "...Re8",
+            "...Ne5"
+          ],
+          "answer": 0,
+          "explain": "...Nf6 attacks the queen and guards h7. After ...Ne5, Qxh7 is simply mate, and after ...Re8 h7 stays weak and White's attack breaks through.",
+          "pattern": "elimination",
+          "think": 15
+        },
+        {
+          "id": "s6u11-l1-e3",
+          "type": "findMove",
+          "fen": "2k3b1/8/8/p2N3p/P6P/8/6K1/8 w - - 0 1",
+          "prompt": "White to move. Win material in this minor-piece ending.",
+          "solutions": [
+            "d5e7"
+          ],
+          "explain": "Ne7+ forks the king and the bishop. A knight up with pawns on both wings, White wins easily.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s6u11-l1-e4",
+          "type": "quiz",
+          "fen": "6k1/5pp1/7p/8/r7/4P1P1/5P1P/2R3K1 w - - 0 40",
+          "prompt": "Rook endings: four pawns against three, all on the same side.",
+          "question": "With good defence, what is the usual result?",
+          "choices": [
+            "A draw",
+            "A win for the side with four pawns",
+            "A win for the side with three pawns"
+          ],
+          "answer": 0,
+          "explain": "With all the pawns on one wing there is no passed pawn and little room, so the defender usually holds.",
+          "pattern": "rook-four-three"
+        },
+        {
+          "id": "s6u11-l1-e5",
+          "type": "quiz",
+          "fen": "6k1/5pp1/7p/8/r7/4P1P1/5P1P/2R3K1 w - - 0 40",
+          "prompt": "Same ending, Black defending.",
+          "question": "How should Black defend?",
+          "choices": [
+            "Keep the rook active and the king close to the pawns",
+            "Put the rook on the back row and wait",
+            "Rush the pawns forward"
+          ],
+          "answer": 0,
+          "explain": "An active rook and a king near the pawns make the defence easy. A passive rook gives the stronger side time to build up.",
+          "pattern": "active-rook"
+        },
+        {
+          "id": "s6u11-l1-e6",
+          "type": "quiz",
+          "fen": "2r3k1/pp3pp1/7p/8/8/2N5/PP3PPP/3R2K1 w - - 0 1",
+          "prompt": "White is a knight up.",
+          "question": "Which plan converts most safely?",
+          "choices": [
+            "Swap the rooks, then win with the extra piece and the king",
+            "Swap off all your own pawns",
+            "Avoid every swap and attack the king at any cost"
+          ],
+          "answer": 0,
+          "explain": "When you are ahead, swap pieces, not pawns. With rooks gone, Black has no counterplay against the extra knight.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s6u11-l1-e7",
+          "type": "quiz",
+          "fen": "8/p4pk1/1p2n1p1/8/8/1P3BP1/P4PK1/8 w - - 0 1",
+          "prompt": "An open position with pawns on both wings.",
+          "question": "Which minor piece is usually better here?",
+          "choices": [
+            "The bishop",
+            "The knight",
+            "They are always equal"
+          ],
+          "answer": 0,
+          "explain": "A bishop covers both wings at once. A knight is slow to switch from one side of the board to the other.",
+          "pattern": "bishop-vs-knight"
+        },
+        {
+          "id": "s6u11-l1-e8",
+          "type": "guessMove",
+          "fen": "5k2/p1p4R/1pr5/3p1pP1/P2P1P2/2P2K2/8/8 w - - 0 35",
+          "prompt": "Capablanca's king march from Unit 7. Guess White's moves.",
+          "side": "white",
+          "game": [
+            "f3g3",
+            "c6c3",
+            "g3h4",
+            "c3f3",
+            "g5g6",
+            "f3f4",
+            "h4g5",
+            "f4e4",
+            "g5f6"
+          ],
+          "notes": {
+            "0": "White lets the c-pawn go so the king can walk forward.",
+            "8": "Now Rh8 would be mate, so Black's king must step to g8."
+          },
+          "explain": "Pawns matter less than time here: the king reaches f6 and helps the rook and g-pawn.",
+          "pattern": "guess-capablanca"
+        },
+        {
+          "id": "s6u11-l1-e9",
+          "type": "guessMove",
+          "fen": "2rr2k1/1b3ppp/pb2p3/1p2P3/1P2BPnq/P1N3P1/1B2Q2P/R4R1K b - - 0 22",
+          "prompt": "Rubinstein's combination from Unit 8. Guess Black's moves.",
+          "side": "black",
+          "game": [
+            "c8c3",
+            "g3h4",
+            "d8d2",
+            "e2d2",
+            "b7e4",
+            "d2g2",
+            "c3h3"
+          ],
+          "notes": {
+            "0": "Black leaves the queen hanging.",
+            "6": "...Rxh2 mate is coming."
+          },
+          "think": 8,
+          "explain": "The two rook sacrifices clear the long diagonal for the bishop, and the rest of Black's pieces finish the job.",
+          "pattern": "guess-rubinstein"
+        },
+        {
+          "id": "s6u11-l1-e10",
+          "type": "findMove",
+          "fen": "4r2k/6pp/8/3QN3/8/8/1q3PPP/6K1 w - - 0 1",
+          "prompt": "White to move. Calculate a forced mate.",
+          "line": [
+            "e5f7",
+            "h8g8",
+            "f7h6",
+            "g8h8",
+            "d5g8",
+            "e8g8",
+            "h6f7"
+          ],
+          "goal": "mate",
+          "think": 20,
+          "explain": "Nf7+ Kg8, Nh6+ Kh8, Qg8+ Rxg8, Nf7 mate. The double check forces the king back, and the queen sacrifice smothers it.",
+          "pattern": "smothered-mate"
+        }
+      ]
+    }
+  ]
+}

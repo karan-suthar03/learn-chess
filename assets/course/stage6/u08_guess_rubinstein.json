@@ -1,0 +1,304 @@
+{
+  "id": "s6u08",
+  "title": "Guess the move: Rubinstein",
+  "subtitle": "Every piece working together",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s6u08-l1",
+      "title": "A sound, simple start",
+      "goal": "Play Black's first moves in one of Rubinstein's most famous games.",
+      "intro": "Akiba Rubinstein was one of the world's best players in the years before 1914, known for harmonious piece play and fine endings. This unit follows one of his most famous wins.",
+      "exercises": [
+        {
+          "id": "s6u08-l1-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Rotlewi (White) against Rubinstein (Black), Lodz 1907. You play Black from the very first move.",
+          "orientation": "black"
+        },
+        {
+          "id": "s6u08-l1-e2",
+          "type": "guessMove",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "You are Black. Guess each of Rubinstein's moves.",
+          "side": "black",
+          "game": [
+            "d2d4",
+            "d7d5",
+            "g1f3",
+            "e7e6",
+            "e2e3",
+            "c7c5",
+            "c2c4",
+            "b8c6",
+            "b1c3",
+            "g8f6",
+            "d4c5",
+            "f8c5",
+            "a2a3",
+            "a7a6"
+          ],
+          "notes": {
+            "1": "Black claims a share of the centre.",
+            "3": "This opens a diagonal for the dark-squared bishop.",
+            "5": "Black strikes at White's centre with a second pawn.",
+            "7": "The knight comes out and adds pressure on d4.",
+            "9": "Another piece develops and guards d5.",
+            "11": "Black takes back with a developing move: the bishop lands on an active diagonal.",
+            "13": "A useful pawn move: it keeps White's pieces off b5 and prepares ...b5 later."
+          },
+          "explain": "Simple, sound moves: pawns in the centre, knights and bishops out, and no wasted time.",
+          "pattern": "guess-rubinstein"
+        },
+        {
+          "id": "s6u08-l1-e3",
+          "type": "quiz",
+          "fen": "r1bqk2r/1p3ppp/p1n1pn2/2bp4/2P5/P1N1PN2/1P3PPP/R1BQKB1R w KQkq - 0 8",
+          "prompt": "The position after seven moves each.",
+          "question": "What has Black achieved so far?",
+          "choices": [
+            "Three pieces developed, a fair share of the centre, and castling is next",
+            "A winning attack on White's king",
+            "An extra pawn"
+          ],
+          "answer": 0,
+          "explain": "Nothing fancy: Black has developed quickly and is ready to castle. Good starts are often this quiet.",
+          "pattern": "develop-pieces"
+        }
+      ]
+    },
+    {
+      "id": "s6u08-l2",
+      "title": "Pieces to their best squares",
+      "goal": "Finish development the way Rubinstein did, with every move gaining something.",
+      "intro": "Rubinstein's pieces rarely stood idle. Watch how each move improves a piece, often while gaining time.",
+      "exercises": [
+        {
+          "id": "s6u08-l2-e1",
+          "type": "show",
+          "fen": "r1bqk2r/1p3ppp/p1n1pn2/2bp4/1PP5/P1N1PN2/5PPP/R1BQKB1R b KQkq b3 0 8",
+          "prompt": "White's queenside pawns gain space. Black answers by castling and bringing the rooks to the centre.",
+          "orientation": "black"
+        },
+        {
+          "id": "s6u08-l2-e2",
+          "type": "guessMove",
+          "fen": "r1bqk2r/1p3ppp/p1n1pn2/2bp4/1PP5/P1N1PN2/5PPP/R1BQKB1R b KQkq b3 0 8",
+          "prompt": "You are Black. Guess each of Rubinstein's moves.",
+          "side": "black",
+          "game": [
+            "c5d6",
+            "c1b2",
+            "e8g8",
+            "d1d2",
+            "d8e7",
+            "f1d3",
+            "d5c4",
+            "d3c4",
+            "b7b5",
+            "c4d3",
+            "f8d8"
+          ],
+          "notes": {
+            "0": "The bishop steps back to a good diagonal that points at White's king side.",
+            "2": "Black castles: the king is safe and a rook can join the game.",
+            "4": "The queen leaves the d-file, so a rook can come to d8 facing White's queen.",
+            "6": "Black takes on c4, so White's bishop has to move again.",
+            "8": "Space with a gain of time: the pawn attacks the bishop, which must move once more.",
+            "10": "The rook takes the open d-file, opposite White's queen."
+          },
+          "explain": "Black finished development with gains of time: ...dxc4 and ...b5 made White's bishop move twice, and the rook took the open file.",
+          "pattern": "guess-rubinstein"
+        },
+        {
+          "id": "s6u08-l2-e3",
+          "type": "quiz",
+          "fen": "r1br2k1/4qppp/p1nbpn2/1p6/1P6/P1NBPN2/1B1Q1PPP/R3K2R w KQ - 2 14",
+          "prompt": "Black has just played ...Rd8.",
+          "question": "Why does the rook belong on d8?",
+          "choices": [
+            "It stands on the open file, facing White's queen",
+            "It protects Black's king from checks",
+            "It prepares to give mate on d1 at once"
+          ],
+          "answer": 0,
+          "explain": "Rooks belong on open files. On d8 the rook also lines up with White's queen, which will have to move.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s6u08-l2-e4",
+          "type": "quiz",
+          "fen": "r1br2k1/4qppp/p1nbpn2/1p6/1P6/P1NBPN2/1B1Q1PPP/R3K2R w KQ - 2 14",
+          "prompt": "Look back at ...dxc4 and ...b5.",
+          "question": "What did those two moves gain?",
+          "choices": [
+            "Time: White's bishop had to move twice more",
+            "A pawn",
+            "A safer king for Black"
+          ],
+          "answer": 0,
+          "explain": "After ...dxc4 Bxc4 b5 the bishop had to retreat again. Each tempo Black gains goes into developing another piece.",
+          "pattern": "develop-pieces"
+        }
+      ]
+    },
+    {
+      "id": "s6u08-l3",
+      "title": "Harmony",
+      "goal": "Bring every black piece into play, aiming at White's king.",
+      "intro": "A position is harmonious when every piece helps the others. Rubinstein spent these moves placing each piece on its best square.",
+      "exercises": [
+        {
+          "id": "s6u08-l3-e1",
+          "type": "show",
+          "fen": "r1br2k1/4qppp/p1nbpn2/1p6/1P6/P1NBPN2/1B2QPPP/R3K2R b KQ - 3 14",
+          "prompt": "Black's last minor piece comes out. Soon every black piece will point at White's king.",
+          "orientation": "black"
+        },
+        {
+          "id": "s6u08-l3-e2",
+          "type": "guessMove",
+          "fen": "r1br2k1/4qppp/p1nbpn2/1p6/1P6/P1NBPN2/1B2QPPP/R3K2R b KQ - 3 14",
+          "prompt": "You are Black. Guess each of Rubinstein's moves.",
+          "side": "black",
+          "game": [
+            "c8b7",
+            "e1g1",
+            "c6e5",
+            "f3e5",
+            "d6e5",
+            "f2f4",
+            "e5c7",
+            "e3e4",
+            "a8c8",
+            "e4e5",
+            "c7b6",
+            "g1h1"
+          ],
+          "notes": {
+            "0": "The last minor piece comes out, aiming down the long diagonal at g2.",
+            "2": "Black offers a knight swap that brings the bishop to e5, a strong central square.",
+            "4": "From e5 the bishop eyes the knight on c3 and the pawn on h2.",
+            "5": "White chases the bishop and grabs space, but loosens the king.",
+            "8": "The last rook joins on the c-file, opposite White's knight.",
+            "10": "The bishop finds the diagonal from a7 to g1, pointing straight at White's king."
+          },
+          "accept": {
+            "6": [
+              "e5d6"
+            ]
+          },
+          "explain": "Every black piece now works: two bishops on long diagonals, rooks on the c- and d-files, queen and knight ready to join.",
+          "pattern": "guess-rubinstein"
+        },
+        {
+          "id": "s6u08-l3-e3",
+          "type": "quiz",
+          "fen": "2rr2k1/1b2qppp/pb2pn2/1p2P3/1P3P2/P1NB4/1B2Q1PP/R4R1K b - - 2 20",
+          "prompt": "The position after White's 20.Kh1.",
+          "question": "Which is true about Black's pieces?",
+          "choices": [
+            "Both bishops aim at White's king and both rooks stand on open files",
+            "Most black pieces are still on their first squares",
+            "Black's pieces are tied to defending the king"
+          ],
+          "answer": 0,
+          "explain": "Bishops on b7 and b6 rake towards g2 and g1, and the rooks hold the c- and d-files. That harmony makes the combination possible.",
+          "pattern": "guess-rubinstein"
+        }
+      ]
+    },
+    {
+      "id": "s6u08-l4",
+      "title": "The combination",
+      "goal": "Find the sacrifices that crown Rubinstein's harmonious play.",
+      "intro": "When every piece is active, combinations appear. Rubinstein now gives up both rooks and his queen to break through to White's king.",
+      "exercises": [
+        {
+          "id": "s6u08-l4-e1",
+          "type": "show",
+          "fen": "2rr2k1/1b2qppp/pb2pn2/1p2P3/1P3P2/P1NB4/1B2Q1PP/R4R1K b - - 2 20",
+          "prompt": "Now Black's pieces strike. Look for checks, captures and threats on every move.",
+          "orientation": "black"
+        },
+        {
+          "id": "s6u08-l4-e2",
+          "type": "guessMove",
+          "fen": "2rr2k1/1b2qppp/pb2pn2/1p2P3/1P3P2/P1NB4/1B2Q1PP/R4R1K b - - 2 20",
+          "prompt": "You are Black. Guess each of Rubinstein's moves.",
+          "side": "black",
+          "game": [
+            "f6g4",
+            "d3e4",
+            "e7h4",
+            "g2g3",
+            "c8c3",
+            "g3h4",
+            "d8d2",
+            "e2d2",
+            "b7e4",
+            "d2g2",
+            "c3h3"
+          ],
+          "notes": {
+            "0": "The knight heads for White's king and makes room for the queen to come to h4.",
+            "1": "White blocks the long diagonal of the bishop on b7 and offers a swap.",
+            "2": "The queen joins the knight: ...Qxh2 mate is the threat.",
+            "3": "White stops the mate by attacking the queen.",
+            "4": "The start of a famous combination. Black leaves the queen hanging.",
+            "6": "A second rook sacrifice. It attacks the queen and lures it away from guarding the bishop on e4.",
+            "8": "With check, the bishop removes the piece that blocked the long diagonal.",
+            "10": "...Rxh2 mate is coming, and White can only delay it by giving up a lot."
+          },
+          "think": 8,
+          "explain": "Rubinstein gave both rooks and his queen. His bishops and knight then mated, because every piece had been placed for this moment.",
+          "pattern": "guess-rubinstein"
+        },
+        {
+          "id": "s6u08-l4-e3",
+          "type": "findMove",
+          "fen": "3r2k1/1b3ppp/pb2p3/1p2P3/1P2BPnq/P1B3P1/4Q2P/R4R1K b - - 0 23",
+          "prompt": "Suppose White took the rook with 23.Bxc3 instead. Black to move.",
+          "solutions": [
+            "b7e4"
+          ],
+          "hints": [
+            "Which capture comes with check?"
+          ],
+          "explain": "...Bxe4+ removes the blocker with check, and the queen and knight then mate on h2 within a few moves.",
+          "pattern": "forcing-line"
+        },
+        {
+          "id": "s6u08-l4-e4",
+          "type": "findMove",
+          "fen": "6k1/1B3ppp/pb2p3/1p2P3/1P3PnP/P1r5/1B1rQ2P/R4R1K b - - 0 24",
+          "prompt": "What if White had played 24.Bxb7 instead of taking the rook? Black to move.",
+          "solutions": [
+            "d2e2"
+          ],
+          "hints": [
+            "What is the rook on d2 attacking?"
+          ],
+          "explain": "...Rxe2 takes White's queen. The rook on d2 was attacking it all along.",
+          "pattern": "hanging-piece"
+        },
+        {
+          "id": "s6u08-l4-e5",
+          "type": "quiz",
+          "fen": "6k1/5ppp/pb2p3/1p2P3/1P2bPnP/P6r/1B4QP/R4R1K w - - 2 26",
+          "prompt": "The final position. White resigned here.",
+          "question": "Why did White give up?",
+          "choices": [
+            "...Rxh2 mate is coming and can only be delayed by giving up a lot",
+            "White has no pieces left",
+            "Black is about to make a new queen"
+          ],
+          "answer": 0,
+          "explain": "The rook, bishop and knight all aim at h2. Every defence costs White a lot of material, so White resigned.",
+          "pattern": "guess-rubinstein"
+        }
+      ]
+    }
+  ]
+}
