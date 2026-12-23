@@ -122,6 +122,21 @@ abstract class LiveGame extends ChangeNotifier {
   bool get canRematch;
   bool get opponentWantsRematch;
 
+  /// Whether this device asked for a rematch and waits for an answer.
+  bool get iWantRematch => false;
+
+  /// A daily game: days a move instead of a clock.
+  bool get daily => false;
+
+  /// Time left for the side to move to make its move, where the clock
+  /// doesn't show it: in a daily game, and before each side's first move in
+  /// a live one (the game is called off if it doesn't come). Null otherwise.
+  Duration? get moveDeadline => null;
+
+  /// The connection is down and the game is trying to get it back. Moves
+  /// may not reach the server until it does.
+  bool get reconnecting => false;
+
   List<ChatLine> get chat;
 
   /// A problem to show the player (a move the server refused, a lost
