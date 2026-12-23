@@ -30,6 +30,15 @@ class AppScope extends InheritedNotifier<Progress> {
 
   Progress get progress => notifier!;
 
+  // The puzzles arrive after the first screen (see main.dart): screens that
+  // use them rebuild then.
+  @override
+  bool updateShouldNotify(AppScope oldWidget) =>
+      super.updateShouldNotify(oldWidget) ||
+      oldWidget.puzzles != puzzles ||
+      oldWidget.sync != sync ||
+      oldWidget.course != course;
+
   static AppScope of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppScope>()!;
 

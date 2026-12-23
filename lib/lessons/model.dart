@@ -387,17 +387,24 @@ class Course {
         as Map<String, dynamic>;
     final available =
         (await AssetManifest.loadFromAssetBundle(bundle)).listAssets().toSet();
+    // Fetch every unit file at once: on the web each file is a download, and
+    // one after the other they kept the app on a blank screen for seconds.
+    final stageList = [for (final s in index['stages'] as List) s as Map<String, dynamic>];
+    final unitsByStage = await Future.wait([
+      for (final sj in stageList)
+        Future.wait([
+          for (final file in sj['units'] as List)
+            // Skip a unit listed in the index but not written yet.
+            if (available.contains('assets/course/$file'))
+              bundle
+                  .loadString('assets/course/$file')
+                  .then((raw) => Unit.fromJson(jsonDecode(raw) as Map<String, dynamic>)),
+        ]),
+    ]);
     final stages = <Stage>[];
-    for (final s in index['stages'] as List) {
-      final sj = s as Map<String, dynamic>;
-      final units = <Unit>[];
-      for (final file in sj['units'] as List) {
-        final path = 'assets/course/$file';
-        // Skip a unit listed in the index but not written yet.
-        if (!available.contains(path)) continue;
-        final raw = await bundle.loadString(path);
-        units.add(Unit.fromJson(jsonDecode(raw) as Map<String, dynamic>));
-      }
+    for (var i = 0; i < stageList.length; i++) {
+      final sj = stageList[i];
+      final units = unitsByStage[i];
       if (units.isEmpty) continue;
       stages.add(Stage(
         id: sj['id'] as String,

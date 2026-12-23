@@ -14,11 +14,13 @@ import 'sync/sync_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final puzzlesFuture = _loadPuzzles();
-  final course = await Course.load(rootBundle);
-  final puzzles = await puzzlesFuture;
+  // The course and the saved progress are needed for the first screen; load
+  // them side by side. Puzzles (2 MB) are only needed on the Play tab, so the
+  // app starts without them and picks them up when they arrive.
   final progress = Progress();
+  final courseFuture = Course.load(rootBundle);
   await progress.load();
+  final course = await courseFuture;
   SyncService? sync;
   if (syncUrl.isNotEmpty) {
     sync = SyncService(api: ChessApi(syncUrl), progress: progress);
@@ -29,12 +31,16 @@ Future<void> main() async {
     ..haptics = progress.settings.haptics;
   // Not awaited: sounds load in the background.
   sounds.init();
-  runApp(LearnChessApp(
+  Widget app(PuzzleBank? puzzles) => LearnChessApp(
       course: course,
       progress: progress,
       sounds: sounds,
       puzzles: puzzles,
-      sync: sync));
+      sync: sync);
+  runApp(app(null));
+  // Same widget tree with the puzzles added: screens keep their state.
+  final puzzles = await _loadPuzzles();
+  if (puzzles != null) runApp(app(puzzles));
 }
 
 /// Puzzles are optional: if the packs are missing or broken the app still

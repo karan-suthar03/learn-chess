@@ -44,8 +44,59 @@
   <meta name="theme-color" content="#3E6B4E">
   <title>Learn Chess</title>
   <link rel="manifest" href="manifest.json">
+  <!-- The renderer comes from Google's CDN: open the connection early. -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <!--
+    A loading screen in plain HTML, shown the moment the page opens and
+    faded out when the app draws its first frame (instead of a blank page
+    while the app downloads).
+  -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #F5EFE3; }
+    #splash {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; background: #F5EFE3; color: #2B2D29;
+      font-family: Georgia, 'Times New Roman', serif;
+      transition: opacity 260ms ease-out;
+    }
+    #splash.done { opacity: 0; pointer-events: none; }
+    #splash img { width: 88px; height: 88px; border-radius: 22px; }
+    #splash h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: 0.2px; }
+    #splash p { margin: 0; font: 15px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #6B6E66; }
+    #splash .bar { width: 160px; height: 4px; border-radius: 2px; background: #E3DCCD; overflow: hidden; }
+    #splash .bar span { display: block; width: 40%; height: 100%; border-radius: 2px; background: #3E6B4E;
+      animation: slide 1.1s ease-in-out infinite; }
+    @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+    @media (prefers-color-scheme: dark) {
+      html, body, #splash { background: #181917; }
+      #splash { color: #ECEAE4; }
+      #splash p { color: #A3A69E; }
+      #splash .bar { background: #2C2E2A; }
+      #splash .bar span { background: #7FAE8C; }
+    }
+    @media (prefers-reduced-motion: reduce) { #splash .bar span { animation: none; width: 100%; } }
+  </style>
 </head>
 <body>
+  <div id="splash" role="progressbar" aria-label="Loading Learn Chess">
+    <img src="icons/Icon-192.png" alt="">
+    <h1>Learn Chess</h1>
+    <div class="bar"><span></span></div>
+    <p id="splash-text">Setting up the board…</p>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      s.classList.add('done');
+      setTimeout(function () { s.remove(); }, 400);
+    });
+    // On a slow connection, say what's happening.
+    setTimeout(function () {
+      var t = document.getElementById('splash-text');
+      if (t) t.textContent = 'Still loading. The first visit takes longest; after that it opens quickly.';
+    }, 6000);
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

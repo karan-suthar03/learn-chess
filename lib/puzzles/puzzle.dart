@@ -140,11 +140,13 @@ class PuzzleBank {
     final index = (jsonDecode(await bundle.loadString('$dir/index.json'))
             as Map)
         .cast<String, dynamic>();
-    final packs = <Map<String, dynamic>>[];
-    for (final f in packFiles(index)) {
-      final raw = await bundle.loadString('$dir/$f', cache: false);
-      packs.add((jsonDecode(raw) as Map).cast<String, dynamic>());
-    }
+    // All packs at once (each one is a separate download on the web).
+    final packs = await Future.wait([
+      for (final f in packFiles(index))
+        bundle
+            .loadString('$dir/$f', cache: false)
+            .then((raw) => (jsonDecode(raw) as Map).cast<String, dynamic>()),
+    ]);
     return PuzzleBank.fromPacks(packs);
   }
 
