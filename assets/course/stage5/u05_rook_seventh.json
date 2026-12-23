@@ -1,0 +1,367 @@
+{
+  "id": "s5u05",
+  "title": "Rooks on the seventh",
+  "subtitle": "The rook's favourite row",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s5u05-l1",
+      "title": "The seventh row",
+      "goal": "Bring a rook to the seventh row, where it hits pawns and boxes in the king.",
+      "intro": "For White, the seventh row is Black's second row, where Black's pawns start. A rook that gets there usually finds targets.",
+      "exercises": [
+        {
+          "id": "s5u05-l1-e1",
+          "type": "show",
+          "fen": "4r2k/pp1R1pp1/7p/8/8/7P/PP3PP1/5K2 b - - 0 1",
+          "prompt": "On d7 the rook hits b7 and f7 at once. Pawns that never moved can only be guarded by pieces.",
+          "arrows": [
+            [
+              "d7",
+              "b7"
+            ],
+            [
+              "d7",
+              "f7"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "b7",
+              "kind": "bad"
+            },
+            {
+              "square": "f7",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s5u05-l1-e2",
+          "type": "findMove",
+          "fen": "4r2k/pp3pp1/7p/8/8/7P/PP3PP1/3R1K2 w - - 0 1",
+          "prompt": "Take the open file all the way to the seventh row.",
+          "solutions": [
+            "d1d7"
+          ],
+          "hints": [
+            "Which file has no pawns on it?",
+            "How far up that file can your rook go?"
+          ],
+          "explain": "Rd7 attacks b7 and f7. Black can guard one of them, not both, so a pawn falls.",
+          "pattern": "rook-seventh"
+        },
+        {
+          "id": "s5u05-l1-e3",
+          "type": "quiz",
+          "prompt": "Think about what the rook does there.",
+          "question": "Why is a rook on the seventh row so strong?",
+          "choices": [
+            "It hits pawns only pieces can guard, and boxes in the king",
+            "It can never be attacked there",
+            "It guards your own king from far away"
+          ],
+          "answer": 0,
+          "explain": "Pawns on their starting row have no pawn behind them to help. And a king stuck on the back row can't come out to fight.",
+          "pattern": "rook-seventh"
+        },
+        {
+          "id": "s5u05-l1-e4",
+          "type": "findMove",
+          "fen": "3r1k2/pp3pp1/7p/8/8/7P/PP3PP1/4R2K b - - 0 1",
+          "prompt": "Black to move. The same idea from Black's side: invade White's second row.",
+          "solutions": [
+            "d8d2"
+          ],
+          "hints": [
+            "Which file is open for your rook?",
+            "White's second row is your seventh."
+          ],
+          "explain": "Rd2 hits b2 and f2. White's king on h1 can't help, so one pawn drops.",
+          "pattern": "rook-seventh"
+        },
+        {
+          "id": "s5u05-l1-e5",
+          "type": "findMove",
+          "fen": "k2r4/1pp3pp/p7/8/8/P7/1PP3PP/2K1R3 w - - 0 1",
+          "prompt": "Find the rook's best square.",
+          "solutions": [
+            "e1e7"
+          ],
+          "hints": [
+            "Which file is open?",
+            "Count the black pawns your rook would hit from there."
+          ],
+          "explain": "Re7 attacks c7 and g7 together. Black can only guard one of them.",
+          "pattern": "rook-seventh"
+        }
+      ]
+    },
+    {
+      "id": "s5u05-l2",
+      "title": "Two rooks on the seventh",
+      "goal": "Double your rooks on the seventh row and use them together.",
+      "intro": "One rook on the seventh is strong. Two rooks there, side by side, guard each other and can sweep the whole row.",
+      "exercises": [
+        {
+          "id": "s5u05-l2-e1",
+          "type": "show",
+          "fen": "5rk1/2RR3p/6p1/8/8/8/5PPP/6K1 w - - 0 1",
+          "prompt": "Two rooks on the seventh guard each other. They threaten checks from g7 and h7, and Black's king is short of squares.",
+          "arrows": [
+            [
+              "d7",
+              "g7"
+            ],
+            [
+              "c7",
+              "h7"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "g8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u05-l2-e2",
+          "type": "findMove",
+          "fen": "5rk1/2RR3p/6p1/8/8/8/5PPP/6K1 w - - 0 1",
+          "prompt": "Checkmate with your two rooks. Start with a check.",
+          "line": [
+            "d7g7",
+            "g8h8",
+            "g7h7",
+            "h8g8",
+            "c7g7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which check keeps the black king in the corner?",
+            "After the king steps to h8, which pawn can you take with check?"
+          ],
+          "explain": "Rg7+ Kh8, Rxh7+ Kg8, Rcg7 mate. Each rook protects the other as they walk along the row.",
+          "pattern": "rook-seventh"
+        },
+        {
+          "id": "s5u05-l2-e3",
+          "type": "quiz",
+          "prompt": "One of your rooks already stands on c7.",
+          "question": "What is usually the strongest plan for your other rook?",
+          "choices": [
+            "Join the first one on the seventh row",
+            "Stay home to guard your back row",
+            "Go behind your own pawns"
+          ],
+          "answer": 0,
+          "explain": "Doubled on the seventh, the rooks attack everything on that row and protect each other. Few defences can hold against them.",
+          "pattern": "rook-seventh"
+        },
+        {
+          "id": "s5u05-l2-e4",
+          "type": "findMove",
+          "fen": "7k/6pp/8/2Q5/8/7P/1r3rP1/6K1 b - - 0 1",
+          "prompt": "Black to move. Both your rooks stand on White's second row. Strike.",
+          "solutions": [
+            "f2g2"
+          ],
+          "hints": [
+            "Which pawn shields White's king?",
+            "Look for a capture with check."
+          ],
+          "explain": "Rxg2+ tears away the king's cover. The two rooks keep hunting along the second row, and White can't cover everything.",
+          "pattern": "rook-seventh"
+        },
+        {
+          "id": "s5u05-l2-e5",
+          "type": "quiz",
+          "prompt": "Imagine you are behind in material.",
+          "question": "Your two rooks reach the seventh row. What can they often force, at least?",
+          "choices": [
+            "A draw by endless checks",
+            "Nothing: rooks are weak there",
+            "A queen trade"
+          ],
+          "answer": 0,
+          "explain": "Two rooks on the seventh can check the king back and forth forever. Even when behind, they often save the game.",
+          "pattern": "rook-seventh"
+        }
+      ]
+    },
+    {
+      "id": "s5u05-l3",
+      "title": "Rook and two pawns against rook",
+      "goal": "Win with rook and two connected pawns against a rook.",
+      "intro": "Two pawns side by side are called connected pawns. With a rook each, the side with the pawns usually wins.",
+      "exercises": [
+        {
+          "id": "s5u05-l3-e1",
+          "type": "show",
+          "fen": "8/8/4k3/R7/5PP1/6K1/8/1r6 w - - 0 1",
+          "prompt": "Rook and two connected pawns against a rook is usually a win. The pawns guard each other, and the king walks up with them.",
+          "highlights": [
+            {
+              "square": "f4",
+              "kind": "good"
+            },
+            {
+              "square": "g4",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s5u05-l3-e2",
+          "type": "quiz",
+          "prompt": "Think about how the pawns help each other.",
+          "question": "Rook and two connected pawns against a lone rook. What is the usual result?",
+          "choices": [
+            "Usually a win",
+            "Usually a draw",
+            "Usually a loss"
+          ],
+          "answer": 0,
+          "explain": "The pawns protect each other and march together. With patient play the side with the pawns normally wins.",
+          "pattern": "rook-two-pawns"
+        },
+        {
+          "id": "s5u05-l3-e3",
+          "type": "quiz",
+          "fen": "8/8/4k3/R7/5PP1/6K1/8/1r6 w - - 0 1",
+          "prompt": "Black's rook keeps checking White's king.",
+          "question": "Where does White's king find the best cover?",
+          "choices": [
+            "Close to its pawns, just in front of them",
+            "Far away in a corner",
+            "Next to the enemy rook"
+          ],
+          "answer": 0,
+          "explain": "Next to its pawns the king is shielded from checks from the side, and it can escort the pawns forward.",
+          "pattern": "rook-two-pawns"
+        },
+        {
+          "id": "s5u05-l3-e4",
+          "type": "findMove",
+          "fen": "6k1/R7/5PP1/7K/8/8/8/1r6 w - - 0 1",
+          "prompt": "Your pawns have built a cage. Finish the game.",
+          "line": [
+            "a7a8",
+            "b1b8",
+            "a8b8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which squares do your pawns cover around the king?",
+            "Which check along the back row can't be escaped?"
+          ],
+          "explain": "The pawns take f7, g7 and h7 from the king. Ra8+ Rb8, Rxb8 is mate.",
+          "pattern": "rook-two-pawns"
+        },
+        {
+          "id": "s5u05-l3-e5",
+          "type": "findMove",
+          "fen": "1k6/7R/1PP5/K7/8/8/8/6r1 w - - 0 1",
+          "prompt": "Same cage, other side of the board. Finish it.",
+          "line": [
+            "h7h8",
+            "g1g8",
+            "h8g8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Can the black king step forward at all?"
+          ],
+          "explain": "The pawns on b6 and c6 cover every square on the seventh row next to the king. Rh8+ Rg8, Rxg8 is mate.",
+          "pattern": "rook-two-pawns"
+        }
+      ]
+    },
+    {
+      "id": "s5u05-l4",
+      "title": "Review: rooks on the seventh",
+      "goal": "Mix the seventh-row ideas from this unit.",
+      "exercises": [
+        {
+          "id": "s5u05-l4-e1",
+          "type": "findMove",
+          "fen": "2k1r3/1pp3pp/p7/8/8/P7/1PP3PP/K2R4 b - - 0 1",
+          "prompt": "Black to move. Where does your rook do the most damage?",
+          "solutions": [
+            "e8e2"
+          ],
+          "hints": [
+            "Which file is open?"
+          ],
+          "explain": "Re2 attacks c2 and g2 together. White can't guard both, so a pawn falls.",
+          "pattern": "rook-seventh"
+        },
+        {
+          "id": "s5u05-l4-e2",
+          "type": "findMove",
+          "fen": "1kr5/p3RR2/1p6/8/8/8/PPP5/1K6 w - - 0 1",
+          "prompt": "Two rooks on the seventh. Checkmate.",
+          "line": [
+            "e7b7",
+            "b8a8",
+            "b7a7",
+            "a8b8",
+            "f7b7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Start with a check that keeps the king in the corner."
+          ],
+          "explain": "Rb7+ Ka8, Rxa7+ Kb8, Rfb7 mate. The rooks guard each other all the way.",
+          "pattern": "rook-seventh"
+        },
+        {
+          "id": "s5u05-l4-e3",
+          "type": "findMove",
+          "fen": "k7/pp6/8/5Q2/8/P7/1Pr3r1/1K6 b - - 0 1",
+          "prompt": "Black to move. Your rooks rule White's second row.",
+          "solutions": [
+            "c2b2"
+          ],
+          "hints": [
+            "Which pawn guards White's king?"
+          ],
+          "explain": "Rxb2+ rips open White's king. The rooks keep hunting on the second row.",
+          "pattern": "rook-seventh"
+        },
+        {
+          "id": "s5u05-l4-e4",
+          "type": "quiz",
+          "prompt": "Think about checks from the side.",
+          "question": "Why does the king like to stand next to its connected pawns?",
+          "choices": [
+            "The pawns block checks from the side",
+            "The pawns can capture the enemy rook",
+            "It makes the pawns move faster"
+          ],
+          "answer": 0,
+          "explain": "A pawn next to the king stops checks along that row. Then the king and pawns can advance together.",
+          "pattern": "rook-two-pawns"
+        },
+        {
+          "id": "s5u05-l4-e5",
+          "type": "findMove",
+          "fen": "1R6/8/8/8/7k/5pp1/r7/6K1 b - - 0 1",
+          "prompt": "Black to move. Use the cage your pawns built.",
+          "line": [
+            "a2a1",
+            "b8b1",
+            "a1b1"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which squares around White's king do your pawns cover?"
+          ],
+          "explain": "The pawns on f3 and g3 take every flight square. Ra1+ Rb1, Rxb1 mates.",
+          "pattern": "rook-two-pawns"
+        }
+      ]
+    }
+  ]
+}
