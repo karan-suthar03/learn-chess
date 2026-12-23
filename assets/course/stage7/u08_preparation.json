@@ -1,0 +1,434 @@
+{
+  "id": "s7u08",
+  "title": "How strong players prepare",
+  "subtitle": "Files, opponents, reviews and rest",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "s7u08-l1",
+      "title": "Your repertoire file",
+      "goal": "Keep your openings in one file that you update after your games.",
+      "intro": "Strong players don't learn an opening once and forget it. They keep their lines in one place and add to it after every serious game.",
+      "exercises": [
+        {
+          "id": "s7u08-l1-e1",
+          "type": "show",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "A repertoire file is your own record of what you play: the main moves, the ideas behind them, and notes from your games."
+        },
+        {
+          "id": "s7u08-l1-e2",
+          "type": "show",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "prompt": "Any chess database or a plain document will do. Use one chapter per opening, and end each line with a short note on the plan."
+        },
+        {
+          "id": "s7u08-l1-e3",
+          "type": "quiz",
+          "prompt": "Time for openings is always short.",
+          "question": "What should each line in your file end with?",
+          "choices": [
+            "As many engine moves as you can fit",
+            "A short note on the plan and the typical pawn structure",
+            "The engine's score and nothing else"
+          ],
+          "answer": 1,
+          "explain": "Moves you understand stay with you. A plan at the end of a line tells you what to do once your opponent leaves the book.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l1-e4",
+          "type": "quiz",
+          "prompt": "You just played a serious game in your main opening.",
+          "question": "When is the best moment to update your file?",
+          "choices": [
+            "Within a day or so, while you still remember where you were unsure",
+            "At the end of the year",
+            "Only after a loss"
+          ],
+          "answer": 0,
+          "explain": "Right after the game you still know which moves you guessed. That is exactly what the file needs.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l1-e5",
+          "type": "quiz",
+          "prompt": "Your file has grown huge, full of lines you never reach.",
+          "question": "What is a sensible fix?",
+          "choices": [
+            "Keep everything: more is always better",
+            "Start a new file every month",
+            "Keep the lines you meet deep, and cut the rare ones short"
+          ],
+          "answer": 2,
+          "explain": "A file only helps if you can revise it. Depth where you play most, a few key ideas elsewhere.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l1-e6",
+          "type": "quiz",
+          "prompt": "Your engine finds a small problem deep in one of your lines.",
+          "question": "What is a calm first step?",
+          "choices": [
+            "Give the opening up at once",
+            "Check how often the line is played and how deep the problem is",
+            "Never look at it again"
+          ],
+          "answer": 1,
+          "explain": "A small edge twenty moves deep rarely decides a game. Fix it when you can, starting with the lines your opponents really play.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l1-e7",
+          "type": "quiz",
+          "prompt": "Lines fade if you never see them again.",
+          "question": "How do strong players keep a repertoire fresh?",
+          "choices": [
+            "They replay key lines from memory every so often",
+            "They read each line once",
+            "They trust they'll remember at the board"
+          ],
+          "answer": 0,
+          "explain": "Short, regular revision is what makes knowledge last, in chess as in anything. Replaying a line from memory shows you the gaps.",
+          "pattern": "preparation"
+        }
+      ]
+    },
+    {
+      "id": "s7u08-l2",
+      "title": "Preparing for an opponent",
+      "goal": "Look up what an opponent plays and pick a line that suits you.",
+      "intro": "Before an important game you can often find your opponent's games in a database. A little preparation goes a long way.",
+      "exercises": [
+        {
+          "id": "s7u08-l2-e1",
+          "type": "show",
+          "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "prompt": "Look up your opponent's recent games in a database. Note their first moves with each colour, and how often they play each one."
+        },
+        {
+          "id": "s7u08-l2-e2",
+          "type": "quiz",
+          "prompt": "Your opponent played 1.e4 in almost all of their recent games as White.",
+          "question": "Where should most of your time go?",
+          "choices": [
+            "On your answer to 1.e4",
+            "Equally on every first move",
+            "On rare moves, in case of a surprise"
+          ],
+          "answer": 0,
+          "explain": "Prepare for what is likely. A short look at the rest is enough.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l2-e3",
+          "type": "quiz",
+          "prompt": "You find a sharp line they once lost with, but you dislike sharp positions.",
+          "question": "Is it a good choice for you?",
+          "choices": [
+            "Yes, always choose the line they lost with",
+            "Usually not: choose a line that suits your own style",
+            "Yes, if the engine likes it"
+          ],
+          "answer": 1,
+          "explain": "You have to play the position you reach. A line that suits you is worth more than one that worries them but worries you more.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l2-e4",
+          "type": "quiz",
+          "prompt": "It's the evening before the game.",
+          "question": "What is the most useful last step?",
+          "choices": [
+            "Learn several new lines late at night",
+            "Go over your chosen line and its plans once, then rest",
+            "Look up your opponent's rating history"
+          ],
+          "answer": 1,
+          "explain": "Fresh, calm and clear on your plans beats a head full of half-learned moves.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l2-e5",
+          "type": "quiz",
+          "prompt": "Your opponent leaves your preparation on move 6.",
+          "question": "What now?",
+          "choices": [
+            "Play fast and hope it comes back to you",
+            "Think as in any position, using the plans you studied",
+            "Offer a draw"
+          ],
+          "answer": 1,
+          "explain": "This happens all the time. The plans and structures you prepared still guide you when the exact moves run out.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l2-e6",
+          "type": "quiz",
+          "prompt": "Many strong players keep a second opening ready.",
+          "question": "Why?",
+          "choices": [
+            "So a well-prepared opponent can't aim everything at one line",
+            "Because one opening can never win",
+            "To use both in the same game"
+          ],
+          "answer": 0,
+          "explain": "If you always play the same line, preparing against you is easy. A second choice keeps your opponent guessing.",
+          "pattern": "preparation"
+        }
+      ]
+    },
+    {
+      "id": "s7u08-l3",
+      "title": "Review your games deeply",
+      "goal": "Review a serious game in steps: your own thoughts first, the engine last.",
+      "intro": "Your own games are your best teacher. The goal of a review is not the best move, but why you missed it.",
+      "exercises": [
+        {
+          "id": "s7u08-l3-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2QK2R w KQ - 0 9",
+          "prompt": "Review in three steps: first your own thoughts, then a database for the opening, then the engine."
+        },
+        {
+          "id": "s7u08-l3-e2",
+          "type": "quiz",
+          "prompt": "You just finished a long game.",
+          "question": "Why go through it alone before using an engine?",
+          "choices": [
+            "You see what you were thinking and where your thinking went wrong",
+            "Engines are often wrong",
+            "It takes less time"
+          ],
+          "answer": 0,
+          "explain": "The engine shows the best move, not why you missed it. Your own notes show the habit you need to fix.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s7u08-l3-e3",
+          "type": "quiz",
+          "prompt": "The engine shows that you went wrong on move 23.",
+          "question": "Which question helps you most?",
+          "choices": [
+            "Which move did the engine like?",
+            "Was my opponent lucky?",
+            "What did I miss, and why did I miss it?"
+          ],
+          "answer": 2,
+          "explain": "A missed idea usually has a cause: a check you didn't look at, a piece you forgot, time trouble. Find the cause and you fix many future games.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s7u08-l3-e4",
+          "type": "quiz",
+          "prompt": "Over several reviews you see you often lose when your king is attacked.",
+          "question": "What do you do with that?",
+          "choices": [
+            "Train it on purpose: study defence and solve defensive positions",
+            "Stop castling",
+            "Nothing, it's bad luck"
+          ],
+          "answer": 0,
+          "explain": "Patterns across games show your real weaknesses. Training them directly is the fastest way to improve.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s7u08-l3-e5",
+          "type": "quiz",
+          "prompt": "Right after a game you have ten minutes.",
+          "question": "What is worth writing down?",
+          "choices": [
+            "Only the result",
+            "The moments you were unsure, and the lines you calculated",
+            "Your rating change"
+          ],
+          "answer": 1,
+          "explain": "Your thoughts fade within hours. Written down, they turn a review into a talk with yourself during the game.",
+          "pattern": "review-own-game"
+        },
+        {
+          "id": "s7u08-l3-e6",
+          "type": "quiz",
+          "prompt": "A good review should change something.",
+          "question": "What should it lead to?",
+          "choices": [
+            "A new opening every week",
+            "Nothing: the game is over",
+            "An update to your repertoire file and one clear thing to train"
+          ],
+          "answer": 2,
+          "explain": "Close the loop: fix the opening line, and pick one skill to work on before the next game.",
+          "pattern": "review-own-game"
+        }
+      ]
+    },
+    {
+      "id": "s7u08-l4",
+      "title": "Training routines",
+      "goal": "Build a balanced week of calculation, endgames, classic games and serious play.",
+      "intro": "Strong players train on purpose. Different kinds of work build different skills, so they mix them.",
+      "exercises": [
+        {
+          "id": "s7u08-l4-e1",
+          "type": "show",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "prompt": "A balanced week mixes calculation, endgames, openings, strong games from the past, and serious games of your own."
+        },
+        {
+          "id": "s7u08-l4-e2",
+          "type": "quiz",
+          "prompt": "Calculation is a skill you can train.",
+          "question": "How do strong players usually train it?",
+          "choices": [
+            "Solve hard positions without moving the pieces, and write the full line before checking",
+            "Play lots of one-minute games",
+            "Look at the answer after ten seconds"
+          ],
+          "answer": 0,
+          "explain": "Holding a line in your head, then checking it, is the exact skill you need at the board.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l4-e3",
+          "type": "quiz",
+          "prompt": "You want endgame study to stick.",
+          "question": "What works best?",
+          "choices": [
+            "Read about each ending once",
+            "Learn the key positions, then play them out against an engine or a friend",
+            "Skip endgames: games end earlier"
+          ],
+          "answer": 1,
+          "explain": "Knowing a position and being able to win it under pressure are different. Playing it out joins the two.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l4-e4",
+          "type": "quiz",
+          "prompt": "Replaying classic games while guessing each move.",
+          "question": "What does it mainly train?",
+          "choices": [
+            "Plans and judgment, by comparing your choice with a strong player's",
+            "Memory for whole games",
+            "Speed"
+          ],
+          "answer": 0,
+          "explain": "Each mismatch asks you why the strong player chose differently. That question is where judgment grows.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l4-e5",
+          "type": "quiz",
+          "prompt": "You have about an hour a day.",
+          "question": "Which plan is the most balanced?",
+          "choices": [
+            "Openings every day",
+            "Only fast online games",
+            "Some calculation, some endgames or classics, and a slow game with a review each week"
+          ],
+          "answer": 2,
+          "explain": "Mixing kinds of work keeps every skill growing. Serious games show which skill needs the most work next.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l4-e6",
+          "type": "quiz",
+          "prompt": "Puzzles are fun, but slow games take time.",
+          "question": "Why do slow games still matter?",
+          "choices": [
+            "You practise real thinking under real pressure, and get games worth reviewing",
+            "They don't: puzzles are enough",
+            "Because fast games are harmful"
+          ],
+          "answer": 0,
+          "explain": "Puzzles tell you a tactic exists. A real game makes you find the moments yourself, which is the harder skill.",
+          "pattern": "preparation"
+        }
+      ]
+    },
+    {
+      "id": "s7u08-l5",
+      "title": "Rest and tournament play",
+      "goal": "Look after your energy so your chess can show up on the day.",
+      "intro": "Chess is played by a tired human. Sleep, food and a calm routine are part of your preparation too.",
+      "exercises": [
+        {
+          "id": "s7u08-l5-e1",
+          "type": "show",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "Between rounds: eat, rest, take a short walk, and look briefly at your next opponent. Save deep analysis for after the event."
+        },
+        {
+          "id": "s7u08-l5-e2",
+          "type": "quiz",
+          "prompt": "You lost a painful game in round 3 of 7.",
+          "question": "What is the best plan for the evening?",
+          "choices": [
+            "Analyse it for hours",
+            "Note the key moment briefly, then rest and prepare for the next round",
+            "Play blitz online until late"
+          ],
+          "answer": 1,
+          "explain": "The next round matters more now. The full review can wait until the tournament is over.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l5-e3",
+          "type": "quiz",
+          "prompt": "It's move 35 of a long game and your focus is slipping.",
+          "question": "What helps?",
+          "choices": [
+            "Play faster to get it over with",
+            "Pause, breathe, drink water, then check every threat again",
+            "Offer a draw in a good position"
+          ],
+          "answer": 1,
+          "explain": "A short reset costs a minute. A blunder from a tired head costs the game.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l5-e4",
+          "type": "quiz",
+          "prompt": "The night before a tournament day.",
+          "question": "What helps your play most?",
+          "choices": [
+            "A normal night's sleep and regular meals",
+            "Studying late into the night",
+            "Skipping meals to stay sharp"
+          ],
+          "answer": 0,
+          "explain": "A rested brain calculates better than a stuffed one. Last-minute study rarely shows up at the board.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l5-e5",
+          "type": "quiz",
+          "prompt": "Your opponent is short of time; you are not.",
+          "question": "What is a sound approach?",
+          "choices": [
+            "Make wild sacrifices to confuse them",
+            "Play as fast as they do",
+            "Keep your position safe, make useful moves and use your own time well"
+          ],
+          "answer": 2,
+          "explain": "Their clock is already their problem. Don't hand them simple tactics by rushing.",
+          "pattern": "preparation"
+        },
+        {
+          "id": "s7u08-l5-e6",
+          "type": "quiz",
+          "prompt": "The tournament is over.",
+          "question": "How should you judge it?",
+          "choices": [
+            "By the quality of your decisions and what you learned, not only the score",
+            "Only by your rating change",
+            "By how quickly you played"
+          ],
+          "answer": 0,
+          "explain": "Results swing with luck and form. Better decisions and lessons learned are what lift your play over time.",
+          "pattern": "preparation"
+        }
+      ]
+    }
+  ]
+}

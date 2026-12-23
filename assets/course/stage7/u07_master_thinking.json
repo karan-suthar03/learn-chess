@@ -1,0 +1,477 @@
+{
+  "id": "s7u07",
+  "title": "Master thinking",
+  "subtitle": "Prophylaxis, dynamics and the exchange sacrifice",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s7u07-l1",
+      "title": "Prophylaxis at depth",
+      "goal": "Ask what your opponent wants, then stop it before it becomes a threat.",
+      "intro": "At master level prophylaxis looks a few moves ahead: not only what your opponent threatens now, but what they are building towards.",
+      "exercises": [
+        {
+          "id": "s7u07-l1-e1",
+          "type": "show",
+          "fen": "r4rk1/pbq2ppp/1p1bpn2/2pp4/3P4/2PBP3/PPQN1PPP/R1B2RK1 w - - 0 1",
+          "prompt": "Black's queen and bishop both aim at h2, and the knight on f6 could join. Before your own plan, ask what Black wants.",
+          "arrows": [
+            [
+              "c7",
+              "h2",
+              "bad"
+            ],
+            [
+              "d6",
+              "h2",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s7u07-l1-e2",
+          "type": "quiz",
+          "fen": "r4rk1/pbq2ppp/1p1bpn2/2pp4/3P4/2PBP3/PPQN1PPP/R1B2RK1 w - - 0 1",
+          "prompt": "White would like to play b3 and Bb2.",
+          "question": "What would Black answer to b3?",
+          "choices": [
+            "...e5, opening the centre",
+            "...Bxh2+, winning a pawn with check",
+            "...a5, attacking b3"
+          ],
+          "answer": 1,
+          "explain": "After b3, the bishop takes on h2 with check and White's king is exposed. White's own plan has to wait one move.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s7u07-l1-e3",
+          "type": "quiz",
+          "fen": "r4rk1/pbq2ppp/1p1bpn2/2pp4/3P4/2PBP3/PPQN1PPP/R1B2RK1 w - - 0 1",
+          "prompt": "You know Black's idea now.",
+          "question": "Which move deals with it?",
+          "choices": [
+            "b3",
+            "Nf3"
+          ],
+          "answer": 1,
+          "explain": "Nf3 guards h2 and brings a piece towards the king. After b3, ...Bxh2+ wins a pawn.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s7u07-l1-e4",
+          "type": "quiz",
+          "prompt": "Strong players ask a second question after \"what does my opponent want?\"",
+          "question": "Which one?",
+          "choices": [
+            "How can I trade queens fastest?",
+            "Where will their pieces stand best in a few moves, and can I stop that now?",
+            "Which of my pieces looks nicest?"
+          ],
+          "answer": 1,
+          "explain": "Plans take several moves. Spotting the square a piece is heading for lets you close it with one calm move.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s7u07-l1-e5",
+          "type": "quiz",
+          "prompt": "Your opponent has no threat right now.",
+          "question": "When does a prophylactic move make sense?",
+          "choices": [
+            "On every single move",
+            "Never: it is too passive",
+            "When their best plan is clear and your move stops it at little cost"
+          ],
+          "answer": 2,
+          "explain": "Prophylaxis is a trade: one tempo for taking away their best idea. It pays when the idea is real and the cost is small.",
+          "pattern": "prophylaxis"
+        }
+      ]
+    },
+    {
+      "id": "s7u07-l2",
+      "title": "Dynamic and static advantages",
+      "goal": "Use a dynamic advantage before it fades; keep a static one for later.",
+      "intro": "Some advantages last, like better pawns or extra material. Others fade if you wait, like a lead in development. Knowing which you have tells you how fast to play.",
+      "exercises": [
+        {
+          "id": "s7u07-l2-e1",
+          "type": "show",
+          "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
+          "prompt": "Static: better pawns, a weak square, an extra pawn. They last. Dynamic: a lead in development, the initiative. They fade."
+        },
+        {
+          "id": "s7u07-l2-e2",
+          "type": "quiz",
+          "prompt": "Sort the advantages.",
+          "question": "Which of these is a static advantage?",
+          "choices": [
+            "A lead in development",
+            "Your opponent's king stuck in the centre",
+            "A healthier pawn structure"
+          ],
+          "answer": 2,
+          "explain": "Pawn structure changes slowly, so it is still there in twenty moves. The other two can vanish after a few accurate moves.",
+          "pattern": "dynamic-advantage"
+        },
+        {
+          "id": "s7u07-l2-e3",
+          "type": "quiz",
+          "prompt": "You lead in development, but your opponent will castle next move.",
+          "question": "What does that suggest?",
+          "choices": [
+            "Act now, even at some cost, before the lead disappears",
+            "Improve slowly: the lead will last",
+            "Trade queens at once"
+          ],
+          "answer": 0,
+          "explain": "A lead in development is worth most while the enemy king is in the centre. Once it castles, much of your edge is gone.",
+          "pattern": "dynamic-advantage"
+        },
+        {
+          "id": "s7u07-l2-e4",
+          "type": "guessMove",
+          "fen": "rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7",
+          "prompt": "Morphy v Duke Karl of Brunswick and Count Isouard, Paris 1858. Guess White's moves.",
+          "side": "white",
+          "game": [
+            "f3b3",
+            "d8e7",
+            "b1c3",
+            "c7c6",
+            "c1g5",
+            "b7b5",
+            "c3b5",
+            "c6b5",
+            "c4b5",
+            "b8d7",
+            "e1c1",
+            "a8d8",
+            "d1d7",
+            "d8d7",
+            "h1d1",
+            "e7e6",
+            "b5d7",
+            "f6d7",
+            "b3b8",
+            "d7b8",
+            "d1d8"
+          ],
+          "think": 10,
+          "notes": {
+            "0": "The queen hits b7 and f7 at once, with the bishop on c4 helping against f7.",
+            "1": "Black guards f7 but the queen now blocks the bishop on f8.",
+            "2": "Morphy keeps developing rather than grabbing the b7 pawn.",
+            "4": "Another piece joins with gain of time, pinning the knight to the queen.",
+            "6": "A knight for two pawns, to tear open the lines to Black's king.",
+            "8": "Check, and the knight that blocks it on d7 will be pinned.",
+            "10": "Castling brings the rook to the open d-file in one move.",
+            "12": "A whole rook for a knight, to keep Black tied up and the lines open.",
+            "14": "The last white piece joins the attack on the pinned rook.",
+            "16": "Bishop takes rook with check. The knight that takes back will be dragged away next.",
+            "18": "The queen goes too, pulling the last defender away from d8.",
+            "20": "Mate. Every white piece played its part; several black pieces never moved."
+          },
+          "accept": {
+            "12": [
+              "b5d7"
+            ]
+          },
+          "explain": "Black lost time with the queen and never castled. Morphy turned his lead in development into an attack before it faded.",
+          "pattern": "dynamic-advantage"
+        },
+        {
+          "id": "s7u07-l2-e5",
+          "type": "quiz",
+          "prompt": "You have the bishop pair and better pawns; your opponent has a short-lived initiative.",
+          "question": "What is the usual plan?",
+          "choices": [
+            "Attack at once, whatever it costs",
+            "Give back material to win the initiative",
+            "Calm the initiative first; your lasting edge will still be there"
+          ],
+          "answer": 2,
+          "explain": "When your trumps are static, time is on your side. Defuse the threats first, then use the edge at your own pace.",
+          "pattern": "dynamic-advantage"
+        }
+      ]
+    },
+    {
+      "id": "s7u07-l3",
+      "title": "The exchange sacrifice",
+      "goal": "Know when a rook is worth giving for a minor piece.",
+      "intro": "Giving a rook for a bishop or knight is called giving up the exchange. Strong players do it when what they get lasts longer than the material.",
+      "exercises": [
+        {
+          "id": "s7u07-l3-e1",
+          "type": "show",
+          "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
+          "prompt": "Here Morphy played Rxd7, a rook for a knight. Black's pieces stay pinned and the other white rook comes to d1 at once.",
+          "arrows": [
+            [
+              "d1",
+              "d7",
+              "good"
+            ],
+            [
+              "h1",
+              "d1"
+            ]
+          ]
+        },
+        {
+          "id": "s7u07-l3-e2",
+          "type": "findMove",
+          "fen": "4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2K4R w k - 0 14",
+          "prompt": "Black has just taken back on d7. Find the move that keeps the pressure on the pin.",
+          "solutions": [
+            "h1d1"
+          ],
+          "hints": [
+            "Which white piece is not yet in the game?",
+            "How many times can you attack the pinned rook?"
+          ],
+          "explain": "Rd1 brings the last piece into play. The rook on d7 is pinned and attacked twice, and Black has no time to untangle.",
+          "pattern": "exchange-sacrifice"
+        },
+        {
+          "id": "s7u07-l3-e3",
+          "type": "show",
+          "fen": "2r2rk1/pp1bppbp/3p1np1/q7/3BP3/2N2P2/PPPQ2PP/2KR1B1R b - - 0 1",
+          "prompt": "A typical Sicilian idea is ...Rxc3: a rook for the knight. After bxc3, the pawns in front of White's king are broken.",
+          "arrows": [
+            [
+              "c8",
+              "c3"
+            ]
+          ]
+        },
+        {
+          "id": "s7u07-l3-e4",
+          "type": "quiz",
+          "fen": "2r2rk1/pp1bppbp/3p1np1/q7/3BP3/2N2P2/PPPQ2PP/2KR1B1R b - - 0 1",
+          "prompt": "Black gives a rook for the knight on c3 and White takes back with the b-pawn.",
+          "question": "What has Black gained for the material?",
+          "choices": [
+            "Broken pawns in front of White's king, which can last all game",
+            "An extra rook",
+            "Nothing at all"
+          ],
+          "answer": 0,
+          "explain": "Material is only one way to measure a position. Doubled, open pawns around a king don't heal, so the gain lasts.",
+          "pattern": "exchange-sacrifice"
+        },
+        {
+          "id": "s7u07-l3-e5",
+          "type": "quiz",
+          "prompt": "When you give up the exchange, you hope for something that lasts.",
+          "question": "When is it usually worth it?",
+          "choices": [
+            "Whenever you are bored",
+            "When you get a pawn or two plus a lasting edge, like a dominant piece or wrecked enemy pawns",
+            "Only when it wins at once"
+          ],
+          "answer": 1,
+          "explain": "A rook needs open lines to show its strength. If it has none and your minor piece rules the board, the rook may not be worth more.",
+          "pattern": "exchange-sacrifice"
+        },
+        {
+          "id": "s7u07-l3-e6",
+          "type": "quiz",
+          "prompt": "A knight sits on a central square no pawn can attack. The enemy rook has no open file.",
+          "question": "Which piece is often the stronger?",
+          "choices": [
+            "Often the knight",
+            "Always the rook",
+            "They are always equal"
+          ],
+          "answer": 0,
+          "explain": "Piece values are a guide, not a law. Activity decides: a strong knight can outplay a rook with nothing to do.",
+          "pattern": "exchange-sacrifice"
+        }
+      ]
+    },
+    {
+      "id": "s7u07-l4",
+      "title": "Changing the pawn structure",
+      "goal": "Before you push or trade a pawn, ask who the new structure helps.",
+      "intro": "A pawn move can never be taken back. Every break, trade or advance changes which pieces are good and which plans work.",
+      "exercises": [
+        {
+          "id": "s7u07-l4-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8",
+          "prompt": "Pawns decide where pieces stand well. Change the structure only when the new one suits your pieces better."
+        },
+        {
+          "id": "s7u07-l4-e2",
+          "type": "quiz",
+          "prompt": "You have the bishop pair.",
+          "question": "Which kind of position suits it?",
+          "choices": [
+            "Closed and locked",
+            "Open, with pawns traded",
+            "It makes no difference"
+          ],
+          "answer": 1,
+          "explain": "Bishops need long open diagonals. Trading pawns opens them, so the side with the bishops usually wants lines opened.",
+          "pattern": "structure-change"
+        },
+        {
+          "id": "s7u07-l4-e3",
+          "type": "quiz",
+          "prompt": "You are behind in development.",
+          "question": "Should you open the position with a pawn break?",
+          "choices": [
+            "Usually not yet: open lines help the side with more pieces out",
+            "Yes, at once",
+            "Only on the side where you are weaker"
+          ],
+          "answer": 0,
+          "explain": "Opening the game gives scope to pieces that are already out. Finish your development first, then open up.",
+          "pattern": "structure-change"
+        },
+        {
+          "id": "s7u07-l4-e4",
+          "type": "quiz",
+          "prompt": "Your opponent's bishop is hemmed in by its own pawns.",
+          "question": "Which change would you avoid?",
+          "choices": [
+            "Keeping those pawns fixed",
+            "Trades that free those pawns and let the bishop breathe",
+            "Putting your pieces on squares the bishop can't reach"
+          ],
+          "answer": 1,
+          "explain": "A bad bishop stays bad as long as its pawns stay put. Don't help your opponent fix their worst piece.",
+          "pattern": "structure-change"
+        },
+        {
+          "id": "s7u07-l4-e5",
+          "type": "findMove",
+          "fen": "rn3rk1/1p2qppp/p3b3/8/3P4/2NB4/PP1Q1PPP/R3R1K1 w - - 0 1",
+          "prompt": "White to move. Black's knight and rook are still at home. Open the game with a pawn move.",
+          "solutions": [
+            "d4d5"
+          ],
+          "hints": [
+            "Which black piece stands in front of the queen on the e-file?",
+            "Which pawn can attack it with gain of time?"
+          ],
+          "explain": "d5 hits the bishop, which can't leave e6 without dropping the queen. Black's undeveloped pieces can't help, so the pawn break wins material.",
+          "pattern": "structure-change"
+        },
+        {
+          "id": "s7u07-l4-e6",
+          "type": "quiz",
+          "prompt": "Your attack on one wing has stalled.",
+          "question": "Why might a pawn break in the centre help?",
+          "choices": [
+            "It always wins material",
+            "It makes your own king safer",
+            "It opens new lines for your pieces while the defenders are busy elsewhere"
+          ],
+          "answer": 2,
+          "explain": "Defenders gathered on one wing can't be everywhere. A central break can open a second front.",
+          "pattern": "structure-change"
+        }
+      ]
+    },
+    {
+      "id": "s7u07-l5",
+      "title": "Mixed review",
+      "goal": "Bring prophylaxis, dynamics, the exchange sacrifice and structure together.",
+      "intro": "A last round of master thinking. Take your time with each one.",
+      "exercises": [
+        {
+          "id": "s7u07-l5-e1",
+          "type": "quiz",
+          "fen": "r4rk1/pbq2ppp/1p1bpn2/2pp4/3P4/2PBP3/PPQN1PPP/R1B2RK1 w - - 0 1",
+          "prompt": "White to move. Black's pieces aim at h2.",
+          "question": "Which plan is careless here?",
+          "choices": [
+            "Nf3, guarding h2",
+            "b3 and Bb2, ignoring Black's idea"
+          ],
+          "answer": 1,
+          "explain": "Before your own plan, check theirs. After b3, ...Bxh2+ wins a pawn with check.",
+          "pattern": "prophylaxis",
+          "think": 20
+        },
+        {
+          "id": "s7u07-l5-e2",
+          "type": "findMove",
+          "fen": "4kb1r/p2r1ppp/4qn2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 2 15",
+          "prompt": "White to move. A rook is already gone. Keep the initiative with a forcing move.",
+          "solutions": [
+            "b5d7"
+          ],
+          "think": 30,
+          "hints": [
+            "Which capture comes with check?",
+            "What happens on the d-file once d7 is cleared?"
+          ],
+          "explain": "Bxd7+ clears the d-file with check. After Nxd7, Qb8+ and Rd8 is mate; other replies leave White far ahead.",
+          "pattern": "dynamic-advantage"
+        },
+        {
+          "id": "s7u07-l5-e3",
+          "type": "findMove",
+          "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "b3b8",
+            "d7b8",
+            "d1d8"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which check pulls the knight away from d7?"
+          ],
+          "explain": "Qb8+ forces Nxb8, and then Rd8 is mate. The black pieces that could guard d8 are all gone or blocked.",
+          "pattern": "dynamic-advantage"
+        },
+        {
+          "id": "s7u07-l5-e4",
+          "type": "quiz",
+          "prompt": "You are a pawn up with better pawns, but your opponent has some piece activity.",
+          "question": "Which advantage is on your side?",
+          "choices": [
+            "A static one: it lasts, so first calm their activity",
+            "A dynamic one: hurry",
+            "None"
+          ],
+          "answer": 0,
+          "explain": "Extra material and good pawns are static trumps. Neutralise the activity and they will still be there.",
+          "pattern": "dynamic-advantage"
+        },
+        {
+          "id": "s7u07-l5-e5",
+          "type": "quiz",
+          "prompt": "Your rook has no open file and your opponent has a knight on a strong outpost.",
+          "question": "What is worth considering?",
+          "choices": [
+            "Never giving the rook up",
+            "Giving the rook for the knight if you get a pawn and a better game",
+            "Offering a draw"
+          ],
+          "answer": 1,
+          "explain": "Without open lines a rook can be worth less than it looks. Removing a monster knight can change everything.",
+          "pattern": "exchange-sacrifice"
+        },
+        {
+          "id": "s7u07-l5-e6",
+          "type": "quiz",
+          "prompt": "You want to open the centre with a pawn break.",
+          "question": "What should you check first?",
+          "choices": [
+            "Whether your pieces are ready to use the open lines",
+            "Only that the pawn is defended",
+            "Nothing: breaks are always good"
+          ],
+          "answer": 0,
+          "explain": "Open lines help the side whose pieces are ready. If your opponent's pieces get there first, the break backfires.",
+          "pattern": "structure-change"
+        }
+      ]
+    }
+  ]
+}

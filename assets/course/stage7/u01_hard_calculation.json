@@ -1,0 +1,566 @@
+{
+  "id": "s7u01",
+  "title": "Hard calculation",
+  "subtitle": "Deep lines, false sacrifices and only moves",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "s7u01-l1",
+      "title": "Deep combinations",
+      "goal": "Calculate a forcing line to its very end before you touch a piece.",
+      "intro": "Master-level combinations run many moves deep. Take your time: find the forcing moves, picture every reply, and only move when you see the end.",
+      "exercises": [
+        {
+          "id": "s7u01-l1-e1",
+          "type": "show",
+          "fen": "r1b1k1nr/p2p1ppp/n2B4/1p1NPN1P/6P1/3P1Q2/P1P1K3/q5b1 w kq - 2 21",
+          "prompt": "Anderssen v Kieseritzky, London 1851. White has given up both rooks and a bishop. Every move from here must be forcing."
+        },
+        {
+          "id": "s7u01-l1-e2",
+          "type": "findMove",
+          "fen": "r1b1k1nr/p2p1ppp/n2B4/1p1NPN1P/6P1/3P1Q2/P1P1K3/q5b1 w kq - 2 21",
+          "prompt": "White to move. Mate in three.",
+          "line": [
+            "f5g7",
+            "e8d8",
+            "f3f6",
+            "g8f6",
+            "d6e7"
+          ],
+          "goal": "mate",
+          "think": 60,
+          "hints": [
+            "Which check also opens a line?",
+            "After the king goes to d8, which square must the knight on g8 guard?"
+          ],
+          "explain": "Nxg7+ drives the king to d8, the queen sacrifice on f6 pulls the knight away, and Be7 is mate. White's minor pieces do the rest.",
+          "pattern": "hard-calculation"
+        },
+        {
+          "id": "s7u01-l1-e3",
+          "type": "findMove",
+          "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+          "prompt": "Réti v Tartakower, Vienna 1910. White to move. Mate in three.",
+          "line": [
+            "d3d8",
+            "e8d8",
+            "d2g5",
+            "d8c7",
+            "g5d8"
+          ],
+          "goal": "mate",
+          "think": 60,
+          "hints": [
+            "The black king is still on its home square. Which check pulls it onto the d-file?",
+            "Then which bishop check follows?"
+          ],
+          "explain": "Qd8+ drags the king out. After Bg5+, the king can go to c7 for Bd8 mate, or to e8 for Rd8 mate.",
+          "pattern": "hard-calculation"
+        },
+        {
+          "id": "s7u01-l1-e4",
+          "type": "findMove",
+          "fen": "1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21",
+          "prompt": "Anderssen v Dufresne, Berlin 1852. White to move. Mate in four.",
+          "line": [
+            "a4d7",
+            "e8d7",
+            "d3f5",
+            "d7e8",
+            "f5d7",
+            "e8f8",
+            "a3e7"
+          ],
+          "goal": "mate",
+          "think": 120,
+          "hints": [
+            "Which piece can give itself up with check?",
+            "After Kxd7, how can the bishops keep checking?"
+          ],
+          "explain": "Qxd7+ Kxd7, then two bishop checks drive the king to f8, and Bxe7 is mate. The bishop on a3 waited the whole time.",
+          "pattern": "hard-calculation"
+        },
+        {
+          "id": "s7u01-l1-e5",
+          "type": "findMove",
+          "fen": "5rk1/1p1bqppp/8/8/8/6R1/PB3PPP/6K1 w - - 0 1",
+          "prompt": "White is a queen down. Find the line that wins it back with interest.",
+          "line": [
+            "g3g7",
+            "g8h8",
+            "g7f7",
+            "h8g8",
+            "f7e7"
+          ],
+          "think": 90,
+          "hints": [
+            "Which capture gives check?",
+            "When the rook moves off g7, what does the bishop on b2 see?"
+          ],
+          "explain": "Rxg7+ forces Kh8, Rxf7+ is a discovered check from the bishop on b2, and then the rook takes the queen. White ends two pawns up.",
+          "pattern": "hard-calculation"
+        },
+        {
+          "id": "s7u01-l1-e6",
+          "type": "findMove",
+          "fen": "rq3rk1/pp3ppp/8/3N3Q/8/5R2/PPP3PP/6K1 w - - 0 1",
+          "prompt": "White to move. Mate in three.",
+          "line": [
+            "d5e7",
+            "g8h8",
+            "h5h7",
+            "h8h7",
+            "f3h3"
+          ],
+          "goal": "mate",
+          "think": 60,
+          "hints": [
+            "Which knight check leaves the king one square?",
+            "Can you open the h-file for your rook with a sacrifice?"
+          ],
+          "explain": "Ne7+ forces Kh8, Qxh7+ Kxh7, and Rh3 is mate. The knight on e7 covers g8 and g6, so the king has nowhere to go.",
+          "pattern": "hard-calculation"
+        }
+      ]
+    },
+    {
+      "id": "s7u01-l2",
+      "title": "When the obvious move fails",
+      "goal": "Check the defender's best reply before you trust a tempting move.",
+      "intro": "Strong players don't only ask \"does my idea work?\" They ask \"what is the best answer to it?\" Many famous-looking sacrifices fail to one quiet reply.",
+      "exercises": [
+        {
+          "id": "s7u01-l2-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pp1nbppp/2n1p3/2ppP3/3P4/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 0 1",
+          "prompt": "The classic bishop sacrifice on h7 looks ready. But look at the bishop on e7: it guards g5.",
+          "arrows": [
+            [
+              "d3",
+              "h7",
+              "bad"
+            ],
+            [
+              "e7",
+              "g5"
+            ]
+          ]
+        },
+        {
+          "id": "s7u01-l2-e2",
+          "type": "quiz",
+          "fen": "r1bq1rk1/pp1nbppp/2n1p3/2ppP3/3P4/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 0 1",
+          "prompt": "White is thinking about Bxh7+.",
+          "question": "Does it work here?",
+          "choices": [
+            "Yes: after Kxh7, Ng5+ wins",
+            "No: after Kxh7 Ng5+, the bishop simply takes on g5",
+            "Yes, it at least draws"
+          ],
+          "answer": 1,
+          "explain": "With the bishop on e7 guarding g5, the knight check goes nowhere. White would just be a piece down.",
+          "pattern": "hard-calculation"
+        },
+        {
+          "id": "s7u01-l2-e3",
+          "type": "quiz",
+          "fen": "5rk1/1p1bqR1p/8/8/8/8/PB3PPP/6K1 w - - 1 3",
+          "prompt": "The windmill is turning: Black's king is on g8. White wants Rg7+ again.",
+          "question": "Is Rg7+ a good idea?",
+          "choices": [
+            "Yes, it collects more material",
+            "No: the queen on e7 takes the rook"
+          ],
+          "answer": 1,
+          "explain": "On g7 the rook is no longer safe: the queen on e7 can take it. Rxe7 at once wins the queen instead.",
+          "pattern": "hard-calculation"
+        },
+        {
+          "id": "s7u01-l2-e4",
+          "type": "quiz",
+          "fen": "8/2P5/8/8/3r4/8/2K5/k7 w - - 9 6",
+          "prompt": "White's pawn is about to promote. Calculate Black's reply to each choice.",
+          "question": "Which promotion wins?",
+          "choices": [
+            "A queen",
+            "A rook",
+            "A knight"
+          ],
+          "answer": 1,
+          "explain": "After c8=Q, Black plays Rc4+ and Qxc4 is stalemate. A rook avoids that, threatens Ra8 mate, and wins.",
+          "pattern": "underpromotion",
+          "think": 60
+        },
+        {
+          "id": "s7u01-l2-e5",
+          "type": "quiz",
+          "fen": "rnb1kb1r/pp3ppp/2p2n2/4q3/4N3/3Q4/PPPB1PPP/2KR1BNR b kq - 1 8",
+          "prompt": "Black to move. White's knight on e4 is attacked twice and defended only by the queen.",
+          "question": "Should Black take it?",
+          "choices": [
+            "Yes: a free knight",
+            "No: White has a forced mate"
+          ],
+          "answer": 1,
+          "explain": "After ...Nxe4, Qd8+ drags the king out, Bg5+ follows, and mate comes next move. Always ask what your opponent's most forcing reply is.",
+          "pattern": "hard-calculation"
+        }
+      ]
+    },
+    {
+      "id": "s7u01-l3",
+      "title": "Only moves in defence",
+      "goal": "When you are in trouble, look for the single move that holds.",
+      "intro": "Defending well means finding only moves: positions where every move but one loses. Start with checks, captures and stalemate ideas.",
+      "exercises": [
+        {
+          "id": "s7u01-l3-e1",
+          "type": "show",
+          "fen": "8/1b4pk/5p2/8/8/r7/1q4PP/3Q3K w - - 0 1",
+          "prompt": "White is a rook and a bishop down, and Black threatens Qxg2 mate. Lost positions often hide a draw: look at checks first.",
+          "arrows": [
+            [
+              "b2",
+              "g2",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s7u01-l3-e2",
+          "type": "findMove",
+          "fen": "8/1b4pk/5p2/8/8/r7/1q4PP/3Q3K w - - 0 1",
+          "prompt": "White to move. Save the game.",
+          "line": [
+            "d1h5",
+            "h7g8",
+            "h5e8",
+            "g8h7",
+            "e8h5"
+          ],
+          "think": 60,
+          "hints": [
+            "Which checks can your queen give?",
+            "From g8, can the king hide from a check on e8?"
+          ],
+          "explain": "Qh5+ and Qe8+ repeat forever: the king can only go between g8 and h7, and no black piece can block. A draw by perpetual check.",
+          "pattern": "only-move"
+        },
+        {
+          "id": "s7u01-l3-e3",
+          "type": "findMove",
+          "fen": "1r2k1r1/pbppRp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3R2K1 b - - 0 20",
+          "prompt": "Black to move. Taking the rook loses at once. Find the only defence.",
+          "solutions": [
+            "e8d8"
+          ],
+          "orientation": "black",
+          "think": 60,
+          "hints": [
+            "Which recapture opens the d7 square to the white queen?",
+            "Can the king step aside and keep its defenders where they are?"
+          ],
+          "explain": "Kd8 hits the rook and keeps the knight on c6. White still has threats, but no mate. After Nxe7 in the game, Qxd7+ led to mate in four.",
+          "pattern": "only-move"
+        },
+        {
+          "id": "s7u01-l3-e4",
+          "type": "findMove",
+          "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+          "prompt": "Réti, 1921. White to move and draw. The king looks too far from both pawns.",
+          "solutions": [
+            "h8g7"
+          ],
+          "think": 120,
+          "hints": [
+            "A king moving along a diagonal gets closer to two places at once.",
+            "Which square brings the king nearer to h5 and to c6 together?"
+          ],
+          "explain": "Kg7 heads for both jobs at once: chasing the h-pawn and supporting the c-pawn. One diagonal walk does two things.",
+          "pattern": "only-move"
+        },
+        {
+          "id": "s7u01-l3-e5",
+          "type": "quiz",
+          "prompt": "You are clearly lost.",
+          "question": "Which moves should you check first?",
+          "choices": [
+            "Checks, captures and moves that set up stalemate or perpetual check",
+            "Quiet moves that make the position tidy",
+            "Resigning"
+          ],
+          "answer": 0,
+          "explain": "In a lost position only forcing moves can change the result. Checks may give a perpetual, and few pieces left may mean stalemate tricks.",
+          "pattern": "only-move"
+        }
+      ]
+    },
+    {
+      "id": "s7u01-l4",
+      "title": "The long think",
+      "goal": "Spend real time on positions that need it, and calculate long lines with care.",
+      "intro": "Some positions deserve minutes, not seconds. In a long think, list the candidate moves, go through each line to the end, and check the final position twice.",
+      "exercises": [
+        {
+          "id": "s7u01-l4-e1",
+          "type": "show",
+          "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+          "prompt": "Saavedra, 1895. White's pawn is one step from queening, but the rook chases the king. Take your time with this one."
+        },
+        {
+          "id": "s7u01-l4-e2",
+          "type": "findMove",
+          "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+          "prompt": "White to move and win. Calculate the whole line.",
+          "line": [
+            "c6c7",
+            "d5d6",
+            "b6b5",
+            "d6d5",
+            "b5b4",
+            "d5d4",
+            "b4b3",
+            "d4d3",
+            "b3c2",
+            "d3d4",
+            "c7c8r",
+            "d4a4",
+            "c2b3"
+          ],
+          "think": 120,
+          "hints": [
+            "Push first: what does the rook do then?",
+            "Where can your king finally hide from the checks?",
+            "Before you promote, ask what Black's best answer is."
+          ],
+          "explain": "The king walks down to c2 to escape the checks. After ...Rd4, c8=R avoids the stalemate trick, and Kb3 wins the rook or mates.",
+          "pattern": "hard-calculation"
+        },
+        {
+          "id": "s7u01-l4-e3",
+          "type": "guessMove",
+          "fen": "r4rk1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3RK2R b K - 1 16",
+          "prompt": "D. Byrne v Fischer, New York 1956. You are Black. Guess each move.",
+          "side": "black",
+          "game": [
+            "f8e8",
+            "e1f1",
+            "g4e6",
+            "c5b6",
+            "e6c4",
+            "f1g1",
+            "c3e2",
+            "g1f1",
+            "e2d4",
+            "f1g1",
+            "d4e2",
+            "g1f1",
+            "e2c3",
+            "f1g1",
+            "a7b6"
+          ],
+          "think": 10,
+          "notes": {
+            "0": "Check first: the king loses the right to castle.",
+            "2": "Black offers the queen. In return Black's pieces will hunt the king.",
+            "4": "Check, and the knight is ready to start a series of discovered checks.",
+            "6": "Check from the knight while the bishop on c4 keeps the king boxed in.",
+            "8": "The knight grabs a pawn with a discovered check from the bishop.",
+            "12": "Another discovered check, and now the knight attacks the rook on d1.",
+            "14": "Black takes back the bishop. Black has two bishops and pawns for the queen, and the rook on d1 is still hanging."
+          },
+          "explain": "Fischer gave the queen because every following move was a check or a threat. Long forcing sequences let you see far.",
+          "pattern": "hard-calculation"
+        },
+        {
+          "id": "s7u01-l4-e4",
+          "type": "show",
+          "fen": "r4rk1/1b2bppp/ppq1p3/2ppB2n/5P2/1P1BP3/P1PPQ1PP/R4RK1 w - - 0 15",
+          "prompt": "Lasker v Bauer, Amsterdam 1889. White played Bxh7+, then Qxh5+ and Bxg7: both bishops given up to strip Black's king.",
+          "arrows": [
+            [
+              "d3",
+              "h7",
+              "good"
+            ],
+            [
+              "e5",
+              "g7",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s7u01-l4-e5",
+          "type": "guessMove",
+          "fen": "r4r2/1b2bpk1/ppq1p3/2pp3Q/5P2/1P2P3/P1PP2PP/R4RK1 w - - 0 18",
+          "prompt": "Lasker v Bauer: both bishops are gone. You are White. Guess each move.",
+          "side": "white",
+          "game": [
+            "h5g4",
+            "g7h7",
+            "f1f3",
+            "e6e5",
+            "f3h3",
+            "c6h6",
+            "h3h6",
+            "h7h6",
+            "g4d7",
+            "e7f6",
+            "d7b7"
+          ],
+          "think": 10,
+          "notes": {
+            "0": "Check, keeping the king in the open.",
+            "2": "The rook heads for h3 to give mate. Black must find a way to block.",
+            "4": "Check on the h-file. The queen has to block, and it will be lost.",
+            "8": "A fork: the queen hits both black bishops.",
+            "10": "White wins a bishop and keeps a clear material edge."
+          },
+          "explain": "The sacrifices only worked because the rook could join through f3. Lasker had calculated the whole idea before giving the first bishop.",
+          "pattern": "hard-calculation"
+        }
+      ]
+    },
+    {
+      "id": "s7u01-l5",
+      "title": "Mixed review",
+      "goal": "Calculate deep lines, spot false sacrifices and find only moves, some from memory.",
+      "intro": "A final mix. Some positions disappear after a few seconds: hold the board in your head and calculate from memory.",
+      "exercises": [
+        {
+          "id": "s7u01-l5-e1",
+          "type": "findMove",
+          "fen": "rq3rk1/pp3ppp/8/3N3Q/8/5R2/PPP3PP/6K1 w - - 0 1",
+          "prompt": "Look closely. When the pieces fade, find mate in three.",
+          "line": [
+            "d5e7",
+            "g8h8",
+            "h5h7",
+            "h8h7",
+            "f3h3"
+          ],
+          "goal": "mate",
+          "blind": {
+            "showFor": 10
+          },
+          "think": 30,
+          "hints": [
+            "Start with the knight check.",
+            "Then open the h-file for the rook."
+          ],
+          "explain": "Ne7+ Kh8, Qxh7+ Kxh7 and Rh3 is mate. Holding the board in your head is part of deep calculation.",
+          "pattern": "hard-calculation"
+        },
+        {
+          "id": "s7u01-l5-e2",
+          "type": "findMove",
+          "fen": "8/1b4pk/5p2/8/8/r7/1q4PP/3Q3K w - - 0 1",
+          "prompt": "White to move. Save the game, then keep it saved.",
+          "line": [
+            "d1h5",
+            "h7g8",
+            "h5e8",
+            "g8h7",
+            "e8h5"
+          ],
+          "blind": {
+            "showFor": 10
+          },
+          "hints": [
+            "Which squares give check and keep giving check?"
+          ],
+          "explain": "The queen checks from h5 and e8 again and again. Black can't block, so it is a draw.",
+          "pattern": "only-move"
+        },
+        {
+          "id": "s7u01-l5-e3",
+          "type": "quiz",
+          "fen": "rnb1kb1r/pp3ppp/2p2n2/4q3/4N3/3Q4/PPPB1PPP/2KR1BNR b kq - 1 8",
+          "prompt": "Black to move. Taking the knight on e4 is tempting.",
+          "question": "What is the problem with ...Nxe4?",
+          "choices": [
+            "Nothing: it wins a piece",
+            "Qd8+ Kxd8 and Bg5+ give mate"
+          ],
+          "answer": 1,
+          "explain": "The queen sacrifice drags the king onto the d-file, and the bishop and rook finish. Always check the most forcing reply.",
+          "pattern": "hard-calculation",
+          "think": 30
+        },
+        {
+          "id": "s7u01-l5-e4",
+          "type": "guessMove",
+          "fen": "r3k2r/pp1qn1pp/2p2p2/8/3P4/5N2/PP2QPPP/2R1R1K1 w kq - 0 17",
+          "prompt": "Steinitz v von Bardeleben, Hastings 1895. You are White. Guess each move.",
+          "side": "white",
+          "game": [
+            "d4d5",
+            "c6d5",
+            "f3d4",
+            "e8f7",
+            "d4e6",
+            "h8c8",
+            "e2g4",
+            "g7g6",
+            "e6g5",
+            "f7e8",
+            "e1e7",
+            "e8f8",
+            "e7f7",
+            "f8g8",
+            "f7g7",
+            "g8h8",
+            "g7h7"
+          ],
+          "think": 10,
+          "notes": {
+            "0": "A pawn is given to open lines while Black's king is still in the centre.",
+            "4": "The knight lands on e6, a square deep in Black's camp.",
+            "6": "The queen eyes g7 and keeps the knight supported.",
+            "10": "The rook is given up. Black can't take it: every capture loses to checks.",
+            "12": "The rook keeps checking, and taking it still loses.",
+            "16": "White now has a forced mate. The rook still can't be taken."
+          },
+          "explain": "Steinitz kept his rook checking on the seventh row. Every capture of it would have run into new checks or lost the queen.",
+          "pattern": "hard-calculation"
+        },
+        {
+          "id": "s7u01-l5-e5",
+          "type": "quiz",
+          "fen": "8/2P5/8/8/3r4/8/2K5/k7 w - - 9 6",
+          "prompt": "Which promotion wins here?",
+          "question": "Calculate the stalemate trick before you choose.",
+          "choices": [
+            "Rook",
+            "Queen",
+            "Bishop"
+          ],
+          "answer": 0,
+          "explain": "c8=Q? Rc4+ and Qxc4 is stalemate. c8=R threatens Ra8 mate and wins.",
+          "pattern": "underpromotion",
+          "blind": {
+            "showFor": 8
+          }
+        },
+        {
+          "id": "s7u01-l5-e6",
+          "type": "findMove",
+          "fen": "1r2k1r1/pbppRp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3R2K1 b - - 0 20",
+          "prompt": "Black to move. One move holds; the natural capture loses.",
+          "solutions": [
+            "e8d8"
+          ],
+          "orientation": "black",
+          "think": 30,
+          "hints": [
+            "Which capture would open d7 for White's queen?"
+          ],
+          "explain": "Kd8 is the only defence. Nxe7 lets Qxd7+ start a mating attack.",
+          "pattern": "only-move"
+        }
+      ]
+    }
+  ]
+}
