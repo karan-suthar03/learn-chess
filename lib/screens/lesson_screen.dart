@@ -670,7 +670,6 @@ class _LessonScreenState extends State<LessonScreen> {
       _checking = false;
       _pos = before.play(game);
       _lastMove = game;
-      _marks = {m.to: MarkKind.bad};
       _arrows = [
         BoardArrow(m.from, m.to, kind: MarkKind.bad),
         BoardArrow(game.from, game.to, kind: MarkKind.good),
@@ -1066,7 +1065,10 @@ class _LessonScreenState extends State<LessonScreen> {
               ? (e.prompt.isEmpty ? e.question! : '${e.prompt} ${e.question}')
               : e.prompt,
           mood: mood,
-          secondary: e.type == ExerciseType.guessMove ? _note : _hintText,
+          secondary: e.type == ExerciseType.guessMove
+              // In the review panel the note is part of the feedback.
+              ? (_phase == _Phase.review ? null : _note)
+              : _hintText,
         ),
         ..._toolsUnderHeader(),
       ],
@@ -1380,7 +1382,9 @@ class _LessonScreenState extends State<LessonScreen> {
       title: 'Think first',
       body: guess
           ? 'What would you play here? Work it out before you touch a piece.'
-          : 'Work it out in your head. The board wakes up when you are ready.',
+          : _ex.type == ExerciseType.quiz
+              ? 'Work it out in your head. The answers open when you are ready.'
+              : 'Work it out in your head. The board wakes up when you are ready.',
       actionLabel: 'Ready',
       onAction: _endThink,
       onDone: _endThink,

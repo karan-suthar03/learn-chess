@@ -253,6 +253,7 @@ class _MovesReadAloudState extends State<MovesReadAloud>
                     style: TextButton.styleFrom(
                       foregroundColor: p.inkSoft,
                       visualDensity: VisualDensity.compact,
+                      textStyle: context.text.labelMedium,
                     ),
                     icon: const Icon(Icons.replay_rounded, size: 18),
                     label: const Text('Read again'),
