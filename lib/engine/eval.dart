@@ -212,6 +212,27 @@ int evaluate(EngineBoard b) {
   // Insufficient material: no pawns and at most a minor piece each.
   if (pawnsW == 0 && pawnsB == 0 && matW <= 330 && matB <= 330) return 0;
 
+  // Bishop and rook pawn(s) against a lone king: a draw when the bishop
+  // can't control the promotion corner and the defending king is there.
+  if (bishopsW > 0 &&
+      knightsW == 0 &&
+      heavyW == 0 &&
+      pawnsW > 0 &&
+      matB == 0 &&
+      pawnsB == 0 &&
+      _wrongBishopDraw(sq, b.kingSq[1], true)) {
+    return 0;
+  }
+  if (bishopsB > 0 &&
+      knightsB == 0 &&
+      heavyB == 0 &&
+      pawnsB > 0 &&
+      matW == 0 &&
+      pawnsW == 0 &&
+      _wrongBishopDraw(sq, b.kingSq[0], false)) {
+    return 0;
+  }
+
   // King and pawn against king: known exactly.
   final kpkBonus = matW == 0 && matB == 0 && pawnsW + pawnsB == 1
       ? _kpk(b, lastPawn, pawnsW == 1)
@@ -303,6 +324,35 @@ int evaluate(EngineBoard b) {
 
   score += kpkBonus ?? 0;
   return (b.side == 0 ? score : -score) + 10; // small tempo bonus
+}
+
+/// For king, bishop(s) and pawns against a lone king: true when every pawn
+/// of the strong side ([white]) is on the same rook file, no bishop stands on
+/// the colour of the promotion square, and the defending king [weakK] stands
+/// on or next to that square. The defender then just shuffles in the corner.
+bool _wrongBishopDraw(Int8List sq, int weakK, bool white) {
+  if (weakK < 0) return false;
+  final pawn = white ? kPawn : -kPawn;
+  final bishop = white ? kBishop : -kBishop;
+  var file = -1;
+  for (var s = 0; s < 64; s++) {
+    final q = sq[s];
+    if (q == pawn) {
+      final f = s & 7;
+      if (f != 0 && f != 7) return false;
+      if (file >= 0 && f != file) return false;
+      file = f;
+    }
+  }
+  if (file < 0) return false;
+  final promo = white ? 56 + file : file;
+  final promoDark = ((promo & 7) + (promo >> 3)) % 2 == 0;
+  for (var s = 0; s < 64; s++) {
+    if (sq[s] != bishop) continue;
+    final dark = ((s & 7) + (s >> 3)) % 2 == 0;
+    if (dark == promoDark) return false;
+  }
+  return _chebyshev(weakK, promo) <= 1;
 }
 
 /// For king and pawn against king: 0 if drawn, else a bonus (from White's
