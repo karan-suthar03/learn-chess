@@ -1,0 +1,399 @@
+{
+  "id": "s5u08",
+  "title": "Two weaknesses",
+  "subtitle": "Stretch the defence until it breaks",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "s5u08-l1",
+      "title": "The principle of two weaknesses",
+      "goal": "Attack two weaknesses far apart; the defender can't guard both.",
+      "intro": "One weakness can usually be defended. Two weaknesses, far apart, often can't. This is called the principle of two weaknesses.",
+      "exercises": [
+        {
+          "id": "s5u08-l1-e1",
+          "type": "show",
+          "fen": "3r2k1/5ppp/8/p3p3/P7/4P1P1/4KP1P/2R5 w - - 0 1",
+          "prompt": "Black's pawns on a5 and e5 stand alone: no pawn protects them. They are weaknesses, and they are far apart.",
+          "highlights": [
+            {
+              "square": "a5",
+              "kind": "bad"
+            },
+            {
+              "square": "e5",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s5u08-l1-e2",
+          "type": "tapSquare",
+          "fen": "3r2k1/5ppp/8/p3p3/P7/4P1P1/4KP1P/2R5 w - - 0 1",
+          "prompt": "Tap both black pawns that no pawn guards right now.",
+          "squares": [
+            "a5",
+            "e5"
+          ],
+          "goal": "all",
+          "hints": [
+            "Which black pawns have no black pawn on a file next to them?"
+          ],
+          "explain": "No pawn guards a5 or e5, so only pieces can defend them, and pieces can't be everywhere.",
+          "pattern": "two-weaknesses"
+        },
+        {
+          "id": "s5u08-l1-e3",
+          "type": "findMove",
+          "fen": "3r2k1/5ppp/8/p3p3/P7/4P1P1/4KP1P/2R5 w - - 0 1",
+          "prompt": "Hit both weaknesses at once.",
+          "solutions": [
+            "c1c5"
+          ],
+          "hints": [
+            "Which row are both weak pawns on?",
+            "Where can your rook see along that row?"
+          ],
+          "explain": "Rc5 attacks a5 and e5 together. Black can guard one, and the other falls.",
+          "pattern": "two-weaknesses"
+        },
+        {
+          "id": "s5u08-l1-e4",
+          "type": "quiz",
+          "prompt": "Think about the defender's pieces.",
+          "question": "Why is a second weakness so important?",
+          "choices": [
+            "The defender can't guard two targets far apart at once",
+            "Two weaknesses count as an extra piece",
+            "It always forces a quick mate"
+          ],
+          "answer": 0,
+          "explain": "Defending pieces can't be in two places. When they rush to one side, the other side gives way.",
+          "pattern": "two-weaknesses"
+        },
+        {
+          "id": "s5u08-l1-e5",
+          "type": "findMove",
+          "fen": "1k2r3/ppp5/8/3p3p/7P/1P1P4/P1PK4/5R2 w - - 0 1",
+          "prompt": "Same idea, other side of the board.",
+          "solutions": [
+            "f1f5"
+          ],
+          "hints": [
+            "Find the row both weak pawns share."
+          ],
+          "explain": "Rf5 attacks d5 and h5 together. Black can't hold both pawns.",
+          "pattern": "two-weaknesses"
+        }
+      ]
+    },
+    {
+      "id": "s5u08-l2",
+      "title": "Improve your worst piece",
+      "goal": "Find the piece that does the least, and give it a better job.",
+      "intro": "When there is no tactic and no urgent threat, ask a simple question: which of my pieces does the least? Then improve it.",
+      "exercises": [
+        {
+          "id": "s5u08-l2-e1",
+          "type": "show",
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/P1P2N2/1P3PPP/RNBQKB1R b KQkq - 0 6",
+          "prompt": "A French Defence. Black's own pawns on e6 and d5 block the c8-bishop. Such a piece is often the worst one.",
+          "highlights": [
+            {
+              "square": "e6",
+              "kind": "bad"
+            },
+            {
+              "square": "d5",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s5u08-l2-e2",
+          "type": "tapSquare",
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/P1P2N2/1P3PPP/RNBQKB1R b KQkq - 0 6",
+          "prompt": "Tap Black's worst piece.",
+          "squares": [
+            "c8"
+          ],
+          "hints": [
+            "Which black piece is walled in by its own pawns?"
+          ],
+          "explain": "The c8-bishop is shut in by its own pawns on light squares. It has almost no useful moves.",
+          "pattern": "worst-piece"
+        },
+        {
+          "id": "s5u08-l2-e3",
+          "type": "quiz",
+          "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/P1P2N2/1P3PPP/RNBQKB1R b KQkq - 0 6",
+          "prompt": "Black wants to improve that bishop over the next moves.",
+          "question": "Which plan makes sense?",
+          "choices": [
+            "Bring it to b5 via d7, to trade it for White's good bishop",
+            "Leave it where it is",
+            "Push ...h5 to open the h-file"
+          ],
+          "answer": 0,
+          "explain": "A bad piece that can't get better is often best traded for a good enemy piece. The light-squared bishops make a fine trade here.",
+          "pattern": "worst-piece"
+        },
+        {
+          "id": "s5u08-l2-e4",
+          "type": "tapSquare",
+          "fen": "R7/5pk1/P5p1/7p/7P/6P1/5PK1/r7 w - - 0 1",
+          "prompt": "Tap White's least active piece.",
+          "squares": [
+            "a8"
+          ],
+          "hints": [
+            "Which white piece can hardly move without dropping something?"
+          ],
+          "explain": "White's rook stands in front of its own pawn and has to stay there to guard it. Black's rook behind the pawn is much freer.",
+          "pattern": "worst-piece"
+        },
+        {
+          "id": "s5u08-l2-e5",
+          "type": "quiz",
+          "prompt": "A general rule.",
+          "question": "Why improve your worst piece first?",
+          "choices": [
+            "A position is only as strong as its weakest part",
+            "The worst piece is always the king",
+            "It's the only legal plan"
+          ],
+          "answer": 0,
+          "explain": "Your good pieces are already doing their job. Making the worst one useful adds the most strength for one move.",
+          "pattern": "worst-piece"
+        }
+      ]
+    },
+    {
+      "id": "s5u08-l3",
+      "title": "Increase the advantage slowly",
+      "goal": "When ahead, take away counterplay and squeeze, step by step.",
+      "intro": "An advantage doesn't win by itself. Often the best way is slow: improve everything, stop counterplay, and strike when ready.",
+      "exercises": [
+        {
+          "id": "s5u08-l3-e1",
+          "type": "show",
+          "fen": "2r5/4kp1p/4p1p1/p7/P3P3/8/5PPP/3R2K1 b - - 0 1",
+          "prompt": "Black to move. White's pawns on a4 and e4 have no pawn guarding them: two weaknesses for Black to target.",
+          "highlights": [
+            {
+              "square": "a4",
+              "kind": "bad"
+            },
+            {
+              "square": "e4",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s5u08-l3-e2",
+          "type": "findMove",
+          "fen": "2r5/4kp1p/4p1p1/p7/P3P3/8/5PPP/3R2K1 b - - 0 1",
+          "prompt": "Black to move. Attack both weaknesses.",
+          "solutions": [
+            "c8c4"
+          ],
+          "hints": [
+            "Which row are both white pawns on?"
+          ],
+          "explain": "Rc4 hits a4 and e4 together. White can only guard one of them.",
+          "pattern": "two-weaknesses"
+        },
+        {
+          "id": "s5u08-l3-e3",
+          "type": "quiz",
+          "prompt": "You are a pawn up and your opponent has no counterplay.",
+          "question": "Which approach is usually best?",
+          "choices": [
+            "Improve slowly, stop counterplay, then strike",
+            "Attack at once with everything",
+            "Trade all the pawns"
+          ],
+          "answer": 0,
+          "explain": "With no counterplay for the opponent, time is on your side. Each improving move makes the final break stronger.",
+          "pattern": "two-weaknesses"
+        },
+        {
+          "id": "s5u08-l3-e4",
+          "type": "quiz",
+          "prompt": "Before you push your extra pawn.",
+          "question": "What should you check first?",
+          "choices": [
+            "What the opponent's pieces could do in reply",
+            "Whether the pawn is on a light square",
+            "Whether you have castled"
+          ],
+          "answer": 0,
+          "explain": "A pawn push can't be taken back. First make sure it gives the opponent no checks, threats or new squares for their pieces.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u08-l3-e5",
+          "type": "quiz",
+          "prompt": "Your opponent defends one weakness well.",
+          "question": "What is the classic plan?",
+          "choices": [
+            "Create a second weakness on the other side",
+            "Keep attacking the same pawn forever",
+            "Give up and offer a draw"
+          ],
+          "answer": 0,
+          "explain": "Pressing one weakness ties the defender down. A second target on the other side stretches the defence until it breaks.",
+          "pattern": "two-weaknesses"
+        }
+      ]
+    },
+    {
+      "id": "s5u08-l4",
+      "title": "Switch flanks",
+      "goal": "Press on one side, then strike on the other before the defence can follow.",
+      "intro": "Pieces need time to cross the board. Attack on one side, draw the defenders there, then switch quickly to the other side.",
+      "exercises": [
+        {
+          "id": "s5u08-l4-e1",
+          "type": "show",
+          "fen": "r1b2rk1/p1q2ppp/4p3/8/Q7/3B4/PP3PPP/R4RK1 w - - 0 1",
+          "prompt": "White's queen pressed on the queenside, and Black's pieces gathered there. Now look at Black's kingside.",
+          "highlights": [
+            {
+              "square": "h7",
+              "kind": "bad"
+            }
+          ],
+          "arrows": [
+            [
+              "d3",
+              "h7"
+            ]
+          ]
+        },
+        {
+          "id": "s5u08-l4-e2",
+          "type": "quiz",
+          "fen": "r1b2rk1/p1q2ppp/4p3/8/Q7/3B4/PP3PPP/R4RK1 w - - 0 1",
+          "prompt": "Find a queen move that switches to the other side.",
+          "question": "Which move hits both wings at once?",
+          "choices": [
+            "Qe4",
+            "Rfd1",
+            "a3"
+          ],
+          "answer": 0,
+          "explain": "Qe4 threatens Qxh7 mate and attacks the rook on a8 at the same time. Black can't meet both threats.",
+          "pattern": "switch-flanks"
+        },
+        {
+          "id": "s5u08-l4-e3",
+          "type": "findMove",
+          "fen": "1kr2b1r/ppp2q1p/3p4/8/7Q/4B3/PPP3PP/1KR4R w - - 0 1",
+          "prompt": "The same idea, mirrored. Switch flanks with your queen.",
+          "solutions": [
+            "h4d4",
+            "e3a7"
+          ],
+          "hints": [
+            "Which central square lets the queen see both a7 and h8?"
+          ],
+          "explain": "Qd4 threatens Qxa7 mate and hits the rook on h8. Bxa7+ is also strong. The defender can't cover both sides.",
+          "pattern": "switch-flanks"
+        },
+        {
+          "id": "s5u08-l4-e4",
+          "type": "quiz",
+          "prompt": "Pieces and distances.",
+          "question": "Why does switching flanks work so often?",
+          "choices": [
+            "Defenders can't cross the board as fast as the attacker",
+            "The opponent forgets the other side exists",
+            "Kings can't move sideways"
+          ],
+          "answer": 0,
+          "explain": "A central queen or rook switches sides in one move. Defenders on the far wing need several moves to follow.",
+          "pattern": "switch-flanks"
+        }
+      ]
+    },
+    {
+      "id": "s5u08-l5",
+      "title": "Review: two weaknesses",
+      "goal": "Mix two weaknesses, the worst piece and switching flanks.",
+      "exercises": [
+        {
+          "id": "s5u08-l5-e1",
+          "type": "findMove",
+          "fen": "r1b2rk1/p1q2ppp/4p3/8/Q7/3B4/PP3PPP/R4RK1 w - - 0 1",
+          "prompt": "White to move. Strike on the wing where Black has fewest defenders.",
+          "solutions": [
+            "a4e4",
+            "d3h7"
+          ],
+          "hints": [
+            "Which queen move eyes h7 and a8 at once?"
+          ],
+          "explain": "Qe4 threatens mate on h7 and the rook on a8. Bxh7+ also wins. Black's defenders are too far away.",
+          "pattern": "switch-flanks"
+        },
+        {
+          "id": "s5u08-l5-e2",
+          "type": "tapSquare",
+          "fen": "1k2r3/ppp5/8/3p3p/7P/1P1P4/P1PK4/5R2 w - - 0 1",
+          "prompt": "Tap Black's two pawns that no pawn guards.",
+          "squares": [
+            "d5",
+            "h5"
+          ],
+          "goal": "all",
+          "explain": "No pawn guards d5 or h5, so pieces must defend them. And they are far apart.",
+          "pattern": "two-weaknesses"
+        },
+        {
+          "id": "s5u08-l5-e3",
+          "type": "findMove",
+          "fen": "5r2/p1pk4/1p1p4/7p/3P3P/8/PPP5/1K2R3 b - - 0 1",
+          "prompt": "Black to move. Find the move that attacks two weaknesses.",
+          "solutions": [
+            "f8f4"
+          ],
+          "hints": [
+            "Look along the fourth row."
+          ],
+          "explain": "Rf4 hits d4 and h4 together, and White can only save one.",
+          "pattern": "two-weaknesses"
+        },
+        {
+          "id": "s5u08-l5-e4",
+          "type": "quiz",
+          "prompt": "A quiet position, no threats on either side.",
+          "question": "What is a good first question?",
+          "choices": [
+            "Which of my pieces does the least?",
+            "Which piece can I sacrifice?",
+            "How fast can I trade queens?"
+          ],
+          "answer": 0,
+          "explain": "The worst piece is where one move adds the most. Improving it is a plan you can find in almost any quiet position.",
+          "pattern": "worst-piece"
+        },
+        {
+          "id": "s5u08-l5-e5",
+          "type": "quiz",
+          "prompt": "You attacked one weakness and the defender guarded it.",
+          "question": "What next?",
+          "choices": [
+            "Find or create a second weakness elsewhere",
+            "Push all your pawns at once",
+            "Move your king to the corner"
+          ],
+          "answer": 0,
+          "explain": "One weakness ties a defender down. A second weakness on the other side is what usually breaks the position.",
+          "pattern": "two-weaknesses"
+        }
+      ]
+    }
+  ]
+}

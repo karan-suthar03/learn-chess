@@ -14,7 +14,7 @@
           "id": "s5u06-l1-e1",
           "type": "show",
           "fen": "R7/5pk1/P5p1/7p/7P/6P1/5PK1/r7 w - - 0 1",
-          "prompt": "Black's rook stands behind White's passed pawn. It attacks the pawn and stays free. White's rook is stuck in front of its own pawn.",
+          "prompt": "Black's rook attacks White's passed pawn from behind and stays free. White's rook is stuck in front of it.",
           "highlights": [
             {
               "square": "a1",
@@ -96,7 +96,7 @@
           "id": "s5u06-l2-e1",
           "type": "show",
           "fen": "5k2/7R/4K3/4P3/8/8/8/r7 b - - 0 1",
-          "prompt": "Black's king was pushed to the short side, with only f, g and h. So Black's rook goes to the long side and checks from far away.",
+          "prompt": "Black's king is on the short side (f, g, h). So the rook goes to the long side and checks from far away.",
           "arrows": [
             [
               "a1",
@@ -183,7 +183,7 @@
           "id": "s5u06-l3-e1",
           "type": "show",
           "fen": "R7/6k1/P4r2/8/8/1K6/8/8 w - - 0 1",
-          "prompt": "The Vancura position: Black's rook attacks the pawn from the side, from f6. White's rook must stay on a8, and the king finds no shelter.",
+          "prompt": "The Vancura position: Black's rook hits the pawn from the side, from f6. White's rook is tied to a8.",
           "arrows": [
             [
               "f6",
@@ -209,7 +209,7 @@
             "It is safe there from all checks"
           ],
           "answer": 0,
-          "explain": "If the pawn reaches a7 and the king is elsewhere, Rh8 wins: after ...Rxa7, Rh7+ skewers king and rook. From g7 or h7 the king guards h8.",
+          "explain": "With the pawn on a7 and Black's king on e7 or f7, Rh8 wins: if ...Rxa7, Rh7+ skewers king and rook. From g7 or h7 the king guards h8.",
           "pattern": "vancura"
         },
         {

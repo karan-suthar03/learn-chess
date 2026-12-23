@@ -48,7 +48,7 @@
             "Which file has no pawns on it?",
             "How far up that file can your rook go?"
           ],
-          "explain": "Rd7 attacks b7 and f7. Black can guard one of them, not both, so a pawn falls.",
+          "explain": "Rd7 attacks b7 and f7. Black can't keep both pawns guarded, so one of them falls.",
           "pattern": "rook-seventh"
         },
         {
@@ -107,7 +107,7 @@
           "id": "s5u05-l2-e1",
           "type": "show",
           "fen": "5rk1/2RR3p/6p1/8/8/8/5PPP/6K1 w - - 0 1",
-          "prompt": "Two rooks on the seventh guard each other. They threaten checks from g7 and h7, and Black's king is short of squares.",
+          "prompt": "Two rooks on the seventh guard each other. They eye g7 and h7, and Black's king is short of squares.",
           "arrows": [
             [
               "d7",
@@ -200,7 +200,7 @@
           "id": "s5u05-l3-e1",
           "type": "show",
           "fen": "8/8/4k3/R7/5PP1/6K1/8/1r6 w - - 0 1",
-          "prompt": "Rook and two connected pawns against a rook is usually a win. The pawns guard each other, and the king walks up with them.",
+          "prompt": "Rook and two connected pawns against a rook usually wins. The pawns guard each other as the king walks up.",
           "highlights": [
             {
               "square": "f4",

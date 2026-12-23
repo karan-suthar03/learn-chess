@@ -52,9 +52,9 @@ const _theory = {
 /// Quiz id -> the offered moves in UCI, in the order of the choices.
 const _moveQuizzes = {
   's5u07-l1-e3': ['c1e3', 'h2h3', 'a2a4'],
-  's5u07-l2-e5': ['h2h3', 'b7a6', 'g1f1'],
-  's5u07-l4-e2': ['c8e6', 'a7a6', 'g7g6'],
-  's5u08-l4-e3': ['a4e4', 'f1d1', 'a2a3'],
+  's5u07-l2-e5': ['h7h6', 'b2a3', 'g8f8'],
+  's5u07-l4-e2': ['c8e6', 'h7h6', 'a7a5'],
+  's5u08-l4-e2': ['a4e4', 'f1d1', 'a2a3'],
 };
 
 SearchResult _search(Position p) =>

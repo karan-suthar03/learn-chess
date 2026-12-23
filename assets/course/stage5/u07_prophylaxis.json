@@ -1,0 +1,351 @@
+{
+  "id": "s5u07",
+  "title": "Prophylaxis",
+  "subtitle": "Stop their plan before it starts",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s5u07-l1",
+      "title": "What does my opponent want?",
+      "goal": "Before each move, ask what your opponent wants to do next.",
+      "intro": "Prophylaxis means stopping your opponent's idea before it happens. It starts with one simple question: what do they want?",
+      "exercises": [
+        {
+          "id": "s5u07-l1-e1",
+          "type": "show",
+          "fen": "5rk1/pp3ppp/3q4/8/3n4/1B6/PP3PPP/2Q2RK1 w - - 0 1",
+          "prompt": "Before you choose a move, look from your opponent's side. What would they play if it were their turn?",
+          "highlights": [
+            {
+              "square": "d4",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u07-l1-e2",
+          "type": "quiz",
+          "fen": "5rk1/pp3ppp/3q4/8/3n4/1B6/PP3PPP/2Q2RK1 w - - 0 1",
+          "prompt": "Look at Black's most active piece.",
+          "question": "What does Black want to play next?",
+          "choices": [
+            "...Ne2+, forking king and queen",
+            "...Qxh2+",
+            "...b5"
+          ],
+          "answer": 0,
+          "explain": "From e2 the knight would check the king and hit the queen on c1 at once. ...Qxh2+ just loses the queen to Kxh2.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u07-l1-e3",
+          "type": "quiz",
+          "fen": "5rk1/pp3ppp/3q4/8/3n4/1B6/PP3PPP/2Q2RK1 w - - 0 1",
+          "prompt": "You know Black's idea now.",
+          "question": "Which move deals with it best?",
+          "choices": [
+            "Qe3",
+            "h3",
+            "a4"
+          ],
+          "answer": 0,
+          "explain": "Qe3 guards e2 and attacks the knight. After h3 or a4, ...Ne2+ wins the queen.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u07-l1-e4",
+          "type": "findMove",
+          "fen": "3r2k1/1Q3pp1/p2q3p/8/8/8/PP3PPP/2R3K1 w - - 0 1",
+          "prompt": "White to move. Ask what Black wants, then stop it.",
+          "solutions": [
+            "h2h4",
+            "g2g3",
+            "c1e1",
+            "h2h3",
+            "b7e4",
+            "b7b3",
+            "b7f3"
+          ],
+          "hints": [
+            "What happens if Black's queen lands on d1?",
+            "Does your king have an escape square?"
+          ],
+          "explain": "Black threatens ...Qd1+ Rxd1 Rxd1 mate. Luft (h3, h4, g3) or covering the back row stops it. Grabbing a6 would lose at once.",
+          "pattern": "prophylaxis",
+          "wrong": {
+            "b7a6": "Black plays ...Qd1+ and mates on the back row."
+          }
+        },
+        {
+          "id": "s5u07-l1-e5",
+          "type": "quiz",
+          "prompt": "Think about your habits.",
+          "question": "When should you ask \"what does my opponent want?\"",
+          "choices": [
+            "Before every move",
+            "Only when you are in check",
+            "Only in the endgame"
+          ],
+          "answer": 0,
+          "explain": "Every move your opponent makes may carry a threat or start a plan. A quick look from their side before each move catches most of them.",
+          "pattern": "prophylaxis"
+        }
+      ]
+    },
+    {
+      "id": "s5u07-l2",
+      "title": "Stop the plan early",
+      "goal": "See where your opponent is heading and close the door in time.",
+      "intro": "Plans take several moves. If you spot where your opponent is heading, one quiet move now can save a lot of trouble later.",
+      "exercises": [
+        {
+          "id": "s5u07-l2-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+          "prompt": "A quiet Italian game. Nothing is attacked yet, but both sides have ideas. Look at Black's bishop on c8.",
+          "highlights": [
+            {
+              "square": "c8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u07-l2-e2",
+          "type": "tapSquare",
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+          "prompt": "Black's bishop would love to pin your knight to your queen. Tap the square it wants.",
+          "squares": [
+            "g4"
+          ],
+          "hints": [
+            "Which diagonal runs from c8 toward your knight?"
+          ],
+          "explain": "From g4 the bishop would pin the knight on f3 to the queen on d1. Pins like that are annoying to break.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u07-l2-e3",
+          "type": "quiz",
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+          "prompt": "You want to stop that pin before it happens.",
+          "question": "Which move takes g4 away from the bishop?",
+          "choices": [
+            "h3",
+            "a4",
+            "Nbd2"
+          ],
+          "answer": 0,
+          "explain": "After h3 the bishop can't land on g4 without being taken. White plays h3 here very often for exactly this reason.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u07-l2-e4",
+          "type": "quiz",
+          "prompt": "A small pawn move near your king.",
+          "question": "Why do players often make luft (h3 or g3) before the back row is attacked?",
+          "choices": [
+            "So a back-row check can never become mate",
+            "To attack the enemy king",
+            "To free the rook in the corner"
+          ],
+          "answer": 0,
+          "explain": "A king with an escape square can't be mated on the back row. One calm move now removes a danger that could cost the game later.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u07-l2-e5",
+          "type": "quiz",
+          "fen": "2r3k1/pp3ppp/8/8/8/P2Q3P/1q3PP1/3R2K1 b - - 0 1",
+          "prompt": "Black to move. White's queen and rook point at d8.",
+          "question": "Which move stops White's idea?",
+          "choices": [
+            "...h6",
+            "...Qxa3",
+            "...Kf8"
+          ],
+          "answer": 0,
+          "explain": "White threatens Qd8+ Rxd8 Rxd8 mate. ...h6 gives the king air. Taking on a3 allows that mate, and ...Kf8 doesn't stop it.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u07-l2-e6",
+          "type": "quiz",
+          "prompt": "Your opponent has a clear plan, and nothing urgent is happening.",
+          "question": "What should you usually do first?",
+          "choices": [
+            "Make a move that stops their plan",
+            "Start your own attack and hope",
+            "Wait and see what happens"
+          ],
+          "answer": 0,
+          "explain": "Stopping their best plan often leaves them without a good one. Then your own plan can follow at your pace.",
+          "pattern": "prophylaxis"
+        }
+      ]
+    },
+    {
+      "id": "s5u07-l3",
+      "title": "No hurry",
+      "goal": "When your opponent has no counterplay, improve your pieces calmly.",
+      "intro": "When your opponent can't do anything active, there's no need to rush. Each calm improving move makes your position a little better.",
+      "exercises": [
+        {
+          "id": "s5u07-l3-e1",
+          "type": "show",
+          "fen": "3r2k1/5ppp/p3p3/1p6/1P6/P3P3/5PPP/2R3K1 w - - 0 1",
+          "prompt": "Black has no active plan here: no passed pawn, no attack. White can take time to improve before acting.",
+          "highlights": [
+            {
+              "square": "g1",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u07-l3-e2",
+          "type": "quiz",
+          "prompt": "Your opponent has no threats and no active plan.",
+          "question": "What is the best way to play?",
+          "choices": [
+            "Improve your pieces one by one, calmly",
+            "Force matters at once",
+            "Offer a draw"
+          ],
+          "answer": 0,
+          "explain": "Without counterplay the opponent can only wait. Rushing gives them chances; calm improving moves keep everything under control.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u07-l3-e3",
+          "type": "tapSquare",
+          "fen": "3r2k1/5ppp/p3p3/1p6/1P6/P3P3/5PPP/2R3K1 w - - 0 1",
+          "prompt": "Tap White's least active piece.",
+          "squares": [
+            "g1"
+          ],
+          "hints": [
+            "Which white piece has not moved toward the action?"
+          ],
+          "explain": "The rook already owns the open c-file. The king sits on g1 doing nothing. In endings the king is a strong fighter, so it should come forward.",
+          "pattern": "worst-piece"
+        },
+        {
+          "id": "s5u07-l3-e4",
+          "type": "quiz",
+          "fen": "3r2k1/5ppp/p3p3/1p6/1P6/P3P3/5PPP/2R3K1 w - - 0 1",
+          "prompt": "You found White's least active piece.",
+          "question": "How should White improve it?",
+          "choices": [
+            "Kf1, heading for the centre",
+            "Rc8+, giving a check",
+            "h4, starting a pawn storm"
+          ],
+          "answer": 0,
+          "explain": "Kf1 and Ke2 bring the king to the centre, where it supports the pawns and the rook. Rc8 here just loses the rook to ...Rxc8.",
+          "pattern": "worst-piece"
+        },
+        {
+          "id": "s5u07-l3-e5",
+          "type": "quiz",
+          "prompt": "Think about who benefits from time.",
+          "question": "Your opponent has no counterplay. Why not rush?",
+          "choices": [
+            "Rushing can give back chances; calm moves keep them",
+            "Quiet moves are against the rules",
+            "Rushing always loses at once"
+          ],
+          "answer": 0,
+          "explain": "With no counterplay, time is on your side. Hurrying can create a weakness or let the opponent's pieces out.",
+          "pattern": "prophylaxis"
+        }
+      ]
+    },
+    {
+      "id": "s5u07-l4",
+      "title": "Review: prophylaxis",
+      "goal": "Mix the prophylaxis ideas from this unit.",
+      "exercises": [
+        {
+          "id": "s5u07-l4-e1",
+          "type": "quiz",
+          "fen": "2q2rk1/pp3ppp/1b6/3N4/8/3Q4/PP3PPP/5RK1 b - - 0 1",
+          "prompt": "Black to move. Look at White's knight.",
+          "question": "What does White want to play next?",
+          "choices": [
+            "Ne7+, forking king and queen",
+            "Qxh7+",
+            "b4"
+          ],
+          "answer": 0,
+          "explain": "From e7 the knight would check the king on g8 and hit the queen on c8. Qxh7+ just loses the queen to ...Kxh7.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u07-l4-e2",
+          "type": "quiz",
+          "fen": "2q2rk1/pp3ppp/1b6/3N4/8/3Q4/PP3PPP/5RK1 b - - 0 1",
+          "prompt": "Black to move. Stop White's idea.",
+          "question": "Which move deals with it best?",
+          "choices": [
+            "...Qe6",
+            "...h6",
+            "...a5"
+          ],
+          "answer": 0,
+          "explain": "...Qe6 guards e7 and attacks the knight. After ...h6 or ...a5, Ne7+ wins the queen.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u07-l4-e3",
+          "type": "findMove",
+          "fen": "1k2r3/1pp3Q1/p3q2p/8/8/8/PPP3PP/1K3R2 w - - 0 1",
+          "prompt": "White to move. What does Black want? Stop it.",
+          "solutions": [
+            "a2a3",
+            "b2b3",
+            "f1d1",
+            "a2a4",
+            "g7d4",
+            "g7g3",
+            "g7c3"
+          ],
+          "hints": [
+            "What happens if Black's queen lands on e1?",
+            "Can your king escape a back-row check?"
+          ],
+          "explain": "Black threatens ...Qe1+ Rxe1 Rxe1 mate. Making luft or covering the back row stops it.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u07-l4-e4",
+          "type": "tapSquare",
+          "fen": "3r2k1/1Q3pp1/p2q3p/8/8/8/PP3PPP/2R3K1 w - - 0 1",
+          "prompt": "Tap the square where Black's queen wants to land with check.",
+          "squares": [
+            "d1"
+          ],
+          "hints": [
+            "Which back-row square do Black's queen and rook both point at?"
+          ],
+          "explain": "...Qd1+ Rxd1 Rxd1 would be mate, since White's king has no escape square. Spotting d1 early is what makes the defence easy.",
+          "pattern": "prophylaxis"
+        },
+        {
+          "id": "s5u07-l4-e5",
+          "type": "quiz",
+          "prompt": "Quiet positions.",
+          "question": "What does prophylaxis mean?",
+          "choices": [
+            "Stopping the opponent's idea before it happens",
+            "Attacking as fast as possible",
+            "Trading pieces when ahead"
+          ],
+          "answer": 0,
+          "explain": "Prophylaxis is prevention: you see what the opponent wants and make it impossible or harmless, often with one quiet move.",
+          "pattern": "prophylaxis"
+        }
+      ]
+    }
+  ]
+}
