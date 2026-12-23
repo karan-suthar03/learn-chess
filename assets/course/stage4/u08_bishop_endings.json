@@ -1,0 +1,376 @@
+{
+  "id": "s4u08",
+  "title": "Bishop endings",
+  "subtitle": "Wrong bishops, opposite colours, good and bad",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "s4u08-l1",
+      "title": "The wrong-coloured bishop",
+      "goal": "Draw against a bishop and rook pawn by reaching the corner.",
+      "intro": "A bishop and a pawn usually win against a lone king. With a rook pawn there is a famous exception: the wrong-coloured bishop.",
+      "exercises": [
+        {
+          "id": "s4u08-l1-e1",
+          "type": "show",
+          "fen": "7k/8/8/5K1P/8/3B4/8/8 w - - 0 1",
+          "orientation": "black",
+          "prompt": "White's bishop runs on light squares, but the corner h8 is dark. The bishop can never drive Black's king out.",
+          "highlights": [
+            {
+              "square": "h8",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s4u08-l1-e2",
+          "type": "quiz",
+          "fen": "7k/8/8/5K1P/8/3B4/8/8 w - - 0 1",
+          "prompt": "Black's king sits in the corner and shuffles between h8 and g7 or g8.",
+          "question": "How does this end with correct play?",
+          "choices": [
+            "A draw",
+            "White wins",
+            "Black wins"
+          ],
+          "answer": 0,
+          "explain": "White can't force the king out. Pushing the pawn to h7 or taking the king's last squares only gives stalemate.",
+          "pattern": "wrong-bishop"
+        },
+        {
+          "id": "s4u08-l1-e3",
+          "type": "findMove",
+          "fen": "8/4k3/8/4K2P/8/3B4/8/8 b - - 0 1",
+          "solutions": [
+            "e7f7",
+            "e7f8"
+          ],
+          "prompt": "Black to move. Save the game.",
+          "hints": [
+            "Where is your king safe for ever?"
+          ],
+          "wrong": {
+            "e7e8": "White plays Kf6 and Black's king never reaches the corner."
+          },
+          "explain": "Your king heads for g7 or g8, next to the dark corner. Once there, White can't win.",
+          "pattern": "wrong-bishop"
+        },
+        {
+          "id": "s4u08-l1-e4",
+          "type": "quiz",
+          "prompt": "White has an h-pawn and a bishop against a lone king.",
+          "question": "Which bishop gives White good winning chances?",
+          "choices": [
+            "One that runs on the same colour as h8",
+            "One that runs on the other colour",
+            "Either one"
+          ],
+          "answer": 0,
+          "explain": "A bishop that can guard the promotion square can help push the king away. The other one never touches h8.",
+          "pattern": "wrong-bishop"
+        },
+        {
+          "id": "s4u08-l1-e5",
+          "type": "playout",
+          "fen": "8/4k3/8/4K2P/8/3B4/8/8 b - - 0 1",
+          "goal": "draw",
+          "maxMoves": 15,
+          "prompt": "Hold the draw against the computer.",
+          "hints": [
+            "Get to the corner and stay there."
+          ],
+          "explain": "The wrong-coloured bishop can't drive a king out of the corner. Remember this when you're the one with the pawn.",
+          "pattern": "wrong-bishop"
+        }
+      ]
+    },
+    {
+      "id": "s4u08-l2",
+      "title": "Opposite-coloured bishops",
+      "goal": "See why bishops of opposite colours make draws likely.",
+      "intro": "When one side has a light-squared bishop and the other a dark-squared one, they never meet. That makes it very hard for either side to win.",
+      "exercises": [
+        {
+          "id": "s4u08-l2-e1",
+          "type": "show",
+          "fen": "8/8/3k2p1/4b2p/2B1P2P/5KP1/8/8 w - - 0 1",
+          "orientation": "black",
+          "prompt": "White is a pawn up. Black's bishop and king hold the dark square e5 in front of the pawn, and White's bishop can't touch it.",
+          "highlights": [
+            {
+              "square": "e5",
+              "kind": "good"
+            },
+            {
+              "square": "e4",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s4u08-l2-e2",
+          "type": "quiz",
+          "fen": "8/8/3k2p1/4b2p/2B1P2P/5KP1/8/8 w - - 0 1",
+          "prompt": "White's bishop runs on light squares, Black's on dark squares.",
+          "question": "Why is this hard for White to win?",
+          "choices": [
+            "Black blocks the pawn on dark squares, where White's bishop can never challenge",
+            "Bishops can't capture pawns",
+            "White has too many pawns"
+          ],
+          "answer": 0,
+          "explain": "Black makes a wall on the dark squares. White's bishop can only look at it from the other colour.",
+          "pattern": "opposite-bishops"
+        },
+        {
+          "id": "s4u08-l2-e3",
+          "type": "quiz",
+          "prompt": "You are a pawn down in a bishop ending.",
+          "question": "Which kind of bishop ending gives you the best drawing chances?",
+          "choices": [
+            "Bishops of opposite colours",
+            "Bishops of the same colour",
+            "It makes no difference"
+          ],
+          "answer": 0,
+          "explain": "With opposite colours, even a pawn or two down is often enough to hold a wall.",
+          "pattern": "opposite-bishops"
+        },
+        {
+          "id": "s4u08-l2-e4",
+          "type": "findMove",
+          "fen": "8/7p/P5k1/6P1/5K2/5B2/8/4b3 b - - 0 1",
+          "solutions": [
+            "e1f2"
+          ],
+          "prompt": "Black to move. Stop the a-pawn with your bishop.",
+          "hints": [
+            "Which square must you guard? Find the diagonal that reaches it."
+          ],
+          "explain": "From f2 the bishop guards a7 across the whole board. Your king handles the g-pawn, your bishop the a-pawn.",
+          "pattern": "opposite-bishops"
+        }
+      ]
+    },
+    {
+      "id": "s4u08-l3",
+      "title": "Good and bad bishops",
+      "goal": "Tell a good bishop from a bad one, and place pawns to help yours.",
+      "intro": "A bishop is bad when its own pawns stand on its colour and block it. It is good when the pawns are on the other colour, out of its way.",
+      "exercises": [
+        {
+          "id": "s4u08-l3-e1",
+          "type": "show",
+          "fen": "4k3/4b1pp/4p3/3pP3/3P4/2P5/4K1PP/2B5 w - - 0 1",
+          "prompt": "White's c3, d4 and e5 stand on dark squares, so White's dark-squared bishop is shut in. It is a bad bishop.",
+          "highlights": [
+            {
+              "square": "c1",
+              "kind": "bad"
+            },
+            {
+              "square": "c3",
+              "kind": "focus"
+            },
+            {
+              "square": "d4",
+              "kind": "focus"
+            },
+            {
+              "square": "e5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s4u08-l3-e2",
+          "type": "tapSquare",
+          "fen": "4k3/4b1pp/4p3/3pP3/3P4/2P5/4K1PP/2B5 w - - 0 1",
+          "squares": [
+            "e7"
+          ],
+          "prompt": "Tap the good bishop.",
+          "hints": [
+            "Which side's pawns are on the other colour from its bishop?"
+          ],
+          "explain": "Black's pawns on d5 and e6 stand on light squares, so Black's dark-squared bishop has open diagonals.",
+          "pattern": "good-bad-bishop"
+        },
+        {
+          "id": "s4u08-l3-e3",
+          "type": "quiz",
+          "prompt": "Your bishop runs on light squares.",
+          "question": "Where do your pawns usually belong?",
+          "choices": [
+            "On dark squares",
+            "On light squares",
+            "It doesn't matter"
+          ],
+          "answer": 0,
+          "explain": "Pawns on dark squares leave the light diagonals open, and the bishop and pawns guard different squares.",
+          "pattern": "good-bad-bishop"
+        },
+        {
+          "id": "s4u08-l3-e4",
+          "type": "quiz",
+          "fen": "4k3/4b1pp/4p3/3pP3/3P4/2P5/4K1PP/2B5 w - - 0 1",
+          "prompt": "White's pawns d4 and e5 are fixed on dark squares.",
+          "question": "Which squares does that leave weak?",
+          "choices": [
+            "The light squares: neither the pawns nor the bishop can guard them",
+            "The dark squares",
+            "None"
+          ],
+          "answer": 0,
+          "explain": "A bad bishop and its pawns both guard dark squares. The light squares are left as holes for the opponent.",
+          "pattern": "good-bad-bishop"
+        }
+      ]
+    },
+    {
+      "id": "s4u08-l4",
+      "title": "Bishop against knight",
+      "goal": "Know when a bishop beats a knight in the ending.",
+      "intro": "With pawns on both wings, the bishop's long reach often beats the knight, which needs several moves to cross the board.",
+      "exercises": [
+        {
+          "id": "s4u08-l4-e1",
+          "type": "show",
+          "fen": "8/pp3kpp/8/3n4/8/3B4/PP3KPP/8 w - - 0 1",
+          "prompt": "Pawns on both wings. The bishop on d3 can reach either side in one move; the knight needs two or three.",
+          "arrows": [
+            [
+              "d3",
+              "a6"
+            ],
+            [
+              "d3",
+              "h7"
+            ]
+          ]
+        },
+        {
+          "id": "s4u08-l4-e2",
+          "type": "quiz",
+          "prompt": "Pawns on both sides of the board, bishop against knight.",
+          "question": "Why does the knight often struggle?",
+          "choices": [
+            "It takes several moves to go from one wing to the other",
+            "It can't capture pawns",
+            "It can be pinned"
+          ],
+          "answer": 0,
+          "explain": "A knight moves only a short hop each time. A bishop can switch from one wing to the other in a single move.",
+          "pattern": "bishop-vs-knight"
+        },
+        {
+          "id": "s4u08-l4-e3",
+          "type": "findMove",
+          "fen": "8/5k2/8/P7/6K1/8/3n4/5B2 w - - 0 1",
+          "solutions": [
+            "f1d3"
+          ],
+          "prompt": "Keep the knight away from your a-pawn.",
+          "hints": [
+            "Which squares does the knight need on its way to the a-pawn?"
+          ],
+          "explain": "From d3 the bishop guards b5 and c4, the knight's road to the a-pawn. The pawn runs while the knight is stuck.",
+          "pattern": "bishop-vs-knight"
+        },
+        {
+          "id": "s4u08-l4-e4",
+          "type": "quiz",
+          "prompt": "All the pawns are on one wing, close together.",
+          "question": "What happens to the bishop's advantage?",
+          "choices": [
+            "It shrinks: the knight can reach everything in time",
+            "It grows",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "explain": "With everything in one small area, the knight's short hops are enough, and the bishop's long reach matters less.",
+          "pattern": "bishop-vs-knight"
+        }
+      ]
+    },
+    {
+      "id": "s4u08-l5",
+      "title": "Review: bishop endings",
+      "goal": "Mix wrong bishops, opposite colours, good bishops and knights.",
+      "exercises": [
+        {
+          "id": "s4u08-l5-e1",
+          "type": "findMove",
+          "fen": "8/3k4/8/P2K4/8/4B3/8/8 b - - 0 1",
+          "solutions": [
+            "d7c7",
+            "d7c8"
+          ],
+          "prompt": "Black to move. Find the drawing idea.",
+          "hints": [
+            "Which corner does the a-pawn head for? What colour is it?"
+          ],
+          "explain": "a8 is a light square and White's bishop runs on dark squares. Your king goes to b7 or b8 and can't be driven out.",
+          "pattern": "wrong-bishop"
+        },
+        {
+          "id": "s4u08-l5-e2",
+          "type": "quiz",
+          "fen": "8/8/3k2p1/4b2p/2B1P2P/5KP1/8/8 w - - 0 1",
+          "prompt": "White is a pawn up with opposite-coloured bishops.",
+          "question": "What is the most likely result?",
+          "choices": [
+            "A draw",
+            "An easy White win",
+            "A Black win"
+          ],
+          "answer": 0,
+          "explain": "Black's king and bishop hold the dark squares in front of the pawn, and White's bishop can't fight for them.",
+          "pattern": "opposite-bishops"
+        },
+        {
+          "id": "s4u08-l5-e3",
+          "type": "tapSquare",
+          "fen": "4k3/4b1pp/4p3/3pP3/3P4/2P5/4K1PP/2B5 w - - 0 1",
+          "squares": [
+            "c1"
+          ],
+          "prompt": "Tap the bad bishop.",
+          "hints": [
+            "Look for a bishop hemmed in by its own pawns."
+          ],
+          "explain": "White's bishop on c1 is blocked by its own pawns on dark squares.",
+          "pattern": "good-bad-bishop"
+        },
+        {
+          "id": "s4u08-l5-e4",
+          "type": "findMove",
+          "fen": "8/7p/P5k1/6P1/5K2/5B2/8/4b3 b - - 0 1",
+          "solutions": [
+            "e1f2"
+          ],
+          "prompt": "Black to move. Guard the a-pawn's path.",
+          "hints": [
+            "The bishop can watch a7 from far away."
+          ],
+          "explain": "Bf2 covers a7, and the king keeps watch on the g-pawn.",
+          "pattern": "opposite-bishops"
+        },
+        {
+          "id": "s4u08-l5-e5",
+          "type": "playout",
+          "fen": "8/3k4/8/P2K4/8/4B3/8/8 b - - 0 1",
+          "goal": "draw",
+          "maxMoves": 15,
+          "prompt": "Hold the draw against bishop and a-pawn.",
+          "hints": [
+            "Run to the corner the bishop can't touch."
+          ],
+          "explain": "Corner reached, game drawn.",
+          "pattern": "wrong-bishop"
+        }
+      ]
+    }
+  ]
+}

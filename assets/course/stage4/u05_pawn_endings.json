@@ -1,0 +1,541 @@
+{
+  "id": "s4u05",
+  "title": "Pawn endings in depth",
+  "subtitle": "Key squares, passers, races and spare moves",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "s4u05-l1",
+      "title": "Key squares, deeper",
+      "goal": "Know the key squares of any pawn, including a rook pawn.",
+      "intro": "Key squares are where your king wins the pawn ending, whoever is to move. Their place depends on how far the pawn has gone.",
+      "exercises": [
+        {
+          "id": "s4u05-l1-e1",
+          "type": "show",
+          "fen": "7k/8/8/8/3P4/8/3K4/8 w - - 0 1",
+          "prompt": "A pawn on its 2nd, 3rd or 4th row has three key squares: two rows in front of it.",
+          "highlights": [
+            {
+              "square": "c6",
+              "kind": "good"
+            },
+            {
+              "square": "d6",
+              "kind": "good"
+            },
+            {
+              "square": "e6",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s4u05-l1-e2",
+          "type": "show",
+          "fen": "7k/8/8/3P4/8/8/3K4/8 w - - 0 1",
+          "prompt": "Once the pawn is past the middle, the row right in front of it counts too: six key squares.",
+          "highlights": [
+            {
+              "square": "c6",
+              "kind": "good"
+            },
+            {
+              "square": "d6",
+              "kind": "good"
+            },
+            {
+              "square": "e6",
+              "kind": "good"
+            },
+            {
+              "square": "c7",
+              "kind": "good"
+            },
+            {
+              "square": "d7",
+              "kind": "good"
+            },
+            {
+              "square": "e7",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s4u05-l1-e3",
+          "type": "tapSquare",
+          "fen": "k7/8/8/5P2/8/8/8/5K2 w - - 0 1",
+          "goal": "all",
+          "squares": [
+            "e6",
+            "f6",
+            "g6",
+            "e7",
+            "f7",
+            "g7"
+          ],
+          "prompt": "Tap all the key squares of the f5 pawn.",
+          "hints": [
+            "The pawn has crossed the middle. How many rows count?"
+          ],
+          "explain": "With White's king on any of these six squares, the pawn queens whoever is to move.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s4u05-l1-e4",
+          "type": "show",
+          "fen": "8/8/8/8/7P/8/8/k6K w - - 0 1",
+          "prompt": "A rook pawn is the exception. Its key squares are g7 and g8, right beside the corner.",
+          "highlights": [
+            {
+              "square": "g7",
+              "kind": "good"
+            },
+            {
+              "square": "g8",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s4u05-l1-e5",
+          "type": "findMove",
+          "fen": "4k3/8/8/3K1P2/8/8/8/8 w - - 0 1",
+          "solutions": [
+            "d5e6"
+          ],
+          "prompt": "Step onto a key square.",
+          "hints": [
+            "The f5 pawn has six key squares. Which one can your king reach now?"
+          ],
+          "explain": "Ke6 stands on a key square. From there the king escorts the pawn home, whatever Black does.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s4u05-l1-e6",
+          "type": "findMove",
+          "fen": "8/8/4k3/8/2P5/2K5/8/8 w - - 0 1",
+          "solutions": [
+            "c3b4"
+          ],
+          "prompt": "White to move. Head for a key square before Black's king gets there.",
+          "hints": [
+            "The key squares are b6, c6 and d6. Which one is out of Black's reach?"
+          ],
+          "wrong": {
+            "c3d4": "Black answers Kd6 and guards c6 and d6. b6 is still far away."
+          },
+          "explain": "Kb4 heads for b5 and b6. Black's king can't guard b6 in time, so White gets there and wins.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s4u05-l1-e7",
+          "type": "findMove",
+          "fen": "8/8/4k3/6K1/7P/8/8/8 w - - 0 1",
+          "solutions": [
+            "g5g6"
+          ],
+          "prompt": "A rook pawn. Get your king to its key squares.",
+          "hints": [
+            "For an h-pawn, the key squares are g7 and g8."
+          ],
+          "explain": "Kg6 and then Kg7 locks Black's king out of the corner, and the pawn walks through.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s4u05-l1-e8",
+          "type": "findMove",
+          "fen": "8/8/8/2k2P2/4K3/8/8/8 b - - 0 1",
+          "solutions": [
+            "c5d6"
+          ],
+          "prompt": "You defend. Keep White's king off the key squares.",
+          "hints": [
+            "The key squares are on the 6th and 7th rows. Which way should your king go?"
+          ],
+          "explain": "Kd6 guards e6 and next goes to e7. Any other move lets White's king reach e6 or f6 first.",
+          "pattern": "key-squares"
+        }
+      ]
+    },
+    {
+      "id": "s4u05-l2",
+      "title": "Outside and protected passers",
+      "goal": "Use a far-away or pawn-protected passed pawn to win.",
+      "intro": "Two kinds of passed pawn win many endings. An outside passer is far from the other pawns. A protected passer is guarded by another pawn.",
+      "exercises": [
+        {
+          "id": "s4u05-l2-e1",
+          "type": "show",
+          "fen": "8/6p1/3k3p/8/P2K4/7P/6P1/8 w - - 0 1",
+          "prompt": "White's a-pawn is an outside passed pawn: far from all the others. Black's king must go and stop it.",
+          "arrows": [
+            [
+              "a4",
+              "a8",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "a4",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s4u05-l2-e2",
+          "type": "quiz",
+          "fen": "8/6p1/3k3p/8/P2K4/7P/6P1/8 w - - 0 1",
+          "prompt": "White pushes the a-pawn and Black's king runs after it.",
+          "question": "What does White's king do meanwhile?",
+          "choices": [
+            "Eats Black's kingside pawns",
+            "Follows the a-pawn",
+            "Waits in the centre"
+          ],
+          "answer": 0,
+          "explain": "The a-pawn is bait. While Black's king is busy far away, White's king wins the pawns on the other side.",
+          "pattern": "outside-passed-pawn"
+        },
+        {
+          "id": "s4u05-l2-e3",
+          "type": "findMove",
+          "fen": "8/8/3k3p/6p1/P2K4/6P1/8/8 w - - 0 1",
+          "solutions": [
+            "g3g4"
+          ],
+          "prompt": "Equal pawns. Freeze Black's two kingside pawns with your one.",
+          "hints": [
+            "Which pawn move stops ...g4 and ...h5 from making progress?"
+          ],
+          "wrong": {
+            "d4e4": "Black plays ...h5 and ...g4 and gets a passed pawn of their own."
+          },
+          "explain": "After g4, Black's pawns are stuck on squares your king can attack. Your a-pawn then pulls Black's king away.",
+          "pattern": "outside-passed-pawn"
+        },
+        {
+          "id": "s4u05-l2-e4",
+          "type": "playout",
+          "fen": "8/8/3k3p/6p1/P2K4/6P1/8/8 w - - 0 1",
+          "goal": "promote",
+          "maxMoves": 30,
+          "prompt": "Win it: freeze the kingside, then use the a-pawn as bait.",
+          "hints": [
+            "Start with g4.",
+            "When Black's king goes after the a-pawn, go for the kingside pawns."
+          ],
+          "explain": "The outside passer pulled Black's king away, and your king cleaned up on the other side.",
+          "pattern": "outside-passed-pawn"
+        },
+        {
+          "id": "s4u05-l2-e5",
+          "type": "show",
+          "fen": "8/8/3k2p1/pP5p/P6P/4K3/8/8 w - - 0 1",
+          "prompt": "b5 is passed and guarded by a4. Black's king can never take it, yet must stay close to stop it.",
+          "arrows": [
+            [
+              "a4",
+              "b5",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "b5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s4u05-l2-e6",
+          "type": "tapSquare",
+          "fen": "8/8/1p3k2/3P2p1/2P4p/6P1/5K2/8 w - - 0 1",
+          "squares": [
+            "d5"
+          ],
+          "prompt": "Tap White's protected passed pawn.",
+          "hints": [
+            "It must be passed and guarded by another pawn."
+          ],
+          "explain": "d5 has no black pawn ahead of it on the c, d or e files, and c4 guards it.",
+          "pattern": "protected-passed-pawn"
+        },
+        {
+          "id": "s4u05-l2-e7",
+          "type": "playout",
+          "fen": "8/8/3k2p1/pP5p/P6P/4K3/8/8 w - - 0 1",
+          "goal": "promote",
+          "maxMoves": 30,
+          "prompt": "Win with the protected passer: your king is free to raid.",
+          "hints": [
+            "Black's king is tied to the b-pawn. Where are Black's other pawns?"
+          ],
+          "explain": "Black's king had to watch b5, so it couldn't defend the kingside. Your king won those pawns.",
+          "pattern": "protected-passed-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s4u05-l3",
+      "title": "Counting races",
+      "goal": "Count moves in a pawn race and find the king's double duty.",
+      "intro": "When both sides have a runner, count the moves. A king that walks on a diagonal can chase two goals at the same time.",
+      "exercises": [
+        {
+          "id": "s4u05-l3-e1",
+          "type": "show",
+          "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+          "prompt": "A famous study by Richard Réti (1921). White's king looks far too slow to catch the h-pawn.",
+          "arrows": [
+            [
+              "h5",
+              "h1",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s4u05-l3-e2",
+          "type": "quiz",
+          "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+          "prompt": "Count: Black's pawn needs four moves to queen.",
+          "question": "How many moves does White's king need to reach h1 the straight way?",
+          "choices": [
+            "Seven",
+            "Four",
+            "Three"
+          ],
+          "answer": 0,
+          "explain": "Straight down the h-file is seven moves: far too slow. So White has to find something else.",
+          "pattern": "pawn-race"
+        },
+        {
+          "id": "s4u05-l3-e3",
+          "type": "findMove",
+          "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+          "solutions": [
+            "h8g7"
+          ],
+          "prompt": "White to move. Save the game.",
+          "hints": [
+            "A king going diagonally gets closer to two places at once.",
+            "Think of the c-pawn too."
+          ],
+          "wrong": {
+            "c6c7": "Black's king catches it with Kb7, and the h-pawn runs."
+          },
+          "explain": "Kg7 heads for the h-pawn and towards c7 at the same time. Black can't deal with both.",
+          "pattern": "pawn-race"
+        },
+        {
+          "id": "s4u05-l3-e4",
+          "type": "findMove",
+          "fen": "8/8/1kP2K2/8/7p/8/8/8 w - - 0 1",
+          "solutions": [
+            "f6e5"
+          ],
+          "prompt": "After 1.Kg7 h4 2.Kf6 Kb6, keep both ideas alive.",
+          "hints": [
+            "One more diagonal step."
+          ],
+          "explain": "Ke5: if Black takes c6, the king reaches the square of the h-pawn. If Black pushes, Kd6 helps the c-pawn queen.",
+          "pattern": "pawn-race"
+        },
+        {
+          "id": "s4u05-l3-e5",
+          "type": "findMove",
+          "fen": "8/8/k1P2K2/8/8/7p/8/8 w - - 0 1",
+          "solutions": [
+            "f6e7",
+            "f6e6"
+          ],
+          "prompt": "After 1.Kg7 h4 2.Kf6 h3, the h-pawn is gone for good. Help the c-pawn instead.",
+          "hints": [
+            "Which square does your king need to guard c8 from?"
+          ],
+          "explain": "The king heads for d7: after 3.Ke7 h2 4.c7 Kb7 5.Kd7 both sides make a queen, and the game is drawn.",
+          "pattern": "pawn-race"
+        }
+      ]
+    },
+    {
+      "id": "s4u05-l4",
+      "title": "Spare pawn moves",
+      "goal": "Use a spare pawn move to make the opponent give way.",
+      "intro": "A spare pawn move is called a reserve tempo. When the kings face each other and whoever moves must step aside, it passes the move.",
+      "exercises": [
+        {
+          "id": "s4u05-l4-e1",
+          "type": "show",
+          "fen": "8/8/3k4/1p5p/1P1K4/8/7P/8 w - - 0 1",
+          "prompt": "The kings face each other. If Black's king has to move, White's king gets in through c5 or e5.",
+          "highlights": [
+            {
+              "square": "c5",
+              "kind": "focus"
+            },
+            {
+              "square": "e5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s4u05-l4-e2",
+          "type": "quiz",
+          "fen": "8/8/3k4/1p5p/1P1K4/8/7P/8 w - - 0 1",
+          "prompt": "White would love to pass, but passing isn't allowed in chess.",
+          "question": "What can White use instead of a pass?",
+          "choices": [
+            "A pawn move",
+            "A king move back",
+            "Nothing"
+          ],
+          "answer": 0,
+          "explain": "A pawn move changes nothing about the kings, but now Black must move. That is a reserve tempo.",
+          "pattern": "reserve-tempo"
+        },
+        {
+          "id": "s4u05-l4-e3",
+          "type": "findMove",
+          "fen": "8/8/3k4/1p5p/1P1K4/8/7P/8 w - - 0 1",
+          "solutions": [
+            "h2h4"
+          ],
+          "prompt": "White to move. Use your spare move the right way.",
+          "hints": [
+            "Count Black's spare moves too.",
+            "Can you take away Black's spare move?"
+          ],
+          "wrong": {
+            "h2h3": "Black answers ...h4, and now White is the one out of spare moves."
+          },
+          "explain": "h4 blocks Black's h-pawn, so Black has no spare move left. Black's king must step aside and White gets in.",
+          "pattern": "reserve-tempo"
+        },
+        {
+          "id": "s4u05-l4-e4",
+          "type": "quiz",
+          "fen": "8/8/3k4/1p5p/1P1K4/7P/8/8 b - - 0 1",
+          "prompt": "White played h3 instead.",
+          "question": "What is Black's best reply?",
+          "choices": [
+            "...h4, using Black's own spare move",
+            "...Ke6",
+            "...Kd7"
+          ],
+          "answer": 0,
+          "explain": "After ...h4 the h-pawns are locked and White must move the king. The kings swap roles and Black holds.",
+          "pattern": "reserve-tempo"
+        },
+        {
+          "id": "s4u05-l4-e5",
+          "type": "playout",
+          "fen": "8/8/3k4/1p5p/1P1K4/8/7P/8 w - - 0 1",
+          "goal": "promote",
+          "maxMoves": 30,
+          "prompt": "Win it: take away Black's spare move, then go in.",
+          "hints": [
+            "Start with the pawn move.",
+            "Go to whichever side Black's king leaves."
+          ],
+          "explain": "One spare move turned a stand-off into a win.",
+          "pattern": "reserve-tempo"
+        }
+      ]
+    },
+    {
+      "id": "s4u05-l5",
+      "title": "Review: pawn endings",
+      "goal": "Mix key squares, passed pawns, races and spare moves.",
+      "exercises": [
+        {
+          "id": "s4u05-l5-e1",
+          "type": "findMove",
+          "fen": "8/8/7k/5P2/5K2/8/8/8 w - - 0 1",
+          "solutions": [
+            "f4e5"
+          ],
+          "prompt": "White to move. Which king move wins?",
+          "hints": [
+            "The key squares are e6, f6 and g6, and one row higher."
+          ],
+          "explain": "Ke5 reaches e6 or f6 next move, and Black's king can't cover both.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s4u05-l5-e2",
+          "type": "findMove",
+          "fen": "8/8/8/8/4P2k/8/4K3/8 b - - 0 1",
+          "solutions": [
+            "h4g5"
+          ],
+          "prompt": "You defend. Stop White's king from reaching the key squares.",
+          "hints": [
+            "The key squares are d6, e6 and f6."
+          ],
+          "explain": "Kg5 heads for f6, in front of the pawn. Black gets there in time and can meet White's king face to face.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s4u05-l5-e3",
+          "type": "quiz",
+          "fen": "8/8/3k2p1/pP5p/P6P/4K3/8/8 w - - 0 1",
+          "prompt": "Look at the b5 pawn.",
+          "question": "Why can't Black's king simply take it?",
+          "choices": [
+            "The a4 pawn guards it",
+            "It's too far away",
+            "It's White's move"
+          ],
+          "answer": 0,
+          "explain": "A pawn that guards a passed pawn makes it untouchable for the king. That is a protected passed pawn.",
+          "pattern": "protected-passed-pawn"
+        },
+        {
+          "id": "s4u05-l5-e4",
+          "type": "findMove",
+          "fen": "8/8/4k3/p5p1/4K1P1/8/P7/8 w - - 0 1",
+          "solutions": [
+            "a2a4"
+          ],
+          "prompt": "White to move. Win the battle of spare moves.",
+          "hints": [
+            "Count the pawn moves each side has left."
+          ],
+          "explain": "a4 blocks Black's a-pawn. Black has no spare move left and the king must give way.",
+          "pattern": "reserve-tempo"
+        },
+        {
+          "id": "s4u05-l5-e5",
+          "type": "playout",
+          "fen": "8/2k5/8/5P2/8/4K3/8/8 w - - 0 1",
+          "goal": "promote",
+          "maxMoves": 20,
+          "prompt": "Promote the pawn. Aim for the key squares first.",
+          "hints": [
+            "The key squares are on the 6th and 7th rows."
+          ],
+          "explain": "King on a key square first, pawn second.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s4u05-l5-e6",
+          "type": "playout",
+          "fen": "8/6p1/3k3p/8/P2K4/7P/6P1/8 w - - 0 1",
+          "goal": "promote",
+          "maxMoves": 30,
+          "prompt": "A pawn up, and it's an outside passer. Win it.",
+          "hints": [
+            "Use the a-pawn as bait."
+          ],
+          "explain": "The outside passer dragged Black's king away from the real action.",
+          "pattern": "outside-passed-pawn"
+        }
+      ]
+    }
+  ]
+}
