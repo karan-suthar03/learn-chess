@@ -404,9 +404,12 @@ void _checkKingMoves(Exercise e, Position p) {
 Future<void> _simulatePlayout(Exercise e) async {
   final start = Position.fromFen(e.fen!);
   final learner = start.turn;
+  // A node limit, not a time limit, so the defender plays the same moves on
+  // a busy machine (a time limit made this test flaky under load).
   final bot = DefenderBot(
-    endgameTimeLimit: const Duration(milliseconds: 100),
-    timeLimit: const Duration(milliseconds: 100),
+    timeLimit: const Duration(seconds: 30),
+    endgameTimeLimit: const Duration(seconds: 30),
+    nodeLimit: 25000,
   );
   final learnerSearch = Searcher();
   var p = start;
