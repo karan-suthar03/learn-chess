@@ -153,34 +153,20 @@
         {
           "id": "s5u02-l2-e3",
           "type": "quiz",
-          "fen": "r4rk1/pbpn1ppp/1pq5/3Np3/4P3/8/PPP2PPP/R1BQ1RK1 w - - 0 1",
-          "prompt": "White plays Nf6+.",
-          "question": "What is Black's best reply?",
+          "fen": "4r1k1/ppqb1ppp/1np5/8/8/2N5/PPP1QPPP/2B1R1K1 w - - 0 1",
+          "prompt": "White plays Qxe8+.",
+          "question": "How many ways does Black have to answer?",
           "choices": [
-            "gxf6",
-            "Kh8"
+            "Only one: Bxe8",
+            "Two: Bxe8 or Kf8",
+            "Three"
           ],
           "answer": 0,
-          "explain": "The pawn simply takes the knight, and White has lost a piece for nothing.",
+          "explain": "The king can't move and nothing can block, so Bxe8 is forced. Forced replies make a line easy to calculate.",
           "pattern": "forcing-line"
         },
         {
           "id": "s5u02-l2-e4",
-          "type": "quiz",
-          "fen": "r1b2rk1/pppq1p1p/2n3p1/3Np3/4P3/1Q6/PPP2PPP/R1B2RK1 w - - 0 1",
-          "prompt": "White plays Ne7+.",
-          "question": "What is Black's best reply?",
-          "choices": [
-            "Nxe7",
-            "Kg7",
-            "Kh8"
-          ],
-          "answer": 0,
-          "explain": "The knight on c6 takes on e7 and Black is a piece up. Moving the king would let the knight take on c8 or c6.",
-          "pattern": "forcing-line"
-        },
-        {
-          "id": "s5u02-l2-e5",
           "type": "quiz",
           "fen": "6k1/pb1n1ppp/qp6/r7/8/5N2/PPPQ1PPP/4R1K1 w - - 0 1",
           "prompt": "White plays Re8+.",
@@ -195,7 +181,7 @@
           "pattern": "forcing-line"
         },
         {
-          "id": "s5u02-l2-e6",
+          "id": "s5u02-l2-e5",
           "type": "findMove",
           "fen": "rn2k2r/pbp2p2/1p3q1p/3p4/6P1/1P2bP2/P1PNB2P/2RQK1NR b Kkq - 0 15",
           "goal": "mate",
@@ -211,6 +197,25 @@
             "After the king steps aside, where can the queen land?"
           ],
           "explain": "Qh4+ leaves only Kf1, and Qf2 is mate, guarded by the bishop on e3.",
+          "pattern": "forcing-line"
+        },
+        {
+          "id": "s5u02-l2-e6",
+          "type": "findMove",
+          "fen": "1rq1kb1r/pp2ppp1/4b3/3P1n1p/P5N1/1P5P/2nBKP2/R2N1B1R b - - 2 19",
+          "goal": "mate",
+          "orientation": "black",
+          "prompt": "Black to move. Calculate to mate.",
+          "line": [
+            "f5d4",
+            "e2d3",
+            "e6f5"
+          ],
+          "hints": [
+            "Which knight check leaves the king one square?",
+            "Which bishop can then reach the king?"
+          ],
+          "explain": "After Nfd4+ Kd3, Bf5 is mate. The two knights cover the squares around the king.",
           "pattern": "forcing-line"
         }
       ]
@@ -528,25 +533,6 @@
             "After g3, what can take on g3 with check?"
           ],
           "explain": "Qh4+ g3 Qxg3+ Ke2 Qf2 mate. White's early f4 left the king wide open.",
-          "pattern": "forcing-line"
-        },
-        {
-          "id": "s5u02-l5-e6",
-          "type": "findMove",
-          "fen": "1rq1kb1r/pp2ppp1/4b3/3P1n1p/P5N1/1P5P/2nBKP2/R2N1B1R b - - 2 19",
-          "goal": "mate",
-          "orientation": "black",
-          "prompt": "Black to move. Calculate to mate.",
-          "line": [
-            "f5d4",
-            "e2d3",
-            "e6f5"
-          ],
-          "hints": [
-            "Which knight check leaves the king one square?",
-            "Which bishop can then reach the king?"
-          ],
-          "explain": "After Nfd4+ Kd3, Bf5 is mate. The two knights cover the squares around the king.",
           "pattern": "forcing-line"
         }
       ]

@@ -288,16 +288,17 @@
           "goal": "mate",
           "prompt": "Bxa5 wins the queen. Is there something better?",
           "solutions": [
-            "h5h7"
+            "h5h7",
+            "d3h7"
           ],
           "hints": [
             "Look at h7.",
             "Which white pieces aim at h7?"
           ],
           "wrong": {
-            "d2a5": "It wins the queen, but there was mate in one."
+            "d2a5": "It wins the queen, but there was mate."
           },
-          "explain": "Qh7 is mate. The queen on a5 can wait; the black king can't.",
+          "explain": "Qh7 is mate at once (Bh7+ also mates soon). The queen on a5 can wait; the black king can't.",
           "pattern": "candidate-moves"
         },
         {
