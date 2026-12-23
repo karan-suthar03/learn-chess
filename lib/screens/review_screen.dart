@@ -73,6 +73,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
         ));
         saved++;
       }
+      progress.recordReview(
+        opponent: widget.opponentName,
+        result: widget.result,
+        motifs: [
+          for (final m in moments)
+            if (m.kind != MomentKind.good) m.motif.tag,
+        ],
+      );
       await progress.save();
     }
     setState(() {

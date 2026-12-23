@@ -7,6 +7,7 @@ import '../app/flows.dart';
 import '../app/theme.dart';
 import '../progress/progress.dart';
 import '../ui/widgets.dart';
+import 'training_log_screen.dart';
 
 /// Progress shown as skills and habits; the rating stays hidden until it has
 /// settled and the learner asks for it.
@@ -59,6 +60,8 @@ class ProgressTab extends StatelessWidget {
                 ),
                 const SizedBox(height: Gap.m),
                 _Calendar(progress: progress),
+                const SizedBox(height: Gap.xl),
+                const TrainingSection(),
                 const SizedBox(height: Gap.xl),
                 Text('What you know', style: context.text.titleMedium),
                 const SizedBox(height: Gap.m),

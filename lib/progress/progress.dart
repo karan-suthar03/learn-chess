@@ -7,6 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../lessons/model.dart';
 import 'glicko2.dart';
+import 'training_log.dart';
+
+export 'training_log.dart';
 
 /// How well the learner did on one review or practice item.
 enum Recall { again, hard, good, easy }
@@ -255,6 +258,24 @@ class Progress extends ChangeNotifier {
   String? dailyId;
   bool dailyDone = false;
 
+  // Training log ---------------------------------------------------------------
+  // (see training_log.dart; all additive, older saves load with defaults)
+
+  /// Sittings, oldest first (capped at [maxLogEntries]).
+  final List<ActivityEntry> activityLog = [];
+  static const maxLogEntries = 600;
+
+  /// A short personal note per day (yyyy-mm-dd).
+  final Map<String, String> dayNotes = {};
+  static const maxNoteLength = 280;
+
+  /// Post-game reviews, newest first (capped at [maxReviews]).
+  final List<ReviewNote> reviews = [];
+  static const maxReviews = 150;
+
+  /// Best score per vision drill id.
+  final Map<String, int> visionBests = {};
+
   DateTime get now => _clock();
 
   static String dayKey(DateTime d) =>
@@ -320,6 +341,22 @@ class Progress extends ChangeNotifier {
     dailyDay = daily['d'] as String?;
     dailyId = daily['id'] as String?;
     dailyDone = (daily['s'] as bool?) ?? false;
+    activityLog
+      ..clear()
+      ..addAll(((j['alog'] as List?) ?? const []).map(
+          (e) => ActivityEntry.fromJson(Map<String, dynamic>.from(e as Map))));
+    dayNotes
+      ..clear()
+      ..addAll(((j['notes'] as Map?) ?? {})
+          .map((k, v) => MapEntry(k as String, v as String)));
+    reviews
+      ..clear()
+      ..addAll(((j['rev'] as List?) ?? const []).map(
+          (e) => ReviewNote.fromJson(Map<String, dynamic>.from(e as Map))));
+    visionBests
+      ..clear()
+      ..addAll(((j['vb'] as Map?) ?? {})
+          .map((k, v) => MapEntry(k as String, (v as num).toInt())));
   }
 
   Map<String, dynamic> toJson() => {
@@ -338,6 +375,10 @@ class Progress extends ChangeNotifier {
         'ps': seenPuzzles.toList(),
         'pst': {'t': puzzlesTried, 's': puzzlesSolved},
         'pd': {'d': dailyDay, 'id': dailyId, 's': dailyDone},
+        'alog': activityLog.map((e) => e.toJson()).toList(),
+        'notes': dayNotes,
+        'rev': reviews.map((r) => r.toJson()).toList(),
+        'vb': visionBests,
       };
 
   Future<void> save() async {
@@ -375,15 +416,111 @@ class Progress extends ChangeNotifier {
     dailyDay = null;
     dailyId = null;
     dailyDone = false;
+    activityLog.clear();
+    dayNotes.clear();
+    reviews.clear();
+    visionBests.clear();
     await save();
   }
 
   // Activity and streak ------------------------------------------------------
 
-  void recordActivity(Duration spent) {
+  /// Records practice time. [area], [detail] and the counts feed the
+  /// training log; [lessonId] marks a finished lesson.
+  void recordActivity(
+    Duration spent, {
+    ActivityArea area = ActivityArea.other,
+    String? detail,
+    String? lessonId,
+    int items = 1,
+    int good = 0,
+  }) {
     final k = dayKey(now);
     activeDays.add(k);
-    minutesByDay[k] = (minutesByDay[k] ?? 0) + spent.inSeconds / 60;
+    final minutes = spent.inSeconds / 60;
+    minutesByDay[k] = (minutesByDay[k] ?? 0) + minutes;
+    _logActivity(spent, area, detail, lessonId, items, good);
+  }
+
+  /// Back-to-back sittings of the same kind within this many minutes of each
+  /// other are merged into one log entry.
+  static const _mergeGap = Duration(minutes: 20);
+
+  void _logActivity(Duration spent, ActivityArea area, String? detail,
+      String? lessonId, int items, int good) {
+    final end = now;
+    final minutes = spent.inSeconds / 60;
+    final last = activityLog.isEmpty ? null : activityLog.last;
+    if (last != null &&
+        last.area == area &&
+        last.detail == detail &&
+        dayKey(last.end) == dayKey(end) &&
+        !end.isBefore(last.end) &&
+        end.difference(last.end) <= _mergeGap) {
+      last
+        ..end = end
+        ..minutes += minutes
+        ..items += items
+        ..good += good;
+      if (lessonId != null && !last.refs.contains(lessonId)) {
+        last.refs = [...last.refs, lessonId];
+      }
+      return;
+    }
+    activityLog.add(ActivityEntry(
+      start: end.subtract(spent),
+      end: end,
+      area: area,
+      minutes: minutes,
+      items: items,
+      good: good,
+      detail: detail,
+      refs: lessonId == null ? const [] : [lessonId],
+    ));
+    while (activityLog.length > maxLogEntries) {
+      activityLog.removeAt(0);
+    }
+  }
+
+  /// The note for a day (yyyy-mm-dd), if any.
+  String? dayNote(String day) => dayNotes[day];
+
+  /// Sets or clears (empty text) the note for a day.
+  void setDayNote(String day, String text) {
+    var t = text.trim();
+    if (t.length > maxNoteLength) t = t.substring(0, maxNoteLength);
+    if (t.isEmpty) {
+      dayNotes.remove(day);
+    } else {
+      dayNotes[day] = t;
+    }
+  }
+
+  /// Records what a post-game review found.
+  void recordReview({
+    required String opponent,
+    required double result,
+    required List<String> motifs,
+  }) {
+    reviews.insert(
+        0,
+        ReviewNote(
+            at: now, opponent: opponent, result: result, motifs: motifs));
+    while (reviews.length > maxReviews) {
+      reviews.removeLast();
+    }
+  }
+
+  /// Records a vision drill score; true when it is a new personal best.
+  bool recordVisionScore(String drill, int score) {
+    final best = visionBests[drill];
+    if (best != null && score <= best) return false;
+    if (score <= 0 && best == null) {
+      visionBests[drill] = 0;
+      return false;
+    }
+    visionBests[drill] = score;
+    return true;
   }
 
   double get minutesToday => minutesByDay[dayKey(now)] ?? 0;

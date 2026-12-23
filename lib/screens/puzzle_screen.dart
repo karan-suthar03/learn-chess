@@ -517,7 +517,12 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       outcome: outcome,
     );
     if (widget.set.isDaily) progress.markDailyDone();
-    progress.recordActivity(_clock.elapsed);
+    progress.recordActivity(
+      _clock.elapsed,
+      area: ActivityArea.puzzles,
+      detail: widget.set.title,
+      good: outcome == PuzzleOutcome.missed ? 0 : 1,
+    );
     if (outcome != PuzzleOutcome.missed) app.sounds.correct();
     setState(() {
       _outcome = outcome;

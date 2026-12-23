@@ -84,7 +84,14 @@ abstract final class Flows {
       progress.completeLesson(lesson,
           stars: result.stars, accuracy: result.accuracy);
     }
-    progress.recordActivity(result.duration);
+    progress.recordActivity(
+      result.duration,
+      area: lesson == null ? ActivityArea.reviews : ActivityArea.lessons,
+      detail: lesson?.title ?? title,
+      lessonId: lesson?.id,
+      items: result.outcomes.length,
+      good: result.outcomes.where((o) => o.recall != Recall.again).length,
+    );
     await progress.save();
     app.sounds.lessonComplete();
     if (!context.mounted) return;

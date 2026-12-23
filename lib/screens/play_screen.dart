@@ -15,6 +15,7 @@ import '../progress/progress.dart';
 import '../ui/widgets.dart';
 import 'puzzles_screen.dart';
 import 'review_screen.dart';
+import 'vision_screen.dart';
 
 /// A computer opponent with a friendly name.
 class Opponent {
@@ -115,6 +116,9 @@ class PlayTab extends StatelessWidget {
                 ),
                 // Puzzle trainer entry.
                 const PuzzlesCard(),
+                const SizedBox(height: Gap.m),
+                // Board vision drills.
+                const VisionCard(),
                 const SizedBox(height: Gap.xl),
                 Text('Games', style: context.text.titleMedium),
                 const SizedBox(height: Gap.m),
@@ -585,7 +589,12 @@ class _GameScreenState extends State<GameScreen> {
     } else {
       progress.games.insert(0, record);
     }
-    progress.recordActivity(_clock.elapsed);
+    progress.recordActivity(
+      _clock.elapsed,
+      area: ActivityArea.games,
+      detail: widget.opponent.name,
+      good: result == 1 ? 1 : 0,
+    );
     await progress.save();
     if (!mounted) return;
     await Future<void>.delayed(const Duration(milliseconds: 600));
