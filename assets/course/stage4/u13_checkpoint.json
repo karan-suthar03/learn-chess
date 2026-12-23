@@ -1,0 +1,188 @@
+{
+  "id": "s4u13",
+  "title": "Stage check",
+  "subtitle": "Show what you've learned",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s4u13-l1",
+      "title": "Stage check",
+      "goal": "Show what you've learned in this stage.",
+      "intro": "A mix of everything from this stage: two-step tactics, threats, rook and pawn endings, and plans. No hints about the idea; look and decide.",
+      "checkpoint": true,
+      "exercises": [
+        {
+          "id": "s4u13-l1-e1",
+          "type": "findMove",
+          "fen": "3q2k1/pb3pp1/1p2p3/6N1/8/B7/PP3PP1/6KR w - - 0 1",
+          "prompt": "White to move. Win Black's queen.",
+          "solutions": [
+            "h1h8"
+          ],
+          "hints": [
+            "Which square would put the king on a knight fork?"
+          ],
+          "explain": "Rh8+ drags the king to h8, and then Nxf7+ forks the king and the queen.",
+          "pattern": "decoy"
+        },
+        {
+          "id": "s4u13-l1-e2",
+          "type": "findMove",
+          "fen": "r4rk1/pbq2ppp/1p2p3/8/4N3/3Q3R/PP3PPP/R5K1 w - - 0 18",
+          "prompt": "White to move. Mate in two.",
+          "line": [
+            "e4f6",
+            "g7f6",
+            "d3h7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Your own knight blocks the queen's path to h7."
+          ],
+          "explain": "Nf6+ clears the queen's diagonal with check. Whatever Black does, Qxh7 is mate.",
+          "pattern": "clearance"
+        },
+        {
+          "id": "s4u13-l1-e3",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp3Npp/2p5/8/2Q5/8/PPP2PPP/R5K1 w - - 0 1",
+          "prompt": "White to move. Mate in three.",
+          "line": [
+            "f7h6",
+            "g8h8",
+            "c4g8",
+            "f8g8",
+            "h6f7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Find a double check first."
+          ],
+          "explain": "Nh6+ is a double check, so the king must go to h8. Qg8+ forces ...Rxg8, and Nf7 is a smothered mate.",
+          "pattern": "mate-in-three"
+        },
+        {
+          "id": "s4u13-l1-e4",
+          "type": "quiz",
+          "fen": "r2q1rk1/pb3ppp/1p1p4/2p5/2PnP3/2N3P1/PP1Q1P1P/R1B2RK1 w - - 0 18",
+          "prompt": "It's White's move, but first look at Black's ideas.",
+          "question": "What does Black threaten?",
+          "choices": [
+            "...Nf3+, forking king and queen",
+            "...Bxe4, winning a pawn for free",
+            "...Qg5, trapping the queen"
+          ],
+          "answer": 0,
+          "explain": "From d4 the knight can jump to f3 with check, hitting the queen on d2. No white pawn guards f3.",
+          "pattern": "opponent-threats"
+        },
+        {
+          "id": "s4u13-l1-e5",
+          "type": "tapSquare",
+          "fen": "8/8/8/2k5/4P3/4K3/8/8 w - - 0 1",
+          "prompt": "Tap all three key squares of the e4 pawn.",
+          "squares": [
+            "d6",
+            "e6",
+            "f6"
+          ],
+          "goal": "all",
+          "explain": "For a pawn on the fourth row, the key squares are the three squares two rows ahead. A king there wins.",
+          "pattern": "key-squares"
+        },
+        {
+          "id": "s4u13-l1-e6",
+          "type": "findMove",
+          "fen": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 7",
+          "prompt": "White to move. Finish the Lucena win.",
+          "solutions": [
+            "d4b4"
+          ],
+          "hints": [
+            "Which square shields your king from the rook?"
+          ],
+          "explain": "Rb4 blocks the checks: the rook bridge is built, and the pawn queens next move.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s4u13-l1-e7",
+          "type": "findMove",
+          "fen": "4k3/R7/8/3KP3/8/8/8/1r6 b - - 0 1",
+          "prompt": "Black to move. Hold the draw with the Philidor defence.",
+          "solutions": [
+            "b1b6"
+          ],
+          "hints": [
+            "Which row must your rook guard?"
+          ],
+          "explain": "...Rb6 keeps the white king off the sixth row. If the pawn goes to e6, the rook drops back and checks from behind.",
+          "pattern": "philidor"
+        },
+        {
+          "id": "s4u13-l1-e8",
+          "type": "quiz",
+          "fen": "8/2b5/4k3/1p6/4P3/1P1BK3/8/8 w - - 0 1",
+          "prompt": "White is a pawn up, and the bishops move on different colours.",
+          "question": "What is the usual result?",
+          "choices": [
+            "A draw",
+            "An easy win for White",
+            "A win for Black"
+          ],
+          "answer": 0,
+          "explain": "With opposite-coloured bishops the defender blocks the pawns on squares the other bishop can never attack.",
+          "pattern": "opposite-bishops"
+        },
+        {
+          "id": "s4u13-l1-e9",
+          "type": "findMove",
+          "fen": "3r2k1/pp3ppp/2np4/2p1p3/2P1P3/3P4/PP2BPPP/3R2K1 b - - 0 25",
+          "prompt": "Black to move. Find the best square for your knight.",
+          "solutions": [
+            "c6d4"
+          ],
+          "explain": "d4 is an outpost: White's c- and e-pawns have passed it, so no pawn can attack the knight there.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u13-l1-e10",
+          "type": "findMove",
+          "fen": "3r2k1/pp3ppp/2n2b2/8/3P4/5N2/PP3PPP/3R1BK1 b - - 0 22",
+          "prompt": "Black to move. White's d4 pawn is isolated. Win it.",
+          "solutions": [
+            "c6d4",
+            "f6d4"
+          ],
+          "explain": "Three black pieces hit d4 and only two white pieces guard it, so the pawn falls.",
+          "pattern": "isolated-pawn"
+        },
+        {
+          "id": "s4u13-l1-e11",
+          "type": "findMove",
+          "fen": "8/3rk3/8/5K2/4P3/8/8/3R4 w - - 0 1",
+          "prompt": "White to move. Find the simplest win.",
+          "solutions": [
+            "d1d7"
+          ],
+          "explain": "Rxd7+ Kxd7 leaves a won pawn ending: the white king steps to f6, a key square, and the pawn queens.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s4u13-l1-e12",
+          "type": "quiz",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "A Queen's Gambit Declined with this pawn setup.",
+          "question": "Which plan suits White?",
+          "choices": [
+            "The b4-b5 minority attack",
+            "Knight to g3 and f5, as in the Italian",
+            "Push the d-pawn to d5"
+          ],
+          "answer": 0,
+          "explain": "In the Carlsbad structure White's classic plan is b4 and b5, to leave Black with a weak pawn.",
+          "pattern": "qgd-plans"
+        }
+      ]
+    }
+  ]
+}
