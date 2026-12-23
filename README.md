@@ -24,14 +24,21 @@ flutter run               # Android device or emulator
 flutter test              # unit tests, including move-generation (perft) checks
 ```
 
+## Accounts
+
+People can create an account on the web or Android and carry their progress
+between devices; without one, everything stays on the device. The account
+server lives in `server/`. How it works and how to set it up:
+[docs/ACCOUNTS.md](docs/ACCOUNTS.md).
+
 ## Releasing
 
 1. Raise `version` in `pubspec.yaml`, including the number after the `+`
    (for example `0.2.1+3`), and push it to `main`.
 2. Tag that commit and push the tag: `git tag v0.2.1 && git push origin v0.2.1`.
 
-GitHub Actions then runs the tests, attaches the signed APK to a GitHub release
-and deploys the web app.
+GitHub Actions then runs the tests, attaches the signed APK and the account
+server binaries to a GitHub release and deploys the web app.
 
 ## License
 
