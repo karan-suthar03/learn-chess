@@ -1,0 +1,517 @@
+{
+  "id": "s7u03",
+  "title": "Minor piece endgame theory",
+  "subtitle": "Bishops, knights and the hardest basic mate",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "s7u03-l1",
+      "title": "Bishop against knight",
+      "goal": "Know when the bishop or the knight is the better piece, and what the bishop pair is worth.",
+      "intro": "Bishop or knight? It depends on the pawns. Long range wins on an open board; hopping wins in a locked one.",
+      "exercises": [
+        {
+          "id": "s7u03-l1-e1",
+          "type": "show",
+          "fen": "8/p4kpp/4n3/8/8/4B3/P4PPP/6K1 w - - 0 1",
+          "prompt": "Pawns on both wings and an open board: the bishop's long reach usually beats the knight.",
+          "highlights": [
+            {
+              "square": "e3",
+              "kind": "good"
+            },
+            {
+              "square": "e6",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s7u03-l1-e2",
+          "type": "quiz",
+          "prompt": "Pawns stand on both sides of the board.",
+          "question": "Which piece is usually happier?",
+          "choices": [
+            "The bishop",
+            "The knight",
+            "Neither"
+          ],
+          "answer": 0,
+          "explain": "A bishop crosses the board in one move. A knight needs several moves to switch wings, so it struggles when there is work on both sides.",
+          "pattern": "bishop-vs-knight"
+        },
+        {
+          "id": "s7u03-l1-e3",
+          "type": "findMove",
+          "fen": "7k/P7/8/8/6b1/8/8/K7 b - - 0 1",
+          "prompt": "Black to move. Stop the pawn from queening.",
+          "solutions": [
+            "g4f3"
+          ],
+          "hints": [
+            "Which square must you control?",
+            "Find the long diagonal."
+          ],
+          "explain": "Bf3 controls a8 from the far side of the board. A bishop can stop a pawn from a long way off.",
+          "pattern": "bishop-vs-knight"
+        },
+        {
+          "id": "s7u03-l1-e4",
+          "type": "quiz",
+          "fen": "7k/P7/8/8/6n1/8/8/K7 b - - 0 1",
+          "prompt": "Same idea, but Black has a knight on g4 instead.",
+          "question": "Can the knight stop the pawn?",
+          "choices": [
+            "No, it is too far away",
+            "Yes, with ...Nf6",
+            "Yes, with ...Ne5"
+          ],
+          "answer": 0,
+          "explain": "To stop the pawn the knight must reach a square that covers a8, such as b6 or c7, and from g4 it can't in one move. Knights are slow over long distances.",
+          "pattern": "knight-vs-pawns"
+        },
+        {
+          "id": "s7u03-l1-e5",
+          "type": "quiz",
+          "prompt": "The pawns are locked, many on the same colour as your bishop.",
+          "question": "Which piece would you rather have?",
+          "choices": [
+            "A knight",
+            "The bishop",
+            "It makes no difference"
+          ],
+          "answer": 0,
+          "explain": "A bishop blocked by its own pawns has little to do. A knight hops over locked pawns to reach strong squares.",
+          "pattern": "bishop-vs-knight"
+        },
+        {
+          "id": "s7u03-l1-e6",
+          "type": "quiz",
+          "prompt": "Two bishops against bishop and knight, pawns on both wings.",
+          "question": "Who is usually better?",
+          "choices": [
+            "The two bishops",
+            "The bishop and knight",
+            "It's exactly equal"
+          ],
+          "answer": 0,
+          "explain": "Together the bishops cover squares of both colours and sweep the whole board. In open endings the bishop pair is a real advantage.",
+          "pattern": "two-bishops"
+        },
+        {
+          "id": "s7u03-l1-e7",
+          "type": "quiz",
+          "prompt": "Two bishops against a knight, with no pawns at all.",
+          "question": "What has computer analysis shown?",
+          "choices": [
+            "The bishops usually win, but it is long and hard",
+            "It's always a draw",
+            "The knight usually wins"
+          ],
+          "answer": 0,
+          "explain": "Old books thought the knight could build a fortress. Computers showed the bishops usually win, though it takes many careful moves.",
+          "pattern": "two-bishops"
+        }
+      ]
+    },
+    {
+      "id": "s7u03-l2",
+      "title": "Knight against pawns",
+      "goal": "Stop pawns with a knight, and know the knight's worst enemy.",
+      "intro": "A knight stops a pawn by covering its queening square or by standing in front of it. Distance matters: knights are slow.",
+      "exercises": [
+        {
+          "id": "s7u03-l2-e1",
+          "type": "show",
+          "fen": "8/2P5/8/5n2/8/k7/8/7K b - - 0 1",
+          "prompt": "A knight stops a pawn by covering the square where it queens, or by standing in front of it.",
+          "highlights": [
+            {
+              "square": "c8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s7u03-l2-e2",
+          "type": "findMove",
+          "fen": "8/2P5/8/5n2/8/k7/8/7K b - - 0 1",
+          "prompt": "Black to move. Stop the pawn with your knight.",
+          "solutions": [
+            "f5d6",
+            "f5e7"
+          ],
+          "hints": [
+            "Which squares would let the knight cover c8?"
+          ],
+          "explain": "From d6 or e7 the knight covers c8. If the pawn queens, the knight takes the new queen.",
+          "pattern": "knight-vs-pawns"
+        },
+        {
+          "id": "s7u03-l2-e3",
+          "type": "quiz",
+          "prompt": "Think about the corners of the board.",
+          "question": "Which pawn is hardest for a lone knight to stop?",
+          "choices": [
+            "A rook pawn, on the a- or h-file",
+            "A centre pawn",
+            "A bishop pawn"
+          ],
+          "answer": 0,
+          "explain": "Near the corner the knight has very few squares, so against a rook pawn it often can't reach the right square in time.",
+          "pattern": "knight-vs-pawns"
+        },
+        {
+          "id": "s7u03-l2-e4",
+          "type": "findMove",
+          "fen": "8/3P4/8/8/5n2/8/k7/6K1 b - - 0 1",
+          "prompt": "Black to move. The pawn is one step from queening. Stop it.",
+          "solutions": [
+            "f4e6"
+          ],
+          "hints": [
+            "Which square must the knight cover?",
+            "Look for a knight square that covers d8."
+          ],
+          "explain": "From e6 the knight guards d8. If the pawn queens, the knight takes the new queen, and White's king is too far away to help.",
+          "pattern": "knight-vs-pawns"
+        },
+        {
+          "id": "s7u03-l2-e5",
+          "type": "quiz",
+          "prompt": "Your knight blocks an enemy passed pawn.",
+          "question": "Why are knights good blockers?",
+          "choices": [
+            "From the blocking square they still attack squares around them",
+            "Pawns can't attack knights",
+            "Knights move in straight lines"
+          ],
+          "answer": 0,
+          "explain": "A blocking knight still guards squares on all sides. A rook or bishop standing in front of a pawn loses much of its power.",
+          "pattern": "knight-vs-pawns"
+        }
+      ]
+    },
+    {
+      "id": "s7u03-l3",
+      "title": "Wrong rook pawn, deeper",
+      "goal": "Race to the corner as the defender, and shut the king out as the attacker.",
+      "intro": "Bishop and rook pawn against king: if the bishop can't cover the queening corner and the king gets there, it's a draw. Everything is a race to that corner.",
+      "exercises": [
+        {
+          "id": "s7u03-l3-e1",
+          "type": "show",
+          "fen": "7k/8/6K1/7P/8/8/4B3/8 w - - 0 1",
+          "prompt": "The h8 corner is dark and White's bishop moves on light squares. With Black's king in the corner, it's a draw.",
+          "highlights": [
+            {
+              "square": "h8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s7u03-l3-e2",
+          "type": "findMove",
+          "fen": "8/4k3/8/6KP/8/3B4/8/8 b - - 0 1",
+          "prompt": "Black to move. Save the game.",
+          "solutions": [
+            "e7f7",
+            "e7f8"
+          ],
+          "hints": [
+            "Which corner does the h-pawn run to?",
+            "Can the bishop ever chase your king from h8?"
+          ],
+          "explain": "Black's king heads for g7, g8 and h8. The bishop can't control the dark h8 square, so White can never drive the king out.",
+          "pattern": "wrong-bishop"
+        },
+        {
+          "id": "s7u03-l3-e3",
+          "type": "findMove",
+          "fen": "8/4k3/8/6KP/8/8/4B3/8 w - - 0 1",
+          "prompt": "White to move. Keep Black's king away from the corner.",
+          "solutions": [
+            "h5h6",
+            "e2c4",
+            "g5g6",
+            "g5h6"
+          ],
+          "hints": [
+            "Which squares does Black's king need to reach h8?",
+            "Your king and pawn can cover dark squares, your bishop light ones."
+          ],
+          "explain": "White's king and pawn guard the dark squares near the corner and the bishop the light ones, so Black's king never gets to h8.",
+          "pattern": "wrong-bishop"
+        },
+        {
+          "id": "s7u03-l3-e4",
+          "type": "quiz",
+          "prompt": "White has the wrong bishop and two extra h-pawns. Black's king sits on h8.",
+          "question": "What is the result?",
+          "choices": [
+            "Still a draw",
+            "A win: two pawns are too many",
+            "A win if White's king helps"
+          ],
+          "answer": 0,
+          "explain": "Extra pawns on the same rook file don't help. The king in the corner can't be driven out, and White must also watch out for stalemate.",
+          "pattern": "wrong-bishop"
+        },
+        {
+          "id": "s7u03-l3-e5",
+          "type": "quiz",
+          "prompt": "Same ending, but now White's bishop moves on dark squares.",
+          "question": "What changes?",
+          "choices": [
+            "White wins: the bishop can drive the king out of h8",
+            "Nothing, it's still a draw",
+            "Black wins"
+          ],
+          "answer": 0,
+          "explain": "Now the bishop controls h8. It can check the king out of the corner, and the pawn walks in.",
+          "pattern": "wrong-bishop"
+        }
+      ]
+    },
+    {
+      "id": "s7u03-l4",
+      "title": "Bishop and knight mate",
+      "goal": "Drive the king into the right corner, with the knight's W-manoeuvre.",
+      "intro": "The hardest basic mate. It can take over 30 moves, and you can only force mate in a corner of your bishop's colour.",
+      "exercises": [
+        {
+          "id": "s7u03-l4-e1",
+          "type": "show",
+          "fen": "8/kBK5/2N5/8/8/8/8/8 b - - 0 1",
+          "prompt": "A finished mate. A light-squared bishop can only help mate in a light corner, a8 or h1.",
+          "highlights": [
+            {
+              "square": "a7",
+              "kind": "focus"
+            },
+            {
+              "square": "a8",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s7u03-l4-e2",
+          "type": "quiz",
+          "fen": "5k2/5N2/5K2/5B2/8/8/8/8 w - - 0 1",
+          "prompt": "White's bishop moves on light squares.",
+          "question": "Into which corner must White drive the king?",
+          "choices": [
+            "a8 or h1",
+            "h8 or a1",
+            "Any corner"
+          ],
+          "answer": 0,
+          "explain": "The bishop can only cover the corner square of its own colour. In the other two corners no mate can be forced.",
+          "pattern": "bishop-knight-mate"
+        },
+        {
+          "id": "s7u03-l4-e3",
+          "type": "findMove",
+          "fen": "k7/3B4/NK6/8/8/8/8/8 w - - 0 1",
+          "prompt": "White to move. Mate in one.",
+          "goal": "mate",
+          "solutions": [
+            "d7c6"
+          ],
+          "hints": [
+            "Which piece can check along the long diagonal?"
+          ],
+          "explain": "Bc6 is mate: the bishop checks, the knight covers b8, and White's king takes b7 and a7.",
+          "pattern": "bishop-knight-mate"
+        },
+        {
+          "id": "s7u03-l4-e4",
+          "type": "findMove",
+          "fen": "1k6/3B4/1K6/2N5/8/8/8/8 w - - 0 1",
+          "prompt": "White to move. Mate in two.",
+          "goal": "mate",
+          "line": [
+            "c5a6",
+            "b8a8",
+            "d7c6"
+          ],
+          "hints": [
+            "A knight check first drives the king into the corner."
+          ],
+          "explain": "Na6+ forces ...Ka8, and Bc6 mates. Bishop and knight work as a team: one checks, the other covers the escape.",
+          "pattern": "bishop-knight-mate"
+        },
+        {
+          "id": "s7u03-l4-e5",
+          "type": "show",
+          "fen": "5k2/5N2/5K2/5B2/8/8/8/8 w - - 0 1",
+          "prompt": "The W-manoeuvre: the knight hops f7, e5, d7, c5, b7 while king and bishop herd the king along the edge.",
+          "arrows": [
+            [
+              "f7",
+              "e5"
+            ],
+            [
+              "e5",
+              "d7"
+            ],
+            [
+              "d7",
+              "c5"
+            ],
+            [
+              "c5",
+              "b7"
+            ]
+          ]
+        },
+        {
+          "id": "s7u03-l4-e6",
+          "type": "findMove",
+          "fen": "5k2/5N2/5K2/5B2/8/8/8/8 w - - 0 1",
+          "prompt": "White to move. Begin herding the king toward a8.",
+          "line": [
+            "f5h7",
+            "f8e8",
+            "f7e5"
+          ],
+          "hints": [
+            "First take g8 away from the king.",
+            "Then the knight starts its W."
+          ],
+          "explain": "Bh7 takes g8, then Ne5 covers d7 and f7. Black's king has to walk toward the a8 corner.",
+          "pattern": "bishop-knight-mate"
+        },
+        {
+          "id": "s7u03-l4-e7",
+          "type": "findMove",
+          "fen": "3k4/7B/5K2/4N3/8/8/8/8 w - - 0 1",
+          "prompt": "White to move. Keep the king boxed in.",
+          "solutions": [
+            "f6e6",
+            "h7e4"
+          ],
+          "hints": [
+            "Can your king follow the black king along the sixth row?"
+          ],
+          "explain": "Ke6 (or Be4) keeps the king on the last two rows. Both are as fast as possible.",
+          "pattern": "bishop-knight-mate"
+        },
+        {
+          "id": "s7u03-l4-e8",
+          "type": "findMove",
+          "fen": "8/2k4B/4K3/4N3/8/8/8/8 w - - 0 1",
+          "prompt": "White to move. The knight continues its W.",
+          "solutions": [
+            "e5d7"
+          ],
+          "hints": [
+            "Which knight move takes b6 and b8 away?"
+          ],
+          "explain": "Nd7 is the middle of the W. It takes b6 and b8, keeping the king near the edge while the bishop comes round.",
+          "pattern": "bishop-knight-mate"
+        }
+      ]
+    },
+    {
+      "id": "s7u03-l5",
+      "title": "Review: minor piece endgames",
+      "goal": "Mix bishop against knight, knight against pawns, the wrong rook pawn and the bishop and knight mate.",
+      "exercises": [
+        {
+          "id": "s7u03-l5-e1",
+          "type": "findMove",
+          "fen": "k7/7P/8/8/1b6/8/8/7K b - - 0 1",
+          "prompt": "Black to move. Stop the pawn.",
+          "solutions": [
+            "b4c3"
+          ],
+          "hints": [
+            "Which square must your bishop control?"
+          ],
+          "explain": "Bc3 controls h8 along the long diagonal. The bishop stops the pawn from far away.",
+          "pattern": "bishop-vs-knight"
+        },
+        {
+          "id": "s7u03-l5-e2",
+          "type": "findMove",
+          "fen": "8/5P2/8/2n5/8/7k/8/K7 b - - 0 1",
+          "prompt": "Black to move. Stop the pawn with your knight.",
+          "solutions": [
+            "c5e6",
+            "c5d7"
+          ],
+          "hints": [
+            "Which knight squares cover f8?"
+          ],
+          "explain": "From e6 or d7 the knight covers f8. If the pawn queens, the knight takes it.",
+          "pattern": "knight-vs-pawns"
+        },
+        {
+          "id": "s7u03-l5-e3",
+          "type": "findMove",
+          "fen": "8/3k4/8/PK6/8/4B3/8/8 b - - 0 1",
+          "prompt": "Black to move. Save the game.",
+          "solutions": [
+            "d7c7",
+            "d7c8"
+          ],
+          "hints": [
+            "Which corner does the a-pawn run to?",
+            "What colour is a8, and what colour is the bishop?"
+          ],
+          "explain": "The a8 corner is light and the bishop moves on dark squares. Once Black's king reaches the corner, White can't win.",
+          "pattern": "wrong-bishop"
+        },
+        {
+          "id": "s7u03-l5-e4",
+          "type": "findMove",
+          "fen": "6k1/4B3/6K1/5N2/8/8/8/8 w - - 0 1",
+          "prompt": "White to move. Mate in two.",
+          "goal": "mate",
+          "line": [
+            "f5h6",
+            "g8h8",
+            "e7f6"
+          ],
+          "hints": [
+            "A knight check first.",
+            "Then which piece covers the corner?"
+          ],
+          "explain": "Nh6+ forces ...Kh8, and Bf6 mates. A dark-squared bishop mates in a dark corner.",
+          "pattern": "bishop-knight-mate"
+        },
+        {
+          "id": "s7u03-l5-e5",
+          "type": "quiz",
+          "prompt": "Knight against a rook pawn on the seventh.",
+          "question": "Why is the rook pawn the knight's worst enemy?",
+          "choices": [
+            "In the corner the knight has very few squares",
+            "The knight can't move backwards",
+            "Rook pawns move faster"
+          ],
+          "answer": 0,
+          "explain": "Near the corner a knight has only two or three squares, so it often can't get to the queening square in time.",
+          "pattern": "knight-vs-pawns"
+        },
+        {
+          "id": "s7u03-l5-e6",
+          "type": "quiz",
+          "prompt": "Two bishops against bishop and knight, open board, pawns on both wings.",
+          "question": "Which side would you choose?",
+          "choices": [
+            "The two bishops",
+            "The bishop and knight",
+            "It never matters"
+          ],
+          "answer": 0,
+          "explain": "On an open board the two bishops control both colours from far away. That's a lasting advantage in an ending.",
+          "pattern": "two-bishops"
+        }
+      ]
+    }
+  ]
+}
