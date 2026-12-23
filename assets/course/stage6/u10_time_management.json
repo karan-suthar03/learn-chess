@@ -1,0 +1,440 @@
+{
+  "id": "s6u10",
+  "title": "Time management",
+  "subtitle": "Think long when it matters, move fast when it doesn't",
+  "icon": "k",
+  "lessons": [
+    {
+      "id": "s6u10-l1",
+      "title": "Where your time goes",
+      "goal": "Spend your clock on the critical moments, not on routine moves.",
+      "intro": "In a serious game most moves are routine, and a few decide everything. Good time management means knowing which is which.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+          "prompt": "Black just took a knight on d4. Qxd4 is the only sensible reply, so play it quickly and save your minutes for harder moments.",
+          "arrows": [
+            [
+              "d1",
+              "d4",
+              "good"
+            ]
+          ],
+          "id": "s6u10-l1-e1"
+        },
+        {
+          "type": "quiz",
+          "prompt": "Think about your clock.",
+          "question": "Which moment deserves a long think?",
+          "choices": [
+            "A capture that changes the pawn structure",
+            "The only sensible recapture",
+            "Your usual opening moves"
+          ],
+          "answer": 0,
+          "explain": "Pawn structure changes are hard to undo and shape the rest of the game. Routine moves can be played quickly.",
+          "pattern": "critical-moment",
+          "id": "s6u10-l1-e2"
+        },
+        {
+          "type": "quiz",
+          "fen": "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+          "prompt": "Black just took on d4.",
+          "question": "How long should White think here?",
+          "choices": [
+            "A few seconds: Qxd4 is the only good move",
+            "Ten minutes, to be safe",
+            "As long as the clock allows"
+          ],
+          "answer": 0,
+          "explain": "Any other move just leaves White a knight down. Take back, then think on your opponent's time.",
+          "pattern": "time-management",
+          "id": "s6u10-l1-e3"
+        },
+        {
+          "type": "findMove",
+          "fen": "r1bqkbnr/pppp1ppp/8/8/3nP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+          "prompt": "Take back, and save your time.",
+          "solutions": [
+            "d1d4"
+          ],
+          "hints": [
+            "Which piece can recapture on d4?"
+          ],
+          "explain": "Qxd4 restores the material. A forced move should cost you seconds, not minutes.",
+          "pattern": "time-management",
+          "id": "s6u10-l1-e4"
+        },
+        {
+          "type": "quiz",
+          "prompt": "Think about your clock.",
+          "question": "Which of these is a critical moment?",
+          "choices": [
+            "Deciding whether to trade into a pawn ending",
+            "Moving a knight to its usual square",
+            "Taking back with the only recapture"
+          ],
+          "answer": 0,
+          "explain": "Once you trade into a pawn ending you cannot go back, so that choice deserves your full attention.",
+          "pattern": "critical-moment",
+          "id": "s6u10-l1-e5"
+        },
+        {
+          "type": "quiz",
+          "prompt": "Your opening is over and the position is new to you.",
+          "question": "What now?",
+          "choices": [
+            "Take a longer think and make a plan",
+            "Keep playing at opening speed",
+            "Wait for your opponent to show a plan"
+          ],
+          "answer": 0,
+          "explain": "Leaving your preparation is a natural moment to invest time: a good plan saves many minutes later.",
+          "pattern": "time-management",
+          "id": "s6u10-l1-e6"
+        }
+      ]
+    },
+    {
+      "id": "s6u10-l2",
+      "title": "Move fast when it is forced",
+      "goal": "Play forced and routine moves quickly, after one short safety check.",
+      "intro": "Some moves need almost no thought: the only legal move, the only sensible recapture, the next step of a plan you know.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "r1bQkb1r/ppp2ppp/2p5/4Pn2/8/5N2/PPP2PPP/RNB2RK1 b kq - 0 8",
+          "prompt": "White just took on d8 with check. Kxd8 is the only legal move, so play it at once and think on White's time.",
+          "orientation": "black",
+          "arrows": [
+            [
+              "e8",
+              "d8",
+              "good"
+            ]
+          ],
+          "id": "s6u10-l2-e1"
+        },
+        {
+          "type": "quiz",
+          "fen": "r1bQkb1r/ppp2ppp/2p5/4Pn2/8/5N2/PPP2PPP/RNB2RK1 b kq - 0 8",
+          "prompt": "Black to move.",
+          "question": "How long should Black spend here?",
+          "choices": [
+            "No time: Kxd8 is the only legal move",
+            "About a minute",
+            "About five minutes"
+          ],
+          "answer": 0,
+          "orientation": "black",
+          "explain": "With one legal move there is no decision to make. Save the time for moves that need it.",
+          "pattern": "time-management",
+          "id": "s6u10-l2-e2"
+        },
+        {
+          "type": "findMove",
+          "fen": "rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1b5/1P2PPPP/R1BQKBNR w KQkq - 0 5",
+          "prompt": "Black just took on c3 with check. Take back.",
+          "solutions": [
+            "b2c3"
+          ],
+          "hints": [
+            "Only one pawn can recapture on c3."
+          ],
+          "explain": "bxc3 is the only move that keeps the material level. Blocking the check would just lose a piece.",
+          "pattern": "time-management",
+          "id": "s6u10-l2-e3"
+        },
+        {
+          "type": "quiz",
+          "prompt": "You reach a structure you know well and know its usual plan.",
+          "question": "How should you play?",
+          "choices": [
+            "Follow the plan at a steady pace and save time for surprises",
+            "Think long on every move anyway",
+            "Play instantly without looking"
+          ],
+          "answer": 0,
+          "explain": "Known plans can be played briskly. Keep your attention for the moments when the opponent does something new.",
+          "pattern": "time-management",
+          "id": "s6u10-l2-e4"
+        },
+        {
+          "type": "quiz",
+          "prompt": "Even a fast move gets one quick check.",
+          "question": "Which check is it?",
+          "choices": [
+            "Does my move leave anything hanging or allow a check?",
+            "How many moves have I played?",
+            "What is my opponent's rating?"
+          ],
+          "answer": 0,
+          "explain": "A two-second safety check on checks, captures and threats prevents most blunders made in a hurry.",
+          "pattern": "blunder-check",
+          "id": "s6u10-l2-e5"
+        }
+      ]
+    },
+    {
+      "id": "s6u10-l3",
+      "title": "Critical moments",
+      "goal": "Recognise the moments that decide the game and invest your time there.",
+      "intro": "Critical moments include trades into pawn endings, sacrifices, and captures that change the structure. They are one-way doors.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "3r4/4k2p/8/8/P7/5K2/7P/3R4 w - - 0 1",
+          "prompt": "Trading rooks with Rxd8 would lead to a pawn ending. You cannot undo that, so this is the moment for your longest think.",
+          "arrows": [
+            [
+              "d1",
+              "d8"
+            ]
+          ],
+          "id": "s6u10-l3-e1"
+        },
+        {
+          "type": "quiz",
+          "fen": "3r4/4k2p/8/8/P7/5K2/7P/3R4 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Should White trade rooks with Rxd8?",
+          "choices": [
+            "Yes: the pawn ending is won",
+            "No: keep the rooks"
+          ],
+          "answer": 0,
+          "think": 60,
+          "explain": "After Rxd8 Kxd8 the a-pawn pulls Black's king away, and White's king wins the h-pawn and more.",
+          "pattern": "critical-moment",
+          "id": "s6u10-l3-e2"
+        },
+        {
+          "type": "quiz",
+          "fen": "3r4/4k2p/8/p7/8/6K1/7P/3R4 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Should White trade rooks here?",
+          "choices": [
+            "Yes: trades help the defender",
+            "No: the pawn ending is lost"
+          ],
+          "answer": 1,
+          "think": 60,
+          "explain": "Black's a-pawn is far from White's king. After Rxd8 Kxd8 it runs through, so White must keep the rooks.",
+          "pattern": "critical-moment",
+          "id": "s6u10-l3-e3"
+        },
+        {
+          "type": "findMove",
+          "fen": "b6r/2rpkp2/p2p4/1p1P2P1/1P1PB3/4K1B1/P6P/5R2 w - - 7 43",
+          "prompt": "White to move. A sacrifice could change everything. Think it through first.",
+          "solutions": [
+            "g3d6"
+          ],
+          "think": 60,
+          "hints": [
+            "Which bishop move gives check and opens lines?",
+            "After Kxd6, can your rook and pawn keep checking?"
+          ],
+          "explain": "Bxd6+ Kxd6 Rf6+ Ke7 d6+ and dxc7 wins the rook back with interest. A move that changes the material deserves a long think.",
+          "pattern": "critical-moment",
+          "id": "s6u10-l3-e4"
+        },
+        {
+          "type": "quiz",
+          "fen": "b6r/2rpkp2/p2p4/1p1P2P1/1P1PB3/4K1B1/P6P/5R2 w - - 7 43",
+          "prompt": "White to move.",
+          "question": "Why is this a moment for a long think?",
+          "choices": [
+            "A sacrifice here changes the material and the whole game",
+            "The move is forced",
+            "Nothing important is happening"
+          ],
+          "answer": 0,
+          "explain": "Sacrifices can rarely be taken back. Calculate them fully before you commit.",
+          "pattern": "critical-moment",
+          "id": "s6u10-l3-e5"
+        }
+      ]
+    },
+    {
+      "id": "s6u10-l4",
+      "title": "Out of time trouble",
+      "goal": "Budget your clock so you still have time when it matters.",
+      "intro": "Time trouble turns good positions into losses. A simple budget and a calm routine keep you out of it.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "With 90 minutes for 40 moves you have a little over two minutes a move. Quick routine moves bank time for hard ones.",
+          "id": "s6u10-l4-e1"
+        },
+        {
+          "type": "quiz",
+          "prompt": "Do the sum.",
+          "question": "You have 60 minutes for 30 more moves. About how much is that per move on average?",
+          "choices": [
+            "About 2 minutes",
+            "About 5 minutes",
+            "About 30 seconds"
+          ],
+          "answer": 0,
+          "explain": "60 minutes divided by 30 moves is 2 minutes a move. Some moves will take less, critical ones more.",
+          "pattern": "time-management",
+          "id": "s6u10-l4-e2"
+        },
+        {
+          "type": "quiz",
+          "prompt": "Your clock gets 30 seconds after each move.",
+          "question": "You have 3 minutes left and a simple winning position. What is best?",
+          "choices": [
+            "Play safe, simple moves and use the added time",
+            "Look for the most brilliant win",
+            "Spend all 3 minutes on this move"
+          ],
+          "answer": 0,
+          "explain": "With an increment, safe moves keep your clock steady. Brilliance can wait for a calmer moment.",
+          "pattern": "time-management",
+          "id": "s6u10-l4-e3"
+        },
+        {
+          "type": "quiz",
+          "fen": "1k6/8/3R4/3N4/1P5P/P7/1B3PP1/6K1 w - - 1 44",
+          "prompt": "White to move with one minute left.",
+          "question": "You have rook, knight, bishop and pawns against a lone king. What matters most?",
+          "choices": [
+            "Safe moves that never allow stalemate",
+            "The fastest mate, whatever the risk",
+            "Offering a draw"
+          ],
+          "answer": 0,
+          "explain": "Any safe winning method will do. In a hurry, the real danger is stalemate or a loose piece, so keep it simple.",
+          "pattern": "time-management",
+          "id": "s6u10-l4-e4"
+        },
+        {
+          "type": "quiz",
+          "prompt": "Your opponent is short of time and you are not.",
+          "question": "How should you play?",
+          "choices": [
+            "Keep making good, solid moves at your own pace",
+            "Play fast too, to keep up the pressure",
+            "Set wild traps"
+          ],
+          "answer": 0,
+          "explain": "Playing fast only throws away your own advantage on the clock. Calm, good moves pose the most problems.",
+          "pattern": "time-management",
+          "id": "s6u10-l4-e5"
+        },
+        {
+          "type": "quiz",
+          "prompt": "Your opponent is thinking for a long time.",
+          "question": "What do you do?",
+          "choices": [
+            "Keep thinking about the position on their time",
+            "Stop thinking until they move",
+            "Plan your next game"
+          ],
+          "answer": 0,
+          "explain": "Their thinking time is free time for you: check their likely replies and your next candidates.",
+          "pattern": "time-management",
+          "id": "s6u10-l4-e6"
+        }
+      ]
+    },
+    {
+      "id": "s6u10-l5",
+      "title": "Review: using the clock",
+      "goal": "Sort fast moves from critical ones, and spend your time well.",
+      "exercises": [
+        {
+          "type": "findMove",
+          "fen": "rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1b5/1P2PPPP/R1BQKBNR w KQkq - 0 5",
+          "prompt": "Take back quickly.",
+          "solutions": [
+            "b2c3"
+          ],
+          "hints": [
+            "Which pawn recaptures on c3?"
+          ],
+          "explain": "bxc3 is forced in practice. Save the clock for later.",
+          "pattern": "time-management",
+          "id": "s6u10-l5-e1"
+        },
+        {
+          "type": "quiz",
+          "fen": "3r4/4k2p/8/p7/8/6K1/7P/3R4 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "White could trade rooks. Good idea?",
+          "choices": [
+            "No: the pawn ending is lost",
+            "Yes: trades are always good in level positions"
+          ],
+          "answer": 0,
+          "think": 45,
+          "explain": "The black a-pawn is too far from White's king. Keep the rooks and fight in the rook ending.",
+          "pattern": "critical-moment",
+          "id": "s6u10-l5-e2"
+        },
+        {
+          "type": "quiz",
+          "prompt": "Do the sum.",
+          "question": "You have 40 minutes for 20 more moves. About how long per move on average?",
+          "choices": [
+            "About 2 minutes",
+            "About 4 minutes",
+            "About 1 minute"
+          ],
+          "answer": 0,
+          "explain": "40 divided by 20 is 2 minutes a move on average.",
+          "pattern": "time-management",
+          "id": "s6u10-l5-e3"
+        },
+        {
+          "type": "findMove",
+          "fen": "b6r/2rpkp2/p2p4/1p1P2P1/1P1PB3/4K1B1/P6P/5R2 w - - 7 43",
+          "prompt": "White to move. Critical moment: find the sacrifice.",
+          "solutions": [
+            "g3d6"
+          ],
+          "think": 45,
+          "hints": [
+            "Which capture comes with check?"
+          ],
+          "explain": "Bxd6+ starts a forcing line that wins the rook on c7. Worth a long think.",
+          "pattern": "critical-moment",
+          "id": "s6u10-l5-e4"
+        },
+        {
+          "type": "quiz",
+          "prompt": "Think about your clock.",
+          "question": "Which is the best use of a long think?",
+          "choices": [
+            "Choosing between candidates at a critical moment",
+            "Double-checking a forced recapture",
+            "Remembering your opening moves"
+          ],
+          "answer": 0,
+          "explain": "Long thinks pay off when the choice is hard and cannot be undone.",
+          "pattern": "critical-moment",
+          "id": "s6u10-l5-e5"
+        },
+        {
+          "type": "quiz",
+          "fen": "3r4/4k2p/8/8/P7/5K2/7P/3R4 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Rxd8 leads to a pawn ending. Trade or not?",
+          "choices": [
+            "Trade: the pawn ending is won",
+            "Keep the rooks"
+          ],
+          "answer": 0,
+          "think": 45,
+          "explain": "With the far a-pawn and an active king, the pawn ending is a clear win.",
+          "pattern": "critical-moment",
+          "id": "s6u10-l5-e6"
+        }
+      ]
+    }
+  ]
+}

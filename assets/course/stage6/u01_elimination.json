@@ -1,0 +1,628 @@
+{
+  "id": "s6u01",
+  "title": "Elimination",
+  "subtitle": "Compare candidates, keep the survivor",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "s6u01-l1",
+      "title": "Cross them off",
+      "goal": "Test each candidate against the best reply and keep the one that survives.",
+      "intro": "Strong players rarely find the best move at once. They list two or three candidates, refute the weak ones, and play the move that is left.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "1r2r1k1/1p1Q2pp/p1p2p2/1b1p4/3P3P/1Nn1N3/2P2PPK/3R4 w - - 7 26",
+          "prompt": "Three candidates here: Nxd5, Qxb7 and Nf5. Test each against Black's best reply and cross off the ones that fail.",
+          "arrows": [
+            [
+              "e3",
+              "d5",
+              "bad"
+            ],
+            [
+              "d7",
+              "b7",
+              "bad"
+            ],
+            [
+              "e3",
+              "f5",
+              "good"
+            ]
+          ],
+          "id": "s6u01-l1-e1"
+        },
+        {
+          "type": "quiz",
+          "fen": "1r2r1k1/1p1Q2pp/p1p2p2/1b1p4/3P3P/1Nn1N3/2P2PPK/3R4 w - - 7 26",
+          "prompt": "White to move.",
+          "question": "Which candidate survives the test?",
+          "choices": [
+            "Nxd5",
+            "Qxb7",
+            "Nf5"
+          ],
+          "answer": 2,
+          "explain": "Nf5 threatens Qxg7 mate. Nxd5 drops the knight to cxd5, and Qxb7 only wins a pawn while Black gets time.",
+          "pattern": "elimination",
+          "id": "s6u01-l1-e2"
+        },
+        {
+          "type": "findMove",
+          "fen": "1r2r1k1/1p1Q2pp/p1p2p2/1b1p4/3P3P/1Nn1N3/2P2PPK/3R4 w - - 7 26",
+          "prompt": "Now play it through to mate.",
+          "line": [
+            "e3f5",
+            "e8e7",
+            "d7e7",
+            "g7g6",
+            "e7g7"
+          ],
+          "goal": "mate",
+          "think": 30,
+          "hints": [
+            "Which square next to the king can your knight help to attack?",
+            "After the rook blocks on e7, what can take it?"
+          ],
+          "explain": "Nf5 aims at g7 and e7. After Re7 Qxe7 the queen and knight meet on g7 for mate.",
+          "pattern": "elimination",
+          "id": "s6u01-l1-e3"
+        },
+        {
+          "type": "quiz",
+          "fen": "rnbk4/1p1p2p1/r7/p1pP1p2/1bQ3p1/6B1/PPP2P1P/3B1RK1 w - - 2 26",
+          "prompt": "White to move.",
+          "question": "Compare d6, Qf4 and Bh4+. Which one is best?",
+          "choices": [
+            "d6",
+            "Qf4",
+            "Bh4+"
+          ],
+          "answer": 0,
+          "explain": "Bh4+ and Qf4 are easy to meet. The quiet pawn push d6 opens lines to the black king and leads to mate.",
+          "pattern": "elimination",
+          "id": "s6u01-l1-e4"
+        },
+        {
+          "type": "findMove",
+          "fen": "rnbk4/1p1p2p1/r7/p1pP1p2/1bQ3p1/6B1/PPP2P1P/3B1RK1 w - - 2 26",
+          "prompt": "Play the move that survived and finish the attack.",
+          "line": [
+            "d5d6",
+            "a6d6",
+            "g3d6",
+            "b8a6",
+            "c4g8"
+          ],
+          "goal": "mate",
+          "think": 30,
+          "hints": [
+            "Which pawn move opens the bishop's diagonal?",
+            "Once the rook is gone, where can your queen check?"
+          ],
+          "explain": "d6 drags the rook to d6, the bishop takes it, and Qg8 is mate because the bishop covers c7 and e7.",
+          "pattern": "elimination",
+          "id": "s6u01-l1-e5"
+        },
+        {
+          "type": "findMove",
+          "fen": "1r1k1r2/p1pn2p1/1p5p/3b4/8/P1PB1N2/4QPPP/4R1K1 w - - 4 22",
+          "prompt": "White to move. List your checks, cross off the weak ones, then calculate the winner to mate.",
+          "line": [
+            "e2e7",
+            "d8c8",
+            "d3a6",
+            "d5b7",
+            "e7e8",
+            "f8e8",
+            "e1e8"
+          ],
+          "goal": "mate",
+          "think": 45,
+          "hints": [
+            "Which queen check drives the king to the queenside?",
+            "Which bishop check forces a piece to block?"
+          ],
+          "explain": "Qe7+ drives the king to c8, Ba6+ forces a block, and Qe8+ deflects the rook so Rxe8 is mate.",
+          "pattern": "elimination",
+          "id": "s6u01-l1-e6"
+        }
+      ]
+    },
+    {
+      "id": "s6u01-l2",
+      "title": "Blunder-check your choice",
+      "goal": "Before you play your chosen move, look for the opponent's best reply to it.",
+      "intro": "Once you pick a move, run one last check from your opponent's side: their checks, captures and threats after your move.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "rnb4k/1p1pNpr1/p4Q2/3Pp2p/4P1q1/P2B4/1PP2PPP/1R3RK1 w - - 1 22",
+          "prompt": "Nxc8 wins a bishop, but blunder-check it first: after Nxc8, Black plays Qxg2 mate. A candidate must pass that last check.",
+          "arrows": [
+            [
+              "e7",
+              "c8",
+              "bad"
+            ],
+            [
+              "g4",
+              "g2",
+              "bad"
+            ]
+          ],
+          "id": "s6u01-l2-e1"
+        },
+        {
+          "type": "quiz",
+          "fen": "rnb4k/1p1pNpr1/p4Q2/3Pp2p/4P1q1/P2B4/1PP2PPP/1R3RK1 w - - 1 22",
+          "prompt": "White likes Nxc8.",
+          "question": "What is Black's best reply?",
+          "choices": [
+            "Qxg2 mate",
+            "Nc6",
+            "Qxe4"
+          ],
+          "answer": 0,
+          "explain": "Black already threatens Qxg2 mate, with the rook backing up the queen. Nxc8 does nothing about it.",
+          "pattern": "blunder-check",
+          "id": "s6u01-l2-e2"
+        },
+        {
+          "type": "findMove",
+          "fen": "rnb4k/1p1pNpr1/p4Q2/3Pp2p/4P1q1/P2B4/1PP2PPP/1R3RK1 w - - 1 22",
+          "prompt": "Find the move that passes the check and wins.",
+          "line": [
+            "f6h6",
+            "g7h7",
+            "h6f8",
+            "g4g8",
+            "f8g8"
+          ],
+          "goal": "mate",
+          "think": 30,
+          "hints": [
+            "Which check keeps Black too busy for Qxg2?",
+            "After the rook blocks, which back-rank square is open?"
+          ],
+          "explain": "Qh6+ Rh7 Qf8+ Qg8 Qxg8 is mate. Every move is a check, so Black never gets time for Qxg2.",
+          "pattern": "blunder-check",
+          "id": "s6u01-l2-e3"
+        },
+        {
+          "type": "quiz",
+          "fen": "1rkr4/p4pp1/4p3/2b5/Q1P4N/N2n4/PP3qPP/R3R2K b - - 2 22",
+          "prompt": "Black to move. Nxe1 wins a rook.",
+          "question": "What is wrong with Nxe1?",
+          "choices": [
+            "Qc6 is mate",
+            "White takes the knight",
+            "Nothing, it wins"
+          ],
+          "answer": 0,
+          "explain": "White already threatens Qc6 mate. Nxe1 does nothing about it, so White mates first.",
+          "pattern": "blunder-check",
+          "id": "s6u01-l2-e4"
+        },
+        {
+          "type": "findMove",
+          "fen": "1rkr4/p4pp1/4p3/2b5/Q1P4N/N2n4/PP3qPP/R3R2K b - - 2 22",
+          "prompt": "Black to move. Find the forcing win instead.",
+          "line": [
+            "f2g1",
+            "e1g1",
+            "d3f2"
+          ],
+          "goal": "mate",
+          "think": 30,
+          "hints": [
+            "Which queen sacrifice draws a rook into the corner?",
+            "Can a knight check the king where it has no square?"
+          ],
+          "explain": "Qg1+ Rxg1 and Nf2 is a smothered mate: the king is boxed in by its own rook and pawns.",
+          "pattern": "blunder-check",
+          "id": "s6u01-l2-e5"
+        },
+        {
+          "type": "quiz",
+          "fen": "r5r1/3nQ3/6pp/2p4k/P1Pp3q/3P1P1B/2K5/4R3 w - - 15 50",
+          "prompt": "White can grab the knight with Qxd7.",
+          "question": "What does Black reply?",
+          "choices": [
+            "Qf2+, winning the rook",
+            "Rxa4",
+            "Kg5"
+          ],
+          "answer": 0,
+          "explain": "Qf2+ checks the king on c2 and hits the rook on e1 at the same time.",
+          "pattern": "blunder-check",
+          "id": "s6u01-l2-e6"
+        },
+        {
+          "type": "findMove",
+          "fen": "r5r1/3nQ3/6pp/2p4k/P1Pp3q/3P1P1B/2K5/4R3 w - - 15 50",
+          "prompt": "Find White's best move.",
+          "line": [
+            "h3g4",
+            "h4g4",
+            "e1h1",
+            "g4h4",
+            "h1h4"
+          ],
+          "goal": "mate",
+          "think": 30,
+          "hints": [
+            "Which check pulls the black queen away from h4?",
+            "Then which file belongs to your rook?"
+          ],
+          "explain": "Bg4+ Qxg4 Rh1+ Qh4 Rxh4 is mate. The queen on e7 covers the escape squares.",
+          "pattern": "blunder-check",
+          "id": "s6u01-l2-e7"
+        }
+      ]
+    },
+    {
+      "id": "s6u01-l3",
+      "title": "Two good moves",
+      "goal": "When two moves both look good, compare the positions they lead to.",
+      "intro": "Sometimes two moves both win something. Do not stop at the first gain: follow each one a few moves and compare where you end up.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "2r3kr/p4p1p/6p1/4Q1N1/P7/1b2B2P/5PP1/3RR1K1 w - - 1 29",
+          "prompt": "Nxf7 wins a pawn with an attack on the rook. Bd4 wins nothing at once. Compare where each one leads, not what it grabs.",
+          "arrows": [
+            [
+              "g5",
+              "f7"
+            ],
+            [
+              "e3",
+              "d4",
+              "good"
+            ]
+          ],
+          "id": "s6u01-l3-e1"
+        },
+        {
+          "type": "quiz",
+          "fen": "2r3kr/p4p1p/6p1/4Q1N1/P7/1b2B2P/5PP1/3RR1K1 w - - 1 29",
+          "prompt": "White to move.",
+          "question": "Which is stronger?",
+          "choices": [
+            "Nxf7",
+            "Bd4"
+          ],
+          "answer": 1,
+          "explain": "Nxf7 wins material, but Bd4 lines up bishop and queen on the long diagonal. f6 blocks for a moment, and Qxf6 renews the threat.",
+          "pattern": "elimination",
+          "id": "s6u01-l3-e2"
+        },
+        {
+          "type": "findMove",
+          "fen": "2r3kr/p4p1p/6p1/4Q1N1/P7/1b2B2P/5PP1/3RR1K1 w - - 1 29",
+          "prompt": "Play the stronger move and mate.",
+          "line": [
+            "e3d4",
+            "f7f6",
+            "e5f6",
+            "b3d1",
+            "f6h8"
+          ],
+          "goal": "mate",
+          "think": 30,
+          "hints": [
+            "Which diagonal leads to h8?",
+            "After f6, can your queen take with a mate threat?"
+          ],
+          "explain": "Bd4 threatens mate on g7 and h8. After f6 Qxf6 the threat is back, and Qxh8 is mate with the bishop behind the queen.",
+          "pattern": "elimination",
+          "id": "s6u01-l3-e3"
+        },
+        {
+          "type": "quiz",
+          "fen": "1r1r4/pp1bk2B/1qn1p3/5p2/8/1Q1PRN2/PP3PPP/4R1K1 w - - 8 23",
+          "prompt": "White to move. Qxb6 wins the black queen.",
+          "question": "Which is stronger: Qxb6 or Rxe6+?",
+          "choices": [
+            "Qxb6",
+            "Rxe6+"
+          ],
+          "answer": 1,
+          "explain": "Winning the queen is good, but Rxe6+ starts a forced mate. Always compare where both moves lead.",
+          "pattern": "elimination",
+          "id": "s6u01-l3-e4"
+        },
+        {
+          "type": "findMove",
+          "fen": "1r1r4/pp1bk2B/1qn1p3/5p2/8/1Q1PRN2/PP3PPP/4R1K1 w - - 8 23",
+          "prompt": "Play the stronger move and mate.",
+          "line": [
+            "e3e6",
+            "e7f8",
+            "e6e8",
+            "f8g7",
+            "b3g8",
+            "g7f6",
+            "g8f8"
+          ],
+          "goal": "mate",
+          "think": 60,
+          "hints": [
+            "Which capture comes with check?",
+            "After Re8+, which square can your queen check from?"
+          ],
+          "explain": "Rxe6+, Re8+ and Qg8+ drive the king out, and the queen mates on f8 or g6. That beats any queen win.",
+          "pattern": "elimination",
+          "id": "s6u01-l3-e5"
+        },
+        {
+          "type": "quiz",
+          "fen": "6k1/5p1p/4p3/6P1/6P1/4K2P/1q6/3b4 b - - 0 60",
+          "prompt": "Black to move. Qc3+ and the quiet e5 both win.",
+          "question": "Which one mates faster?",
+          "choices": [
+            "Qc3+",
+            "e5"
+          ],
+          "answer": 1,
+          "explain": "e5 takes the f4 and d4 squares from the king: after Ke4 Qd4+ Kf5 Qf4 is mate. The checks win too, but take longer.",
+          "pattern": "elimination",
+          "id": "s6u01-l3-e6"
+        },
+        {
+          "type": "findMove",
+          "fen": "6k1/5p1p/4p3/6P1/6P1/4K2P/1q6/3b4 b - - 0 60",
+          "prompt": "Black to move. Mate in three, starting with the quiet move.",
+          "line": [
+            "e6e5",
+            "e3e4",
+            "b2d4",
+            "e4f5",
+            "d4f4"
+          ],
+          "goal": "mate",
+          "orientation": "black",
+          "think": 45,
+          "hints": [
+            "Which pawn move takes squares from the white king?",
+            "After the king steps up, which check drives it forward?"
+          ],
+          "explain": "e5 builds a cage. Qd4+ chases the king to f5, and Qf4 is mate with the pawn on e5 guarding the escape.",
+          "pattern": "elimination",
+          "id": "s6u01-l3-e7"
+        }
+      ]
+    },
+    {
+      "id": "s6u01-l4",
+      "title": "When one move holds",
+      "goal": "In defence, cross off the moves that lose until one is left.",
+      "intro": "Defending works the same way. List the defences, find what beats each one, and play the move that has no answer.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "r4rk1/pppqbppp/4n3/3p1Q2/8/3B4/PPP2PPP/R2N1RK1 b - - 2 16",
+          "prompt": "White threatens Qxh7 mate. Go through the defences: only g6 blocks the bishop and hits the queen at the same time.",
+          "arrows": [
+            [
+              "f5",
+              "h7",
+              "bad"
+            ],
+            [
+              "d3",
+              "h7",
+              "bad"
+            ],
+            [
+              "g7",
+              "g6",
+              "good"
+            ]
+          ],
+          "id": "s6u01-l4-e1"
+        },
+        {
+          "type": "findMove",
+          "fen": "r4rk1/pppqbppp/4n3/3p1Q2/8/3B4/PPP2PPP/R2N1RK1 b - - 2 16",
+          "prompt": "Black to move. Find the defence.",
+          "solutions": [
+            "g7g6"
+          ],
+          "orientation": "black",
+          "hints": [
+            "Which defence also attacks the queen?"
+          ],
+          "explain": "g6 blocks the bishop and hits the queen, so White has no time for the attack.",
+          "pattern": "defensive-resource",
+          "id": "s6u01-l4-e2"
+        },
+        {
+          "type": "findMove",
+          "fen": "1r3r1k/1p2R3/p2q2p1/2R2pp1/8/P1Q2P2/1P4PP/6K1 b - - 7 34",
+          "prompt": "Black to move. White's pieces aim at g7 and h7. Find the only defence.",
+          "solutions": [
+            "d6f6"
+          ],
+          "orientation": "black",
+          "think": 30,
+          "hints": [
+            "Which square guards both the long diagonal and the seventh row?"
+          ],
+          "explain": "Qf6 blocks the long diagonal and offers a queen trade. Every other move runs into a quick mate.",
+          "pattern": "defensive-resource",
+          "id": "s6u01-l4-e3"
+        },
+        {
+          "type": "findMove",
+          "fen": "6k1/p1pq1ppp/1r1p1b2/1p1P1Q2/3p4/3P3P/PPPB1PP1/4R1K1 b - - 3 20",
+          "prompt": "Black to move. The rook on e1 eyes e8. Find the only safe square for the queen.",
+          "solutions": [
+            "d7d8"
+          ],
+          "orientation": "black",
+          "think": 30,
+          "hints": [
+            "Which square guards the back row?"
+          ],
+          "explain": "Qd8 is the only square where the queen is safe and still guards the back row. Other squares lose the queen or more.",
+          "pattern": "defensive-resource",
+          "id": "s6u01-l4-e4"
+        },
+        {
+          "type": "findMove",
+          "fen": "3r4/8/8/3p1pkP/8/r1N1RKP1/2P5/2R5 b - - 1 42",
+          "prompt": "Black to move. Find the pawn move that saves the game.",
+          "solutions": [
+            "d5d4"
+          ],
+          "orientation": "black",
+          "think": 30,
+          "hints": [
+            "Which pawn move attacks two pieces at once?"
+          ],
+          "explain": "d4 forks the rook and the knight. White must give up material, and Black is safe.",
+          "pattern": "defensive-resource",
+          "id": "s6u01-l4-e5"
+        },
+        {
+          "type": "quiz",
+          "fen": "6k1/p1pq1ppp/1r1p1b2/1p1P1Q2/3p4/3P3P/PPPB1PP1/4R1K1 b - - 3 20",
+          "prompt": "Black to move.",
+          "question": "Why does Qe7 fail here?",
+          "choices": [
+            "Qxf6 wins the bishop",
+            "The rook on e1 simply takes it",
+            "It is fine too"
+          ],
+          "answer": 1,
+          "explain": "The e-file is open from e1 to e7. Before you pick a square, check what can take you there.",
+          "pattern": "defensive-resource",
+          "id": "s6u01-l4-e6"
+        }
+      ]
+    },
+    {
+      "id": "s6u01-l5",
+      "title": "Review: elimination",
+      "goal": "Compare, eliminate and blunder-check, in new positions and old ones.",
+      "exercises": [
+        {
+          "type": "quiz",
+          "fen": "r1r3k1/p4ppp/3p1q2/Q2P4/b6P/1P1p1P2/P3P1P1/1K1R1B1R b - - 1 25",
+          "prompt": "Black to move.",
+          "question": "Which candidate wins?",
+          "choices": [
+            "Rc2",
+            "dxe2",
+            "Bb5"
+          ],
+          "answer": 0,
+          "explain": "Rc2 attacks b2 with the queen behind it. The other moves win little and let White breathe.",
+          "pattern": "elimination",
+          "id": "s6u01-l5-e1"
+        },
+        {
+          "type": "findMove",
+          "fen": "r1r3k1/p4ppp/3p1q2/Q2P4/b6P/1P1p1P2/P3P1P1/1K1R1B1R b - - 1 25",
+          "prompt": "Black to move. Compare your candidates and calculate the best one to mate.",
+          "line": [
+            "c8c2",
+            "a5c3",
+            "f6c3",
+            "d1d3",
+            "c2c1"
+          ],
+          "goal": "mate",
+          "orientation": "black",
+          "think": 45,
+          "hints": [
+            "Which rook move invades the second row?",
+            "After the queens trade, which square on the first row is open?"
+          ],
+          "explain": "Rc2 threatens Qb2 mate. After Qc3 Qxc3 Rxd3, Rc1 is mate on the first row.",
+          "pattern": "elimination",
+          "id": "s6u01-l5-e2"
+        },
+        {
+          "type": "findMove",
+          "fen": "7Q/p1pk1pp1/b1p1p3/3pP3/3P4/2P1P3/PP2q3/1RK5 b - - 1 22",
+          "prompt": "Black to move. Find the forcing win.",
+          "line": [
+            "a6d3",
+            "h8c8",
+            "d7c8",
+            "b1a1",
+            "e2c2"
+          ],
+          "goal": "mate",
+          "orientation": "black",
+          "think": 45,
+          "hints": [
+            "Which bishop move threatens mate on c2?",
+            "After the queen check, can your king take?"
+          ],
+          "explain": "Bd3 threatens Qc2 mate. White's queen check only delays it: after Kxc8 nothing stops Qc2.",
+          "pattern": "elimination",
+          "id": "s6u01-l5-e3"
+        },
+        {
+          "type": "findMove",
+          "fen": "3r2k1/1pp2ppp/8/p7/2bP2P1/4q2P/2Q1R3/2R1K3 b - - 1 25",
+          "prompt": "Black to move. Blunder-check White's replies as you go, then mate.",
+          "line": [
+            "e3g1",
+            "e1d2",
+            "g1d4",
+            "c2d3",
+            "d4d3",
+            "d2e1",
+            "d3e2"
+          ],
+          "goal": "mate",
+          "orientation": "black",
+          "think": 60,
+          "hints": [
+            "Which queen check drives the king up?",
+            "After the king steps up, which pawn can your queen take with check?"
+          ],
+          "explain": "Qg1+ Kd2 Qxd4+ Qd3 Qxd3+ Ke1 Qxe2 is mate. Each check left White one reply.",
+          "pattern": "blunder-check",
+          "id": "s6u01-l5-e4"
+        },
+        {
+          "type": "findMove",
+          "fen": "1r3r1k/1p2R3/p2q2p1/2R2pp1/8/P1Q2P2/1P4PP/6K1 b - - 7 34",
+          "prompt": "Black to move. Only one defence holds.",
+          "solutions": [
+            "d6f6"
+          ],
+          "orientation": "black",
+          "hints": [
+            "Which defence also offers a queen trade?"
+          ],
+          "explain": "Qf6 covers g7 and the long diagonal. It is the only move that stops a quick mate.",
+          "pattern": "defensive-resource",
+          "id": "s6u01-l5-e5"
+        },
+        {
+          "type": "quiz",
+          "fen": "1rkr4/p4pp1/4p3/2b5/Q1P4N/N2n4/PP3qPP/R3R2K b - - 2 22",
+          "prompt": "Black to move.",
+          "question": "Before you grab with Nxe1, what should you check?",
+          "choices": [
+            "White's checks after it",
+            "How many pawns you have",
+            "Whether you can castle"
+          ],
+          "answer": 0,
+          "explain": "A blunder-check starts with the opponent's checks. Here Qc6 is mate, so the grab fails.",
+          "pattern": "blunder-check",
+          "id": "s6u01-l5-e6"
+        }
+      ]
+    }
+  ]
+}
