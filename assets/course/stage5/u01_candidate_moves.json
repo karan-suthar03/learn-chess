@@ -1,0 +1,508 @@
+{
+  "id": "s5u01",
+  "title": "Candidate moves",
+  "subtitle": "List them before you calculate",
+  "icon": "n",
+  "lessons": [
+    {
+      "id": "s5u01-l1",
+      "title": "Your candidate moves",
+      "goal": "List the few moves worth a closer look, forcing moves first.",
+      "intro": "Strong players don't calculate every move. First they list a few candidates, the moves worth checking, and only then they calculate.",
+      "exercises": [
+        {
+          "id": "s5u01-l1-e1",
+          "type": "show",
+          "fen": "r1b2rk1/pppq1p1p/2n3p1/3Np3/4P3/1Q6/PPP2PPP/R1B2RK1 w - - 0 1",
+          "prompt": "Before you choose, make a short list of candidate moves: the two or three moves worth a closer look."
+        },
+        {
+          "id": "s5u01-l1-e2",
+          "type": "show",
+          "fen": "r1b2rk1/pppq1p1p/2n3p1/3Np3/4P3/1Q6/PPP2PPP/R1B2RK1 w - - 0 1",
+          "prompt": "Start the list with forcing moves: checks, then captures, then threats. They leave the opponent the fewest answers.",
+          "arrows": [
+            [
+              "d5f6"
+            ],
+            [
+              "d5e7"
+            ],
+            [
+              "d5c7"
+            ],
+            [
+              "b3b7"
+            ]
+          ]
+        },
+        {
+          "id": "s5u01-l1-e3",
+          "type": "quiz",
+          "fen": "r1b2rk1/pppq1p1p/2n3p1/3Np3/4P3/1Q6/PPP2PPP/R1B2RK1 w - - 0 1",
+          "prompt": "Where does the list start?",
+          "question": "Which moves do you look at first?",
+          "choices": [
+            "Checks",
+            "Quiet moves that improve a piece",
+            "Pawn moves"
+          ],
+          "answer": 0,
+          "explain": "A check must be answered, so it is the most forcing move there is. Captures and threats come next.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l1-e4",
+          "type": "tapSquare",
+          "fen": "r1b2rk1/pppq1p1p/2n3p1/3Np3/4P3/1Q6/PPP2PPP/R1B2RK1 w - - 0 1",
+          "goal": "all",
+          "prompt": "Tap every square where White can give check.",
+          "squares": [
+            "e7",
+            "f6"
+          ],
+          "hints": [
+            "Which white piece can reach a square next to the black king's lines?",
+            "Look at the knight on d5."
+          ],
+          "explain": "Ne7+ and Nf6+ are the two checks. Both go on the list, even if one of them looks risky.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l1-e5",
+          "type": "tapSquare",
+          "fen": "r1b2rk1/pppq1p1p/2n3p1/3Np3/4P3/1Q6/PPP2PPP/R1B2RK1 w - - 0 1",
+          "goal": "all",
+          "prompt": "Now tap every black piece that White can capture.",
+          "squares": [
+            "b7",
+            "c7"
+          ],
+          "hints": [
+            "Check the queen's lines and the knight's jumps."
+          ],
+          "explain": "Qxb7 and Nxc7 are the captures. Now the list holds four forcing moves to calculate.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l1-e6",
+          "type": "findMove",
+          "fen": "r1b2rk1/pppq1p1p/2n3p1/3Np3/4P3/1Q6/PPP2PPP/R1B2RK1 w - - 0 1",
+          "prompt": "Calculate your candidates and play the best one.",
+          "solutions": [
+            "d5f6"
+          ],
+          "hints": [
+            "Which check can't be taken?",
+            "Which check also hits the queen?"
+          ],
+          "wrong": {
+            "d5e7": "The knight on c6 simply takes on e7.",
+            "d5c7": "It wins a pawn, but a check wins much more."
+          },
+          "explain": "Nf6+ can't be taken and forks the king and the queen on d7. The other candidates win less or nothing.",
+          "pattern": "candidate-moves"
+        }
+      ]
+    },
+    {
+      "id": "s5u01-l2",
+      "title": "Forcing moves first",
+      "goal": "Find winning shots by checking forcing moves first.",
+      "intro": "Go through checks, captures and threats in that order. Very often the winning move is hiding among them.",
+      "exercises": [
+        {
+          "id": "s5u01-l2-e1",
+          "type": "show",
+          "fen": "r1b1kb1r/pqpn1ppp/1p6/8/4B3/2N5/PPP2PPP/R1BQR1K1 w - - 0 1",
+          "prompt": "The bishop on e4 stands between the rook and the black king. Any bishop move gives a discovered check.",
+          "arrows": [
+            [
+              "e1",
+              "e8"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "e4",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u01-l2-e2",
+          "type": "findMove",
+          "fen": "r1b1kb1r/pqpn1ppp/1p6/8/4B3/2N5/PPP2PPP/R1BQR1K1 w - - 0 1",
+          "prompt": "Find the capture that comes with check.",
+          "solutions": [
+            "e4b7"
+          ],
+          "hints": [
+            "Which black piece does the bishop attack?",
+            "Moving the bishop opens the e-file."
+          ],
+          "explain": "Bxb7 takes the queen and opens the e-file with check, so Black has no time to take back.",
+          "pattern": "discovered-check"
+        },
+        {
+          "id": "s5u01-l2-e3",
+          "type": "findMove",
+          "fen": "1n1r2k1/pbq2ppp/1pp5/8/3Q4/2N5/PPP2PPP/2BR2K1 w - - 0 1",
+          "prompt": "White to move. Start with the checks.",
+          "solutions": [
+            "d4d8"
+          ],
+          "hints": [
+            "Is there a check, even one that gives up the queen?",
+            "What guards the back row?"
+          ],
+          "explain": "Qxd8+ Qxd8 Rxd8 is mate. The black king is shut in by its own pawns and nothing else guards the back row.",
+          "pattern": "back-rank-mate"
+        },
+        {
+          "id": "s5u01-l2-e4",
+          "type": "findMove",
+          "fen": "r4rk1/pbpn1ppp/1pq5/3Np3/4P3/8/PPP2PPP/R1BQ1RK1 w - - 0 1",
+          "prompt": "Find the forcing move that wins material.",
+          "solutions": [
+            "d5e7"
+          ],
+          "hints": [
+            "Which knight check also attacks something big?"
+          ],
+          "wrong": {
+            "d5f6": "The g7 pawn takes the knight."
+          },
+          "explain": "Ne7+ forks the king and the queen on c6. After the king moves, Nxc6 wins the queen.",
+          "pattern": "knight-fork"
+        },
+        {
+          "id": "s5u01-l2-e5",
+          "type": "findMove",
+          "fen": "r4r2/p1R2pkp/1p2pNp1/4Q3/3P4/8/qP2NPbP/5RK1 w - - 0 21",
+          "prompt": "White to move. List the checks first.",
+          "solutions": [
+            "f6g4"
+          ],
+          "hints": [
+            "The knight on f6 can give check in more than one way.",
+            "Which check works with the queen on e5?"
+          ],
+          "explain": "Ng4+ Kg8 and Nh6 is mate: the knight and the queen on e5 cover every square.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l2-e6",
+          "type": "findMove",
+          "fen": "rnb4r/2Qnk3/p5B1/5p2/5B1p/4p2P/PPPN1PP1/R3R1K1 w - - 0 23",
+          "prompt": "White to move. Which check works?",
+          "solutions": [
+            "c7d6"
+          ],
+          "hints": [
+            "Which check leaves the king the fewest squares?",
+            "Where can the bishop on f4 join in?"
+          ],
+          "explain": "After Qd6+ Kd8, Bg5 is mate. Forcing moves leave the opponent no time to breathe.",
+          "pattern": "candidate-moves"
+        }
+      ]
+    },
+    {
+      "id": "s5u01-l3",
+      "title": "Keep looking",
+      "goal": "Don't stop at the first good move: look for a better one.",
+      "intro": "When you find a good move, sit on your hands for a moment. Ask: is there something even stronger?",
+      "exercises": [
+        {
+          "id": "s5u01-l3-e1",
+          "type": "show",
+          "fen": "6k1/pb1n1ppp/qp6/r7/8/5N2/PPPQ1PPP/4R1K1 w - - 0 1",
+          "prompt": "Qxd7 wins a knight. That is a good move, but before you play it, check the other forcing moves.",
+          "arrows": [
+            [
+              "d2d7"
+            ],
+            [
+              "e1e8"
+            ]
+          ]
+        },
+        {
+          "id": "s5u01-l3-e2",
+          "type": "findMove",
+          "fen": "6k1/pb1n1ppp/qp6/r7/8/5N2/PPPQ1PPP/4R1K1 w - - 0 1",
+          "prompt": "Find the strongest move.",
+          "solutions": [
+            "e1e8"
+          ],
+          "hints": [
+            "Is there a check?",
+            "What guards the back row?"
+          ],
+          "wrong": {
+            "d2d7": "It wins a knight, but there was mate."
+          },
+          "explain": "Re8+ forces mate: Nf8 Rxf8+ Kxf8 Qd8 is mate. Winning a knight is nice; mate is better.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l3-e3",
+          "type": "findMove",
+          "fen": "r5r1/p1p5/6q1/4p2k/P1NpQb2/1P1P1N2/2P1KP2/R7 w - - 1 36",
+          "prompt": "White to move. Look past the first good move.",
+          "solutions": [
+            "a1h1"
+          ],
+          "hints": [
+            "Where is the black king?",
+            "Is there a check along a file?"
+          ],
+          "explain": "Rh1+ forces Bh2, and then Rxh2 is mate. Always check every check before you settle.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l3-e4",
+          "type": "findMove",
+          "fen": "6r1/4k3/1R5P/R4p1B/7r/8/6P1/6K1 w - - 0 56",
+          "prompt": "White is winning anyway. Find the fastest way.",
+          "solutions": [
+            "a5a7"
+          ],
+          "hints": [
+            "Which check drives the king to the back row?"
+          ],
+          "explain": "Ra7+ Kf8 and Rf6 is mate. When you are winning, the quickest forced line is the safest.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l3-e5",
+          "type": "findMove",
+          "fen": "r4rk1/pbpn1pp1/1p2p3/q6Q/8/3B4/PPPB1PPP/5RK1 w - - 0 1",
+          "goal": "mate",
+          "prompt": "Bxa5 wins the queen. Is there something better?",
+          "solutions": [
+            "h5h7"
+          ],
+          "hints": [
+            "Look at h7.",
+            "Which white pieces aim at h7?"
+          ],
+          "wrong": {
+            "d2a5": "It wins the queen, but there was mate in one."
+          },
+          "explain": "Qh7 is mate. The queen on a5 can wait; the black king can't.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l3-e6",
+          "type": "findMove",
+          "fen": "1rb1k3/2p1n1p1/2n5/p2r3P/8/P3B1p1/P3K1P1/3N4 b - - 5 30",
+          "orientation": "black",
+          "prompt": "Black to move. Find the strongest move.",
+          "solutions": [
+            "c8g4"
+          ],
+          "hints": [
+            "Which check leaves the white king the fewest squares?",
+            "Then which piece can reach the first row?"
+          ],
+          "explain": "Bg4+ starts a forced mate: after Ke1, Rxd1 is mate. A check that takes squares away is often the start of a mate.",
+          "pattern": "candidate-moves"
+        }
+      ]
+    },
+    {
+      "id": "s5u01-l4",
+      "title": "Compare two candidates",
+      "goal": "Calculate two candidate moves and choose the better one.",
+      "intro": "Often two moves look good. Calculate each one to the end, compare where you land, and only then choose.",
+      "exercises": [
+        {
+          "id": "s5u01-l4-e1",
+          "type": "show",
+          "fen": "r3r2k/pp1b2pp/1qpp4/6N1/2Q5/8/PPP2PPP/R1B3K1 w - - 0 1",
+          "prompt": "Two checks catch the eye: Qg8+ and Nf7+. Follow each one to the end before choosing.",
+          "arrows": [
+            [
+              "c4g8"
+            ],
+            [
+              "g5f7"
+            ]
+          ]
+        },
+        {
+          "id": "s5u01-l4-e2",
+          "type": "quiz",
+          "fen": "r3r2k/pp1b2pp/1qpp4/6N1/2Q5/8/PPP2PPP/R1B3K1 w - - 0 1",
+          "prompt": "Compare the two checks.",
+          "question": "Which check is stronger?",
+          "choices": [
+            "Qg8+",
+            "Nf7+"
+          ],
+          "answer": 1,
+          "explain": "After Qg8+ Black takes with the king, as the knight doesn't guard g8. Nf7+ starts a forced smothered mate.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l4-e3",
+          "type": "findMove",
+          "fen": "r3r2k/pp1b2pp/1qpp4/6N1/2Q5/8/PPP2PPP/R1B3K1 w - - 0 1",
+          "prompt": "Play the stronger check.",
+          "solutions": [
+            "g5f7"
+          ],
+          "hints": [
+            "Which check keeps the king trapped in the corner?"
+          ],
+          "wrong": {
+            "c4g8": "Kxg8, and the attack is over."
+          },
+          "explain": "Nf7+ Kg8 Nh6+ Kh8 Qg8+ Rxg8 Nf7 is mate. This pattern is called a smothered mate.",
+          "pattern": "smothered-mate"
+        },
+        {
+          "id": "s5u01-l4-e4",
+          "type": "quiz",
+          "fen": "r4rk1/pbpn1ppp/1pq5/3Np3/4P3/8/PPP2PPP/R1BQ1RK1 w - - 0 1",
+          "prompt": "Compare Ne7+ and Nf6+.",
+          "question": "Which knight check wins material?",
+          "choices": [
+            "Ne7+",
+            "Nf6+"
+          ],
+          "answer": 0,
+          "explain": "Nf6+ is taken by the g7 pawn. Ne7+ is safe and forks the king and the queen on c6.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l4-e5",
+          "type": "quiz",
+          "fen": "r1b2rk1/pppq1p1p/2n3p1/3Np3/4P3/1Q6/PPP2PPP/R1B2RK1 w - - 0 1",
+          "prompt": "Compare Nxc7 and Nf6+.",
+          "question": "Which candidate is stronger?",
+          "choices": [
+            "Nxc7, winning a pawn and hitting the rook",
+            "Nf6+, forking king and queen"
+          ],
+          "answer": 1,
+          "explain": "Nxc7 wins a pawn, but Nf6+ wins the queen for a knight. Compare the end positions, not the first move.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l4-e6",
+          "type": "findMove",
+          "fen": "1rbN1k1r/p1bp2pp/1pp5/4p1B1/N1n1P3/2P3P1/PP3PKP/R2Q3R w - - 3 16",
+          "prompt": "White to move. Compare your checks and play the best one.",
+          "solutions": [
+            "d1f3"
+          ],
+          "hints": [
+            "The f-file is open.",
+            "Which check keeps the king in a box?"
+          ],
+          "explain": "Qf3+ Kg8 and Qf7 is mate. The knight on d8 guards f7, so the queen can land there.",
+          "pattern": "candidate-moves"
+        }
+      ]
+    },
+    {
+      "id": "s5u01-l5",
+      "title": "Review: think in candidates",
+      "goal": "List candidates, check forcing moves first, and keep looking.",
+      "intro": "Mixed positions. Each time: list the checks, captures and threats, calculate them, then move.",
+      "exercises": [
+        {
+          "id": "s5u01-l5-e1",
+          "type": "findMove",
+          "fen": "r3r2k/p1p2p1p/8/1q2P3/6R1/P1Q5/2K2PpP/8 w - - 2 32",
+          "prompt": "White to move. Even a pawn can give check.",
+          "solutions": [
+            "e5e6"
+          ],
+          "hints": [
+            "Which check opens a line to the black king?"
+          ],
+          "explain": "e6+ uncovers the queen on c3 against the king. After Qe5 Qxe5+ f6 Qxf6, it is mate.",
+          "pattern": "discovered-check"
+        },
+        {
+          "id": "s5u01-l5-e2",
+          "type": "findMove",
+          "fen": "r2qk2r/ppp2ppp/4b3/4P3/4p3/8/PP2KPPP/n1BN1B1R b kq - 1 13",
+          "orientation": "black",
+          "prompt": "Black to move. Find the forcing win.",
+          "solutions": [
+            "d8d3"
+          ],
+          "hints": [
+            "Which check uses the open d-file?",
+            "Where can the knight on a1 jump?"
+          ],
+          "explain": "Qd3+ forces Ke1, and then Nc2 is mate.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l5-e3",
+          "type": "findMove",
+          "fen": "5br1/1p2ppp1/r2n2k1/4Q3/5P2/2PP2PP/8/1RB1K2R w - - 4 27",
+          "prompt": "White to move. Find the forcing line.",
+          "solutions": [
+            "e5g5"
+          ],
+          "hints": [
+            "Which check drives the king to the edge?"
+          ],
+          "explain": "Qg5+ Kh7 and Qh5 is mate. Two checks, and the king has nowhere to go.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l5-e4",
+          "type": "findMove",
+          "fen": "2kr2nr/ppp4p/5p2/4nbp1/1P6/P3p2N/2PNKbPP/1RB2B1R b - - 1 14",
+          "orientation": "black",
+          "prompt": "Black to move. Look at every capture.",
+          "solutions": [
+            "d8d2"
+          ],
+          "hints": [
+            "Which capture is also check?"
+          ],
+          "explain": "Rxd2+ Bxd2 and Bg4 is mate. Giving up the rook was worth it.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l5-e5",
+          "type": "quiz",
+          "fen": "6k1/pb1n1ppp/qp6/r7/8/5N2/PPPQ1PPP/4R1K1 w - - 0 1",
+          "prompt": "Think before you grab.",
+          "question": "You find a move that wins a piece. What next?",
+          "choices": [
+            "Play it at once",
+            "Check the other forcing moves for something better",
+            "Look for a quiet move instead"
+          ],
+          "answer": 1,
+          "explain": "A good move is a candidate, not a decision. Here Re8+ forces mate, which is better than winning a knight.",
+          "pattern": "candidate-moves"
+        },
+        {
+          "id": "s5u01-l5-e6",
+          "type": "findMove",
+          "fen": "r4rk1/pbpn1ppp/1pq5/3Np3/4P3/8/PPP2PPP/R1BQ1RK1 w - - 0 1",
+          "prompt": "Find the best move.",
+          "solutions": [
+            "d5e7"
+          ],
+          "hints": [
+            "Two knight checks. Which one is safe?"
+          ],
+          "explain": "Ne7+ wins the queen. Nf6+ would lose the knight to gxf6.",
+          "pattern": "knight-fork"
+        }
+      ]
+    }
+  ]
+}

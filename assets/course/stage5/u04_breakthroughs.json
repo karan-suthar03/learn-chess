@@ -1,0 +1,556 @@
+{
+  "id": "s5u04",
+  "title": "Pawn breakthroughs",
+  "subtitle": "Passed pawns from nothing",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "s5u04-l1",
+      "title": "The classic breakthrough",
+      "goal": "Break through three pawns against three with a pawn sacrifice.",
+      "intro": "Sometimes pawns that look stuck can force their way through. You give up one or two pawns so that another one runs to the end.",
+      "exercises": [
+        {
+          "id": "s5u04-l1-e1",
+          "type": "show",
+          "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+          "prompt": "Three pawns face three, and both kings are far away. Count: White's pawns need only three steps to promote.",
+          "highlights": [
+            {
+              "square": "a8",
+              "kind": "focus"
+            },
+            {
+              "square": "b8",
+              "kind": "focus"
+            },
+            {
+              "square": "c8",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u04-l1-e2",
+          "type": "show",
+          "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+          "prompt": "The middle pawn goes first: b6. Whichever pawn takes it, a neighbour steps forward and one white pawn gets through.",
+          "arrows": [
+            [
+              "b5",
+              "b6",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s5u04-l1-e3",
+          "type": "findMove",
+          "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+          "prompt": "Find the move that breaks through.",
+          "solutions": [
+            "b5b6"
+          ],
+          "hints": [
+            "Which pawn can attack two black pawns at once?",
+            "Push the middle pawn, even though it can be taken."
+          ],
+          "wrong": {
+            "a5a6": "After a6 bxa6 White is a pawn down and nothing runs through.",
+            "c5c6": "After c6 bxc6 White is a pawn down and the way is shut."
+          },
+          "explain": "b6 attacks a7 and c7. If cxb6, then a6 and bxa6 lets c6 run. If axb6, then c6 and bxc6 lets a6 run.",
+          "pattern": "breakthrough"
+        },
+        {
+          "id": "s5u04-l1-e4",
+          "type": "findMove",
+          "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+          "prompt": "Play the whole breakthrough until a pawn runs free.",
+          "line": [
+            "b5b6",
+            "c7b6",
+            "a5a6",
+            "b7a6",
+            "c5c6"
+          ],
+          "hints": [
+            "Start with the middle pawn.",
+            "After cxb6, attack the b7 pawn the same way."
+          ],
+          "explain": "Two pawns were given up, and the c-pawn now has a clear road to c8. The black king is much too far away to stop it.",
+          "pattern": "breakthrough"
+        },
+        {
+          "id": "s5u04-l1-e5",
+          "type": "findMove",
+          "fen": "7k/1pp5/1p6/P1P5/8/8/8/7K w - - 0 1",
+          "prompt": "Black took with the a-pawn instead. Finish the job.",
+          "line": [
+            "c5c6",
+            "b7c6",
+            "a5a6"
+          ],
+          "hints": [
+            "Use the same trick on the other side.",
+            "Which pawn attacks b7?"
+          ],
+          "explain": "c6 pulls the b7 pawn away, and the a-pawn has a free road. Notice the mirror image of the other line.",
+          "pattern": "breakthrough"
+        },
+        {
+          "id": "s5u04-l1-e6",
+          "type": "findMove",
+          "fen": "7k/ppp5/8/PPP5/8/8/8/7K b - - 0 1",
+          "prompt": "Black to move. Stop the breakthrough before it starts.",
+          "solutions": [
+            "b7b6"
+          ],
+          "hints": [
+            "Which white pawn did the breakthrough start with?",
+            "Meet the middle pawn early."
+          ],
+          "wrong": {
+            "a7a6": "White still breaks through after this. Which square did the breakthrough use?",
+            "c7c6": "White still breaks through after this. Which square did the breakthrough use?"
+          },
+          "explain": "b6 meets the white pawns before the b-pawn can sacrifice itself. Without the b6 square, the breakthrough no longer works.",
+          "pattern": "breakthrough"
+        },
+        {
+          "id": "s5u04-l1-e7",
+          "type": "findMove",
+          "fen": "k7/8/8/8/5ppp/8/5PPP/K7 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Find the breakthrough on the other wing.",
+          "solutions": [
+            "g4g3"
+          ],
+          "hints": [
+            "The same idea works on any three files.",
+            "Push the middle pawn."
+          ],
+          "explain": "g3 works like b6: if fxg3 then h3, and if hxg3 then f3. One black pawn reaches the first row long before the white king arrives.",
+          "pattern": "breakthrough"
+        }
+      ]
+    },
+    {
+      "id": "s5u04-l2",
+      "title": "Make a passed pawn",
+      "goal": "Turn two pawns against one into a passed pawn.",
+      "intro": "A passed pawn has no enemy pawn in front of it or on the files beside it. With more pawns on one side, you can create one.",
+      "exercises": [
+        {
+          "id": "s5u04-l2-e1",
+          "type": "show",
+          "fen": "8/1k6/7p/8/6PP/8/1K6/8 w - - 0 1",
+          "prompt": "Two white pawns against one. The g-pawn has no black pawn in front of it, so it is the candidate: it should go first.",
+          "highlights": [
+            {
+              "square": "g4",
+              "kind": "good"
+            },
+            {
+              "square": "h6",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s5u04-l2-e2",
+          "type": "findMove",
+          "fen": "8/1k6/7p/8/6PP/8/1K6/8 w - - 0 1",
+          "prompt": "Make a passed pawn.",
+          "solutions": [
+            "g4g5"
+          ],
+          "hints": [
+            "Which pawn has no enemy pawn in front of it?",
+            "Push the candidate."
+          ],
+          "explain": "g5 forces matters: after hxg5 hxg5 White has a passed pawn, and if Black waits, g6 or gxh6 follows.",
+          "pattern": "passed-pawn"
+        },
+        {
+          "id": "s5u04-l2-e3",
+          "type": "findMove",
+          "fen": "8/1k6/6p1/8/5PP1/8/1K6/8 w - - 0 1",
+          "prompt": "Two against one again. Which pawn goes first?",
+          "solutions": [
+            "f4f5"
+          ],
+          "hints": [
+            "Look for the pawn with an open road ahead.",
+            "The candidate goes first."
+          ],
+          "explain": "f5 attacks g6. After gxf5 gxf5 the f-pawn is passed, and the black king is far away on b7.",
+          "pattern": "passed-pawn"
+        },
+        {
+          "id": "s5u04-l2-e4",
+          "type": "findMove",
+          "fen": "8/6k1/1p6/8/PP6/8/6K1/8 w - - 0 1",
+          "prompt": "Make a passed pawn on the queenside.",
+          "solutions": [
+            "a4a5"
+          ],
+          "hints": [
+            "Which white pawn has no black pawn in front of it?"
+          ],
+          "explain": "a5 makes a passed pawn by force. If bxa5 then bxa5, and if Black leaves it, axb6 does the same.",
+          "pattern": "passed-pawn"
+        },
+        {
+          "id": "s5u04-l2-e5",
+          "type": "quiz",
+          "fen": "8/6k1/pp6/8/1PP5/P7/6K1/8 w - - 0 1",
+          "prompt": "Three white pawns against two.",
+          "question": "Which white pawn is the candidate?",
+          "choices": [
+            "The a-pawn",
+            "The b-pawn",
+            "The c-pawn"
+          ],
+          "answer": 2,
+          "explain": "No black pawn stands on the c-file, so the c-pawn is the one that can become passed. It leads, and the others support it.",
+          "pattern": "pawn-majority"
+        },
+        {
+          "id": "s5u04-l2-e6",
+          "type": "findMove",
+          "fen": "8/6k1/8/pp6/8/1P6/5K2/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Make a passed pawn.",
+          "solutions": [
+            "a5a4"
+          ],
+          "hints": [
+            "Which black pawn has no white pawn in front of it?"
+          ],
+          "explain": "a4 attacks b3. After bxa4 bxa4 Black has a passed a-pawn, far from the white king.",
+          "pattern": "passed-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s5u04-l3",
+      "title": "The distant passed pawn",
+      "goal": "Use a passed pawn far from the other pawns to pull the enemy king away.",
+      "intro": "A passed pawn far away from the other pawns is called a distant, or outside, passed pawn. It is often worth more than a whole extra pawn.",
+      "exercises": [
+        {
+          "id": "s5u04-l3-e1",
+          "type": "show",
+          "fen": "8/8/3k4/P6p/4K2P/8/8/8 w - - 0 1",
+          "prompt": "White's a-pawn is passed and far from the other pawns. This is a distant, or outside, passed pawn.",
+          "highlights": [
+            {
+              "square": "a5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s5u04-l3-e2",
+          "type": "show",
+          "fen": "8/8/3k4/P6p/4K2P/8/8/8 w - - 0 1",
+          "prompt": "The black king must stop the a-pawn. While it does, the white king walks over and wins the h-pawn.",
+          "arrows": [
+            [
+              "a5",
+              "a7",
+              "good"
+            ],
+            [
+              "e4",
+              "g5"
+            ]
+          ]
+        },
+        {
+          "id": "s5u04-l3-e3",
+          "type": "tapSquare",
+          "fen": "8/8/3k4/P5pp/4K3/6PP/8/8 w - - 0 1",
+          "prompt": "Tap White's distant passed pawn.",
+          "squares": [
+            "a5"
+          ],
+          "hints": [
+            "Which white pawn has no black pawn anywhere near it?"
+          ],
+          "explain": "The a-pawn is passed and far from the kingside pawns. That distance is what makes it so strong.",
+          "pattern": "distant-passed-pawn"
+        },
+        {
+          "id": "s5u04-l3-e4",
+          "type": "quiz",
+          "fen": "8/8/3k4/P6p/4K2P/8/8/8 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "What is the main job of the a-pawn here?",
+          "choices": [
+            "To pull the black king away",
+            "To promote with no help",
+            "To guard the h-pawn"
+          ],
+          "answer": 0,
+          "explain": "The black king cannot be in two places. While it stops the a-pawn, the white king wins the pawns on the other side.",
+          "pattern": "distant-passed-pawn"
+        },
+        {
+          "id": "s5u04-l3-e5",
+          "type": "playout",
+          "fen": "8/8/3k4/P6p/4K2P/8/8/8 w - - 0 1",
+          "prompt": "Win this ending: use the a-pawn as a decoy and promote a pawn.",
+          "goal": "promote",
+          "maxMoves": 30,
+          "hints": [
+            "Push the a-pawn to drag the black king away.",
+            "Then march your king to the h-pawn."
+          ],
+          "explain": "The decoy worked: the black king was busy far away while your king won the game on the other wing.",
+          "pattern": "distant-passed-pawn"
+        },
+        {
+          "id": "s5u04-l3-e6",
+          "type": "playout",
+          "fen": "8/8/3k4/P5pp/4K3/6PP/8/8 w - - 0 1",
+          "prompt": "Two against two on the kingside, plus your outside pawn. Promote a pawn.",
+          "goal": "promote",
+          "maxMoves": 40,
+          "hints": [
+            "The a-pawn pulls the king away first.",
+            "Then take the black pawns with your king."
+          ],
+          "explain": "Even with more pawns on the board, the far-away passed pawn decided the game.",
+          "pattern": "distant-passed-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s5u04-l4",
+      "title": "Pawn majorities",
+      "goal": "Spot a pawn majority and know why it matters.",
+      "intro": "A majority means more pawns than your opponent on one part of the board. A healthy majority can make a passed pawn.",
+      "exercises": [
+        {
+          "id": "s5u04-l4-e1",
+          "type": "show",
+          "fen": "8/pp3pkp/4p1p1/8/8/6P1/PPP2PKP/8 w - - 0 1",
+          "prompt": "Both sides have six pawns. On the queenside White has three against two: a queenside majority. Black has one on the kingside.",
+          "highlights": [
+            {
+              "square": "a2",
+              "kind": "good"
+            },
+            {
+              "square": "b2",
+              "kind": "good"
+            },
+            {
+              "square": "c2",
+              "kind": "good"
+            },
+            {
+              "square": "a7",
+              "kind": "focus"
+            },
+            {
+              "square": "b7",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u04-l4-e2",
+          "type": "show",
+          "fen": "8/pp3pkp/4p1p1/8/8/6P1/PPP2PKP/8 w - - 0 1",
+          "prompt": "Both kings stand on the kingside. A passed pawn made on the queenside would be far from both kings: a real plus.",
+          "arrows": [
+            [
+              "c2",
+              "c4"
+            ],
+            [
+              "b2",
+              "b4"
+            ]
+          ]
+        },
+        {
+          "id": "s5u04-l4-e3",
+          "type": "quiz",
+          "fen": "8/pp3ppp/4k3/8/8/4K3/PP3PPP/8 w - - 0 1",
+          "prompt": "Count the pawns on each wing.",
+          "question": "Does anyone have a majority here?",
+          "choices": [
+            "White on the queenside",
+            "Black on the kingside",
+            "No, the pawns are balanced"
+          ],
+          "answer": 2,
+          "explain": "Two against two on the queenside and three against three on the kingside. No side can make a passed pawn by force.",
+          "pattern": "pawn-majority"
+        },
+        {
+          "id": "s5u04-l4-e4",
+          "type": "quiz",
+          "fen": "8/p4ppp/1p2k3/8/8/4K3/PPP3PP/8 w - - 0 1",
+          "prompt": "Count the pawns on each wing.",
+          "question": "Who has a majority, and where?",
+          "choices": [
+            "White on the queenside",
+            "Black on the kingside",
+            "Both: White on the queenside, Black on the kingside"
+          ],
+          "answer": 2,
+          "explain": "White has three against two on the queenside; Black has three against two on the kingside. Each side will try to use its own majority.",
+          "pattern": "pawn-majority"
+        },
+        {
+          "id": "s5u04-l4-e5",
+          "type": "tapSquare",
+          "fen": "8/pp3pkp/4p1p1/8/8/6P1/PPP2PKP/8 w - - 0 1",
+          "prompt": "Tap the candidate in White's queenside majority.",
+          "squares": [
+            "c2"
+          ],
+          "hints": [
+            "Which white queenside pawn has no black pawn in front of it?"
+          ],
+          "explain": "No black pawn stands on the c-file, so the c-pawn can become passed. The a- and b-pawns help it through.",
+          "pattern": "pawn-majority"
+        },
+        {
+          "id": "s5u04-l4-e6",
+          "type": "quiz",
+          "fen": "8/pp3pkp/4p1p1/8/8/6P1/PPP2PKP/8 w - - 0 1",
+          "prompt": "Think about the plan.",
+          "question": "How should White use the queenside majority?",
+          "choices": [
+            "Advance it carefully, candidate in front, to make a passed pawn",
+            "Keep the pawns at home forever",
+            "Push only the a-pawn as fast as possible"
+          ],
+          "answer": 0,
+          "explain": "Pawns in a majority work as a team. The candidate leads and the others support it until a passed pawn appears.",
+          "pattern": "pawn-majority"
+        }
+      ]
+    },
+    {
+      "id": "s5u04-l5",
+      "title": "Review: pawns on the run",
+      "goal": "Mix breakthroughs, candidates and distant passed pawns.",
+      "intro": "Everything from this unit, shuffled. Count the steps to the last row before you push.",
+      "exercises": [
+        {
+          "id": "s5u04-l5-e1",
+          "type": "findMove",
+          "fen": "8/k7/8/5ppp/8/5PPP/8/K7 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Is there a breakthrough here?",
+          "solutions": [
+            "g5g4"
+          ],
+          "hints": [
+            "Three against three, kings far away.",
+            "Which pawn attacks two white pawns at once?"
+          ],
+          "explain": "g4 breaks through: hxg4 h4 or fxg4 f4, and a black pawn runs. The white king on a1 is too far.",
+          "pattern": "breakthrough"
+        },
+        {
+          "id": "s5u04-l5-e2",
+          "type": "findMove",
+          "fen": "7k/pp6/1p6/P1P5/8/8/8/7K w - - 0 1",
+          "prompt": "Black took on b6 with the c-pawn. Continue the breakthrough.",
+          "solutions": [
+            "a5a6"
+          ],
+          "hints": [
+            "Attack the b7 pawn."
+          ],
+          "wrong": {
+            "c5b6": "Taking back gives up the breakthrough; the black pawns hold.",
+            "a5b6": "Taking back gives up the breakthrough; the black pawns hold."
+          },
+          "explain": "a6 pulls the b7 pawn away from c6. After bxa6 the c-pawn runs.",
+          "pattern": "breakthrough"
+        },
+        {
+          "id": "s5u04-l5-e3",
+          "type": "findMove",
+          "fen": "8/6k1/8/pp6/8/1P6/6K1/8 b - - 0 1",
+          "orientation": "black",
+          "prompt": "Black to move. Make a passed pawn.",
+          "solutions": [
+            "a5a4"
+          ],
+          "hints": [
+            "Find the candidate."
+          ],
+          "explain": "a4 creates a passed pawn by force, far from the white king.",
+          "pattern": "passed-pawn"
+        },
+        {
+          "id": "s5u04-l5-e4",
+          "type": "quiz",
+          "fen": "8/8/3k4/P5pp/4K3/6PP/8/8 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "What will decide this ending?",
+          "choices": [
+            "The a-pawn pulls the black king away",
+            "A direct attack on the black king",
+            "Black's pawns promoting first"
+          ],
+          "answer": 0,
+          "explain": "The a-pawn drags the black king to the queenside. Then the white king wins the black pawns on the kingside.",
+          "pattern": "distant-passed-pawn"
+        },
+        {
+          "id": "s5u04-l5-e5",
+          "type": "findMove",
+          "fen": "8/1k6/7p/8/6PP/8/1K6/8 w - - 0 1",
+          "prompt": "Make a passed pawn.",
+          "solutions": [
+            "g4g5"
+          ],
+          "hints": [
+            "Candidate first."
+          ],
+          "explain": "The g-pawn has no black pawn in front, so it goes first and a passed pawn appears.",
+          "pattern": "passed-pawn"
+        },
+        {
+          "id": "s5u04-l5-e6",
+          "type": "findMove",
+          "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+          "prompt": "Find the breakthrough.",
+          "solutions": [
+            "b5b6"
+          ],
+          "hints": [
+            "Which pawn attacks two pawns?"
+          ],
+          "explain": "b6 again: whichever pawn takes, a neighbour steps forward and promotes.",
+          "pattern": "breakthrough"
+        },
+        {
+          "id": "s5u04-l5-e7",
+          "type": "playout",
+          "fen": "8/8/3k4/P6p/3K3P/8/8/8 w - - 0 1",
+          "prompt": "Win the ending and promote a pawn.",
+          "goal": "promote",
+          "maxMoves": 30,
+          "hints": [
+            "Your a-pawn is the decoy.",
+            "Which pawn can your king win while the black king is busy?"
+          ],
+          "explain": "Decoy first, then your king collects the h-pawn. That is the classic way to use an outside passed pawn.",
+          "pattern": "distant-passed-pawn"
+        }
+      ]
+    }
+  ]
+}
