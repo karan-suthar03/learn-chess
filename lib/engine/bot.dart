@@ -264,6 +264,25 @@ class DefenderBot implements Bot {
       history: history,
     );
     var roots = r.rootMoves;
+    final ahead = p.material(p.turn) > p.material(p.turn.opposite);
+    if (ahead &&
+        ending &&
+        legal.length > 12 &&
+        roots.first.score.abs() < 50 &&
+        _hangs(p, roots.first.move)) {
+      // A drawish ending where the first choice gives material away: get
+      // exact scores for every move, so an equally good safe move can be
+      // found below.
+      final exact = await _searcher.searchAsync(
+        p,
+        maxDepth: endgameDepth,
+        timeLimit: endgameTimeLimit,
+        nodeLimit: nodeLimit,
+        exactRootScores: true,
+        history: history,
+      );
+      roots = exact.rootMoves;
+    }
     if (isKpk(p)) {
       // King and pawn against king is known exactly: only keep the moves
       // with the best true result, then let the search pick among them.
@@ -293,7 +312,16 @@ class DefenderBot implements Bot {
     // Ahead in material but no clear way through (a drawn ending, say):
     // keep asking questions, choosing the move that leaves the opponent the
     // most ways to go wrong.
-    if (p.material(p.turn) > p.material(p.turn.opposite)) {
+    if (ahead) {
+      // Even when the search sees no difference (the ending is a draw
+      // either way), don't hand over material for nothing.
+      final safe = ties.where((m) => !_hangs(p, m)).toList();
+      if (safe.isNotEmpty && safe.length < ties.length) {
+        if (safe.length == 1) return safe.first;
+        ties
+          ..clear()
+          ..addAll(safe);
+      }
       final trap = _mostTrappy(p, ties, best);
       if (trap != null) return trap;
     }
@@ -318,6 +346,15 @@ class DefenderBot implements Bot {
     }
     return choice ?? roots.first.move;
   }
+
+  /// Whether [m] leaves a piece or pawn of the mover that the opponent can
+  /// simply win.
+  static bool _hangs(Position p, Move m) => hangingPieces(
+    p.play(m),
+    p.turn,
+    minLoss: 100,
+    includePawns: true,
+  ).isNotEmpty;
 
   /// Among equally good [moves], the one after which the most opponent
   /// replies are clear mistakes (judged by a capture-only search). Null if

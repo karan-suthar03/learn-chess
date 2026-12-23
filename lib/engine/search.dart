@@ -174,6 +174,12 @@ class Searcher {
   int _maxDepth = 4;
   bool _exactRoot = false;
 
+  /// Few pieces on the board: a side that stands badly skips delta pruning
+  /// in quiescence, because a capture there can turn a lost-looking
+  /// position into a known draw (too little material, a drawn pawn ending)
+  /// worth far more than the piece taken.
+  bool _fewPieces = false;
+
   SearchResult search(
     Position p, {
     int maxDepth = 4,
@@ -211,6 +217,7 @@ class Searcher {
     _nodes = 0;
     _stop = false;
     _canStop = false;
+    _fewPieces = p.board.where((x) => x != null).length <= 7;
     return _quiesce(-_inf, _inf, 0);
   }
 
@@ -238,6 +245,7 @@ class Searcher {
     _canStop = false;
     _maxDepth = math.max(1, math.min(maxDepth, maxSearchPly - 4));
     _exactRoot = exact;
+    _fewPieces = p.board.where((x) => x != null).length <= 7;
     _completedDepth = 0;
     _killer1.fillRange(0, _killer1.length, 0);
     _killer2.fillRange(0, _killer2.length, 0);
@@ -526,7 +534,10 @@ class Searcher {
             ? seeValue[kQueen] - seeValue[kPawn]
             : 0;
         // Delta pruning: even winning the piece cannot raise alpha.
-        if (stand + seeValue[v] + promoGain + 200 < alpha) continue;
+        if (!(_fewPieces && stand < -300) &&
+            stand + seeValue[v] + promoGain + 200 < alpha) {
+          continue;
+        }
         final attacker = b.sq[moveFrom(m)].abs();
         if (attacker > v && promoGain == 0 && b.see(m) < 0) continue;
       }

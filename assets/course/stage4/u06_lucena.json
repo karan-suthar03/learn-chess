@@ -1,0 +1,335 @@
+{
+  "id": "s4u06",
+  "title": "The Lucena position",
+  "subtitle": "Building a bridge to win rook endings",
+  "icon": "r",
+  "lessons": [
+    {
+      "id": "s4u06-l1",
+      "title": "Meet the Lucena position",
+      "goal": "Recognise the Lucena position and why it is tricky.",
+      "intro": "Rook and pawn against rook is the most common ending of all. The Lucena position is the winning set-up every player should know.",
+      "exercises": [
+        {
+          "id": "s4u06-l1-e1",
+          "type": "show",
+          "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "prompt": "The Lucena position: pawn on the 7th, your king in front of it, Black's king cut off, Black's rook on the side.",
+          "highlights": [
+            {
+              "square": "b8",
+              "kind": "focus"
+            },
+            {
+              "square": "b7",
+              "kind": "good"
+            }
+          ],
+          "arrows": [
+            [
+              "c1",
+              "c8"
+            ]
+          ]
+        },
+        {
+          "id": "s4u06-l1-e2",
+          "type": "quiz",
+          "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "prompt": "White would love to play Kc7 or Ka7 and then promote.",
+          "question": "Why can't White's king step out?",
+          "choices": [
+            "Black's king guards c7 and c8, and Black's rook guards the a-file",
+            "It would be stalemate",
+            "The pawn would be taken at once"
+          ],
+          "answer": 0,
+          "explain": "Every square next to White's king is covered. The king is stuck in front of its own pawn.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s4u06-l1-e3",
+          "type": "quiz",
+          "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "prompt": "Suppose White's king did get out to c7.",
+          "question": "What would Black's rook do?",
+          "choices": [
+            "Check the king again and again",
+            "Take the pawn at once",
+            "Nothing useful"
+          ],
+          "answer": 0,
+          "explain": "A rook checks from far away. White needs a plan to stop the checks, or the king can never leave the pawn.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s4u06-l1-e4",
+          "type": "show",
+          "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1",
+          "prompt": "Step one: 1.Rd1+ Ke7. The check drives Black's king one more file away, so c7 is free for White's king.",
+          "arrows": [
+            [
+              "c1",
+              "d1",
+              "good"
+            ]
+          ],
+          "highlights": [
+            {
+              "square": "c7",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s4u06-l1-e5",
+          "type": "quiz",
+          "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1",
+          "prompt": "After 1.Rd1+ Ke7, White's rook stands on the d-file.",
+          "question": "What job does the rook do there?",
+          "choices": [
+            "It keeps Black's king away from the pawn",
+            "It attacks Black's rook",
+            "It defends the pawn"
+          ],
+          "answer": 0,
+          "explain": "Black's king can't cross the d-file back towards the pawn. This is the cut-off you met with the rook before.",
+          "pattern": "cut-off-king"
+        }
+      ]
+    },
+    {
+      "id": "s4u06-l2",
+      "title": "Building a bridge",
+      "goal": "Use the rook on the 4th row to stop the checks.",
+      "intro": "The winning trick is called building a bridge. The rook goes to the 4th row, the king walks out, and the rook blocks the last check.",
+      "exercises": [
+        {
+          "id": "s4u06-l2-e1",
+          "type": "show",
+          "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1",
+          "prompt": "Step two: 2.Rd4. The rook waits on the 4th row. It will block a check there later.",
+          "arrows": [
+            [
+              "d1",
+              "d4",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s4u06-l2-e2",
+          "type": "show",
+          "fen": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 0 1",
+          "prompt": "Step three: the king walks out (Kc7, Kb6, Kc6, Kb5) while Black checks. Then the rook blocks on b4.",
+          "arrows": [
+            [
+              "b8",
+              "c7"
+            ],
+            [
+              "c7",
+              "b6"
+            ],
+            [
+              "d4",
+              "b4",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s4u06-l2-e3",
+          "type": "findMove",
+          "fen": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 0 1",
+          "solutions": [
+            "c6b5"
+          ],
+          "prompt": "Black checks on the c-file. Step towards your rook's row.",
+          "hints": [
+            "After your move, where will Black's next check come from? Can the rook block it?"
+          ],
+          "wrong": {
+            "c6d5": "The king leaves the pawn. Black answers ...Rb1 and wins it."
+          },
+          "explain": "On b5 the king is next to the rook's row. The next check on the b-file is blocked by Rb4.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s4u06-l2-e4",
+          "type": "findMove",
+          "fen": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1",
+          "solutions": [
+            "d4b4"
+          ],
+          "prompt": "Black checks again. Build the bridge.",
+          "hints": [
+            "Your rook is on the 4th row for a reason."
+          ],
+          "explain": "Rb4 blocks the check and guards the b-file. Black's checks are over and b8=Q follows.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s4u06-l2-e5",
+          "type": "quiz",
+          "fen": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 0 1",
+          "prompt": "The rook went to d4, not d5 or d6.",
+          "question": "Why the 4th row?",
+          "choices": [
+            "The king hides on the 5th row, just above it",
+            "It attacks Black's king from there",
+            "It guards the pawn from there"
+          ],
+          "answer": 0,
+          "explain": "The king walks down to the 5th row. The rook on the 4th then steps across to block the check, right below the king.",
+          "pattern": "lucena"
+        }
+      ]
+    },
+    {
+      "id": "s4u06-l3",
+      "title": "The whole method",
+      "goal": "Win the Lucena position on either side of the board.",
+      "intro": "Check, bridge, walk, block. The same four steps work on any file except the rook's file.",
+      "exercises": [
+        {
+          "id": "s4u06-l3-e1",
+          "type": "show",
+          "fen": "4k1K1/6P1/8/8/8/8/7r/5R2 w - - 0 1",
+          "prompt": "The same position on the other wing. Check on the e-file, rook to e4, king out, block on g4.",
+          "arrows": [
+            [
+              "f1",
+              "e1",
+              "good"
+            ],
+            [
+              "e1",
+              "e4",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s4u06-l3-e2",
+          "type": "findMove",
+          "fen": "8/3k2P1/5K2/8/4R3/8/8/5r2 w - - 0 1",
+          "solutions": [
+            "f6g5"
+          ],
+          "prompt": "Black checks on the f-file. Head for your rook's row.",
+          "hints": [
+            "Which square lets your rook block the next check?"
+          ],
+          "explain": "From g5 the king is next to the rook's row. The next check on the g-file is met by Rg4.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s4u06-l3-e3",
+          "type": "findMove",
+          "fen": "8/3k2P1/8/6K1/4R3/8/8/6r1 w - - 0 1",
+          "solutions": [
+            "e4g4"
+          ],
+          "prompt": "Black checks once more. Finish the bridge.",
+          "hints": [
+            "Block the check."
+          ],
+          "explain": "Rg4 blocks the check and the pawn queens next move.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s4u06-l3-e4",
+          "type": "playout",
+          "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "goal": "promote",
+          "maxMoves": 40,
+          "prompt": "Win the Lucena against the computer: check, bridge, walk, block.",
+          "hints": [
+            "Remember the four steps: check, bridge, walk, block.",
+            "If Black gives up the rook for the pawn, mate with king and rook."
+          ],
+          "explain": "You built the bridge. This one method wins the most common ending in chess.",
+          "pattern": "lucena"
+        }
+      ]
+    },
+    {
+      "id": "s4u06-l4",
+      "title": "Review: the Lucena position",
+      "goal": "Recall the four steps and play them without help.",
+      "exercises": [
+        {
+          "id": "s4u06-l4-e1",
+          "type": "quiz",
+          "prompt": "Pawn on the 7th, your king in front of it, the enemy king cut off by your rook.",
+          "question": "What is this winning set-up called?",
+          "choices": [
+            "The Lucena position",
+            "The square of the pawn",
+            "The opposition"
+          ],
+          "answer": 0,
+          "explain": "Players everywhere know it by this name. Reach it with the pawn and you can win.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s4u06-l4-e2",
+          "type": "quiz",
+          "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "prompt": "Put the steps in order.",
+          "question": "What comes first?",
+          "choices": [
+            "A rook check to push Black's king away",
+            "Kc7 at once",
+            "Rook to the 4th row at once"
+          ],
+          "answer": 0,
+          "explain": "First the check, so Black's king is a file further away. Then the rook goes to the 4th row.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s4u06-l4-e3",
+          "type": "findMove",
+          "fen": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1",
+          "solutions": [
+            "d4b4"
+          ],
+          "prompt": "White to move. Stop the checks for good.",
+          "hints": [
+            "Where can the rook block?"
+          ],
+          "explain": "Rb4 is the bridge. The pawn queens next move.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s4u06-l4-e4",
+          "type": "findMove",
+          "fen": "8/3k2P1/5K2/8/4R3/8/8/5r2 w - - 0 1",
+          "solutions": [
+            "f6g5"
+          ],
+          "prompt": "White to move. Keep walking the right way.",
+          "hints": [
+            "Get next to your rook's row."
+          ],
+          "explain": "Kg5 brings the king next to the rook's row, ready for Rg4.",
+          "pattern": "lucena"
+        },
+        {
+          "id": "s4u06-l4-e5",
+          "type": "playout",
+          "fen": "4k1K1/6P1/8/8/8/8/7r/5R2 w - - 0 1",
+          "goal": "promote",
+          "maxMoves": 40,
+          "prompt": "Win the Lucena on the other wing.",
+          "hints": [
+            "Same four steps, on the other wing."
+          ],
+          "explain": "Same steps, mirrored. You know this ending now.",
+          "pattern": "lucena"
+        }
+      ]
+    }
+  ]
+}
