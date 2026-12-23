@@ -34,7 +34,7 @@
             "Which check also opens a line?",
             "After the king goes to d8, which square must the knight on g8 guard?"
           ],
-          "explain": "Nxg7+ drives the king to d8, the queen sacrifice on f6 pulls the knight away, and Be7 is mate. Two minor pieces finish it.",
+          "explain": "Nxg7+ drives the king to d8, the queen sacrifice on f6 pulls the knight away, and Be7 is mate. White's minor pieces do the rest.",
           "pattern": "hard-calculation"
         },
         {
@@ -98,7 +98,7 @@
             "Which capture gives check?",
             "When the rook moves off g7, what does the bishop on b2 see?"
           ],
-          "explain": "Rxg7+ and Rxf7+ use the bishop on b2 for a discovered check, then the rook takes the queen. White ends up two pawns ahead.",
+          "explain": "Rxg7+ forces Kh8, Rxf7+ is a discovered check from the bishop on b2, and then the rook takes the queen. White ends two pawns up.",
           "pattern": "hard-calculation"
         },
         {
@@ -203,7 +203,7 @@
             "No: White has a forced mate"
           ],
           "answer": 1,
-          "explain": "After ...Nxe4, Qd8+ drags the king out and two bishop moves give mate. Always ask what the opponent's most forcing reply is.",
+          "explain": "After ...Nxe4, Qd8+ drags the king out, Bg5+ follows, and mate comes next move. Always ask what your opponent's most forcing reply is.",
           "pattern": "hard-calculation"
         }
       ]
@@ -218,7 +218,7 @@
           "id": "s7u01-l3-e1",
           "type": "show",
           "fen": "8/1b4pk/5p2/8/8/r7/1q4PP/3Q3K w - - 0 1",
-          "prompt": "White is a queen and rook down, and Black threatens Qxg2 mate. Lost positions often hide a draw: look at checks first.",
+          "prompt": "White is a rook and a bishop down, and Black threatens Qxg2 mate. Lost positions often hide a draw: look at checks first.",
           "arrows": [
             [
               "b2",
@@ -259,9 +259,9 @@
           "think": 60,
           "hints": [
             "Which recapture opens the d7 square to the white queen?",
-            "Where can the king go that the queen can't follow?"
+            "Can the king step aside and keep its defenders where they are?"
           ],
-          "explain": "Kd8 keeps the knight on c6 guarding d8 and b8. After Nxe7 in the game, Qxd7+ led to mate in four.",
+          "explain": "Kd8 hits the rook and keeps the knight on c6. White still has threats, but no mate. After Nxe7 in the game, Qxd7+ led to mate in four.",
           "pattern": "only-move"
         },
         {
@@ -366,9 +366,9 @@
             "2": "Black offers the queen. In return Black's pieces will hunt the king.",
             "4": "Check, and the knight is ready to start a series of discovered checks.",
             "6": "Check from the knight while the bishop on c4 keeps the king boxed in.",
-            "8": "The knight takes a pawn with check and keeps the discovered checks going.",
-            "12": "The knight returns to c3 and attacks the queen and rook.",
-            "14": "Black takes back the bishop. For the queen, Black has rook, two bishops and a pawn."
+            "8": "The knight grabs a pawn with a discovered check from the bishop.",
+            "12": "Another discovered check, and now the knight attacks the rook on d1.",
+            "14": "Black takes back the bishop. Black has two bishops and pawns for the queen, and the rook on d1 is still hanging."
           },
           "explain": "Fischer gave the queen because every following move was a check or a threat. Long forcing sequences let you see far.",
           "pattern": "hard-calculation"
@@ -413,10 +413,10 @@
           "think": 10,
           "notes": {
             "0": "Check, keeping the king in the open.",
-            "2": "The rook swings over to the h-file. Black can only block with the queen.",
-            "4": "Check on the h-file. Black has to give up the queen.",
+            "2": "The rook heads for h3 to give mate. Black must find a way to block.",
+            "4": "Check on the h-file. The queen has to block, and it will be lost.",
             "8": "A fork: the queen hits both black bishops.",
-            "10": "White wins a bishop and comes out with queen against two rooks."
+            "10": "White wins a bishop and keeps a clear material edge."
           },
           "explain": "The sacrifices only worked because the rook could join through f3. Lasker had calculated the whole idea before giving the first bishop.",
           "pattern": "hard-calculation"
@@ -520,10 +520,10 @@
             "4": "The knight lands on e6, a square deep in Black's camp.",
             "6": "The queen eyes g7 and keeps the knight supported.",
             "10": "The rook is given up. Black can't take it: every capture loses to checks.",
-            "12": "The rook keeps checking. It can't be taken without losing the queen.",
-            "16": "White will mate soon. The rook can't be taken safely on any square."
+            "12": "The rook keeps checking, and taking it still loses.",
+            "16": "White now has a forced mate. The rook still can't be taken."
           },
-          "explain": "Steinitz kept his rook checking on the seventh row: each capture of it would leave Black's queen or king hanging.",
+          "explain": "Steinitz kept his rook checking on the seventh row. Every capture of it would have run into new checks or lost the queen.",
           "pattern": "hard-calculation"
         },
         {

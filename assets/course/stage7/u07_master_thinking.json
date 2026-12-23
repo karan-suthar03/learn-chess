@@ -167,7 +167,7 @@
             "10": "Castling brings the rook to the open d-file in one move.",
             "12": "A whole rook for a knight, to keep Black tied up and the lines open.",
             "14": "The last white piece joins the attack on the pinned rook.",
-            "16": "Another sacrifice, to drag the knight away from guarding d8.",
+            "16": "Bishop takes rook with check. The knight that takes back will be dragged away next.",
             "18": "The queen goes too, pulling the last defender away from d8.",
             "20": "Mate. Every white piece played its part; several black pieces never moved."
           },
@@ -237,7 +237,7 @@
           "id": "s7u07-l3-e3",
           "type": "show",
           "fen": "2r2rk1/pp1bppbp/3p1np1/q7/3BP3/2N2P2/PPPQ2PP/2KR1B1R b - - 0 1",
-          "prompt": "A typical Sicilian idea is ...Rxc3. After bxc3 White's pawns are broken, and the e4 pawn has lost a defender.",
+          "prompt": "A typical Sicilian idea is ...Rxc3: a rook for the knight. After bxc3, the pawns in front of White's king are broken.",
           "arrows": [
             [
               "c8",
@@ -252,12 +252,12 @@
           "prompt": "Black gives a rook for the knight on c3 and White takes back with the b-pawn.",
           "question": "What has Black gained for the material?",
           "choices": [
-            "Broken pawns in front of White's king and a weaker e4 pawn",
+            "Broken pawns in front of White's king, which can last all game",
             "An extra rook",
             "Nothing at all"
           ],
           "answer": 0,
-          "explain": "Material is only one way to measure a position. Damaged pawns around a king and a weak centre pawn can last the whole game.",
+          "explain": "Material is only one way to measure a position. Doubled, open pawns around a king don't heal, so the gain lasts.",
           "pattern": "exchange-sacrifice"
         },
         {
