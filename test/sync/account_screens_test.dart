@@ -1,5 +1,5 @@
-// Widget tests for the account screens: creating an account from Settings,
-// logging in from the welcome screen, and logging out.
+// Widget tests for the account screens: signing up or logging in on the
+// first screen, a saved session, the server being away, and logging out.
 // Set SHOTS=/some/dir to also save the screens as PNGs.
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -10,7 +10,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:learn_chess/app/sound.dart';
 import 'package:learn_chess/lessons/model.dart';
 import 'package:learn_chess/main.dart';
-import 'package:learn_chess/screens/home_screen.dart' show preloadScreens;
+import 'package:learn_chess/screens/home_screen.dart';
+import 'package:learn_chess/screens/onboarding_screen.dart';
 import 'package:learn_chess/progress/progress.dart';
 import 'package:learn_chess/screens/settings_screen.dart';
 import 'package:learn_chess/sync/api.dart';
@@ -93,39 +94,45 @@ void main() {
         child: LearnChessApp(course: course, progress: p, sounds: Sounds(), sync: s),
       );
 
-  testWidgets('create an account from Settings, then log out', (tester) async {
+  testWidgets('the first screen asks to create an account; progress comes along',
+      (tester) async {
     final (p, s) = await boot(tester);
+    // Progress made on this device before accounts were needed.
     p.completeLesson(course.lessons.first, stars: 3, accuracy: 1);
     await tester.pumpWidget(app(p, s));
-    final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
-    nav.push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
-    await settle(tester, 'account_settings_signed_out');
-
-    await tester.tap(find.byKey(const Key('account-create')));
-    await settle(tester, 'account_create');
-    expect(find.text('Save your progress to an account.'), findsOneWidget);
+    await settle(tester, 'account_gate_create');
+    expect(find.byKey(const Key('account-gate')), findsOneWidget);
+    expect(find.textContaining('comes with you'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsNothing);
 
     await tester.enterText(find.byKey(const Key('account-email')), 'ann@example.test');
     await tester.enterText(find.byKey(const Key('account-password')), 'short');
     await tester.tap(find.byKey(const Key('account-submit')));
-    await settle(tester, 'account_create_error');
+    await settle(tester, 'account_gate_error');
     expect(find.text('Use a password of at least 8 characters.'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('account-password')), 'a good password');
     await tester.tap(find.byKey(const Key('account-submit')));
-    await settle(tester, 'account_settings_signed_in');
+    await settle(tester, 'account_gate_home');
     expect(s.signedIn, isTrue);
-    expect(find.text('ann@example.test'), findsOneWidget);
-    expect(find.textContaining('Saved to your account'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
     expect(server.records, hasLength(1));
+    final saved = server.records.values.single['data'] as Map;
+    expect((saved['lessons'] as Map).keys, contains(course.lessons.first.id));
 
+    // Logging out from Settings goes back to the first screen.
+    final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
+    await settle(tester, 'account_settings_signed_in');
+    expect(find.text('ann@example.test'), findsOneWidget);
     await tester.tap(find.byKey(const Key('account-logout')));
     await settle(tester);
     expect(s.signedIn, isFalse);
     expect(p.lessons, isEmpty);
+    expect(find.byKey(const Key('account-gate')), findsOneWidget);
   });
 
-  testWidgets('log in from the welcome screen', (tester) async {
+  testWidgets('log in on the first screen and go straight home', (tester) async {
     final (p, s) = await boot(tester, onboarded: false);
     // The account already has progress from another device.
     server.users['ann@example.test'] = (id: 'u0', password: 'a good password');
@@ -138,9 +145,9 @@ void main() {
     });
     await tester.pumpWidget(app(p, s));
     await settle(tester);
-    await tester.tap(find.byKey(const Key('onboarding-login')));
-    await settle(tester, 'account_login');
-    expect(find.text('Welcome back.'), findsOneWidget);
+    await tester.tap(find.text('I already have an account'));
+    await settle(tester, 'account_gate_login');
+    expect(find.text('Welcome back'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('account-email')), 'ann@example.test');
     await tester.enterText(find.byKey(const Key('account-password')), 'wrong password');
@@ -153,7 +160,70 @@ void main() {
     await settle(tester, 'account_logged_in_home');
     expect(p.onboarded, isTrue);
     expect(p.isDone(course.lessons.first.id), isTrue);
-    expect(find.byKey(const Key('onboarding-login')), findsNothing);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(OnboardingScreen), findsNothing);
+  });
+
+  testWidgets('a new account goes on to the welcome questions', (tester) async {
+    final (p, s) = await boot(tester, onboarded: false);
+    await tester.pumpWidget(app(p, s));
+    await settle(tester);
+    expect(find.textContaining('Create a free account to start'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('account-email')), 'bo@example.test');
+    await tester.enterText(find.byKey(const Key('account-password')), 'a good password');
+    await tester.tap(find.byKey(const Key('account-submit')));
+    await settle(tester);
+    expect(s.signedIn, isTrue);
+    expect(find.byType(OnboardingScreen), findsOneWidget);
+  });
+
+  testWidgets('when the server can\'t be reached, the first screen says so and offers a retry',
+      (tester) async {
+    final (p, s) = await boot(tester);
+    server.online = false;
+    await tester.pumpWidget(app(p, s));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('account-email')), 'ann@example.test');
+    await tester.enterText(find.byKey(const Key('account-password')), 'a good password');
+    await tester.tap(find.byKey(const Key('account-submit')));
+    await settle(tester, 'account_gate_offline');
+    expect(find.textContaining('Can\'t reach the server'), findsOneWidget);
+    expect(find.text('TRY AGAIN'), findsOneWidget);
+    expect(s.signedIn, isFalse);
+
+    server.online = true;
+    await tester.tap(find.byKey(const Key('account-submit')));
+    await settle(tester);
+    expect(s.signedIn, isTrue);
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  testWidgets('a saved session goes straight in, also offline', (tester) async {
+    tester.view.physicalSize = const Size(390, 844) * 2;
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'account_v1': '{"token":"t1","id":"u1","email":"ann@example.test"}',
+    });
+    server = FakeServer()..online = false;
+    final (p, s) = (await tester.runAsync(() async {
+      final p = Progress();
+      await p.load();
+      p.onboarded = true;
+      final s = SyncService(
+        api: ChessApi('https://chess.test', client: server.client()),
+        progress: p,
+        debounce: Duration.zero,
+        interval: Duration.zero,
+      );
+      await s.start();
+      return (p, s);
+    }))!;
+    await tester.pumpWidget(app(p, s));
+    await settle(tester);
+    expect(s.signedIn, isTrue);
+    expect(find.byKey(const Key('account-gate')), findsNothing);
+    expect(find.byType(HomeScreen), findsOneWidget);
   });
 
   testWidgets('without a server address there is no account section', (tester) async {
@@ -171,6 +241,7 @@ void main() {
     nav.push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
     await settle(tester);
     expect(find.byKey(const Key('account-create')), findsNothing);
+    expect(find.byKey(const Key('account-gate')), findsNothing);
     expect(find.text('Daily goal'), findsOneWidget);
   });
 }

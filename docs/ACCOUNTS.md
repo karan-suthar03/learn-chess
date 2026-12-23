@@ -1,8 +1,11 @@
 # Accounts and sync
 
 Anyone can create an account with an email and a password, on the web or on
-Android, and their progress follows them between devices. Without an account
-the app works exactly as before, on the device only.
+Android, and their progress follows them between devices. When the app is
+built with a server address (`SYNC_URL`), signing up or logging in is the
+first screen, on the web and on Android. A saved session goes straight in,
+also offline, and lasts across reloads on the web. Builds without `SYNC_URL`
+(tests, local runs) have no accounts and open straight into the app.
 
 ## How it works
 
@@ -26,8 +29,9 @@ the app works exactly as before, on the device only.
   was merged from. The server refuses a stale one (409) inside the write
   transaction (`server/hooks.go`), and the app downloads, merges and tries
   again.
-- **Guest to account:** creating an account or logging in adds whatever is on
-  the device to the account.
+- **Device progress to account:** creating an account or logging in adds
+  whatever is on the device to the account (for example progress made before
+  accounts were required).
 - **Start over / restore a backup** replace the account's progress too (the
   copy's `epoch` goes up, and a higher epoch wins whole).
 - **Log out** uploads, then clears the device so the next person starts fresh.

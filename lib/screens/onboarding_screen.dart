@@ -5,7 +5,6 @@ import '../app/theme.dart';
 import '../board/chess_board.dart';
 import '../chess/position.dart';
 import '../ui/widgets.dart';
-import 'account_screen.dart';
 
 /// A short, calm welcome: one question about experience and one about time,
 /// then straight into the first lesson.
@@ -86,15 +85,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         const Spacer(),
         BigButton(label: 'Get started', onPressed: () => setState(() => _page = 1)),
-        if (context.app.sync != null) ...[
-          const SizedBox(height: Gap.m),
-          TextButton(
-            key: const Key('onboarding-login'),
-            onPressed: () => Navigator.of(context).push<bool>(MaterialPageRoute(
-                builder: (_) => const AccountScreen(createAccount: false))),
-            child: const Text('I already have an account'),
-          ),
-        ],
       ],
     );
   }

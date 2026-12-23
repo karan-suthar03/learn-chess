@@ -354,6 +354,7 @@ class _AccountSection extends StatelessWidget {
     try {
       await sync.deleteAccount();
       messenger.showSnackBar(const SnackBar(content: Text('Account deleted')));
+      if (context.mounted) Navigator.of(context).popUntil((r) => r.isFirst);
     } on ApiException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(e.message)));
     }

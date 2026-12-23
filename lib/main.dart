@@ -8,6 +8,7 @@ import 'app/theme.dart';
 import 'lessons/model.dart';
 import 'progress/progress.dart';
 import 'puzzles/puzzle.dart';
+import 'screens/account_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'sync/api.dart';
@@ -133,6 +134,13 @@ class _Root extends StatefulWidget {
 }
 
 class _RootState extends State<_Root> with WidgetsBindingObserver {
+  SyncService? _sync;
+  bool _started = false;
+
+  /// Past the sign-in screen. When an account server is set, everyone signs
+  /// up or logs in first; a saved session goes straight in, also offline.
+  bool _admitted = false;
+
   @override
   void initState() {
     super.initState();
@@ -140,7 +148,27 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final sync = context.app.sync;
+    if (_started && sync == _sync) return;
+    _started = true;
+    _sync?.removeListener(_syncChanged);
+    _sync = sync;
+    _admitted = sync == null || sync.signedIn;
+    sync?.addListener(_syncChanged);
+  }
+
+  void _syncChanged() {
+    // Logged out or the account was deleted: back to the sign-in screen.
+    if (_admitted && _sync != null && !_sync!.signedIn) {
+      setState(() => _admitted = false);
+    }
+  }
+
+  @override
   void dispose() {
+    _sync?.removeListener(_syncChanged);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -154,6 +182,11 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final progress = context.app.progress;
+    if (!_admitted) {
+      // Stays up until signing in has finished (and the account's progress
+      // has come down), so a returning learner goes straight home.
+      return AccountScreen(onDone: () => setState(() => _admitted = true));
+    }
     if (!progress.onboarded) {
       return OnboardingScreen(onDone: () => setState(() {}));
     }
