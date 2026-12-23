@@ -1,0 +1,619 @@
+{
+  "id": "s6u02",
+  "title": "Deep calculation",
+  "subtitle": "Long lines, calm thinking, every branch",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "s6u02-l1",
+      "title": "Give it time",
+      "goal": "Use a long, calm think to see a forcing line through to the end.",
+      "intro": "Each position here starts with a quiet thinking pause. Use it to play the whole line in your head. Tap Ready whenever you are sure.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "r1b1qrk1/1pp2p1p/p1n3pB/4P3/1b1p1Q2/3B1N2/PPP2PPP/R4RK1 w - - 0 15",
+          "prompt": "List the forcing candidates, then calculate each branch once, all the way to the end. Do not move until you see it.",
+          "arrows": [
+            [
+              "f4",
+              "f6",
+              "good"
+            ]
+          ],
+          "id": "s6u02-l1-e1"
+        },
+        {
+          "type": "findMove",
+          "fen": "r1b1qrk1/1pp2p1p/p1n3pB/4P3/1b1p1Q2/3B1N2/PPP2PPP/R4RK1 w - - 0 15",
+          "prompt": "White to move. Mate in three. Take your time.",
+          "line": [
+            "f4f6",
+            "e8e5",
+            "f3e5",
+            "c6e5",
+            "f6g7"
+          ],
+          "goal": "mate",
+          "think": 60,
+          "hints": [
+            "Which quiet queen move threatens mate on g7?",
+            "If Black gives up the queen on e5, take it with the piece that keeps the threat."
+          ],
+          "explain": "Qf6 threatens Qg7 mate with the bishop's help. Black can only delay it by giving away pieces.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l1-e2"
+        },
+        {
+          "type": "findMove",
+          "fen": "r1b2kr1/pppp1p2/3b1Qpp/3N2B1/4P3/3P1NP1/PPP2P1P/R3K2R w KQ - 0 16",
+          "prompt": "White to move. Mate in three. See every reply first.",
+          "line": [
+            "f3e5",
+            "d6e5",
+            "g5h6",
+            "f8e8",
+            "f6e7"
+          ],
+          "goal": "mate",
+          "think": 60,
+          "hints": [
+            "Which knight move opens the way for the dark bishop?",
+            "After the bishop takes, which bishop check drives the king to e8?"
+          ],
+          "explain": "Ne5 deflects the bishop from the e7 square. Bxh6+ drives the king to e8, and Qe7 is mate with the knight guarding.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l1-e3"
+        },
+        {
+          "type": "findMove",
+          "fen": "r4r1k/p1p3pp/3p4/3QppN1/8/8/1qP2PPP/R3R1K1 w - - 2 21",
+          "prompt": "White to move. Mate in four. A longer pause this time.",
+          "line": [
+            "g5f7",
+            "h8g8",
+            "f7h6",
+            "g8h8",
+            "d5g8",
+            "f8g8",
+            "h6f7"
+          ],
+          "goal": "mate",
+          "think": 90,
+          "hints": [
+            "Which knight check starts the dance?",
+            "Can a double check bring the king back to the corner?"
+          ],
+          "explain": "Nf7+, Nh6+ with double check, Qg8+ and Nf7 is a smothered mate. Each move leaves Black one reply.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l1-e4"
+        },
+        {
+          "type": "findMove",
+          "fen": "r1q2b1r/4kpp1/p1Pp1n2/4p1Np/2Q1P3/P7/1PP2PPP/R1B2RK1 w - - 0 20",
+          "prompt": "White to move. Mate in four. Calculate it fully.",
+          "line": [
+            "c4f7",
+            "e7d8",
+            "c6c7",
+            "c8c7",
+            "g5e6",
+            "d8c8",
+            "f7c7"
+          ],
+          "goal": "mate",
+          "think": 90,
+          "hints": [
+            "Which capture with check starts it?",
+            "Can a pawn check drag the queen to c7?"
+          ],
+          "explain": "Qxf7+ Kd8, c7+ pulls the queen to c7, Ne6+ forks, and Qxc7 is mate.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l1-e5"
+        },
+        {
+          "type": "findMove",
+          "fen": "r1b1r1k1/pp3ppp/2p5/q2p2B1/5Pn1/1Nn2Q2/P1PK2PP/R4B1R b - - 3 16",
+          "prompt": "Black to move. Mate in five. Use the full pause.",
+          "line": [
+            "c3b1",
+            "d2c1",
+            "e8e1",
+            "f3d1",
+            "a5a3",
+            "c1b1",
+            "e1d1",
+            "b3c1",
+            "d1c1"
+          ],
+          "goal": "mate",
+          "orientation": "black",
+          "think": 120,
+          "hints": [
+            "Which knight check sends the king to the first row?",
+            "After Re1+, which queen check opens the king up?"
+          ],
+          "explain": "Nb1+ Kc1, Re1+ Qd1, Qa3+ Kxb1, Rxd1+ Nc1 and the rook or queen mates on c1.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l1-e6"
+        }
+      ]
+    },
+    {
+      "id": "s6u02-l2",
+      "title": "Long lines in the endgame",
+      "goal": "Calculate long forcing lines in endings, where every tempo counts.",
+      "intro": "Endings with few pieces are where long calculation pays most. The lines are narrow, so you can see far if you are careful.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+          "prompt": "A famous study. After c7 Rd6+ the king walks Kb5, Kb4, Kb3, Kc2, escaping the checks. Then Black has one last trick.",
+          "arrows": [
+            [
+              "c6",
+              "c7",
+              "good"
+            ]
+          ],
+          "id": "s6u02-l2-e1"
+        },
+        {
+          "type": "findMove",
+          "fen": "8/2P5/8/8/3r4/8/2K5/k7 w - - 0 1",
+          "prompt": "White to move and win. Black just played Rd4. Think before you queen.",
+          "line": [
+            "c7c8r",
+            "d4a4",
+            "c2b3"
+          ],
+          "think": 60,
+          "hints": [
+            "What happens after c8=Q Rc4+?",
+            "Which piece can promote without allowing that trick?"
+          ],
+          "explain": "c8=R avoids the stalemate trick and threatens Ra8 mate. After Ra4, Kb3 attacks the rook and threatens Rc1 mate.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l2-e2"
+        },
+        {
+          "type": "quiz",
+          "fen": "8/2P5/8/8/3r4/8/2K5/k7 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "Why not c8=Q here?",
+          "choices": [
+            "Rc4+ Qxc4 is stalemate",
+            "Black takes the queen at once",
+            "Black's king escapes"
+          ],
+          "answer": 0,
+          "explain": "After c8=Q Rc4+ Qxc4 the black king has no legal move and is not in check. That is stalemate, a draw.",
+          "pattern": "defensive-resource",
+          "id": "s6u02-l2-e3"
+        },
+        {
+          "type": "findMove",
+          "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+          "prompt": "White to move and draw. The h-pawn looks too fast. Calculate.",
+          "line": [
+            "h8g7",
+            "h5h4",
+            "g7f6",
+            "h4h3",
+            "f6e7"
+          ],
+          "lineAccept": {
+            "2": [
+              "f6e6"
+            ]
+          },
+          "think": 90,
+          "hints": [
+            "Can the king chase the pawn and help its own pawn at the same time?",
+            "Walk the king along the diagonal toward both pawns."
+          ],
+          "explain": "The king walks the diagonal with two threats: to catch the h-pawn and to support c7. After h2 c7 Kb7 Kd7, both sides queen: a draw.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l2-e4"
+        },
+        {
+          "type": "findMove",
+          "fen": "8/2p2p2/p1k3p1/2P3b1/Pq4P1/1r2p2P/QP6/1RBK4 b - - 1 44",
+          "prompt": "Black to move. Mate in five, starting with a quiet move.",
+          "line": [
+            "b4c4",
+            "a2b3",
+            "e3e2",
+            "d1e1",
+            "g5h4",
+            "b3g3",
+            "h4g3",
+            "e1d2",
+            "e2e1q"
+          ],
+          "goal": "mate",
+          "orientation": "black",
+          "think": 120,
+          "hints": [
+            "Which quiet queen move stops White's queen and guards e2?",
+            "Push the pawn with check, then let the bishop clear the way."
+          ],
+          "explain": "Qc4 cuts the white queen off. Then e2+, Bh4+ and Bxg3+ clear the path, and e1=Q is mate.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l2-e5"
+        },
+        {
+          "type": "findMove",
+          "fen": "r3k2r/1R1R4/1Bp2p2/4p1p1/8/P1P5/2b2PP1/6K1 w - e6 0 28",
+          "prompt": "White to move. Mate in four, starting with a quiet rook move.",
+          "line": [
+            "d7f7",
+            "a8a7",
+            "b7a7",
+            "h8h1",
+            "g1h1",
+            "f6f5",
+            "a7e7"
+          ],
+          "goal": "mate",
+          "think": 90,
+          "hints": [
+            "Which rook move takes f7 from the king?",
+            "After the rooks trade on a7, which rook check is mate?"
+          ],
+          "explain": "Rf7 boxes the king in on the back row. After the rooks come off on a7, the a7 rook mates on e7.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l2-e6"
+        }
+      ]
+    },
+    {
+      "id": "s6u02-l3",
+      "title": "Think in a tree",
+      "goal": "When the defender has several replies, check every branch before you start.",
+      "intro": "A line is not one path but a tree: at each move the defender may choose. Find the replies, then check each branch to the end.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "r3r1k1/pp4pp/1qn4N/8/2Q5/8/PPP2PPP/R5K1 b - - 3 2",
+          "prompt": "After Nf7+ Kg8 Nh6+ Black has two king moves, Kh8 and Kf8. Each is a branch. Check both before you play Nf7+.",
+          "orientation": "white",
+          "arrows": [
+            [
+              "g8",
+              "h8"
+            ],
+            [
+              "g8",
+              "f8"
+            ]
+          ],
+          "id": "s6u02-l3-e1"
+        },
+        {
+          "type": "quiz",
+          "fen": "r3r1k1/pp4pp/1qn4N/8/2Q5/8/PPP2PPP/R5K1 b - - 3 2",
+          "prompt": "Black to move.",
+          "question": "If Black plays Kf8, what mates at once?",
+          "choices": [
+            "Qf7",
+            "Qg8+",
+            "Nf7"
+          ],
+          "answer": 0,
+          "orientation": "white",
+          "explain": "After Kf8 the queen lands on f7 with the knight guarding g8. The king has no square left.",
+          "pattern": "calculation-tree",
+          "id": "s6u02-l3-e2"
+        },
+        {
+          "type": "findMove",
+          "fen": "r3r2k/pp4pp/1qn4N/8/2Q5/8/PPP2PPP/R5K1 w - - 4 3",
+          "prompt": "Black chose Kh8. Finish this branch.",
+          "line": [
+            "c4g8",
+            "e8g8",
+            "h6f7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Which queen sacrifice forces a rook to block the corner?"
+          ],
+          "explain": "Qg8+ Rxg8 and Nf7 is a smothered mate. The king is boxed in by its own rook and pawns.",
+          "pattern": "calculation-tree",
+          "id": "s6u02-l3-e3"
+        },
+        {
+          "type": "findMove",
+          "fen": "8/p1k2pbr/B4n2/2N1p2p/P3P1p1/2N5/2P2PPP/2BR2K1 w - - 0 24",
+          "prompt": "White to move. After your first check Black has three king moves. Check them all, then mate.",
+          "line": [
+            "c3b5",
+            "c7b6",
+            "d1d6",
+            "b6c5",
+            "c1a3",
+            "c5c4",
+            "d6c6"
+          ],
+          "goal": "mate",
+          "think": 90,
+          "hints": [
+            "Which knight check drives the king forward?",
+            "Can the rook and the dark bishop build a net around c5?"
+          ],
+          "explain": "Nb5+ pulls the king up the board. Rd6+, Ba3+ and Rc6 close the net, with every piece helping.",
+          "pattern": "calculation-tree",
+          "id": "s6u02-l3-e4"
+        },
+        {
+          "type": "findMove",
+          "fen": "8/p4pbr/B1k2n2/1NN1p2p/P3P1p1/8/2P2PPP/2BR2K1 w - - 2 25",
+          "prompt": "Same position, other branch: Black went Kc6. Mate from here.",
+          "line": [
+            "d1d6",
+            "c6c5",
+            "c1a3",
+            "c5c4",
+            "d6c6"
+          ],
+          "goal": "mate",
+          "think": 45,
+          "hints": [
+            "Which rook check forces the king to take the knight?",
+            "The finish may look familiar."
+          ],
+          "explain": "Rd6+ Kxc5 and the same net appears: Ba3+ Kc4 Rc6 mate. Two branches can lead to the same end.",
+          "pattern": "calculation-tree",
+          "id": "s6u02-l3-e5"
+        },
+        {
+          "type": "quiz",
+          "prompt": "In a tree of variations.",
+          "question": "Which reply should you check most carefully?",
+          "choices": [
+            "The one that hurts your plan most",
+            "The one that looks most natural",
+            "The first one you notice"
+          ],
+          "answer": 0,
+          "explain": "Assume the defender finds the best reply. A line only works if it works against that one.",
+          "pattern": "calculation-tree",
+          "id": "s6u02-l3-e6"
+        }
+      ]
+    },
+    {
+      "id": "s6u02-l4",
+      "title": "Their quiet resource",
+      "goal": "Look for the defender's quiet moves, not only their checks and captures.",
+      "intro": "Long lines often fail to a quiet move: a king step, a block, or a move that hits your attacker. Look for them on both sides of the board.",
+      "exercises": [
+        {
+          "type": "show",
+          "fen": "r2q1rk1/p1p2ppp/2p5/4BQ1n/P2bP3/8/1PP2PPP/RN2K2R b KQ - 4 14",
+          "prompt": "White's queen and bishop look dangerous, but the quiet g6 hits the queen and shuts the diagonal. Look for such moves.",
+          "orientation": "black",
+          "arrows": [
+            [
+              "g7",
+              "g6",
+              "good"
+            ]
+          ],
+          "id": "s6u02-l4-e1"
+        },
+        {
+          "type": "findMove",
+          "fen": "r2q1rk1/p1p2ppp/2p5/4BQ1n/P2bP3/8/1PP2PPP/RN2K2R b KQ - 4 14",
+          "prompt": "Black to move. Find the quiet resource.",
+          "solutions": [
+            "g7g6"
+          ],
+          "orientation": "black",
+          "hints": [
+            "Which pawn move attacks the queen?"
+          ],
+          "explain": "g6 gains time on the queen and keeps the king safe. The knight on h5 is defended as well.",
+          "pattern": "defensive-resource",
+          "id": "s6u02-l4-e2"
+        },
+        {
+          "type": "quiz",
+          "fen": "r3k2r/pQp2qpp/2n5/8/4P3/2P5/PPP2PPP/R3K2R b KQkq - 0 14",
+          "prompt": "Black to move. The queen on b7 hits a8 and c7.",
+          "question": "What saves Black?",
+          "choices": [
+            "O-O",
+            "Rb8",
+            "Kd7"
+          ],
+          "answer": 0,
+          "orientation": "black",
+          "explain": "Castling tucks the king away and connects the rooks, so the f8 rook now guards a8. One quiet move meets both threats.",
+          "pattern": "defensive-resource",
+          "id": "s6u02-l4-e3"
+        },
+        {
+          "type": "findMove",
+          "fen": "r3k2r/pQp2qpp/2n5/8/4P3/2P5/PPP2PPP/R3K2R b KQkq - 0 14",
+          "prompt": "Black to move. Play the resource.",
+          "solutions": [
+            "e8g8"
+          ],
+          "orientation": "black",
+          "hints": [
+            "Which move tucks the king away and guards the rook too?"
+          ],
+          "explain": "O-O is a quiet move that answers two threats at once.",
+          "pattern": "defensive-resource",
+          "id": "s6u02-l4-e4"
+        },
+        {
+          "type": "findMove",
+          "fen": "2r3k1/pp1r1p1p/3pPQp1/3P4/2q5/8/bPP2PPP/R1R3K1 b - - 0 22",
+          "prompt": "Black to move. White's queen and pawn are close to your king. Find the quiet defence.",
+          "solutions": [
+            "d7c7"
+          ],
+          "orientation": "black",
+          "think": 45,
+          "hints": [
+            "Which rook move keeps the seventh row guarded and frees the d-file?"
+          ],
+          "explain": "Rdc7 keeps the seventh row covered and the rooks together. Other moves leave f7 or the back row too weak.",
+          "pattern": "defensive-resource",
+          "id": "s6u02-l4-e5"
+        },
+        {
+          "type": "quiz",
+          "fen": "8/2P5/8/8/3r4/8/2K5/k7 w - - 0 1",
+          "prompt": "White to move.",
+          "question": "What is the defender's resource if White plays c8=Q?",
+          "choices": [
+            "A rook check that offers the rook for stalemate",
+            "A king march to the pawn",
+            "A pin on the c-file"
+          ],
+          "answer": 0,
+          "explain": "After c8=Q Rc4+ the rook must be taken, and then Black has no move at all. Look for such tricks before you queen.",
+          "pattern": "quiet-move",
+          "id": "s6u02-l4-e6"
+        }
+      ]
+    },
+    {
+      "id": "s6u02-l5",
+      "title": "Review: deep calculation",
+      "goal": "Calculate long lines in new positions, with calm pauses.",
+      "exercises": [
+        {
+          "type": "findMove",
+          "fen": "8/8/3N1k2/R5p1/3P4/2PK3P/1r3PP1/4R3 w - - 3 41",
+          "prompt": "White to move. Mate in four with two rooks and a knight.",
+          "line": [
+            "a5f5",
+            "f6g6",
+            "e1e6",
+            "g6h7",
+            "f5f7",
+            "h7g8",
+            "e6e8"
+          ],
+          "goal": "mate",
+          "think": 90,
+          "hints": [
+            "Which rook check starts it?",
+            "Can the other rook check on the sixth row with the knight's help?"
+          ],
+          "explain": "Rf5+, Re6+ and Rf7+ drive the king into the corner, and Re8 is mate. The knight guards e8 and f7.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l5-e1"
+        },
+        {
+          "type": "findMove",
+          "fen": "2k5/1R5p/Q1p3p1/p5q1/P7/1BP4r/1P2p1Pb/7K w - - 0 44",
+          "prompt": "White to move. Mate in four, with every move a check.",
+          "line": [
+            "b3e6",
+            "c8d8",
+            "b7d7",
+            "d8e8",
+            "a6c8",
+            "g5d8",
+            "c8d8"
+          ],
+          "goal": "mate",
+          "think": 90,
+          "hints": [
+            "Which bishop check starts it?",
+            "Can the rook check on d7, and then can the queen land on c8?"
+          ],
+          "explain": "Be6+, Rd7+ and Qc8+ give Black no time to use the rook on h3. Qxd8 is mate.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l5-e2"
+        },
+        {
+          "type": "findMove",
+          "fen": "4r3/6p1/3k2p1/4N2p/1n1Pp2P/1PK3P1/r2R1P2/2R5 b - - 3 41",
+          "prompt": "Black to move. Mate in five with rooks and knight.",
+          "line": [
+            "b4d5",
+            "c3c4",
+            "e8c8",
+            "e5c6",
+            "c8c6",
+            "c4b5",
+            "c6b6",
+            "b5c4",
+            "b6b4"
+          ],
+          "goal": "mate",
+          "orientation": "black",
+          "think": 120,
+          "hints": [
+            "Which knight check sends the king forward?",
+            "The c-file and b-file are open. Can your rooks build a box?"
+          ],
+          "explain": "Nd5+ Kc4, Rc8+ and Rxc6+ drive the king around the board, and Rb4 is mate.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l5-e3"
+        },
+        {
+          "type": "quiz",
+          "fen": "r3r1k1/pp4pp/1qn4N/8/2Q5/8/PPP2PPP/R5K1 b - - 3 2",
+          "prompt": "Black to move.",
+          "question": "Which branch lasts longer for Black: Kh8 or Kf8?",
+          "choices": [
+            "Kh8",
+            "Kf8"
+          ],
+          "answer": 0,
+          "orientation": "white",
+          "explain": "Kf8 allows Qf7 mate at once. Kh8 lasts two more moves, until Qg8+ Rxg8 Nf7 mate.",
+          "pattern": "calculation-tree",
+          "id": "s6u02-l5-e4"
+        },
+        {
+          "type": "findMove",
+          "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+          "prompt": "White to move and draw. Find the king walk again.",
+          "line": [
+            "h8g7",
+            "h5h4",
+            "g7f6",
+            "h4h3",
+            "f6e7"
+          ],
+          "lineAccept": {
+            "2": [
+              "f6e6"
+            ]
+          },
+          "think": 60,
+          "hints": [
+            "Which way does the king go to chase two goals at once?"
+          ],
+          "explain": "Kg7, Kf6 and Ke7 chase the h-pawn and support the c-pawn at the same time. Both pawns queen.",
+          "pattern": "deep-calculation",
+          "id": "s6u02-l5-e5"
+        },
+        {
+          "type": "findMove",
+          "fen": "2r3k1/pp1r1p1p/3pPQp1/3P4/2q5/8/bPP2PPP/R1R3K1 b - - 0 22",
+          "prompt": "Black to move. Find the quiet defence again.",
+          "solutions": [
+            "d7c7"
+          ],
+          "orientation": "black",
+          "hints": [
+            "Which rook keeps the seventh row covered?"
+          ],
+          "explain": "Rdc7 holds the seventh row and keeps the position together.",
+          "pattern": "defensive-resource",
+          "id": "s6u02-l5-e6"
+        }
+      ]
+    }
+  ]
+}
