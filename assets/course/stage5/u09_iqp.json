@@ -1,0 +1,477 @@
+{
+  "id": "s5u09",
+  "title": "The isolated queen's pawn",
+  "subtitle": "Attack with it, or blockade and win it",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "s5u09-l1",
+      "title": "Meet the isolated queen's pawn",
+      "goal": "Recognise the IQP and the squares it creates for both sides.",
+      "intro": "One pawn structure comes up again and again: a lone pawn on d4 or d5. Knowing its plans tells you what to do for the next twenty moves.",
+      "exercises": [
+        {
+          "id": "s5u09-l1-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQR1K1 w - - 5 11",
+          "prompt": "White's d4 pawn has no pawn beside it on the c- or e-file. It's called an isolated queen's pawn, or IQP.",
+          "highlights": [
+            {
+              "square": "d4",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s5u09-l1-e2",
+          "type": "tapSquare",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQR1K1 w - - 5 11",
+          "prompt": "Tap the two squares the d4 pawn guards in Black's half.",
+          "goal": "all",
+          "squares": [
+            "c5",
+            "e5"
+          ],
+          "hints": [
+            "A pawn guards the two squares diagonally in front of it."
+          ],
+          "explain": "The IQP guards c5 and e5. White's pieces, above all a knight, love to stand there because Black has no d-pawn to chase them.",
+          "pattern": "iqp"
+        },
+        {
+          "id": "s5u09-l1-e3",
+          "type": "tapSquare",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQR1K1 w - - 5 11",
+          "prompt": "Now tap the square right in front of the IQP.",
+          "squares": [
+            "d5"
+          ],
+          "explain": "d5 is the key square for Black. A piece there blocks the pawn, and no white pawn can ever attack it, because White has no c- or e-pawn.",
+          "pattern": "blockade"
+        },
+        {
+          "id": "s5u09-l1-e4",
+          "type": "quiz",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQR1K1 w - - 5 11",
+          "prompt": "Think about what the lone pawn gives and costs.",
+          "question": "Is the IQP a strength or a weakness?",
+          "choices": [
+            "A strength: it gives space and open lines",
+            "A weakness: no pawn can ever protect it",
+            "Both: active pieces now, a target later"
+          ],
+          "answer": 2,
+          "explain": "With many pieces on the board the IQP gives space and open files. As pieces come off it turns into a pawn that needs guarding.",
+          "pattern": "iqp"
+        },
+        {
+          "id": "s5u09-l1-e5",
+          "type": "quiz",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQR1K1 w - - 5 11",
+          "prompt": "Pieces make attacks, and the IQP needs pieces.",
+          "question": "Who usually wants to trade pieces here?",
+          "choices": [
+            "White, the side with the IQP",
+            "Black, the side playing against it"
+          ],
+          "answer": 1,
+          "explain": "Every trade takes away attacking power from the side with the IQP and leaves the pawn easier to win. So Black welcomes trades.",
+          "pattern": "iqp"
+        },
+        {
+          "id": "s5u09-l1-e6",
+          "type": "findMove",
+          "fen": "2rq1rk1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 4 14",
+          "prompt": "White to move. Bring your last undeveloped piece into play with a purpose.",
+          "solutions": [
+            "c1g5"
+          ],
+          "hints": [
+            "Which of your pieces hasn't moved yet?",
+            "Which black piece defends h7?"
+          ],
+          "wrong": {
+            "c1f4": "Bf4 develops, but it leaves the knight on f6 alone. Pressure on that knight is pressure on h7."
+          },
+          "explain": "Bg5 hits the knight on f6. That knight is the only guard of h7, where the queen and bishop are both aiming.",
+          "pattern": "iqp"
+        }
+      ]
+    },
+    {
+      "id": "s5u09-l2",
+      "title": "Attack with the IQP",
+      "goal": "Use the open lines the IQP gives you to attack the king.",
+      "intro": "The side with the IQP has more space and freer pieces. The natural plan is a kingside attack before the pawn becomes a weakness.",
+      "exercises": [
+        {
+          "id": "s5u09-l2-e1",
+          "type": "show",
+          "fen": "2rq1rk1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 4 14",
+          "prompt": "A typical attacking setup: queen and bishop line up on h7. The knight on f6 is the only piece that defends it.",
+          "highlights": [
+            {
+              "square": "f6",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "c2",
+              "h7"
+            ],
+            [
+              "d3",
+              "h7"
+            ]
+          ]
+        },
+        {
+          "id": "s5u09-l2-e2",
+          "type": "findMove",
+          "fen": "2rq1rk1/pb2bppp/1pn1p3/3n2B1/3P4/P1NQ1N2/1PB2PPP/R3R1K1 w - - 6 15",
+          "prompt": "Black's knight left f6. Finish the game.",
+          "solutions": [
+            "d3h7"
+          ],
+          "goal": "mate",
+          "hints": [
+            "Where are the queen and the bishop both pointing?"
+          ],
+          "explain": "The knight on f6 was the only guard of h7. With it gone, the queen lands on h7 with the bishop's support and it's mate.",
+          "pattern": "iqp-attack"
+        },
+        {
+          "id": "s5u09-l2-e3",
+          "type": "findMove",
+          "fen": "r2q1rk1/pb2bppp/1pn1pn2/6B1/3P4/P1NQ1N2/1PB2PPP/R3R1K1 w - - 0 15",
+          "prompt": "Win something by removing the guard of h7.",
+          "solutions": [
+            "g5f6"
+          ],
+          "hints": [
+            "Which black piece is the only one stopping Qxh7?"
+          ],
+          "explain": "If ...Bxf6, then Qxh7 is mate. Black has to take with the g-pawn, and the king's shelter is broken for good.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s5u09-l2-e4",
+          "type": "findMove",
+          "fen": "2rqr1k1/pp1bbppp/2n1pn2/6B1/3P4/2NB1N2/PPQ2PPP/3RR1K1 w - - 0 15",
+          "prompt": "Same idea, a little deeper: take away h7's defender and win a pawn.",
+          "solutions": [
+            "g5f6"
+          ],
+          "hints": [
+            "After a trade on f6, what can the bishop on d3 take?"
+          ],
+          "explain": "After Bxf6 Bxf6 the bishop takes on h7 with check. White wins a pawn and Black's king is left without cover.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s5u09-l2-e5",
+          "type": "quiz",
+          "fen": "2rq1rk1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 4 14",
+          "prompt": "Rooks can attack too.",
+          "question": "How can White's rook on e1 join a kingside attack?",
+          "choices": [
+            "By Re3 and then Rg3 or Rh3",
+            "By going to a1 and a3",
+            "It can't; rooks stay at home"
+          ],
+          "answer": 0,
+          "explain": "On the third row a rook swings across to g3 or h3 in one move. This 'rook lift' is a common way to add a piece to the attack.",
+          "pattern": "iqp-attack"
+        },
+        {
+          "id": "s5u09-l2-e6",
+          "type": "quiz",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQR1K1 w - - 5 11",
+          "prompt": "Time matters with the IQP.",
+          "question": "Why should White attack soon rather than wait?",
+          "choices": [
+            "Each trade makes the IQP weaker",
+            "The pawn will promote by itself",
+            "Black can never castle"
+          ],
+          "answer": 0,
+          "explain": "The IQP's strength is its active pieces. If White waits, Black trades them off and the lone pawn becomes a target.",
+          "pattern": "iqp"
+        }
+      ]
+    },
+    {
+      "id": "s5u09-l3",
+      "title": "The d5 break",
+      "goal": "Push the IQP forward when it opens lines for your pieces.",
+      "intro": "The IQP has one more weapon: the push d4-d5. When your pieces are ready, it opens files and diagonals at the right moment.",
+      "exercises": [
+        {
+          "id": "s5u09-l3-e1",
+          "type": "show",
+          "fen": "2rqr1k1/pb2bppp/1pn1pn2/6B1/3P4/P1NQ1N2/1PB2PPP/3RR1K1 w - - 0 16",
+          "prompt": "Every white piece is active. Now d4-d5 would open the e-file and the diagonals towards Black's king.",
+          "highlights": [
+            {
+              "square": "e6",
+              "kind": "focus"
+            }
+          ],
+          "arrows": [
+            [
+              "d4",
+              "d5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s5u09-l3-e2",
+          "type": "findMove",
+          "fen": "2rqr1k1/pb2bppp/1pn1pn2/6B1/3P4/P1NQ1N2/1PB2PPP/3RR1K1 w - - 0 16",
+          "prompt": "Black has guarded h7 with a rook ready to defend. Open the position.",
+          "solutions": [
+            "d4d5",
+            "g5f6"
+          ],
+          "hints": [
+            "Which pawn move opens lines towards Black's king?"
+          ],
+          "explain": "d5 opens lines. If ...exd5, then Bxf6 Bxf6 Qxh7+ Kf8 Qh8 is mate. Taking on f6 first is just as strong.",
+          "pattern": "d5-break"
+        },
+        {
+          "id": "s5u09-l3-e3",
+          "type": "quiz",
+          "fen": "r2q1rk1/pb2bppp/1pn1p3/3n4/3P4/P1NB1N2/1P3PPP/R1BQR1K1 w - - 0 12",
+          "prompt": "Black has a knight on d5, backed by the e6 pawn and the queen.",
+          "question": "Is d4-d5 possible here?",
+          "choices": [
+            "Yes, push at once",
+            "No, d5 is blocked and well guarded",
+            "Only after White trades queens"
+          ],
+          "answer": 1,
+          "explain": "A knight on d5 blocks the pawn completely. White has to attack it or trade it first; the break only works when d5 is free.",
+          "pattern": "blockade"
+        },
+        {
+          "id": "s5u09-l3-e4",
+          "type": "quiz",
+          "fen": "2rqr1k1/pb2bppp/1pn1pn2/6B1/3P4/P1NQ1N2/1PB2PPP/3RR1K1 w - - 0 16",
+          "prompt": "The break is about timing.",
+          "question": "When does d4-d5 work best?",
+          "choices": [
+            "When White's pieces are fully developed and aimed at the king",
+            "In the first few moves of the game",
+            "When Black's pieces are already on d5"
+          ],
+          "answer": 0,
+          "explain": "The push works when it opens lines for pieces that are ready to use them. Played too early, it just gives the pawn away.",
+          "pattern": "d5-break"
+        },
+        {
+          "id": "s5u09-l3-e5",
+          "type": "findMove",
+          "fen": "3rr1k1/1pb2ppp/p1nq1n2/3p4/6b1/1PN1PN2/PB2BPPP/2RQR1K1 b - - 0 16",
+          "prompt": "Black has the IQP on d5 this time. Open the position.",
+          "solutions": [
+            "d5d4",
+            "g4f3"
+          ],
+          "hints": [
+            "The same break as before, seen from Black's side."
+          ],
+          "explain": "...d4 opens lines. If exd4, then ...Bxf3 Bxf3 Qxh2+ Kf1 Qh1 is mate. Taking on f3 at once is just as strong.",
+          "pattern": "d5-break"
+        }
+      ]
+    },
+    {
+      "id": "s5u09-l4",
+      "title": "Play against the IQP",
+      "goal": "Survive the attack, block d5, trade pieces and target the pawn.",
+      "intro": "Against the IQP the plan has three steps: stop the attack, blockade the d5 square, then trade pieces until the pawn is just weak.",
+      "exercises": [
+        {
+          "id": "s5u09-l4-e1",
+          "type": "show",
+          "fen": "r2q1rk1/pb2bppp/1pn1p3/3n4/3P4/P1NB1N2/1P3PPP/R1BQR1K1 w - - 0 12",
+          "prompt": "Black's knight on d5 is the ideal blocker. No pawn can chase it, and it eyes c3, e3 and f4.",
+          "highlights": [
+            {
+              "square": "d5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s5u09-l4-e2",
+          "type": "findMove",
+          "fen": "2rq1rk1/pb2bppp/1pn1pn2/6B1/3P4/P1NQ1N2/1PB2PPP/R3R1K1 b - - 0 15",
+          "prompt": "Black to move. White threatens Bxf6 and Qxh7. Deal with it.",
+          "solutions": [
+            "g7g6"
+          ],
+          "hints": [
+            "Which pawn move blocks the line from c2 to h7?"
+          ],
+          "explain": "...g6 shuts the bishop on c2 out of h7. The king is safe for now, and Black can think about blocking d5 next.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s5u09-l4-e3",
+          "type": "findMove",
+          "fen": "2rqr1k1/pb2bppp/1pn1pn2/6B1/3P4/P1NQ1N2/1PB2PPP/3RR1K1 b - - 0 16",
+          "prompt": "Black to move. White wants Bxf6 and Qxh7. Stop it first.",
+          "solutions": [
+            "g7g6",
+            "h7h6",
+            "g8f8",
+            "h7h5"
+          ],
+          "hints": [
+            "What happens after Bxf6 Bxf6 Qxh7+?"
+          ],
+          "explain": "...g6 blocks the bishop's line to h7, and ...h6, ...h5 or ...Kf8 prepare an answer to Bxf6. Each takes the sting out of the threat.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s5u09-l4-e4",
+          "type": "quiz",
+          "fen": "r2q1rk1/pb2bppp/1pn1p3/3n4/3P4/P1NB1N2/1P3PPP/R1BQR1K1 w - - 0 12",
+          "prompt": "Black's knight on d5 can trade itself for White's knight on c3.",
+          "question": "Is ...Nxc3 a good idea for Black?",
+          "choices": [
+            "It's playable, but then d4 is no longer isolated",
+            "No, it loses a piece",
+            "Yes, and it wins the d4 pawn at once"
+          ],
+          "answer": 0,
+          "explain": "After ...Nxc3 bxc3 the d4 pawn gets a neighbour on c3 and stops being isolated. It's playable, but keeping the blockade on d5 is often stronger.",
+          "pattern": "blockade"
+        },
+        {
+          "id": "s5u09-l4-e5",
+          "type": "quiz",
+          "fen": "8/pp3kpp/4pp2/3n4/3P4/5K2/PP3PPP/2B5 w - - 0 30",
+          "prompt": "An ending: Black's knight sits on d5 in front of the IQP.",
+          "question": "Who is better?",
+          "choices": [
+            "White, thanks to the bishop",
+            "Black: the knight is strong on d5 and d4 is weak",
+            "Nobody: it's a dead draw"
+          ],
+          "answer": 1,
+          "explain": "With few pieces left, the IQP can't support an attack. Black's knight dominates from d5 and White's pawn needs constant care.",
+          "pattern": "iqp-ending"
+        },
+        {
+          "id": "s5u09-l4-e6",
+          "type": "quiz",
+          "fen": "3r2k1/5ppp/4p3/8/3P4/8/5PPP/3R2K1 w - - 0 30",
+          "prompt": "A rook ending with the IQP.",
+          "question": "What is White's main problem?",
+          "choices": [
+            "The rook must guard d4 and becomes passive",
+            "White's king is in check",
+            "White has no pawns"
+          ],
+          "answer": 0,
+          "explain": "A rook tied to defending a pawn is a poor rook. Black's king can walk to d5 and the pressure keeps growing.",
+          "pattern": "iqp-ending"
+        }
+      ]
+    },
+    {
+      "id": "s5u09-l5",
+      "title": "Review: the IQP",
+      "goal": "Mix the attacking and defending ideas around the IQP.",
+      "intro": "A mixed set. Decide first which side of the IQP you're on, then find the plan that fits.",
+      "exercises": [
+        {
+          "id": "s5u09-l5-e1",
+          "type": "findMove",
+          "fen": "r3r1k1/1pb2ppp/p1nq1n2/3p4/6b1/1PN1PN2/PB2BPPP/R2Q1RK1 b - - 0 15",
+          "prompt": "Black to move. Black has the IQP on d5 this time. Remove the guard of h2.",
+          "solutions": [
+            "g4f3"
+          ],
+          "hints": [
+            "Which white piece is the only one defending h2?"
+          ],
+          "explain": "If ...Bxf3 and White takes with the bishop, ...Qxh2 is mate. White must ruin the king's pawns with gxf3.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s5u09-l5-e2",
+          "type": "findMove",
+          "fen": "r3r1k1/1pb2ppp/p1nq1n2/3p4/3N2b1/1PN1P3/PB2BPPP/2RQ1RK1 b - - 6 15",
+          "prompt": "Black to move. White's knight has left f3. Finish it.",
+          "solutions": [
+            "d6h2"
+          ],
+          "goal": "mate",
+          "explain": "With no knight on f3, nothing defends h2. The queen lands there with the bishop's help.",
+          "pattern": "iqp-attack"
+        },
+        {
+          "id": "s5u09-l5-e3",
+          "type": "quiz",
+          "fen": "2r2rk1/pp2qppp/4p3/8/3P4/8/PP2QPPP/2R2RK1 w - - 0 20",
+          "prompt": "Queens and rooks only, and White has the IQP.",
+          "question": "What should Black aim for?",
+          "choices": [
+            "Trade a pair of rooks or the queens, then win d4",
+            "Push the kingside pawns at once",
+            "Avoid all trades"
+          ],
+          "answer": 0,
+          "explain": "Each trade makes the d4 pawn weaker. With fewer pieces White can't attack, and Black's rooks can pile up on it.",
+          "pattern": "iqp"
+        },
+        {
+          "id": "s5u09-l5-e4",
+          "type": "findMove",
+          "fen": "r2q1rk1/pb2bppp/1pn1pn2/6B1/3P4/2NQ1N2/PPB2PPP/3RR1K1 w - - 0 15",
+          "prompt": "White to move. Look for the strongest move against Black's king.",
+          "solutions": [
+            "g5f6"
+          ],
+          "hints": [
+            "Count the defenders of h7."
+          ],
+          "explain": "Bxf6 removes h7's only defender. After ...Bxf6 Qxh7 is mate, so Black must take with the g-pawn and live with an open king.",
+          "pattern": "remove-defender"
+        },
+        {
+          "id": "s5u09-l5-e5",
+          "type": "findMove",
+          "fen": "r3r1k1/1pb2ppp/p1nq1n2/3p4/6b1/1PN1PN2/PB2BPPP/2RQ1RK1 w - - 0 15",
+          "prompt": "White to move. Black threatens ...Bxf3 and ...Qxh2. Defend.",
+          "solutions": [
+            "g2g3"
+          ],
+          "explain": "g3 blocks the bishop's line to h2. Now White can start thinking about blocking d4 and trading pieces.",
+          "pattern": "defend-threat"
+        },
+        {
+          "id": "s5u09-l5-e6",
+          "type": "quiz",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQR1K1 w - - 5 11",
+          "prompt": "One last check on the big picture.",
+          "question": "Which square is the key blockade square against a white IQP?",
+          "choices": [
+            "d5",
+            "e5",
+            "c4"
+          ],
+          "answer": 0,
+          "explain": "d5 sits right in front of the pawn and can never be attacked by a white pawn. It's the best home for Black's knight.",
+          "pattern": "blockade"
+        }
+      ]
+    }
+  ]
+}

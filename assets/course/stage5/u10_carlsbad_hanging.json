@@ -1,0 +1,441 @@
+{
+  "id": "s5u10",
+  "title": "Carlsbad and hanging pawns",
+  "subtitle": "Two pawn structures and their plans",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "s5u10-l1",
+      "title": "The Carlsbad structure",
+      "goal": "Recognise the Carlsbad pawns and the plan they suggest.",
+      "intro": "When White trades c4 for d5 and Black recaptures with the e-pawn, a famous structure appears. It's named after the old spa town of Carlsbad.",
+      "exercises": [
+        {
+          "id": "s5u10-l1-e1",
+          "type": "show",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "White has pawns on d4 and e3, Black on c6 and d5. White has the half-open c-file, Black the e-file.",
+          "highlights": [
+            {
+              "square": "d4",
+              "kind": "focus"
+            },
+            {
+              "square": "e3",
+              "kind": "focus"
+            },
+            {
+              "square": "c6",
+              "kind": "focus"
+            },
+            {
+              "square": "d5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u10-l1-e2",
+          "type": "quiz",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "Count the queenside pawns: a-, b- and c-files.",
+          "question": "How many does each side have there?",
+          "choices": [
+            "White 2, Black 3",
+            "White 3, Black 2",
+            "Both have 3"
+          ],
+          "answer": 0,
+          "explain": "White has the a- and b-pawns, Black has a, b and c. White's two pawns are the 'minority', and that gives the plan its name.",
+          "pattern": "minority-attack"
+        },
+        {
+          "id": "s5u10-l1-e3",
+          "type": "quiz",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "White's famous plan here is the minority attack.",
+          "question": "What is its goal?",
+          "choices": [
+            "Push b4-b5 and swap on c6 to leave Black a weak pawn",
+            "Win Black's king with a pawn storm",
+            "Promote the a-pawn"
+          ],
+          "answer": 0,
+          "explain": "After b5 and bxc6, Black is left with a weak pawn on c6 or an isolated one on d5. White's pieces then attack it.",
+          "pattern": "minority-attack"
+        },
+        {
+          "id": "s5u10-l1-e4",
+          "type": "tapSquare",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "Tap the black pawn the minority attack is aimed at.",
+          "squares": [
+            "c6"
+          ],
+          "explain": "The b-pawn marches to b5 to hit c6. Once c6 is exchanged or left behind, d5 and the c-file become targets.",
+          "pattern": "minority-attack"
+        },
+        {
+          "id": "s5u10-l1-e5",
+          "type": "quiz",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "Black has no queenside targets, so the play is elsewhere.",
+          "question": "Where does Black usually look for play?",
+          "choices": [
+            "On the kingside, with pieces aimed at White's king",
+            "On the queenside, pushing ...b5 at once",
+            "Nowhere: Black just waits"
+          ],
+          "answer": 0,
+          "explain": "Black's pieces have the e-file and good squares like e4. Knights to e4 and g6, a bishop on d6 and a rook lift give Black real chances.",
+          "pattern": "carlsbad"
+        },
+        {
+          "id": "s5u10-l1-e6",
+          "type": "quiz",
+          "fen": "r1bqr1k1/1p2bppp/p1p2nn1/3p2B1/1P1P4/2NBPN2/P1Q2PPP/1R3RK1 w - - 0 13",
+          "prompt": "White has started with b4.",
+          "question": "What comes next for White?",
+          "choices": [
+            "a4 and b5, supported by the rook on b1",
+            "Bring the king to the queenside",
+            "Push the d-pawn to d5"
+          ],
+          "answer": 0,
+          "explain": "The rook on b1 backs up the pawns. With a4 and b5, White prepares to open the b-file and swap off Black's c6 pawn.",
+          "pattern": "minority-attack"
+        }
+      ]
+    },
+    {
+      "id": "s5u10-l2",
+      "title": "The minority attack in action",
+      "goal": "Carry out b4-b5 and use the weak pawn it leaves behind.",
+      "intro": "Now the plan for real. Push, swap, and then put pressure on whatever pawn is left weak.",
+      "exercises": [
+        {
+          "id": "s5u10-l2-e1",
+          "type": "show",
+          "fen": "r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14",
+          "prompt": "Everything is ready: b5 now hits c6. Whatever Black does, a weakness appears on the queenside.",
+          "arrows": [
+            [
+              "b4",
+              "b5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s5u10-l2-e2",
+          "type": "quiz",
+          "fen": "r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14",
+          "prompt": "Suppose play goes b5 axb5 axb5, and later bxc6 bxc6.",
+          "question": "What is Black left with?",
+          "choices": [
+            "A weak, backward pawn on c6 on an open file",
+            "A strong passed pawn",
+            "Nothing has changed"
+          ],
+          "answer": 0,
+          "explain": "The c6 pawn can't be protected by another pawn any more. It sits on the half-open c-file, where White's rooks and queen attack it.",
+          "pattern": "minority-attack"
+        },
+        {
+          "id": "s5u10-l2-e3",
+          "type": "tapSquare",
+          "fen": "2r1r1k1/p4ppp/2p2n2/3p4/3P4/2N1P3/P4PPP/1RR3K1 w - - 0 22",
+          "prompt": "The swaps are done. Tap the square in front of c6 that White's knight would love.",
+          "squares": [
+            "c5"
+          ],
+          "explain": "No black pawn can ever attack c5 now: the b-pawn is gone and the d-pawn has passed it. A knight there blocks c6 and is very strong.",
+          "pattern": "minority-attack"
+        },
+        {
+          "id": "s5u10-l2-e4",
+          "type": "findMove",
+          "fen": "2r1r1k1/p4ppp/2p2n2/3p4/3P4/4PN2/P4PPP/1RR3K1 w - - 0 22",
+          "prompt": "The b-file is open. Use it.",
+          "solutions": [
+            "b1b7"
+          ],
+          "hints": [
+            "Where can the rook on b1 go along the open file?"
+          ],
+          "explain": "Rb7 puts the rook on Black's second row, where it attacks a7 and f7. The open b-file is the reward for the minority attack.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s5u10-l2-e5",
+          "type": "quiz",
+          "fen": "2r1r1k1/p4ppp/2p2n2/3p4/3P4/2N1P3/P4PPP/1RR3K1 w - - 0 22",
+          "prompt": "White's pieces attack c6 again and again.",
+          "question": "How does Black usually defend it?",
+          "choices": [
+            "With pieces, which then become passive",
+            "By pushing c6-c5 at once whatever happens",
+            "There's no way to defend it"
+          ],
+          "answer": 0,
+          "explain": "Pieces tied to guarding a pawn can't do much else. That's the real gain of the minority attack: Black's army turns passive.",
+          "pattern": "weak-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s5u10-l3",
+      "title": "The central break and Black's answers",
+      "goal": "Know White's other plan, e3-e4, and how Black fights back.",
+      "intro": "The minority attack is not the only plan. White can also prepare f3 and e4 to open the centre.",
+      "exercises": [
+        {
+          "id": "s5u10-l3-e1",
+          "type": "show",
+          "fen": "r1bqr1k1/pp2bppp/2p2n2/3p4/3P4/2NBPP2/PPQ1N1PP/R4RK1 w - - 0 12",
+          "prompt": "White played Nge2 and f3. Now e3-e4 is coming, to open the centre and build a big pawn duo.",
+          "arrows": [
+            [
+              "e3",
+              "e4",
+              "good"
+            ],
+            [
+              "f3",
+              "e4"
+            ]
+          ]
+        },
+        {
+          "id": "s5u10-l3-e2",
+          "type": "quiz",
+          "fen": "r1bqr1k1/pp2bppp/2p2n2/3p4/3P4/2NBPP2/PPQ1N1PP/R4RK1 w - - 0 12",
+          "prompt": "Look at White's f3 pawn.",
+          "question": "Why did White play f3 before e4?",
+          "choices": [
+            "To support the e4 push and keep Black's knight off e4",
+            "To attack Black's king with g4 next move",
+            "To protect the d4 pawn"
+          ],
+          "answer": 0,
+          "explain": "f3 backs up e4 and takes the e4 square from Black's knight. After e4 and dxe4 fxe4, White has a big pawn centre.",
+          "pattern": "carlsbad"
+        },
+        {
+          "id": "s5u10-l3-e3",
+          "type": "quiz",
+          "fen": "r1bqr1k1/pp2bppp/2p2n2/3p4/3P4/2NBPP2/PPQ1N1PP/R4RK1 w - - 0 12",
+          "prompt": "If White plays e4 and Black takes, White recaptures with the f-pawn.",
+          "question": "What does White get?",
+          "choices": [
+            "Two strong centre pawns and the half-open f-file",
+            "A weak isolated pawn on e4 and nothing else",
+            "A lost game"
+          ],
+          "answer": 0,
+          "explain": "The d4 and e4 pawns control the centre, and the open f-file points at f7. That's why Black must watch this plan closely.",
+          "pattern": "carlsbad"
+        },
+        {
+          "id": "s5u10-l3-e4",
+          "type": "quiz",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "Black's knight often goes to e4 in this structure.",
+          "question": "Why is e4 a good square for it?",
+          "choices": [
+            "It's protected by d5 and no white pawn can easily chase it",
+            "It attacks White's king directly",
+            "It defends the c6 pawn"
+          ],
+          "answer": 0,
+          "explain": "The d5 pawn guards e4, and White's f-pawn is still on f2. From e4 the knight eyes c3, d2, f2 and g5.",
+          "pattern": "carlsbad"
+        },
+        {
+          "id": "s5u10-l3-e5",
+          "type": "quiz",
+          "fen": "r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBPN2/2Q2PPP/1R3RK1 w - - 1 14",
+          "prompt": "Black faces the minority attack.",
+          "question": "Which is a healthy reply to b4-b5?",
+          "choices": [
+            "Use the time for kingside play and accept a small weakness",
+            "Move every piece to the queenside to stop it",
+            "Resign the c6 pawn at once"
+          ],
+          "answer": 0,
+          "explain": "Black can rarely stop b5 completely. Good players accept that and make their own threats, often against White's king.",
+          "pattern": "carlsbad"
+        }
+      ]
+    },
+    {
+      "id": "s5u10-l4",
+      "title": "Hanging pawns",
+      "goal": "Understand the strength and the weakness of two pawns side by side.",
+      "intro": "Two pawns side by side on c5 and d5, with no pawns next to them, are called hanging pawns. They are strong while they stand together.",
+      "exercises": [
+        {
+          "id": "s5u10-l4-e1",
+          "type": "show",
+          "fen": "r2q1rk1/pb2bppp/5n2/2pp4/8/1PN1PN2/PB2QPPP/3R1RK1 b - - 0 16",
+          "prompt": "Black's c5 and d5 pawns stand side by side, with no b- or e-pawn. These are hanging pawns.",
+          "highlights": [
+            {
+              "square": "c5",
+              "kind": "focus"
+            },
+            {
+              "square": "d5",
+              "kind": "focus"
+            }
+          ]
+        },
+        {
+          "id": "s5u10-l4-e2",
+          "type": "quiz",
+          "fen": "r2q1rk1/pb2bppp/5n2/2pp4/8/1PN1PN2/PB2QPPP/3R1RK1 b - - 0 16",
+          "prompt": "Look at the squares the two pawns control.",
+          "question": "What makes hanging pawns strong?",
+          "choices": [
+            "They control key central squares and can push to open lines",
+            "They can never be attacked",
+            "They protect Black's king"
+          ],
+          "answer": 0,
+          "explain": "c5 and d5 control b4, c4, d4 and e4. At the right moment, a push like ...d4 can open lines for Black's pieces.",
+          "pattern": "hanging-pawns"
+        },
+        {
+          "id": "s5u10-l4-e3",
+          "type": "quiz",
+          "fen": "r2q1rk1/pb2bppp/5n2/2pp4/8/1PN1PN2/PB2QPPP/3R1RK1 b - - 0 16",
+          "prompt": "The pawns can't protect each other while they stand side by side.",
+          "question": "How does White attack them?",
+          "choices": [
+            "Pile pieces on the c- and d-files and make one of them advance",
+            "Push the h-pawn",
+            "Leave them alone"
+          ],
+          "answer": 0,
+          "explain": "Pressure forces a pawn forward. Once one advances, the other is left behind, and the square in front of it becomes a home for a white piece.",
+          "pattern": "hanging-pawns"
+        },
+        {
+          "id": "s5u10-l4-e4",
+          "type": "tapSquare",
+          "fen": "r2q1rk1/pb2bppp/5n2/3p4/2p5/2N1PN2/PPQ1BPPP/3R1RK1 w - - 0 16",
+          "prompt": "Black pushed ...c4. Tap the square where a white knight would now be very strong.",
+          "squares": [
+            "d4"
+          ],
+          "explain": "With c5 gone to c4, nothing can ever attack d4. A knight there blocks d5, which can't be protected by a pawn any more.",
+          "pattern": "blockade"
+        },
+        {
+          "id": "s5u10-l4-e5",
+          "type": "findMove",
+          "fen": "r2qr1k1/pb2bppp/5n2/2pp4/8/1P2PN2/PB1NQPPP/2RR2K1 w - - 0 16",
+          "prompt": "White to move. Win a pawn by removing a defender of c5.",
+          "solutions": [
+            "b2f6"
+          ],
+          "hints": [
+            "Which black piece guards the c5 pawn?",
+            "Can you make that piece move?"
+          ],
+          "explain": "Bxf6 Bxf6 draws the bishop away from e7, and then the rook takes on c5. Hanging pawns often fall to attacks on their defenders.",
+          "pattern": "hanging-pawns"
+        },
+        {
+          "id": "s5u10-l4-e6",
+          "type": "quiz",
+          "fen": "r2q1rk1/pb2bppp/5n2/3p4/2p5/2N1PN2/PPQ1BPPP/3R1RK1 w - - 0 16",
+          "prompt": "Compare this with the position before ...c4.",
+          "question": "What did Black give up by pushing ...c4?",
+          "choices": [
+            "Control of d4, and the d5 pawn became weak",
+            "Nothing at all",
+            "The c-file for Black's rooks"
+          ],
+          "answer": 0,
+          "explain": "Advancing one hanging pawn usually leaves a hole in front of the other. That's the price of the push.",
+          "pattern": "hanging-pawns"
+        }
+      ]
+    },
+    {
+      "id": "s5u10-l5",
+      "title": "Review: Carlsbad and hanging pawns",
+      "goal": "Mix the plans of both structures.",
+      "intro": "A mixed set. First name the structure, then think about the plan that goes with it.",
+      "exercises": [
+        {
+          "id": "s5u10-l5-e1",
+          "type": "findMove",
+          "fen": "1rr3k1/p4ppp/4pn2/3p4/3P4/2P2N2/P4PPP/2R1R1K1 b - - 0 22",
+          "prompt": "Black to move. The b-file is open for you. Use it.",
+          "solutions": [
+            "b8b2"
+          ],
+          "explain": "...Rb2 puts the rook on White's second row, hitting a2 and f2. An open file leads to the seventh row, or here the second.",
+          "pattern": "open-file"
+        },
+        {
+          "id": "s5u10-l5-e2",
+          "type": "findMove",
+          "fen": "2rr2k1/pb1nqppp/1p2pn2/8/2PP4/5N2/PB2BPPP/R2QR1K1 b - - 0 16",
+          "prompt": "Black to move. Win a pawn by removing a defender of c4.",
+          "solutions": [
+            "b7f3"
+          ],
+          "hints": [
+            "Which white piece guards c4?"
+          ],
+          "explain": "...Bxf3 Bxf3 pulls the bishop from e2, and the rook takes on c4. Attack what defends the pawn, then the pawn.",
+          "pattern": "hanging-pawns"
+        },
+        {
+          "id": "s5u10-l5-e3",
+          "type": "quiz",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "Name the structure: White d4 and e3, Black c6 and d5.",
+          "question": "Which plan belongs to it?",
+          "choices": [
+            "The minority attack with b4-b5",
+            "An IQP kingside attack",
+            "A pawn storm with g4-g5"
+          ],
+          "answer": 0,
+          "explain": "With fewer queenside pawns, White pushes them to make a weakness on c6. That's the minority attack.",
+          "pattern": "minority-attack"
+        },
+        {
+          "id": "s5u10-l5-e4",
+          "type": "quiz",
+          "fen": "r2q1rk1/pb2bppp/5n2/2pp4/8/1PN1PN2/PB2QPPP/3R1RK1 b - - 0 16",
+          "prompt": "Hanging pawns again.",
+          "question": "When are hanging pawns usually at their best?",
+          "choices": [
+            "With many pieces on the board, ready to support a push",
+            "In a king and pawn ending",
+            "After all the rooks are traded"
+          ],
+          "answer": 0,
+          "explain": "Like the IQP, hanging pawns need pieces around them. In an ending they become two targets.",
+          "pattern": "hanging-pawns"
+        },
+        {
+          "id": "s5u10-l5-e5",
+          "type": "tapSquare",
+          "fen": "2r1r1k1/p4ppp/2p2n2/3p4/3P4/2N1P3/P4PPP/1RR3K1 w - - 0 22",
+          "prompt": "One more time: tap the best square for White's knight in this structure.",
+          "squares": [
+            "c5"
+          ],
+          "explain": "c5 can't be attacked by a black pawn and it blocks the weak c6 pawn. It's the dream square for a white knight here.",
+          "pattern": "minority-attack"
+        }
+      ]
+    }
+  ]
+}
