@@ -1,0 +1,437 @@
+{
+  "id": "s4u09",
+  "title": "Outposts",
+  "subtitle": "Safe squares for your pieces",
+  "icon": "n",
+  "lessons": [
+    {
+      "id": "s4u09-l1",
+      "title": "What is an outpost?",
+      "goal": "Spot a square in the enemy half that no enemy pawn can attack.",
+      "intro": "Pawns chase pieces away. A square in the enemy half that no enemy pawn can ever attack is a safe home. We call it an outpost.",
+      "exercises": [
+        {
+          "id": "s4u09-l1-e1",
+          "type": "show",
+          "fen": "r2q1rk1/pp1nbppp/3p4/4p3/4P3/2N1B3/PPP1QPPP/R4RK1 w - - 0 14",
+          "prompt": "No black pawn can ever attack d5, and your e4 pawn guards it. That square is an outpost.",
+          "highlights": [
+            {
+              "square": "d5",
+              "kind": "good"
+            }
+          ],
+          "arrows": [
+            [
+              "e4",
+              "d5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s4u09-l1-e2",
+          "type": "tapSquare",
+          "fen": "r2q1rk1/pp1nbppp/3p4/4p3/4P3/2N1B3/PPP1QPPP/R4RK1 w - - 0 14",
+          "prompt": "Tap White's outpost: a square in Black's half that no black pawn can attack.",
+          "squares": [
+            "d5"
+          ],
+          "hints": [
+            "Which black pawns are missing, or already pushed past their chance?"
+          ],
+          "explain": "Black's c-pawn is gone and the e-pawn is past e6, so no pawn can ever touch d5.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l1-e3",
+          "type": "quiz",
+          "fen": "r2q1rk1/pp1nbppp/3p4/4p3/4P3/2N1B3/PPP1QPPP/R4RK1 w - - 0 14",
+          "prompt": "Look at the f5 square.",
+          "question": "Why is f5 not an outpost for White?",
+          "choices": [
+            "Black can still play ...g6 and attack it",
+            "It is too far forward",
+            "A knight can't reach it"
+          ],
+          "answer": 0,
+          "highlights": [
+            {
+              "square": "f5",
+              "kind": "focus"
+            }
+          ],
+          "explain": "An outpost must be safe from pawns for good. Black's g-pawn can still step to g6 and chase a piece away.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l1-e4",
+          "type": "findMove",
+          "fen": "r2q1rk1/pp1nbppp/3p4/4p3/4P3/2N1B3/PPP1QPPP/R4RK1 w - - 0 14",
+          "prompt": "Put your knight on the outpost.",
+          "solutions": [
+            "c3d5"
+          ],
+          "hints": [
+            "Which knight can jump to d5 at once?"
+          ],
+          "explain": "On d5 the knight can never be chased by a pawn. It eyes c7, e7 and f6, deep in Black's camp.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l1-e5",
+          "type": "tapSquare",
+          "fen": "r1bq1rk1/pp2bppp/2np1n2/2p1p3/2P1P3/2NP1N2/PP2BPPP/R1BQ1RK1 b - - 0 9",
+          "prompt": "Now find Black's outpost in White's half.",
+          "squares": [
+            "d4"
+          ],
+          "hints": [
+            "Look at White's c- and e-pawns. Can they ever go back?"
+          ],
+          "explain": "White's c- and e-pawns have passed the third row, so no pawn can hit d4. Black's c5 and e5 pawns guard it.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l1-e6",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp2bppp/2np1n2/2p1p3/2P1P3/2NP1N2/PP2BPPP/R1BQ1RK1 b - - 0 9",
+          "prompt": "Black to move. Use your outpost.",
+          "solutions": [
+            "c6d4"
+          ],
+          "hints": [
+            "Which knight is one jump from d4?"
+          ],
+          "explain": "The knight lands on d4 and stays. If White trades it off, a black pawn takes back and becomes a strong, protected pawn on d4.",
+          "pattern": "outpost"
+        }
+      ]
+    },
+    {
+      "id": "s4u09-l2",
+      "title": "Knights love outposts",
+      "goal": "Learn why the knight is the best piece for an outpost.",
+      "intro": "A knight needs close, safe squares. On an outpost no pawn can chase it, and it reaches deep into the enemy camp.",
+      "exercises": [
+        {
+          "id": "s4u09-l2-e1",
+          "type": "show",
+          "fen": "r2q1rk1/pp3ppp/3p1b2/3Np3/4P3/8/PPP2PPP/R2Q1RK1 b - - 1 13",
+          "prompt": "A dream knight on d5. Black's bishop moves on dark squares and can never challenge it.",
+          "highlights": [
+            {
+              "square": "d5",
+              "kind": "good"
+            },
+            {
+              "square": "f6",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s4u09-l2-e2",
+          "type": "quiz",
+          "fen": "r2q1rk1/pp3ppp/3p1b2/3Np3/4P3/8/PPP2PPP/R2Q1RK1 b - - 1 13",
+          "prompt": "d5 is a light square.",
+          "question": "Which black minor piece can ever challenge the knight on d5?",
+          "choices": [
+            "None of them",
+            "The bishop on f6",
+            "The pawn on e5"
+          ],
+          "answer": 0,
+          "explain": "The f6 bishop lives on dark squares, and Black has no knight or light-squared bishop left. The knight rules.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l2-e3",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp1nbppp/3p1n2/4p3/4P3/4BN2/PPP1BPPP/RN1Q1RK1 w - - 4 10",
+          "prompt": "Your knight on b1 can reach the outpost in two moves. Take it there.",
+          "line": [
+            "b1c3",
+            "d8a5",
+            "c3d5"
+          ],
+          "hints": [
+            "Which square lets the knight reach d5 on the next move?"
+          ],
+          "explain": "Plans take a few moves: first the route, then the square. On d5 the knight is safe from every pawn.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l2-e4",
+          "type": "quiz",
+          "prompt": "Think about which piece to put on an outpost.",
+          "question": "Which piece belongs on an outpost most?",
+          "choices": [
+            "A knight",
+            "A rook",
+            "The queen"
+          ],
+          "answer": 0,
+          "explain": "A knight is short-range and loves a safe forward post. A rook or queen there could be chased by minor pieces.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l2-e5",
+          "type": "findMove",
+          "fen": "2r3k1/pp2bppp/3p4/4p3/4P3/2N5/PPP2PPP/3R2K1 w - - 0 25",
+          "prompt": "Outposts matter in endgames too. Find the best square for your knight.",
+          "solutions": [
+            "c3d5"
+          ],
+          "hints": [
+            "Which square can no black pawn ever attack?"
+          ],
+          "explain": "From d5 the knight hits e7 and c7 and can't be chased. Black's bishop is stuck guarding its own pawns.",
+          "pattern": "outpost"
+        }
+      ]
+    },
+    {
+      "id": "s4u09-l3",
+      "title": "Holes",
+      "goal": "See how pawn moves leave holes, and use them.",
+      "intro": "Pawns can't move back. Each push leaves squares behind that the pawn can never guard again. A square no pawn can guard is a hole.",
+      "exercises": [
+        {
+          "id": "s4u09-l3-e1",
+          "type": "show",
+          "fen": "r4rk1/pb1q1p1p/1pnpp1p1/2p5/2P1N3/1P2P3/PB2QPPP/3R1RK1 w - - 0 16",
+          "prompt": "Black played ...g6 with no dark-squared bishop. No pawn can ever guard f6 or h6 now: they are holes.",
+          "highlights": [
+            {
+              "square": "f6",
+              "kind": "bad"
+            },
+            {
+              "square": "h6",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s4u09-l3-e2",
+          "type": "tapSquare",
+          "fen": "r4rk1/pb1q1p1p/1pnpp1p1/2p5/2P1N3/1P2P3/PB2QPPP/3R1RK1 w - - 0 16",
+          "prompt": "Tap the two holes next to Black's king.",
+          "squares": [
+            "f6",
+            "h6"
+          ],
+          "goal": "all",
+          "hints": [
+            "Which squares did the g7 pawn guard before it moved?"
+          ],
+          "explain": "With pawns on e6 and g6, no pawn guards f6 or h6. White pieces can land there safely.",
+          "pattern": "weak-square"
+        },
+        {
+          "id": "s4u09-l3-e3",
+          "type": "quiz",
+          "prompt": "Holes near the king are dangerous.",
+          "question": "Which piece usually guards f6 and h6 after ...g6?",
+          "choices": [
+            "The dark-squared bishop",
+            "The rook on f8",
+            "The knight on c6"
+          ],
+          "answer": 0,
+          "explain": "A bishop on g7 covers f6 and h6. Without it, those holes are open doors for enemy pieces.",
+          "pattern": "weak-square"
+        },
+        {
+          "id": "s4u09-l3-e4",
+          "type": "findMove",
+          "fen": "r4rk1/pb1q1p1p/1pnpp1p1/2p5/2P1N3/1P2P3/PB2QPPP/3R1RK1 w - - 0 16",
+          "prompt": "Use the hole on f6.",
+          "solutions": [
+            "e4f6"
+          ],
+          "hints": [
+            "A knight on f6 would give check. What else would it hit?"
+          ],
+          "explain": "Nf6+ forks the king and the queen on d7. No pawn can chase the knight from f6.",
+          "pattern": "weak-square"
+        },
+        {
+          "id": "s4u09-l3-e5",
+          "type": "findMove",
+          "fen": "r2q1rk1/pb3ppp/1p1p4/2p5/2PnP3/2N3P1/PP1Q1P1P/R1B2RK1 b - - 0 18",
+          "prompt": "Black to move. White's pawns on e4 and g3 left a hole on f3. Use it.",
+          "solutions": [
+            "d4f3"
+          ],
+          "hints": [
+            "Which squares can White no longer guard with a pawn?"
+          ],
+          "explain": "Nf3+ forks the king and the queen. With no light-squared bishop and those pawns pushed, nothing can take on f3.",
+          "pattern": "weak-square"
+        },
+        {
+          "id": "s4u09-l3-e6",
+          "type": "quiz",
+          "prompt": "Before you push a pawn near your king...",
+          "question": "What should you ask yourself first?",
+          "choices": [
+            "Which squares will this pawn never guard again?",
+            "Can I push another pawn next move?",
+            "Will this pawn reach the last row?"
+          ],
+          "answer": 0,
+          "explain": "Each push leaves squares behind for good. Make sure no enemy piece can use them.",
+          "pattern": "weak-square"
+        }
+      ]
+    },
+    {
+      "id": "s4u09-l4",
+      "title": "Make an outpost yours",
+      "goal": "Trade off the piece that guards a key square, then take the square.",
+      "intro": "Sometimes a pawn-proof square is still guarded by an enemy piece. Trade that piece off, and the square is yours.",
+      "exercises": [
+        {
+          "id": "s4u09-l4-e1",
+          "type": "show",
+          "fen": "r2q1rk1/pp2bppp/3p1n2/4p1B1/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 12",
+          "prompt": "No black pawn can attack d5, but the knight on f6 guards it. Trade the knight off, and d5 belongs to White.",
+          "arrows": [
+            [
+              "g5",
+              "f6"
+            ],
+            [
+              "c3",
+              "d5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s4u09-l4-e2",
+          "type": "findMove",
+          "fen": "r2q1rk1/pp2bppp/3p1n2/4p1B1/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 12",
+          "prompt": "Trade off the piece that guards d5.",
+          "solutions": [
+            "g5f6"
+          ],
+          "hints": [
+            "Which black piece could reach d5 right now?"
+          ],
+          "explain": "Bxf6 removes the only black minor piece that could fight for d5. Next the knight jumps there.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l4-e3",
+          "type": "findMove",
+          "fen": "r2q1rk1/pp3ppp/3p1b2/4p3/4P3/2N5/PPP2PPP/R2Q1RK1 w - - 0 13",
+          "prompt": "Black took back with the bishop. Now take the square.",
+          "solutions": [
+            "c3d5"
+          ],
+          "hints": [
+            "Which square did you fight for?"
+          ],
+          "explain": "Nd5 hits the bishop and sits where no pawn or minor piece can chase it. White's knight is now the best piece.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l4-e4",
+          "type": "quiz",
+          "prompt": "Your knight is on a strong square, but an enemy pawn could still step up and attack it.",
+          "question": "What can you do?",
+          "choices": [
+            "Stop that pawn first, or trade it off",
+            "Nothing: leave it and hope",
+            "Move the knight back home"
+          ],
+          "answer": 0,
+          "explain": "A square is a real outpost only if no pawn can attack it. Blocking or trading that pawn can make it permanent.",
+          "pattern": "outpost"
+        }
+      ]
+    },
+    {
+      "id": "s4u09-l5",
+      "title": "Review: outposts and holes",
+      "goal": "Find outposts and holes on your own.",
+      "intro": "No hints about the idea this time. Look at the pawns first: which squares can they never attack?",
+      "exercises": [
+        {
+          "id": "s4u09-l5-e1",
+          "type": "tapSquare",
+          "fen": "r1bq1rk1/pp1n1ppp/2pbpn2/3p4/3P1P2/2PBPN2/PP1N2PP/R1BQ1RK1 b - - 3 8",
+          "prompt": "Tap the outpost for Black's knight in White's half.",
+          "squares": [
+            "e4"
+          ],
+          "hints": [
+            "Look at White's d- and f-pawns."
+          ],
+          "explain": "White's pawns stand on d4 and f4, so no white pawn can ever attack e4. Black's d5 pawn guards it.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l5-e2",
+          "type": "findMove",
+          "fen": "r2q1rk1/pp2bppp/2np1n2/2p1p3/2P1P1b1/2NP1N2/PP2BPPP/R1BQ1RK1 b - - 0 9",
+          "prompt": "Black to move. Trade off the piece that guards d4.",
+          "solutions": [
+            "g4f3"
+          ],
+          "hints": [
+            "Which white piece covers d4?"
+          ],
+          "explain": "Bxf3 removes the knight that guards d4. After Bxf3, the black knight can settle on d4.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l5-e3",
+          "type": "quiz",
+          "fen": "r2q1rk1/pp3ppp/3p1b2/3Np3/4P3/8/PPP2PPP/R2Q1RK1 b - - 1 13",
+          "prompt": "A knight on an outpost against a bishop blocked by its own pawns.",
+          "question": "Which piece is usually better?",
+          "choices": [
+            "The knight on the outpost",
+            "The blocked bishop",
+            "They are always equal"
+          ],
+          "answer": 0,
+          "explain": "The knight can't be chased and works at full strength, while the bishop bumps into its own pawns.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l5-e4",
+          "type": "findMove",
+          "fen": "r2q1rk1/pp1nbppp/3p4/4p3/4P3/2N1B3/PPP1QPPP/R4RK1 w - - 0 14",
+          "prompt": "Put a piece on the best square on the board.",
+          "solutions": [
+            "c3d5"
+          ],
+          "hints": [
+            "Which square can no black pawn ever reach?"
+          ],
+          "explain": "Nd5 takes the outpost. The knight there attacks e7 and c7 and can only be removed by a trade.",
+          "pattern": "outpost"
+        },
+        {
+          "id": "s4u09-l5-e5",
+          "type": "findMove",
+          "fen": "r4rk1/pb1q1p1p/1pnpp1p1/2p5/2P1N3/1P2P3/PB2QPPP/3R1RK1 w - - 0 16",
+          "prompt": "White to move. Black's pawn moves have left holes. Win material.",
+          "solutions": [
+            "e4f6"
+          ],
+          "hints": [
+            "Which square near the king can no pawn guard?"
+          ],
+          "explain": "Nf6+ lands in the hole with check and forks the king and the queen.",
+          "pattern": "weak-square"
+        }
+      ]
+    }
+  ]
+}

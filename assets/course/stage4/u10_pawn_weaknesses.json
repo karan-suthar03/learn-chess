@@ -1,0 +1,448 @@
+{
+  "id": "s4u10",
+  "title": "Pawn weaknesses",
+  "subtitle": "Isolated, doubled and backward pawns",
+  "icon": "p",
+  "lessons": [
+    {
+      "id": "s4u10-l1",
+      "title": "The isolated pawn",
+      "goal": "Know an isolated pawn's weak spot and its strong side.",
+      "intro": "A pawn with no friendly pawns on the files beside it is isolated. No pawn can ever protect it, and the square in front is a fine home for enemy pieces.",
+      "exercises": [
+        {
+          "id": "s4u10-l1-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 0 9",
+          "prompt": "White's d4 pawn has no white pawns on the c- or e-files: it is isolated. Only pieces can guard it.",
+          "highlights": [
+            {
+              "square": "d4",
+              "kind": "bad"
+            },
+            {
+              "square": "d5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s4u10-l1-e2",
+          "type": "quiz",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 0 9",
+          "prompt": "Isolated pawns are not all bad.",
+          "question": "What is good about White's isolated pawn here?",
+          "choices": [
+            "It gives White's pieces space and open files",
+            "It can never be attacked",
+            "It will soon become a queen"
+          ],
+          "answer": 0,
+          "explain": "The pawn controls e5 and c5, and the open c- and e-files help White's pieces. With many pieces on, that activity counts.",
+          "pattern": "isolated-pawn"
+        },
+        {
+          "id": "s4u10-l1-e3",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 0 9",
+          "prompt": "Black to move. Blockade the pawn or put pressure on it.",
+          "solutions": [
+            "f6d5",
+            "d8b6",
+            "c6b4"
+          ],
+          "hints": [
+            "Which square in front of the pawn can no white pawn ever attack?"
+          ],
+          "explain": "Nd5 sits in front of the pawn; Qb6 and Nb4 add pressure. Against an isolated pawn, first stop it, then attack it.",
+          "pattern": "isolated-pawn"
+        },
+        {
+          "id": "s4u10-l1-e4",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp3ppp/2n2n2/2bp4/8/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 10",
+          "prompt": "Now Black has the isolated pawn on d5. Pin the knight that guards it.",
+          "solutions": [
+            "c1g5"
+          ],
+          "hints": [
+            "Which black piece defends d5 and can be pinned?"
+          ],
+          "explain": "Bg5 pins the knight to the queen. Isolated pawns are attacked through their guards: if the knight goes, d5 is weaker.",
+          "pattern": "isolated-pawn"
+        },
+        {
+          "id": "s4u10-l1-e5",
+          "type": "findMove",
+          "fen": "2rr2k1/pp3ppp/2n1pb2/8/3P4/5N2/PP2BPPP/2RR2K1 b - - 0 20",
+          "prompt": "Black to move. White's d4 pawn has more attackers than defenders. Win it.",
+          "solutions": [
+            "c6d4"
+          ],
+          "hints": [
+            "Count: who attacks d4, and who defends it?"
+          ],
+          "explain": "Three black pieces hit d4 and only the knight and rook guard it. Nxd4 wins a clean pawn.",
+          "pattern": "isolated-pawn"
+        },
+        {
+          "id": "s4u10-l1-e6",
+          "type": "quiz",
+          "prompt": "Pieces get traded as the game goes on.",
+          "question": "In an endgame, is an isolated pawn usually a strength or a weakness?",
+          "choices": [
+            "A weakness",
+            "A strength",
+            "It doesn't matter"
+          ],
+          "answer": 0,
+          "explain": "Its good side comes from active pieces. Once they are traded, only the weak pawn is left, and it's easy to attack.",
+          "pattern": "isolated-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s4u10-l2",
+      "title": "Doubled pawns",
+      "goal": "See why doubled pawns are clumsy, and when they are fine.",
+      "intro": "Two pawns of the same colour on one file are doubled. The front one blocks the back one, and they can't protect each other.",
+      "exercises": [
+        {
+          "id": "s4u10-l2-e1",
+          "type": "show",
+          "fen": "3r1k2/p3bppp/2p5/2p5/8/3NP3/PP3PPP/2R2K2 w - - 0 25",
+          "prompt": "Black's c-pawns are doubled and isolated. The c5 pawn needs a piece to guard it, and White hits it twice.",
+          "highlights": [
+            {
+              "square": "c5",
+              "kind": "bad"
+            },
+            {
+              "square": "c6",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s4u10-l2-e2",
+          "type": "quiz",
+          "fen": "3r1k2/p3bppp/2p5/2p5/8/3NP3/PP3PPP/2R2K2 w - - 0 25",
+          "prompt": "Look at Black's pawns.",
+          "question": "Which black pawn is easiest to win?",
+          "choices": [
+            "c5",
+            "a7",
+            "h7"
+          ],
+          "answer": 0,
+          "explain": "c5 can't be guarded by a pawn and is already attacked by the rook and the knight.",
+          "pattern": "doubled-pawns"
+        },
+        {
+          "id": "s4u10-l2-e3",
+          "type": "findMove",
+          "fen": "3r1k2/p3bppp/2p5/2p5/8/3NP3/PP3PPP/2R2K2 w - - 0 25",
+          "prompt": "Win the weak c5 pawn.",
+          "solutions": [
+            "d3c5"
+          ],
+          "wrong": {
+            "c1c5": "Rxc5 Bxc5 Nxc5 gives your rook for a bishop and a pawn."
+          },
+          "hints": [
+            "Take with the piece that is worth less first."
+          ],
+          "explain": "Two attackers against one defender: after Nxc5 Bxc5 Rxc5 White is a clean pawn up.",
+          "pattern": "doubled-pawns"
+        },
+        {
+          "id": "s4u10-l2-e4",
+          "type": "findMove",
+          "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+          "prompt": "Give Black doubled pawns.",
+          "solutions": [
+            "b5c6"
+          ],
+          "hints": [
+            "Which black piece can you capture?"
+          ],
+          "explain": "After Bxc6 Black must take back with a pawn and gets doubled c-pawns. In an endgame they can't make a passed pawn easily.",
+          "pattern": "doubled-pawns"
+        },
+        {
+          "id": "s4u10-l2-e5",
+          "type": "quiz",
+          "prompt": "Doubled pawns often come with something in return.",
+          "question": "Black took back toward the centre and got doubled pawns. What did Black often gain?",
+          "choices": [
+            "An open file for a rook and more control of the centre",
+            "Nothing at all",
+            "An extra pawn"
+          ],
+          "answer": 0,
+          "explain": "Doubled pawns are only weak if the opponent can attack them. An open file or the bishop pair can make up for them.",
+          "pattern": "doubled-pawns"
+        }
+      ]
+    },
+    {
+      "id": "s4u10-l3",
+      "title": "Backward pawns",
+      "goal": "Spot a backward pawn and the hole in front of it.",
+      "intro": "A backward pawn has lost its neighbours ahead and can't safely move forward. It sits on a half-open file, and the square in front is often an outpost.",
+      "exercises": [
+        {
+          "id": "s4u10-l3-e1",
+          "type": "show",
+          "fen": "r4rk1/pp2bppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 15",
+          "prompt": "Black's d6 pawn is backward: no black pawn can protect it, and d5 is controlled by White, so it can't advance.",
+          "highlights": [
+            {
+              "square": "d6",
+              "kind": "bad"
+            },
+            {
+              "square": "d5",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s4u10-l3-e2",
+          "type": "quiz",
+          "fen": "r4rk1/pp2bppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 15",
+          "prompt": "Look along Black's pawn chain.",
+          "question": "Which black pawn is backward?",
+          "choices": [
+            "d6",
+            "e5",
+            "b7"
+          ],
+          "answer": 0,
+          "explain": "d6 can't be protected by another pawn and can't safely step to d5.",
+          "pattern": "backward-pawn"
+        },
+        {
+          "id": "s4u10-l3-e3",
+          "type": "findMove",
+          "fen": "r4rk1/pp2bppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 15",
+          "prompt": "Put a rook on the file of the backward pawn.",
+          "solutions": [
+            "a1d1",
+            "f1d1"
+          ],
+          "hints": [
+            "Which file has no white pawn on it?"
+          ],
+          "explain": "The rook on the half-open d-file hits d6 and ties Black's pieces to its defence.",
+          "pattern": "backward-pawn"
+        },
+        {
+          "id": "s4u10-l3-e4",
+          "type": "findMove",
+          "fen": "r4rk1/pp2bppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 15",
+          "prompt": "Now use the square in front of the backward pawn.",
+          "solutions": [
+            "c3d5"
+          ],
+          "hints": [
+            "Which white piece can reach d5?"
+          ],
+          "explain": "Nd5 plants a knight where no pawn can chase it, and it blocks the d6 pawn for good.",
+          "pattern": "backward-pawn"
+        },
+        {
+          "id": "s4u10-l3-e5",
+          "type": "quiz",
+          "prompt": "Think about the square in front of a backward pawn.",
+          "question": "Why is that square so good for your pieces?",
+          "choices": [
+            "No enemy pawn can chase you away, and you block the pawn",
+            "It is closer to your king",
+            "Pieces there can never be captured"
+          ],
+          "answer": 0,
+          "explain": "A piece there blocks the weak pawn and can't be kicked by a pawn: the weakness has made an outpost for you.",
+          "pattern": "backward-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s4u10-l4",
+      "title": "Blockade",
+      "goal": "Stop a weak or passed pawn by sitting in front of it.",
+      "intro": "A pawn that can't move is easier to attack and does nothing. The best blocker is often a knight, which still controls squares from there.",
+      "exercises": [
+        {
+          "id": "s4u10-l4-e1",
+          "type": "show",
+          "fen": "r2q1rk1/pp2bppp/2n1bn2/3p4/8/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 10",
+          "prompt": "Black's d5 pawn is isolated. A white knight on d4 would block it and can't be chased by a pawn.",
+          "highlights": [
+            {
+              "square": "d4",
+              "kind": "good"
+            },
+            {
+              "square": "d5",
+              "kind": "bad"
+            }
+          ]
+        },
+        {
+          "id": "s4u10-l4-e2",
+          "type": "findMove",
+          "fen": "r2q1rk1/pp2bppp/2n1bn2/3p4/8/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 10",
+          "prompt": "Blockade the isolated pawn.",
+          "solutions": [
+            "f3d4"
+          ],
+          "hints": [
+            "Which square is right in front of the pawn?"
+          ],
+          "explain": "Nd4 stops the pawn for good and also eyes c6 and e6. Now White can pile up on d5 while it can't move.",
+          "pattern": "blockade"
+        },
+        {
+          "id": "s4u10-l4-e3",
+          "type": "findMove",
+          "fen": "8/5pk1/6p1/8/2b5/1N1p1P2/5KPP/8 w - - 0 40",
+          "prompt": "Black's passed pawn on d3 is dangerous. Stop it with your knight.",
+          "solutions": [
+            "b3d2"
+          ],
+          "hints": [
+            "Where would the pawn go next?"
+          ],
+          "explain": "Nd2 sits right in front of the pawn. The bishop moves on light squares, so it can never attack the knight on d2.",
+          "pattern": "blockade"
+        },
+        {
+          "id": "s4u10-l4-e4",
+          "type": "quiz",
+          "prompt": "Blocking with different pieces.",
+          "question": "Why is a knight such a good blocker?",
+          "choices": [
+            "It still controls squares while it blocks",
+            "It can move backwards",
+            "It is worth the most"
+          ],
+          "answer": 0,
+          "explain": "A rook or queen stuck in front of a pawn is wasted. A knight there still hits important squares around it.",
+          "pattern": "blockade"
+        },
+        {
+          "id": "s4u10-l4-e5",
+          "type": "findMove",
+          "fen": "r1bq1rk1/pp2bppp/2n1p3/7Q/3P4/3B1N2/PP3PPP/R1B2RK1 b - - 0 11",
+          "prompt": "Black to move. You could take the isolated pawn, but look at your king first.",
+          "solutions": [
+            "g7g6"
+          ],
+          "wrong": {
+            "c6d4": "Nxd4 grabs the pawn, but Qxh7 is checkmate."
+          },
+          "hints": [
+            "What does White threaten on h7?"
+          ],
+          "explain": "White threatens Qxh7 mate. ...g6 blocks the bishop and hits the queen. A weak pawn can wait; mate can't.",
+          "pattern": "defend-mate"
+        },
+        {
+          "id": "s4u10-l4-e6",
+          "type": "quiz",
+          "prompt": "White has an isolated pawn, but Black's king is in danger.",
+          "question": "What matters most?",
+          "choices": [
+            "King safety: deal with the attack first",
+            "The isolated pawn",
+            "Getting a rook to the seventh row"
+          ],
+          "answer": 0,
+          "explain": "Weak pawns are long-term problems. Threats to the king are short-term, and they decide games.",
+          "pattern": "isolated-pawn"
+        }
+      ]
+    },
+    {
+      "id": "s4u10-l5",
+      "title": "Review: pawn weaknesses",
+      "goal": "Find and use pawn weaknesses on your own.",
+      "intro": "Isolated, doubled, backward: a weak pawn is one that no pawn can protect. Block it, attack it, and use the square in front.",
+      "exercises": [
+        {
+          "id": "s4u10-l5-e1",
+          "type": "quiz",
+          "fen": "4k3/pp3ppp/8/8/8/2P2P2/P1P3PP/4K3 w - - 0 30",
+          "prompt": "Look at both sides' pawns.",
+          "question": "Which side has doubled pawns?",
+          "choices": [
+            "White",
+            "Black",
+            "Neither"
+          ],
+          "answer": 0,
+          "explain": "White has two pawns on the c-file. Black's pawns are all on different files.",
+          "pattern": "doubled-pawns"
+        },
+        {
+          "id": "s4u10-l5-e2",
+          "type": "findMove",
+          "fen": "3r2k1/pp3ppp/5n2/2bp4/8/2N2BP1/PP3P1P/3R2K1 w - - 0 25",
+          "prompt": "Black's d5 pawn is isolated. Win it.",
+          "solutions": [
+            "c3d5",
+            "f3d5"
+          ],
+          "hints": [
+            "Count attackers and defenders of d5."
+          ],
+          "explain": "d5 is hit by the knight, the bishop and the rook and guarded only by the knight and rook. Take it.",
+          "pattern": "isolated-pawn"
+        },
+        {
+          "id": "s4u10-l5-e3",
+          "type": "quiz",
+          "prompt": "A backward pawn on a half-open file.",
+          "question": "What is the usual plan against it?",
+          "choices": [
+            "Pile up on its file and take the square in front",
+            "Push your own pawn next to it",
+            "Ignore it"
+          ],
+          "answer": 0,
+          "explain": "Rooks attack it down the file, and a knight in front blocks it. Then the defender is tied up.",
+          "pattern": "backward-pawn"
+        },
+        {
+          "id": "s4u10-l5-e4",
+          "type": "findMove",
+          "fen": "r2q1rk1/pp2bppp/2n1bn2/3p4/8/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 10",
+          "prompt": "White to move. Find the classic square against Black's isolated pawn.",
+          "solutions": [
+            "f3d4"
+          ],
+          "hints": [
+            "Which square can no black pawn ever attack?"
+          ],
+          "explain": "Nd4 blocks the pawn and can't be chased by a pawn. Blockade first, attack later.",
+          "pattern": "blockade"
+        },
+        {
+          "id": "s4u10-l5-e5",
+          "type": "findMove",
+          "fen": "3r1k2/p3bppp/2p5/2p5/8/3NP3/PP3PPP/2R2K2 w - - 0 25",
+          "prompt": "White to move. Black has doubled, isolated c-pawns. Go after the weak one.",
+          "solutions": [
+            "d3c5"
+          ],
+          "hints": [
+            "Which c-pawn can you attack twice?"
+          ],
+          "explain": "Nxc5 wins the front pawn: it has one defender and two attackers.",
+          "pattern": "doubled-pawns"
+        }
+      ]
+    }
+  ]
+}
