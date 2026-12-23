@@ -1,0 +1,417 @@
+{
+  "id": "s4u12",
+  "title": "Plans in your openings",
+  "subtitle": "Italian and Queen's Gambit middlegames",
+  "icon": "q",
+  "lessons": [
+    {
+      "id": "s4u12-l1",
+      "title": "Italian: the knight's journey",
+      "goal": "Learn the Nbd2-f1-g3 route and why White plays it.",
+      "intro": "In the Italian with c3 and d3, the queen's knight can't use c3. So it travels d2, f1 and g3, where it eyes f5 and h5.",
+      "exercises": [
+        {
+          "id": "s4u12-l1-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 w - - 0 10",
+          "prompt": "The c3 pawn takes the knight's usual square. Its road instead: b1, d2, f1, g3.",
+          "arrows": [
+            [
+              "b1",
+              "d2"
+            ],
+            [
+              "d2",
+              "f1"
+            ],
+            [
+              "f1",
+              "g3",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s4u12-l1-e2",
+          "type": "findMove",
+          "fen": "r1bq1rk1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 w - - 0 10",
+          "prompt": "Start the knight's journey.",
+          "solutions": [
+            "b1d2"
+          ],
+          "hints": [
+            "The knight can't go to c3. Which square is free?"
+          ],
+          "explain": "From d2 the knight guards e4 and keeps f1 and c4 in reach. Next stop: f1.",
+          "pattern": "italian-plans"
+        },
+        {
+          "id": "s4u12-l1-e3",
+          "type": "findMove",
+          "fen": "r1bqr1k1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP1N1PP1/R1BQR1K1 w - - 2 11",
+          "prompt": "Black played ...Re8. Take the next step of the journey.",
+          "solutions": [
+            "d2f1"
+          ],
+          "hints": [
+            "The rook used to be on f1. What's free now?"
+          ],
+          "explain": "The rook on e1 already guards e4, so the knight can step to f1. From there it reaches g3 or e3.",
+          "pattern": "italian-plans"
+        },
+        {
+          "id": "s4u12-l1-e4",
+          "type": "findMove",
+          "fen": "r2qr1k1/bpp2pp1/p1npbn1p/4p3/4P3/1BPP1N1P/PP3PP1/R1BQRNK1 w - - 4 12",
+          "prompt": "Finish the journey.",
+          "solutions": [
+            "f1g3"
+          ],
+          "hints": [
+            "Which square near the kingside did the route aim for?"
+          ],
+          "explain": "On g3 the knight eyes f5 and h5, close to Black's king, and it supports a later d4.",
+          "pattern": "italian-plans"
+        },
+        {
+          "id": "s4u12-l1-e5",
+          "type": "quiz",
+          "fen": "r1bq1rk1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 w - - 0 10",
+          "prompt": "White played h3 before starting the knight's trip.",
+          "question": "Why?",
+          "choices": [
+            "To stop ...Bg4 or ...Ng4 from bothering the f3 knight",
+            "To push the h-pawn to h5 next",
+            "To make room for the rook"
+          ],
+          "answer": 0,
+          "explain": "Without h3, ...Bg4 pins the f3 knight. h3 takes that square away before the slow knight trip.",
+          "pattern": "italian-plans"
+        },
+        {
+          "id": "s4u12-l1-e6",
+          "type": "quiz",
+          "fen": "r3r1k1/bppq1pp1/p1npbn1p/4p3/4P3/1BPP1NNP/PP3PP1/R1BQR1K1 w - - 6 13",
+          "prompt": "The knight has arrived on g3.",
+          "question": "Which squares does it aim at from there?",
+          "choices": [
+            "f5 and h5",
+            "a5 and b4",
+            "c7 and d8"
+          ],
+          "answer": 0,
+          "explain": "From g3 the knight can jump to f5 or h5, right next to Black's king.",
+          "pattern": "italian-plans"
+        }
+      ]
+    },
+    {
+      "id": "s4u12-l2",
+      "title": "Italian: the d4 break",
+      "goal": "Know when to strike in the centre with d4.",
+      "intro": "c3 prepared d4 from the start. Once your pieces are ready, d4 opens the centre on your terms.",
+      "exercises": [
+        {
+          "id": "s4u12-l2-e1",
+          "type": "show",
+          "fen": "r3r1k1/bppq1pp1/p1npbn1p/4p3/4P3/1BPP1NNP/PP3PP1/R1BQR1K1 w - - 6 13",
+          "prompt": "The knight has arrived and the king is safe. Now d4 hits e5 and opens the centre.",
+          "arrows": [
+            [
+              "d3",
+              "d4",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s4u12-l2-e2",
+          "type": "findMove",
+          "fen": "r3r1k1/bppq1pp1/p1npbn1p/4p3/4P3/1BPP1NNP/PP3PP1/R1BQR1K1 w - - 6 13",
+          "prompt": "Strike in the centre.",
+          "solutions": [
+            "d3d4"
+          ],
+          "hints": [
+            "What was c3 preparing all along?"
+          ],
+          "explain": "d4 challenges e5 while White's pieces are ready. If Black takes, cxd4 keeps two strong centre pawns.",
+          "pattern": "italian-plans"
+        },
+        {
+          "id": "s4u12-l2-e3",
+          "type": "quiz",
+          "prompt": "Black takes your d4 pawn with ...exd4.",
+          "question": "How do you usually take back?",
+          "choices": [
+            "With the c3 pawn",
+            "With the queen",
+            "With the knight"
+          ],
+          "answer": 0,
+          "explain": "cxd4 keeps pawns on d4 and e4: a big centre. That's exactly why c3 was played.",
+          "pattern": "italian-plans"
+        },
+        {
+          "id": "s4u12-l2-e4",
+          "type": "findMove",
+          "fen": "r1bq1rk1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 w - - 0 10",
+          "prompt": "Choose a move that fits White's plans.",
+          "solutions": [
+            "d3d4",
+            "b1d2",
+            "b1a3"
+          ],
+          "hints": [
+            "Centre break, or finish developing?"
+          ],
+          "explain": "d4 strikes at once; Nbd2 or Na3 bring the last piece out first. All three follow the Italian plan.",
+          "pattern": "italian-plans"
+        }
+      ]
+    },
+    {
+      "id": "s4u12-l3",
+      "title": "QGD: freeing your game",
+      "goal": "Free Black's position with the ...e5 or ...c5 break.",
+      "intro": "In the Queen's Gambit Declined Black is solid but a bit cramped. A well-timed ...e5 or ...c5 frees the pieces, above all the c8 bishop.",
+      "exercises": [
+        {
+          "id": "s4u12-l3-e1",
+          "type": "show",
+          "fen": "r1b2rk1/pp1nqppp/2p1p3/8/2BP4/2R1PN2/PP3PPP/3Q1RK1 b - - 0 12",
+          "prompt": "A classic freeing idea: after trades on c4 and c3, Black strikes with ...e5. The c8 bishop gets a road out.",
+          "arrows": [
+            [
+              "e6",
+              "e5",
+              "good"
+            ],
+            [
+              "c8",
+              "g4"
+            ]
+          ]
+        },
+        {
+          "id": "s4u12-l3-e2",
+          "type": "findMove",
+          "fen": "r1b2rk1/pp1nqppp/2p1p3/8/2BP4/2R1PN2/PP3PPP/3Q1RK1 b - - 0 12",
+          "prompt": "Black to move. Free your position with a pawn break.",
+          "solutions": [
+            "e6e5"
+          ],
+          "hints": [
+            "Which pawn blocks your c8 bishop?"
+          ],
+          "explain": "...e5 challenges the centre and opens the c8 bishop's diagonal. Black's problem piece wakes up.",
+          "pattern": "qgd-plans"
+        },
+        {
+          "id": "s4u12-l3-e3",
+          "type": "findMove",
+          "fen": "r2q1rk1/pbpnbpp1/1p2pn1p/3p4/2PP3B/2NBPN2/PP2QPPP/R4RK1 b - - 5 10",
+          "prompt": "Black to move. Your bishop is on b7. Strike at the centre with the c-pawn.",
+          "solutions": [
+            "c7c5"
+          ],
+          "hints": [
+            "Which pawn break hits d4?"
+          ],
+          "explain": "...c5 hits d4 and opens the long diagonal for the b7 bishop. It's Black's other freeing break.",
+          "pattern": "qgd-plans"
+        },
+        {
+          "id": "s4u12-l3-e4",
+          "type": "quiz",
+          "prompt": "Think about Black's cramped position.",
+          "question": "Why does Black want ...e5 or ...c5 in the QGD?",
+          "choices": [
+            "To free the pieces, above all the c8 bishop",
+            "To attack White's king",
+            "To win the d4 pawn by force"
+          ],
+          "answer": 0,
+          "explain": "Both breaks open lines. With more room, Black's pieces, and the bishop most of all, come to life.",
+          "pattern": "qgd-plans"
+        },
+        {
+          "id": "s4u12-l3-e5",
+          "type": "quiz",
+          "prompt": "Before you play a pawn break...",
+          "question": "What should you check first?",
+          "choices": [
+            "That the pawn won't simply be lost",
+            "That your h-pawn has moved",
+            "That your queen is on its first square"
+          ],
+          "answer": 0,
+          "explain": "A break works when the pawn is defended or can't be taken safely. Count attackers and defenders of the square.",
+          "pattern": "qgd-plans"
+        }
+      ]
+    },
+    {
+      "id": "s4u12-l4",
+      "title": "QGD: the minority attack",
+      "goal": "Recognise White's minority attack and Black's answers.",
+      "intro": "When White swaps on d5 early, White often pushes the b-pawn to b5: two queenside pawns against three, to leave Black a weak pawn.",
+      "exercises": [
+        {
+          "id": "s4u12-l4-e1",
+          "type": "show",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "This pawn setup is called the Carlsbad structure. White's plan: b4 and b5, then trade on c6.",
+          "arrows": [
+            [
+              "b2",
+              "b4"
+            ],
+            [
+              "b4",
+              "b5",
+              "good"
+            ]
+          ]
+        },
+        {
+          "id": "s4u12-l4-e2",
+          "type": "findMove",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "See it from White's side: start the minority attack.",
+          "solutions": [
+            "b2b4"
+          ],
+          "hints": [
+            "Which white pawn heads for b5?"
+          ],
+          "explain": "b4, then b5. Two pawns attack three, aiming to leave Black with a weak pawn on c6 or d5.",
+          "pattern": "qgd-plans"
+        },
+        {
+          "id": "s4u12-l4-e3",
+          "type": "quiz",
+          "prompt": "Later White plays b5 and bxc6, and Black takes back ...bxc6.",
+          "question": "Which black pawn is now weak?",
+          "choices": [
+            "The c6 pawn",
+            "The h7 pawn",
+            "The f7 pawn"
+          ],
+          "answer": 0,
+          "explain": "c6 can't be protected by a pawn anymore and sits on the half-open c-file, where White's rooks attack it.",
+          "pattern": "qgd-plans"
+        },
+        {
+          "id": "s4u12-l4-e4",
+          "type": "findMove",
+          "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 9 11",
+          "prompt": "Black to move. Don't wait: bring a piece toward the kingside.",
+          "solutions": [
+            "f8g6"
+          ],
+          "hints": [
+            "Which piece on the back row can join the kingside?"
+          ],
+          "explain": "...Ng6 heads for the kingside, where it may jump to f4 or e5 later. Black's chances are near White's king.",
+          "pattern": "qgd-plans"
+        },
+        {
+          "id": "s4u12-l4-e5",
+          "type": "quiz",
+          "prompt": "Your opponent attacks with pawns on one wing.",
+          "question": "What is a good general answer?",
+          "choices": [
+            "Make your own play on the other wing or in the centre",
+            "Copy every pawn move",
+            "Retreat all your pieces"
+          ],
+          "answer": 0,
+          "explain": "Waiting gives the opponent a free hand. Counterplay elsewhere makes them think about their own king.",
+          "pattern": "qgd-plans"
+        }
+      ]
+    },
+    {
+      "id": "s4u12-l5",
+      "title": "Review: which plan?",
+      "goal": "Pick the right plan for each opening position.",
+      "intro": "Openings lead to middlegames. Recognise the position, recall the plan, then find a move that serves it.",
+      "exercises": [
+        {
+          "id": "s4u12-l5-e1",
+          "type": "quiz",
+          "fen": "r2qr1k1/bpp2pp1/p1npbn1p/4p3/4P3/1BPP1N1P/PP3PP1/R1BQRNK1 w - - 4 12",
+          "prompt": "An Italian Game with c3, d3 and h3.",
+          "question": "Which plan suits White here?",
+          "choices": [
+            "Knight to g3, then d4 at the right moment",
+            "The b4-b5 minority attack",
+            "Castle long and push the g-pawn"
+          ],
+          "answer": 0,
+          "explain": "With c3 and d3, White manoeuvres the knight to g3 and prepares the d4 break.",
+          "pattern": "italian-plans"
+        },
+        {
+          "id": "s4u12-l5-e2",
+          "type": "quiz",
+          "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+          "prompt": "A Carlsbad structure from the Queen's Gambit.",
+          "question": "Which plan suits White here?",
+          "choices": [
+            "The b4-b5 minority attack",
+            "Knight to g3 and f5",
+            "Push the d-pawn to d5"
+          ],
+          "answer": 0,
+          "explain": "Two queenside pawns against three, to leave Black with a weak pawn on c6 or d5.",
+          "pattern": "qgd-plans"
+        },
+        {
+          "id": "s4u12-l5-e3",
+          "type": "quiz",
+          "fen": "r1b2rk1/pp1nqppp/2p1p3/8/2BP4/2R1PN2/PP3PPP/3Q1RK1 b - - 0 12",
+          "prompt": "Black to move in a Queen's Gambit Declined.",
+          "question": "Which plan suits Black here?",
+          "choices": [
+            "The ...e5 break to free the c8 bishop",
+            "The b4-b5 minority attack",
+            "Castle long"
+          ],
+          "answer": 0,
+          "explain": "After the trades, ...e5 frees Black's game and gives the c8 bishop a road out.",
+          "pattern": "qgd-plans"
+        },
+        {
+          "id": "s4u12-l5-e4",
+          "type": "findMove",
+          "fen": "r2qr1k1/bpp2pp1/p1npbn1p/4p3/4P3/1BPP1N1P/PP3PP1/R1BQRNK1 w - - 4 12",
+          "prompt": "White to move. Continue the Italian plan.",
+          "solutions": [
+            "f1g3"
+          ],
+          "hints": [
+            "The knight is halfway through its journey."
+          ],
+          "explain": "Ng3 completes the knight's trip. From g3 it eyes f5 and h5 and supports d4.",
+          "pattern": "italian-plans"
+        },
+        {
+          "id": "s4u12-l5-e5",
+          "type": "findMove",
+          "fen": "r2q1rk1/pbpnbpp1/1p2pn1p/3p4/2PP3B/2NBPN2/PP2QPPP/R4RK1 b - - 5 10",
+          "prompt": "Black to move. Free your game with a pawn break.",
+          "solutions": [
+            "c7c5"
+          ],
+          "hints": [
+            "Which pawn break attacks White's centre?"
+          ],
+          "explain": "...c5 hits d4 and opens the diagonal of the b7 bishop.",
+          "pattern": "qgd-plans"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "id": "s4u11",
+  "title": "Good and bad trades",
+  "subtitle": "Which pieces to swap",
+  "icon": "b",
+  "lessons": [
+    {
+      "id": "s4u11-l1",
+      "title": "Trade your bad pieces",
+      "goal": "Swap your worst piece for your opponent's best one.",
+      "intro": "Every trade removes one of your pieces and one of theirs. A good trade swaps your weakest piece for their strongest.",
+      "exercises": [
+        {
+          "id": "s4u11-l1-e1",
+          "type": "show",
+          "fen": "r1bqnrk1/pp1n1pbp/3p2p1/2pPp3/2P1P3/2N5/PP1NBPPP/R1BQ1RK1 w - - 2 10",
+          "prompt": "White's centre pawns are on light squares, so White's light-squared bishop is bad. Black's is free.",
+          "highlights": [
+            {
+              "square": "e2",
+              "kind": "bad"
+            },
+            {
+              "square": "c8",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "id": "s4u11-l1-e2",
+          "type": "quiz",
+          "fen": "r1bqnrk1/pp1n1pbp/3p2p1/2pPp3/2P1P3/2N5/PP1NBPPP/R1BQ1RK1 w - - 2 10",
+          "prompt": "A bishop on the same colour as its own pawns is called bad.",
+          "question": "Which white bishop is bad here?",
+          "choices": [
+            "The one on e2",
+            "The one on c1",
+            "Neither"
+          ],
+          "answer": 0,
+          "explain": "c4, d5 and e4 are light squares. The e2 bishop bumps into its own pawns instead of hitting the enemy.",
+          "pattern": "good-bad-piece"
+        },
+        {
+          "id": "s4u11-l1-e3",
+          "type": "findMove",
+          "fen": "r1bqnrk1/pp1n1pbp/3p2p1/2pPp3/2P1P3/2N5/PP1NBPPP/R1BQ1RK1 w - - 2 10",
+          "prompt": "Offer to trade your bad bishop for Black's good one.",
+          "solutions": [
+            "e2g4"
+          ],
+          "hints": [
+            "Which square lets your bishop face Black's c8 bishop?"
+          ],
+          "explain": "Bg4 offers a swap of light-squared bishops. If Black takes, White is rid of its worst piece.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "s4u11-l1-e4",
+          "type": "quiz",
+          "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7",
+          "prompt": "Black's pawns are on d5 and e6, both light squares.",
+          "question": "In this Queen's Gambit Declined, which black piece is the problem piece?",
+          "choices": [
+            "The light-squared bishop on c8",
+            "The knight on f6",
+            "The rook on f8"
+          ],
+          "answer": 0,
+          "explain": "The d5 and e6 pawns block the c8 bishop. Freeing it or trading it is a big part of Black's plan.",
+          "pattern": "good-bad-piece"
+        }
+      ]
+    },
+    {
+      "id": "s4u11-l2",
+      "title": "Keep your good pieces",
+      "goal": "Don't swap away your best piece or the bishop pair.",
+      "intro": "Some pieces are worth more than their points: a knight on an outpost, a rook on the seventh row, two bishops in an open position.",
+      "exercises": [
+        {
+          "id": "s4u11-l2-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pp3pp1/2n2n1p/2b3B1/8/2NB1N2/PP3PPP/R2Q1RK1 w - - 0 11",
+          "prompt": "No centre pawns are left and the diagonals are open. Here two bishops, working together, are at their best."
+        },
+        {
+          "id": "s4u11-l2-e2",
+          "type": "quiz",
+          "prompt": "Two bishops cover both colours.",
+          "question": "When is the bishop pair strongest?",
+          "choices": [
+            "In open positions",
+            "In closed positions with locked pawns",
+            "Only when the queens are on"
+          ],
+          "answer": 0,
+          "explain": "Bishops need open diagonals. Once pawns are traded, two bishops attack from far away on both colours.",
+          "pattern": "bishop-pair"
+        },
+        {
+          "id": "s4u11-l2-e3",
+          "type": "findMove",
+          "fen": "r1bq1rk1/bpp2ppp/p2p1n2/n3p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 w - - 1 10",
+          "prompt": "Black's knight on a5 wants to trade itself for your bishop. Keep the bishop.",
+          "solutions": [
+            "b3c2",
+            "b3a4"
+          ],
+          "hints": [
+            "Where can the bishop stay on a good diagonal?"
+          ],
+          "explain": "Bc2 or Ba4 keeps your Italian bishop and your bishop pair. Don't let a knight on the rim swap itself for it.",
+          "pattern": "bishop-pair"
+        },
+        {
+          "id": "s4u11-l2-e4",
+          "type": "quiz",
+          "prompt": "Your opponent has the two bishops and you have bishop and knight.",
+          "question": "What kind of position should you aim for?",
+          "choices": [
+            "A closed one, or trade off one of the bishops",
+            "Open every line",
+            "Trade all the pawns"
+          ],
+          "answer": 0,
+          "explain": "Locked pawns blunt the bishops, and trading one bishop ends the pair. Knights like closed positions.",
+          "pattern": "bishop-pair"
+        },
+        {
+          "id": "s4u11-l2-e5",
+          "type": "quiz",
+          "prompt": "Your rook is on the seventh row, eating pawns. Black offers a rook trade.",
+          "question": "What should White usually do?",
+          "choices": [
+            "Keep the active rook if it can stay active",
+            "Always trade at once",
+            "Give up the rook"
+          ],
+          "answer": 0,
+          "explain": "A rook on the seventh row is worth more than Black's passive rook. Trade it only when the trade wins something.",
+          "pattern": "bad-trade"
+        }
+      ]
+    },
+    {
+      "id": "s4u11-l3",
+      "title": "Defending? Trade the attackers",
+      "goal": "When under attack, swap off the attacking pieces.",
+      "intro": "An attack needs pieces. Each attacker you trade off weakens the attack, and the queen is usually the biggest attacker of all.",
+      "exercises": [
+        {
+          "id": "s4u11-l3-e1",
+          "type": "show",
+          "fen": "r1bq1rk1/pp2bppp/2n1p3/7Q/3P4/3B1N2/PP3PPP/R1B2RK1 b - - 0 11",
+          "prompt": "White's queen and bishop aim at h7. When you're under attack, trading off an attacker takes the sting out.",
+          "arrows": [
+            [
+              "h5",
+              "h7",
+              "bad"
+            ],
+            [
+              "d3",
+              "h7",
+              "bad"
+            ]
+          ]
+        },
+        {
+          "id": "s4u11-l3-e2",
+          "type": "quiz",
+          "prompt": "You are under attack, and your opponent has queen, rook and knight near your king.",
+          "question": "Which trade helps you most?",
+          "choices": [
+            "Trading queens",
+            "Trading a pair of pawns",
+            "Trading your bishop for a far-away knight"
+          ],
+          "answer": 0,
+          "explain": "The queen is the strongest attacker. Without queens, most attacks run out of steam.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "s4u11-l3-e3",
+          "type": "findMove",
+          "fen": "8/5pkp/6p1/2b5/7q/1P6/P2N1PPP/4Q1K1 w - - 0 25",
+          "prompt": "Black's queen and bishop eye your king. Force the queens off.",
+          "solutions": [
+            "e1e5"
+          ],
+          "hints": [
+            "Which check also attacks a loose black piece?"
+          ],
+          "explain": "Qe5+ offers a queen trade with check and also hits the bishop. Either the queens come off, or Black loses the bishop.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "s4u11-l3-e4",
+          "type": "quiz",
+          "prompt": "You are attacking the enemy king.",
+          "question": "Should you agree to trade queens?",
+          "choices": [
+            "Usually not, unless the trade wins something",
+            "Always yes",
+            "Only if it's checkmate"
+          ],
+          "answer": 0,
+          "explain": "The attacker keeps pieces; the defender trades them. A queen trade usually ends your attack.",
+          "pattern": "bad-trade"
+        },
+        {
+          "id": "s4u11-l3-e5",
+          "type": "quiz",
+          "prompt": "You are a pawn down and under attack.",
+          "question": "What can a queen trade do for you?",
+          "choices": [
+            "End the attack, though the endgame may still be hard",
+            "Win back the pawn by force",
+            "Nothing ever"
+          ],
+          "answer": 0,
+          "explain": "Trading the attackers buys safety. Then judge the endgame: a pawn down is worse, but a lost king is worse still.",
+          "pattern": "good-trade"
+        }
+      ]
+    },
+    {
+      "id": "s4u11-l4",
+      "title": "Trade into a won ending",
+      "goal": "Swap into a pawn ending you know is won.",
+      "intro": "When you're ahead, a won pawn ending is the simplest win. But check it first: once the last pieces are gone, there's no going back.",
+      "exercises": [
+        {
+          "id": "s4u11-l4-e1",
+          "type": "quiz",
+          "fen": "8/8/4k3/8/2K5/3P4/8/8 w - - 0 1",
+          "prompt": "If the rooks come off, this king and pawn ending is what's left. White to move.",
+          "question": "Is it won or drawn?",
+          "choices": [
+            "Won",
+            "Drawn"
+          ],
+          "answer": 0,
+          "explain": "The white king steps to c5, a key square of the d3 pawn. From there the pawn will queen.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s4u11-l4-e2",
+          "type": "quiz",
+          "fen": "8/3k4/8/3K4/3P4/8/8/8 w - - 0 1",
+          "prompt": "Another pawn ending that could come from a rook trade. White to move.",
+          "question": "Is it won or drawn?",
+          "choices": [
+            "Won",
+            "Drawn"
+          ],
+          "answer": 1,
+          "explain": "The kings face each other and White must move: Black has the opposition and holds. Keep the rooks in this case.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s4u11-l4-e3",
+          "type": "findMove",
+          "fen": "8/8/3kr3/8/2K5/2P5/8/4R3 w - - 0 1",
+          "prompt": "Trade the rooks: the pawn ending is won.",
+          "solutions": [
+            "e1e6"
+          ],
+          "hints": [
+            "Which capture comes with check?"
+          ],
+          "explain": "After Rxe6+ Kxe6 the white king goes to c5, a key square, and the c-pawn queens.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s4u11-l4-e4",
+          "type": "findMove",
+          "fen": "3rk3/5ppp/8/8/8/2N5/5PPP/3R2K1 w - - 0 30",
+          "prompt": "You're a knight ahead. Offer the trade that makes it simple.",
+          "solutions": [
+            "d1d8"
+          ],
+          "hints": [
+            "Which black piece could still fight back?"
+          ],
+          "explain": "Rxd8+ Kxd8 leaves knight and pawns against pawns. Without rooks, Black has no counterplay at all.",
+          "pattern": "trade-when-ahead"
+        }
+      ]
+    },
+    {
+      "id": "s4u11-l5",
+      "title": "Review: good and bad trades",
+      "goal": "Decide which trades help you.",
+      "intro": "Before every trade, ask: which piece of theirs leaves, which of mine leaves, and is what's left better for me?",
+      "exercises": [
+        {
+          "id": "s4u11-l5-e1",
+          "type": "findMove",
+          "fen": "r1bqnrk1/pp1n1pbp/3p2p1/2pPp3/2P1P3/2N5/PP1NBPPP/R1BQ1RK1 w - - 2 10",
+          "prompt": "Find the trade that gets rid of White's worst piece.",
+          "solutions": [
+            "e2g4"
+          ],
+          "hints": [
+            "Which white piece is blocked by its own pawns?"
+          ],
+          "explain": "Bg4 offers to swap White's bad bishop for Black's good one.",
+          "pattern": "good-trade"
+        },
+        {
+          "id": "s4u11-l5-e2",
+          "type": "quiz",
+          "prompt": "You're a rook ahead.",
+          "question": "Which trade should you welcome?",
+          "choices": [
+            "Rooks or queens",
+            "None at all",
+            "Only pawns"
+          ],
+          "answer": 0,
+          "explain": "Trading pieces makes your extra rook count for more. Keep your pawns: you need them to make a queen.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s4u11-l5-e3",
+          "type": "findMove",
+          "fen": "8/8/3kr3/8/2K5/2P5/8/4R3 w - - 0 1",
+          "prompt": "Rooks are still on. Which move wins most simply?",
+          "solutions": [
+            "e1e6"
+          ],
+          "hints": [
+            "Is the pawn ending after a trade good for you?"
+          ],
+          "explain": "Rxe6+ trades into a won pawn ending: the king reaches c5 and the pawn queens.",
+          "pattern": "trade-when-ahead"
+        },
+        {
+          "id": "s4u11-l5-e4",
+          "type": "findMove",
+          "fen": "r1bq1rk1/bpp2ppp/p2p1n2/n3p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 w - - 1 10",
+          "prompt": "Don't allow a bad trade. Black's knight eyes your bishop.",
+          "solutions": [
+            "b3c2",
+            "b3a4"
+          ],
+          "hints": [
+            "Which squares keep the bishop on a good diagonal?"
+          ],
+          "explain": "Bc2 or Ba4 keeps the bishop and the bishop pair. The knight on a5 then has little to do.",
+          "pattern": "bishop-pair"
+        },
+        {
+          "id": "s4u11-l5-e5",
+          "type": "quiz",
+          "prompt": "Your knight sits on a great outpost. Black offers to trade it for a bad bishop.",
+          "question": "What should you usually do?",
+          "choices": [
+            "Avoid the trade if you can",
+            "Trade at once",
+            "Give up the knight for a pawn"
+          ],
+          "answer": 0,
+          "explain": "Your knight is your best piece and their bishop is their worst. That swap helps only them.",
+          "pattern": "bad-trade"
+        }
+      ]
+    }
+  ]
+}
