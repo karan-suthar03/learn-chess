@@ -127,8 +127,8 @@
           "maxMoves": 15,
           "prompt": "Hold the draw: drop the rook back and keep checking.",
           "hints": [
-            "Get the rook to the 1st row.",
-            "Check from far away, from behind or the side."
+            "Where can the rook check from far away?",
+            "Keep checking from behind or from the side."
           ],
           "explain": "Checks from behind kept White's king from helping the pawn. That's the second half of the Philidor defence.",
           "pattern": "philidor"

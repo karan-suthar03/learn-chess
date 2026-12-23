@@ -12,7 +12,8 @@
 //   Goals "promote" must be reached in maxMoves; goal "draw" must never be
 //   judged lost.
 // - The engine changes made for these units (wrong-coloured bishop draws,
-//   no quiescence delta pruning with few pieces) are checked directly.
+//   no quiescence delta pruning for the worse side with few pieces) are
+//   checked directly.
 
 import 'dart:convert';
 import 'dart:io';

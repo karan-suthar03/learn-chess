@@ -211,7 +211,7 @@
             "Which pawn move stops ...g4 and ...h5 from making progress?"
           ],
           "wrong": {
-            "d4e4": "Black plays ...h5 and ...g4 and gets a passed pawn of their own."
+            "d4e4": "Black plays ...h5 and ...h4. After the trade, Black has a passed pawn too."
           },
           "explain": "After g4, Black's pawns are stuck on squares your king can attack. Your a-pawn then pulls Black's king away.",
           "pattern": "outside-passed-pawn"
@@ -224,7 +224,7 @@
           "maxMoves": 30,
           "prompt": "Win it: freeze the kingside, then use the a-pawn as bait.",
           "hints": [
-            "Start with g4.",
+            "Which pawn move freezes Black's kingside pawns?",
             "When Black's king goes after the a-pawn, go for the kingside pawns."
           ],
           "explain": "The outside passer pulled Black's king away, and your king cleaned up on the other side.",
@@ -439,7 +439,7 @@
           "maxMoves": 30,
           "prompt": "Win it: take away Black's spare move, then go in.",
           "hints": [
-            "Start with the pawn move.",
+            "Who runs out of spare moves first?",
             "Go to whichever side Black's king leaves."
           ],
           "explain": "One spare move turned a stand-off into a win.",

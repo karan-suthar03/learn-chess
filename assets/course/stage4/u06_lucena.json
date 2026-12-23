@@ -246,7 +246,7 @@
           "maxMoves": 40,
           "prompt": "Win the Lucena against the computer: check, bridge, walk, block.",
           "hints": [
-            "Start with Rd1+, then Rd4.",
+            "Remember the four steps: check, bridge, walk, block.",
             "If Black gives up the rook for the pawn, mate with king and rook."
           ],
           "explain": "You built the bridge. This one method wins the most common ending in chess.",
@@ -324,7 +324,7 @@
           "maxMoves": 40,
           "prompt": "Win the Lucena on the other wing.",
           "hints": [
-            "Check on the e-file first, then put the rook on the 4th row."
+            "Same four steps, on the other wing."
           ],
           "explain": "Same steps, mirrored. You know this ending now.",
           "pattern": "lucena"
