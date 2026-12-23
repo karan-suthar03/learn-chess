@@ -10,6 +10,14 @@ import 'package:learn_chess/engine/search.dart';
 import 'package:learn_chess/puzzles/puzzle.dart';
 import 'package:learn_chess/puzzles/puzzle_themes.dart';
 
+/// Puzzles g000001..g009604 are the first packs (gen_1..gen_5), made by
+/// the standard generator; later ids come from the hard generator.
+const _firstPacksLastId = 9604;
+
+int _idNumber(Puzzle p) => int.parse(p.id.substring(1));
+
+bool _isFirstPacks(Puzzle p) => _idNumber(p) <= _firstPacksLastId;
+
 Map<String, dynamic> _readJson(String path) =>
     (jsonDecode(File(path).readAsStringSync()) as Map).cast<String, dynamic>();
 
@@ -44,7 +52,11 @@ void main() {
         isTrue,
         reason: 'duplicate position ${p.id}',
       );
-      expect(p.rating, inInclusiveRange(400, 2000), reason: p.id);
+      expect(
+        p.rating,
+        inInclusiveRange(400, _isFirstPacks(p) ? 2000 : extendedMaxRating),
+        reason: p.id,
+      );
       expect(p.themes, isNotEmpty, reason: p.id);
       for (final pat in p.patterns) {
         expect(knownPuzzlePatterns, contains(pat), reason: p.id);
@@ -80,7 +92,9 @@ void main() {
     'the first move is the engine\'s best by a margin (sample)',
     () {
       final rng = math.Random(20261222);
-      final all = bank.puzzles;
+      // The first packs were checked at depth 4; the hard packs (below)
+      // at depth 6.
+      final all = bank.puzzles.where(_isFirstPacks).toList();
       final sample = <Puzzle>{};
       while (sample.length < math.min(100, all.length)) {
         sample.add(all[rng.nextInt(all.length)]);
@@ -114,4 +128,99 @@ void main() {
     },
     timeout: const Timeout(Duration(seconds: 60)),
   );
+
+  group('hard packs (gen_6 and later)', () {
+    final hard = [for (final p in bank.puzzles) if (!_isFirstPacks(p)) p];
+
+    test('first packs unchanged, new ids continue in rating order', () {
+      expect(packs.take(5).map((p) => p['count']), [2000, 2000, 2000, 2000, 1604]);
+      expect(hard.length, greaterThanOrEqualTo(500));
+      expect(hard.last.rating, lessThanOrEqualTo(extendedMaxRating));
+      var expectedId = _firstPacksLastId + 1;
+      for (var i = 5; i < packs.length; i++) {
+        expect(packs[i]['file'], 'gen_${i + 1}.json');
+        final list = (packJson[i]['puzzles'] as List).cast<Map>();
+        var lastRating = 0;
+        for (final j in list) {
+          expect(j['id'], 'g${expectedId.toString().padLeft(6, '0')}');
+          expectedId++;
+          final r = j['rating'] as int;
+          expect(r, greaterThanOrEqualTo(lastRating), reason: '${j['id']}');
+          lastRating = r;
+        }
+      }
+    });
+
+    test('the hard packs are harder and carry the new patterns', () {
+      // Every hard puzzle rates 1000 or more, unless it carries one of the
+      // thin patterns (kept down to 700).
+      const thin = {'pin', 'skewer', 'double-attack', 'remove-defender',
+          'double-check', 'deflection', 'decoy', 'clearance',
+          'interference', 'zwischenzug'};
+      for (final p in hard) {
+        if (p.rating < 1000) {
+          expect(p.patterns.any(thin.contains), isTrue, reason: p.id);
+        }
+      }
+      expect(hard.where((p) => p.rating >= 1400).length,
+          greaterThanOrEqualTo(80));
+      expect(hard.where((p) => p.solverMoveCount >= 3).length,
+          greaterThanOrEqualTo(150));
+      final counts = {
+        'pin': 20,
+        'skewer': 10,
+        'double-check': 5,
+        'deflection': 5,
+        'decoy': 20,
+        'clearance': 20,
+        'defend-threat': 30,
+        'quiet-move': 100,
+      };
+      for (final e in counts.entries) {
+        expect(
+          hard.where((p) => p.patterns.contains(e.key)).length,
+          greaterThanOrEqualTo(e.value),
+          reason: e.key,
+        );
+      }
+    });
+
+    test(
+      'the first move is the only good move at depth 6 (sample)',
+      () {
+        final rng = math.Random(20261223);
+        final sample = <Puzzle>{};
+        while (sample.length < math.min(8, hard.length)) {
+          sample.add(hard[rng.nextInt(hard.length)]);
+        }
+        for (final p in sample) {
+          final start = p.position;
+          final expected = Move.parseUci(p.moves.first);
+          // The same search the hard generator checks every solver move
+          // with.
+          final r = search(
+            start,
+            maxDepth: 6,
+            exactRootScores: true,
+            nodeLimit: 5000000,
+          );
+          expect(r.depth, 6, reason: p.id);
+          final best = r.rootMoves.first;
+          expect(best.move, expected, reason: '${p.id} ${p.fen}');
+          if (r.rootMoves.length == 1) continue;
+          final second = r.rootMoves[1].score;
+          if (p.themes.contains('defensiveMove')) {
+            expect(best.score, inInclusiveRange(-150, 199), reason: p.id);
+            expect(second, lessThanOrEqualTo(best.score - 250), reason: p.id);
+          } else if (isMateScore(best.score) && best.score > 0) {
+            expect(isMateScore(second) && second > 0, isFalse, reason: p.id);
+          } else {
+            expect(best.score, greaterThanOrEqualTo(200), reason: p.id);
+            expect(second, lessThanOrEqualTo(best.score - 200), reason: p.id);
+          }
+        }
+      },
+      timeout: const Timeout(Duration(seconds: 90)),
+    );
+  });
 }
