@@ -84,7 +84,7 @@ func (o *Online) pairUp(a, b *seekEntry) (string, error) {
 		if o.randIntN(2) == 1 {
 			white, black = pb, pa
 		}
-		g, err := o.newGame(tx, white, black, a.initialMs, a.incrementMs, a.rated)
+		g, err := o.newGame(tx, white, black, a.initialMs, a.incrementMs, 0, a.rated)
 		if err != nil {
 			return err
 		}
@@ -123,9 +123,13 @@ func (o *Online) handleSeek(e *core.RequestEvent) error {
 		InitialMs   int64 `json:"initialMs"`
 		IncrementMs int64 `json:"incrementMs"`
 		Rated       bool  `json:"rated"`
+		DaysPerMove int64 `json:"daysPerMove"`
 	}
 	if err := e.BindBody(&body); err != nil {
 		return errBad("We couldn't read that request.")
+	}
+	if body.DaysPerMove != 0 {
+		return errBad("Quick pairing is for live games. Send a friend a challenge for a daily game.")
 	}
 	if err := checkTimeControl(body.InitialMs, body.IncrementMs); err != nil {
 		return err
@@ -138,8 +142,10 @@ func (o *Online) handleSeek(e *core.RequestEvent) error {
 	defer o.mu.Unlock()
 	now := o.now()
 	if o.matchedLocked(me.Id) == nil {
+		// Daily games go on for days, so only a live game stands in the way.
 		n, err := o.app.CountRecords("games", dbx.NewExp(
-			"status = 'active' AND (whiteUser = {:u} OR blackUser = {:u})", dbx.Params{"u": e.Auth.Id}))
+			"status = 'active' AND daysPerMove = 0 AND (whiteUser = {:u} OR blackUser = {:u})",
+			dbx.Params{"u": e.Auth.Id}))
 		if err != nil {
 			return err
 		}
@@ -191,8 +197,10 @@ func (o *Online) handleSeekCancel(e *core.RequestEvent) error {
 // Challenges
 
 // newChallenge makes an open challenge from one player to another (to may be
-// nil for a link anyone can accept). color is the challenger's colour.
-func (o *Online) newChallenge(tx core.App, from, to *core.Record, initialMs, incrementMs int64, rated bool, color string) (*core.Record, error) {
+// nil for a link anyone can accept). color is the challenger's colour. days >
+// 0 makes it a daily game (no clocks); it then stays open 7 days, not 10
+// minutes.
+func (o *Online) newChallenge(tx core.App, from, to *core.Record, initialMs, incrementMs, days int64, rated bool, color string) (*core.Record, error) {
 	col, err := tx.FindCachedCollectionByNameOrId("challenges")
 	if err != nil {
 		return nil, err
@@ -204,12 +212,17 @@ func (o *Online) newChallenge(tx core.App, from, to *core.Record, initialMs, inc
 		c.Set("to", to.Id)
 		c.Set("toUser", to.GetString("user"))
 	}
+	life := challengeLife
+	if days > 0 {
+		initialMs, incrementMs, life = 0, 0, dailyChallengeLife
+	}
 	c.Set("initialMs", initialMs)
 	c.Set("incrementMs", incrementMs)
+	c.Set("daysPerMove", days)
 	c.Set("rated", rated)
 	c.Set("color", color)
 	c.Set("status", "open")
-	c.Set("expiresAt", ms(o.now().Add(challengeLife)))
+	c.Set("expiresAt", ms(o.now().Add(life)))
 	if err := tx.Save(c); err != nil {
 		return nil, err
 	}
@@ -244,7 +257,8 @@ func (o *Online) acceptChallenge(tx core.App, c, me *core.Record) (*core.Record,
 			white, black = me, from
 		}
 	}
-	g, err := o.newGame(tx, white, black, int64(c.GetInt("initialMs")), int64(c.GetInt("incrementMs")), c.GetBool("rated"))
+	g, err := o.newGame(tx, white, black, int64(c.GetInt("initialMs")), int64(c.GetInt("incrementMs")),
+		int64(c.GetInt("daysPerMove")), c.GetBool("rated"))
 	if err != nil {
 		return nil, err
 	}
@@ -265,11 +279,18 @@ func (o *Online) handleChallenge(e *core.RequestEvent) error {
 		IncrementMs int64  `json:"incrementMs"`
 		Rated       bool   `json:"rated"`
 		Color       string `json:"color"`
+		DaysPerMove int64  `json:"daysPerMove"`
 	}
 	if err := e.BindBody(&body); err != nil {
 		return errBad("We couldn't read that request.")
 	}
-	if err := checkTimeControl(body.InitialMs, body.IncrementMs); err != nil {
+	// A daily game has days a move instead of a clock.
+	if body.DaysPerMove != 0 {
+		if err := checkDays(body.DaysPerMove); err != nil {
+			return err
+		}
+		body.InitialMs, body.IncrementMs = 0, 0
+	} else if err := checkTimeControl(body.InitialMs, body.IncrementMs); err != nil {
 		return err
 	}
 	if body.Color == "" {
@@ -297,7 +318,7 @@ func (o *Online) handleChallenge(e *core.RequestEvent) error {
 				return errBad("You can't challenge yourself.")
 			}
 		}
-		out, err = o.newChallenge(tx, me, to, body.InitialMs, body.IncrementMs, body.Rated, body.Color)
+		out, err = o.newChallenge(tx, me, to, body.InitialMs, body.IncrementMs, body.DaysPerMove, body.Rated, body.Color)
 		return err
 	})
 	if err != nil {

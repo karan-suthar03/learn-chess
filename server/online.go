@@ -34,7 +34,8 @@ const (
 	maxChat          = 200
 )
 
-var speeds = []string{"bullet", "blitz", "rapid", "classical"}
+// speeds are the rating speeds: the four live ones and daily games.
+var speeds = []string{"bullet", "blitz", "rapid", "classical", "correspondence"}
 
 var chatKeys = map[string]bool{"hi": true, "gl": true, "gg": true, "thanks": true, "wp": true, "oops": true}
 
@@ -104,6 +105,7 @@ func registerOnline(app core.App, cfg onlineConfig) *Online {
 	if o.randIntN == nil {
 		o.randIntN = rand.IntN
 	}
+	bindDeadline(app)
 	app.OnServe().BindFunc(func(se *core.ServeEvent) error {
 		o.routes(se.Router)
 		o.start()
@@ -130,6 +132,7 @@ func (o *Online) routes(r *router.Router[*core.RequestEvent]) {
 	g.GET("/seek", o.handleSeekStatus)
 	g.DELETE("/seek", o.handleSeekCancel)
 
+	g.GET("/games", o.handleGames)
 	g.POST("/games/{id}/move", o.handleMove)
 	g.POST("/games/{id}/resign", o.handleResign)
 	g.POST("/games/{id}/draw", o.handleDraw)
@@ -189,10 +192,12 @@ func (o *Online) stop() {
 }
 
 // sweep flags clocks that ran out, aborts games whose first move never came,
-// expires old challenges and pairs waiting seeks.
+// ends daily games whose deadline passed, expires old challenges and pairs
+// waiting seeks. Only games whose deadlineAt has come are read.
 func (o *Online) sweep() {
 	now := o.now()
-	games, err := o.app.FindRecordsByFilter("games", "status = 'active'", "", 0, 0)
+	games, err := o.app.FindRecordsByFilter("games", "status = 'active' && deadlineAt <= {:now}", "", 0, 0,
+		dbx.Params{"now": ms(now)})
 	if err != nil {
 		o.app.Logger().Error("online: list active games", "error", err)
 	}
@@ -484,10 +489,10 @@ func (o *Online) handleLeaderboard(e *core.RequestEvent) error {
 		valid = valid || s == speed
 	}
 	if !valid {
-		return errBad("Speed is one of bullet, blitz, rapid or classical.")
+		return errBad("Speed is one of bullet, blitz, rapid, classical or correspondence.")
 	}
 	var recs []*core.Record
-	// speed is one of four fixed words, so it is safe in the JSON path.
+	// speed is one of five fixed words, so it is safe in the JSON path.
 	err := o.app.RecordQuery("players").
 		AndWhere(dbx.NewExp("json_extract(players.ratings, '$."+speed+".rd') < {:rd}",
 			dbx.Params{"rd": glickoSettledRD})).

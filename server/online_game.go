@@ -65,8 +65,9 @@ func winFor(side string) string {
 	return "0-1"
 }
 
-// newGame creates an active game. Call inside a transaction.
-func (o *Online) newGame(tx core.App, white, black *core.Record, initialMs, incrementMs int64, rated bool) (*core.Record, error) {
+// newGame creates an active game. days > 0 makes a daily game (no clocks,
+// days a move). Call inside a transaction.
+func (o *Online) newGame(tx core.App, white, black *core.Record, initialMs, incrementMs, days int64, rated bool) (*core.Record, error) {
 	col, err := tx.FindCachedCollectionByNameOrId("games")
 	if err != nil {
 		return nil, err
@@ -76,9 +77,14 @@ func (o *Online) newGame(tx core.App, white, black *core.Record, initialMs, incr
 	g.Set("black", black.Id)
 	g.Set("whiteUser", white.GetString("user"))
 	g.Set("blackUser", black.GetString("user"))
+	speed := speedOf(initialMs, incrementMs)
+	if days > 0 {
+		initialMs, incrementMs, speed = 0, 0, "correspondence"
+	}
 	g.Set("initialMs", initialMs)
 	g.Set("incrementMs", incrementMs)
-	g.Set("speed", speedOf(initialMs, incrementMs))
+	g.Set("daysPerMove", days)
+	g.Set("speed", speed)
 	g.Set("rated", rated)
 	g.Set("status", "active")
 	g.Set("result", "")
@@ -88,6 +94,7 @@ func (o *Online) newGame(tx core.App, white, black *core.Record, initialMs, incr
 	g.Set("whiteMs", initialMs)
 	g.Set("blackMs", initialMs)
 	g.Set("turnStartedAt", ms(o.now()))
+	g.Set("startedAt", ms(o.now()))
 	g.Set("drawOffer", "")
 	g.Set("ratingChange", nil)
 	g.Set("chat", []chatLine{})
@@ -99,12 +106,23 @@ func (o *Online) newGame(tx core.App, white, black *core.Record, initialMs, incr
 }
 
 // gameDue says what the background check must do with an active game now:
-// "abort" (a first move didn't come in 30 s), "flag" (the clock ran out) or "".
+// "abort" (a first move didn't come in 30 s, or in a daily game by the
+// deadline), "flag" (the clock ran out, or a daily game's deadline passed)
+// or "".
 func gameDue(g *core.Record, now time.Time) string {
 	if g.GetString("status") != "active" {
 		return ""
 	}
 	ply := len(gameMoves(g))
+	if isDaily(g) {
+		if ms(now) < deadlineOf(g) {
+			return ""
+		}
+		if ply < 2 {
+			return "abort"
+		}
+		return "flag"
+	}
 	elapsed := ms(now) - int64(g.GetInt("turnStartedAt"))
 	if ply < 2 {
 		if elapsed > firstMoveTimeout.Milliseconds() {
@@ -160,7 +178,7 @@ func onlyKing(b *chess.Board, side string) bool {
 // that has ended shows the clocks as they were at the end.
 func (o *Online) stopClock(g *core.Record, now time.Time) {
 	ply := len(gameMoves(g))
-	if ply >= 2 {
+	if ply >= 2 && !isDaily(g) {
 		side := sideToMove(ply)
 		left := int64(g.GetInt(side+"Ms")) - (ms(now) - int64(g.GetInt("turnStartedAt")))
 		g.Set(side+"Ms", max(left, 0))
@@ -284,8 +302,9 @@ func (o *Online) handleMove(e *core.RequestEvent) error {
 		if err := cg.MoveStr(uci); err != nil {
 			return errBad("That move isn't allowed in this position.")
 		}
-		// The clock runs once each side has made its first move.
-		if ply >= 2 {
+		// The clock runs once each side has made its first move. Daily games
+		// have no clock.
+		if ply >= 2 && !isDaily(g) {
 			left := int64(g.GetInt(side+"Ms")) - (ms(now) - int64(g.GetInt("turnStartedAt")))
 			g.Set(side+"Ms", left+int64(g.GetInt("incrementMs")))
 		}
@@ -393,6 +412,9 @@ func (o *Online) handleClaim(e *core.RequestEvent) error {
 		if gameDue(g, now) != "" {
 			return o.settleDue(tx, g, now)
 		}
+		if isDaily(g) {
+			return errBad("Daily games have nothing to claim: the game ends by itself when the time to move runs out.")
+		}
 		ply := len(gameMoves(g))
 		if sideToMove(ply) == side {
 			return errBad("It's your move, so there's nothing to claim.")
@@ -469,7 +491,7 @@ func (o *Online) handleRematch(e *core.RequestEvent) error {
 			return err
 		}
 		c, err := o.newChallenge(tx, me, opp, int64(g.GetInt("initialMs")), int64(g.GetInt("incrementMs")),
-			g.GetBool("rated"), other(side))
+			int64(g.GetInt("daysPerMove")), g.GetBool("rated"), other(side))
 		if err != nil {
 			return err
 		}

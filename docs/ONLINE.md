@@ -8,7 +8,8 @@ game). Before that the card says what it is and when it opens.
 There are two ways to play people:
 
 - **People on Learn Chess** (needs a Learn Chess account): quick pairing by
-  rating, challenges to friends by username or link, a friends list, online
+  rating, challenges to friends by username or link, daily games (a few days
+  a move, for learners who want to play slowly), a friends list, online
   ratings, game history and review with the app's own coach.
 - **Lichess** (needs a Lichess account, no Learn Chess account needed): sign
   in with Lichess, find a game in Lichess's pool, challenge a Lichess user,
@@ -29,9 +30,9 @@ written through the records API. Every change goes through the routes below.
 
 | Collection | What | Who can read |
 |---|---|---|
-| `players` | `user` (account, unique), `username` (3 to 20 letters, digits, `_` or `-`, unique ignoring case), `uname` (lower case), `ratings` (JSON: `{"blitz": {"r":1500,"rd":350,"v":0.06,"n":0}, ...}` for `bullet`, `blitz`, `rapid`, `classical`), `seenAt` (date) | any logged-in account |
-| `games` | `white`, `black` (players), `whiteUser`, `blackUser` (accounts), `initialMs`, `incrementMs`, `speed`, `rated`, `status` (`active`, `finished`, `aborted`), `result` (`1-0`, `0-1`, `1/2-1/2` or empty), `termination` (`checkmate`, `resign`, `timeout`, `stalemate`, `agreement`, `repetition`, `fifty`, `insufficient`, `abandoned`, `aborted`), `moves` (JSON list of UCI strings), `fen`, `whiteMs`, `blackMs` (time left when the current turn started), `turnStartedAt` (ms since epoch, server clock), `drawOffer` (`white`, `black` or empty), `ratingChange` (JSON `{"white": 12, "black": -12, "whiteBefore": 1500, "blackBefore": 1500}` or null), `chat` (JSON list of `{"side":"white","key":"gl","at":ms}`), `rematch` (challenge id or empty) | list: its two players; view: any logged-in account (watching) |
-| `challenges` | `from`, `to` (players; `to` empty for an open link, filled in by whoever accepts it), `fromUser`, `toUser`, `initialMs`, `incrementMs`, `rated`, `color` (`white`, `black`, `random`: the challenger's colour), `status` (`open`, `accepted`, `declined`, `canceled`, `expired`), `game`, `rematchOf`, `expiresAt` (ms since epoch, server clock: 10 minutes after it was sent) | list: sender and receiver; view: any logged-in account (so a link works) |
+| `players` | `user` (account, unique), `username` (3 to 20 letters, digits, `_` or `-`, unique ignoring case), `uname` (lower case), `ratings` (JSON: `{"blitz": {"r":1500,"rd":350,"v":0.06,"n":0}, ...}` for `bullet`, `blitz`, `rapid`, `classical`, `correspondence`), `seenAt` (date) | any logged-in account |
+| `games` | `white`, `black` (players), `whiteUser`, `blackUser` (accounts), `initialMs`, `incrementMs` (both 0 in a daily game), `daysPerMove` (1, 2, 3, 5, 7 or 14 for a daily game, 0 for a live one), `speed` (`bullet`, `blitz`, `rapid`, `classical`, `correspondence`), `rated`, `status` (`active`, `finished`, `aborted`), `result` (`1-0`, `0-1`, `1/2-1/2` or empty), `termination` (`checkmate`, `resign`, `timeout`, `stalemate`, `agreement`, `repetition`, `fifty`, `insufficient`, `abandoned`, `aborted`), `moves` (JSON list of UCI strings), `fen`, `whiteMs`, `blackMs` (time left when the current turn started; 0 in a daily game), `turnStartedAt` (ms since epoch, server clock), `startedAt` (ms, server clock: when the game began), `deadlineAt` (ms, server clock: when the side to move runs out of time, see Rules; 0 once the game is over), `drawOffer` (`white`, `black` or empty), `ratingChange` (JSON `{"white": 12, "black": -12, "whiteBefore": 1500, "blackBefore": 1500}` or null), `chat` (JSON list of `{"side":"white","key":"gl","at":ms}`), `rematch` (challenge id or empty) | list: its two players; view: any logged-in account (watching) |
+| `challenges` | `from`, `to` (players; `to` empty for an open link, filled in by whoever accepts it), `fromUser`, `toUser`, `initialMs`, `incrementMs` (0 for a daily game), `daysPerMove` (0 for a live game), `rated`, `color` (`white`, `black`, `random`: the challenger's colour), `status` (`open`, `accepted`, `declined`, `canceled`, `expired`), `game`, `rematchOf`, `expiresAt` (ms since epoch, server clock: 10 minutes after it was sent, 7 days for a daily game) | list: sender and receiver; view: any logged-in account (so a link works) |
 | `friends` | `a`, `b` (players; `a` is the one with the smaller id, so a pair has one record), `aUser`, `bUser`, `requestedBy` (account), `status` (`pending`, `accepted`) | the two people |
 
 Deleting an account deletes its player and with it its games, challenges and
@@ -50,18 +51,19 @@ a learner can read.
 | `POST /api/online/profile` | `{username}` | `{player}` (creates the player, or renames it) |
 | `POST /api/online/ping` | | `{}` (marks the player as online; the app pings every 20 s while online screens are open) |
 | `GET /api/online/players?q=` | | `{players: [Player + online bool]}` (username prefix, 20 at most) |
-| `GET /api/online/leaderboard?speed=` | | `{players: [...]}` (top 50, settled ratings only) |
-| `POST /api/online/seek` | `{initialMs, incrementMs, rated}` | `{status: "waiting"}` or `{status: "matched", game}`. Sending it again keeps the seek alive; a seek not renewed for 30 s ends. |
+| `GET /api/online/leaderboard?speed=` | | `{players: [...]}` (top 50, settled ratings only; `speed` is `bullet`, `blitz` (the default), `rapid`, `classical` or `correspondence`) |
+| `POST /api/online/seek` | `{initialMs, incrementMs, rated}` | `{status: "waiting"}` or `{status: "matched", game}`. Sending it again keeps the seek alive; a seek not renewed for 30 s ends. Live games only: a non-zero `daysPerMove` answers 400. |
 | `GET /api/online/seek` | | the same, without renewing |
 | `DELETE /api/online/seek` | | `{}` |
+| `GET /api/online/games?status=&before=` | | `{games: [Game + myTurn bool]}`: the player's own games, newest first, 30 at most (see below) |
 | `POST /api/online/games/{id}/move` | `{uci, ply}` (`ply` = moves played before this one) | `{game}` |
 | `POST /api/online/games/{id}/resign` | | `{game}` |
 | `POST /api/online/games/{id}/draw` | `{accept: true or false}` | `{game}` (true offers, or accepts an offer; false declines or takes back) |
 | `POST /api/online/games/{id}/abort` | | `{game}` (only while a player hasn't made a first move) |
-| `POST /api/online/games/{id}/claim` | | `{game}` (win when the opponent has been gone 30 s on their move) |
+| `POST /api/online/games/{id}/claim` | | `{game}` (win when the opponent has been gone 30 s on their move; live games only) |
 | `POST /api/online/games/{id}/chat` | `{key}` (one of `hi`, `gl`, `gg`, `thanks`, `wp`, `oops`) | `{game}` |
 | `POST /api/online/games/{id}/rematch` | | `{challenge}` (or `{game}` when the opponent already asked) |
-| `POST /api/online/challenges` | `{to (username, optional), initialMs, incrementMs, rated, color}` | `{challenge}` |
+| `POST /api/online/challenges` | `{to (username, optional), initialMs, incrementMs, rated, color, daysPerMove (optional)}` | `{challenge}`. With `daysPerMove` (1, 2, 3, 5, 7 or 14; 0 or missing = live) it is a daily game and `initialMs`/`incrementMs` are ignored (stored as 0). |
 | `POST /api/online/challenges/{id}/accept` | | `{game}` |
 | `POST /api/online/challenges/{id}/decline` | | `{challenge}` |
 | `POST /api/online/challenges/{id}/cancel` | | `{challenge}` |
@@ -94,14 +96,22 @@ More on the answers:
 - A move turns down the opponent's draw offer; your own offer stays until
   they answer or you take it back.
 - `rematch` works on a finished or aborted game; asking twice returns the
-  same challenge.
+  same challenge. It keeps the time control, `daysPerMove` included.
+- `GET /api/online/games`: `status` is `active`, `finished` (finished and
+  aborted games) or missing for both; anything else answers 400. Games are
+  ordered by `startedAt`, newest first (ties by id), 30 a page. For the next
+  page send `before` = the `startedAt` of the last game on this one (only
+  games with `startedAt` below it come back). Each game is the record with
+  `expand` (`white`, `black`) like the other answers, plus `myTurn`: true
+  when the game is active and it's this player's move. It answers 400 without
+  a player, like the other routes.
 
 ### Rules
 
-- **Time controls:** 1 to 60 minutes plus 0 to 60 seconds a move. Speed from
+- **Time controls (live games):** 1 to 60 minutes plus 0 to 60 seconds a move. Speed from
   `initial + 40 × increment` seconds: under 180 bullet, under 480 blitz, under
   1500 rapid, else classical (as Lichess).
-- **First moves:** the clock doesn't run until each side has moved once (and
+- **First moves (live games):** the clock doesn't run until each side has moved once (and
   those first moves get no increment). A side that doesn't make its first
   move within 30 s (white from the start, black from white's first move)
   aborts the game (no rating change). Either player can abort until both
@@ -111,9 +121,30 @@ More on the answers:
   twice a second); if the other side has only a king, it's a draw.
 - **Draws** are automatic on stalemate, insufficient material, threefold
   repetition and the fifty-move rule (gentler for beginners than claiming).
-- **Ratings:** Glicko-2 per speed, starting at 1500 with deviation 350, only
-  for rated games. A rating with deviation over 110 shows with a `?`. This
-  rating is separate from the hidden learning rating the course uses.
+- **Daily games** (`daysPerMove` > 0, speed `correspondence`), sent as a
+  challenge to a friend or as a link:
+  - No clocks: the side to move has `daysPerMove` days from the start of its
+    turn (`turnStartedAt`) to move. `deadlineAt` is that moment; once it
+    comes, the background check (or a late move) ends the game on time
+    (`timeout`, with the same bare-king draw rule as live games), or aborts
+    it if that side hasn't made its first move yet. First moves get the same
+    `daysPerMove` limit, not 30 s.
+  - Claim (opponent gone) doesn't apply. Draw offers, resign, abort (until
+    both have moved), chat and rematch work as in live games.
+  - The challenge stays open 7 days. Quick pairing is live only.
+  - A daily game in progress doesn't stop a player seeking a live game; an
+    active live game does.
+- **Deadlines:** every game record has `deadlineAt`, kept up to date on each
+  save, so the records API and realtime show it: for a live game the end of
+  the mover's clock (`turnStartedAt` + its time left), before each side's
+  first move `turnStartedAt` + 30 s, for a daily game `turnStartedAt` +
+  `daysPerMove` days, and 0 when the game is over. The background check reads
+  only active games whose `deadlineAt` has come.
+- **Ratings:** Glicko-2 per speed (`bullet`, `blitz`, `rapid`, `classical`
+  and `correspondence` for daily games), starting at 1500 with deviation 350,
+  only for rated games. The leaderboard takes `speed=correspondence` too. A
+  rating with deviation over 110 shows with a `?`. This rating is separate
+  from the hidden learning rating the course uses.
 - **Pairing:** same time control and rated choice; the rating window starts
   at ±150 and widens by 50 every 2 s; never yourself.
   Pairing is checked on every seek and twice a second; the earliest seek
