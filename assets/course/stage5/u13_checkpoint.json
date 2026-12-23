@@ -90,7 +90,7 @@
           ],
           "answer": 0,
           "explain": "An active rook is the best defender in rook endings. A passive one loses slowly.",
-          "pattern": "active-rook-defence"
+          "pattern": "active-rook"
         },
         {
           "id": "s5u13-l1-e7",
