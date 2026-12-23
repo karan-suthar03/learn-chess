@@ -199,6 +199,15 @@ const _explanations = {
   'attraction': 'Your move lured a piece onto a square where it could be hit.',
   'interference':
       'Your piece stepped between a defender and what it was guarding.',
+  'decoy': 'Your offer lured a piece onto a square where it could be hit.',
+  'clearance':
+      'Your first move cleared a square or line for another of your pieces.',
+  'zwischenzug':
+      'Before taking back, you slipped in a forcing in-between move first.',
+  'intermezzo':
+      'Before taking back, you slipped in a forcing in-between move first.',
+  'defend-threat': 'Only one move met the threat; every other move lost.',
+  'defensiveMove': 'Only one move met the threat; every other move lost.',
   'overloaded-piece': 'One defender had two jobs, and it could not do both.',
   'overloading': 'One defender had two jobs, and it could not do both.',
   'promotion': 'The pawn reached the last row and became a queen.',

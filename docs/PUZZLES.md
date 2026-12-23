@@ -27,12 +27,15 @@ Each pack file:
 - `moves`: UCI moves alternating solver, opponent, solver, ... The last move
   is always the solver's, so the list has odd length. The app plays the
   opponent's moves itself.
-- `rating`: estimated difficulty, 400 to 2000 (see below).
+- `rating`: estimated difficulty, 400 to 2000 in the first packs (gen_1 to
+  gen_5) and 400 to 2400 in the hard packs (gen_6 and later); see below.
 - `themes`: Lichess-style tags (camelCase).
 - `patterns`: the app's kebab-case pattern ids (they drive spaced review).
 
-Ids are `g` plus six digits, unique across packs, numbered from easiest to
-hardest. Files are compact JSON (no pretty printing).
+Ids are `g` plus six digits, unique across packs. Within the first packs
+(g000001 to g009604) they run from easiest to hardest; the hard packs
+continue the numbering from g009605, again from easiest to hardest, so the
+first packs never change. Files are compact JSON (no pretty printing).
 
 `Puzzle.accepts(index, move)` takes the expected move, or any checkmating
 move when the expected move checkmates.
@@ -75,6 +78,52 @@ move when the expected move checkmates.
    passant), recomputes themes, patterns and ratings, sorts by rating, and
    writes the packs.
 
+## Hard mode (gen_6 and later)
+
+`--hard` keeps the same pipeline but aims at puzzles for stages 4 to 7
+(about 1400 to 2400). Everything that differs:
+
+1. **Players.** ClubBot (`lib/engine/club_bot.dart`) at 1200 to 1800 with
+   node limits only, depth-2 softmax searchers, and depth 3-4 searchers
+   that now and then play a depth-2 softmax pick. They see at least two
+   plies, so the mistakes they leave need 3 to 6 plies to punish. The
+   per-move swing search is depth 4 instead of 3.
+2. **Candidates.** As before, plus a blunder that turns a small edge into
+   a big one (now >= +250, before <= +400, and at least 250 better).
+   Mates up to 5 moves count.
+3. **Cheap filters.** Depth-4 and depth-5 exact searches must see a win
+   (+150, then +200 with a 100 margin); mate in one is skipped.
+4. **The line.** Every solver move must be the only good move at
+   **depth 6** with exact root scores (same rules as step 4 above); the
+   opponent's replies come from a depth-6 search. Lines run up to **5
+   solver moves**, mates up to 5, and a winning line may end in mate.
+5. **Too easy.** A provisional rating below 900 drops the line before the
+   last check.
+6. **Depth 7.** A depth-7 search (2.5M nodes; when the budget stops it
+   earlier, the deepest finished depth) must play the same first move and
+   still see a win.
+7. **Defensive puzzles ("only move").** When the game is about level (the
+   solver between -150 and +150) and the opponent's move made a threat (if
+   the solver passed, the opponent would gain 400 or more; or a check),
+   the position becomes a one-move defensive puzzle if, at depth 6 with
+   exact scores, one move holds (score -150 to +199) and every other move
+   is at least 250 centipawns and 0.3 win chance worse. A depth-4 filter
+   comes first, taking back on the square just taken and captures that
+   simply win material are skipped, a move that a depth-1 search already
+   finds is too easy, and depth 7 must agree.
+8. **Raw records** also keep the position and move before the puzzle
+   (`prev`, `last`, for the zwischenzug detector), `mode: "hard"` and
+   `defensive`.
+9. **Merge.** `--append-after 5` keeps packs 1 to 5 byte for byte, skips
+   their positions, and writes the new packs as gen_6, gen_7, ... with ids
+   continuing after the last kept id. `--min-rating R` keeps only puzzles
+   rated R or more, except that puzzles with one of the thin patterns
+   (pin, skewer, double-attack, remove-defender, double-check, deflection,
+   decoy, clearance, interference, zwischenzug) are kept down to R - 300.
+
+The pack test checks a fixed sample of 8 hard puzzles with the same
+depth-6 search the generator used for their first move.
+
 ## Themes and patterns
 
 | theme | pattern | detector |
@@ -92,6 +141,24 @@ move when the expected move checkmates.
 | `promotion` | `promotion` | a solver move promotes |
 | `mate`, `advantage`, `oneMove`, `opening`, `middlegame`, `endgame` | (none) | general tags; endgame = at most 6 pieces other than kings and pawns, opening = move 12 or earlier |
 
+Extra themes, hard packs only (`detectExtraThemes`):
+
+| theme | pattern | detector |
+| --- | --- | --- |
+| `defensiveMove` | `defend-threat` | the generator's "only move to hold" puzzles (they drop `advantage` and `oneMove`) |
+| `quietMove` | `quiet-move` | the first move is no capture, check or promotion (not for defensive puzzles) |
+| `deflection` | `deflection` | a capture or check makes an opponent piece (not the king) leave; the next solver move lands on a square it guarded and no longer guards, and wins a piece, mates or promotes |
+| `attraction` | `decoy` | the solver offers a piece (worth at least 1.5 pawns more than what it takes, or losing by static exchange), the king, queen or rook takes it, and the next solver move mates, checks on the way to winning material, or wins the lured piece |
+| `clearance` | `clearance` | a solver piece leaves a square; the next solver move, by another piece, lands on or passes through it (a move it could not make before) and wins a piece, mates, promotes or checks |
+| `interference` | `interference` | a solver move blocks an opponent slider's line to a square; the next solver move lands there, no longer guarded by that slider, and wins a piece, mates or promotes |
+| `intermezzo` | `zwischenzug` | the opponent has just captured; instead of taking back at once (possible), the solver first captures or checks elsewhere and takes back on that square later in the line |
+| `sacrifice`, `long` (3 solver moves), `veryLong` (4 or more), `mateIn4`, `mateIn5` | (none) | tags |
+
+In the hard packs the fork, pin, skewer and capturing-defender rules are
+also wider: the payoff (taking a fork target, the pinned piece, the piece
+behind the skewered one, or the piece whose defender was taken) may come at
+any later solver move instead of the very next one.
+
 ## Rating formula
 
 `estimateRating` in `lib/puzzles/puzzle_themes.dart`, clamped to 400..2000:
@@ -108,6 +175,21 @@ move when the expected move checkmates.
 + 4 per piece on the board beyond 10 (max 80)
 - 120 for a one-move capture of a piece left for free (hangingPiece)
 ```
+
+The hard packs use the same formula, clamped to 400..2400
+(`extendedMaxRating`), with two more terms (zero for the first packs) and
+depth 7 as the "not found" depth (depths 1..6 tried):
+
+```
++ 60 per solver move after the first that neither captures nor checks
++ 150 for a defensive ("only move") puzzle
+```
+
+Every term is non-negative except the free-capture discount, so a longer,
+quieter, deeper line never rates lower. Roughly: a 3-move line with a
+quiet first move found at depth 5 lands near 1700, a quiet sacrifice
+needing depth 6 over 3 to 4 moves near 2000 to 2300, and 5-move lines at
+the 2400 cap.
 
 Longer, quieter, deeper and busier puzzles rate higher; it is a heuristic
 estimate, not a measured rating. It is meant to be passed as the puzzle's
@@ -128,6 +210,34 @@ formula), `--pack-size N` (default 2000). For long runs it is faster to
 compile first: `dart compile exe tool/gen_puzzles.dart -o /tmp/gen`.
 Results are not bit-for-bit reproducible (the gentle bots use a time
 limit). Then run `flutter test test/puzzles/`.
+
+The hard pack gen_6 was made like this (2 isolates at low priority on a
+shared 4-core machine, seeds 101 to 103 in three runs of about 2 hours 50
+minutes in all; the generator was tuned between runs):
+
+```sh
+dart compile exe tool/gen_puzzles.dart -o /tmp/gen
+nice -n 15 /tmp/gen --hard --workers 2 --count 20000 --minutes 128 \
+  --seed 103 --raw .dart_tool/puzzlegen_hard --out /tmp/out --append-after 5
+/tmp/gen --merge-only --raw .dart_tool/puzzlegen_hard --out assets/puzzles \
+  --append-after 5 --min-rating 1000
+```
+
+Result: 591 raw finds, 540 kept (g009605 to g010144, 115 KB). Ratings:
+13 at 800-999 (thin patterns only), 215 at 1000-1199, 218 at 1200-1399,
+49 at 1400-1599, 39 at 1600-1799, 6 at 1800-2100. 212 lines have 3 or
+more solver moves. Patterns: quiet-move 186, mate-in-two 129,
+back-rank-mate 67, clearance 60, defend-threat 50, decoy 44, pin 34,
+discovered-attack 29, promotion 19, double-attack 14, skewer 13,
+double-check 11, deflection 10, knight-fork 6, zwischenzug 5,
+remove-defender 3. Hard puzzles are rare and the depth-6 checks are slow
+(about 4 finds a minute on two busy cores), so more packs need more CPU
+time: run the same command again with a new seed and merge.
+
+Use a separate `--raw` directory for hard runs, so a merge does not mix in
+the standard finds, and always pass `--append-after 5` so the first packs
+stay as they are. `--merge-only` with the same `--raw`, `--append-after`
+and `--min-rating` rebuilds just the hard packs.
 
 ## Adding the Lichess puzzle database later
 
