@@ -31,8 +31,11 @@ written through the records API. Every change goes through the routes below.
 |---|---|---|
 | `players` | `user` (account, unique), `username` (3 to 20 letters, digits, `_` or `-`, unique ignoring case), `uname` (lower case), `ratings` (JSON: `{"blitz": {"r":1500,"rd":350,"v":0.06,"n":0}, ...}` for `bullet`, `blitz`, `rapid`, `classical`), `seenAt` (date) | any logged-in account |
 | `games` | `white`, `black` (players), `whiteUser`, `blackUser` (accounts), `initialMs`, `incrementMs`, `speed`, `rated`, `status` (`active`, `finished`, `aborted`), `result` (`1-0`, `0-1`, `1/2-1/2` or empty), `termination` (`checkmate`, `resign`, `timeout`, `stalemate`, `agreement`, `repetition`, `fifty`, `insufficient`, `abandoned`, `aborted`), `moves` (JSON list of UCI strings), `fen`, `whiteMs`, `blackMs` (time left when the current turn started), `turnStartedAt` (ms since epoch, server clock), `drawOffer` (`white`, `black` or empty), `ratingChange` (JSON `{"white": 12, "black": -12, "whiteBefore": 1500, "blackBefore": 1500}` or null), `chat` (JSON list of `{"side":"white","key":"gl","at":ms}`), `rematch` (challenge id or empty) | list: its two players; view: any logged-in account (watching) |
-| `challenges` | `from`, `to` (players; `to` empty for an open link), `fromUser`, `toUser`, `initialMs`, `incrementMs`, `rated`, `color` (`white`, `black`, `random`: the challenger's colour), `status` (`open`, `accepted`, `declined`, `canceled`, `expired`), `game`, `rematchOf` | list: sender and receiver; view: any logged-in account (so a link works) |
-| `friends` | `a`, `b` (players), `aUser`, `bUser`, `requestedBy` (account), `status` (`pending`, `accepted`) | the two people |
+| `challenges` | `from`, `to` (players; `to` empty for an open link, filled in by whoever accepts it), `fromUser`, `toUser`, `initialMs`, `incrementMs`, `rated`, `color` (`white`, `black`, `random`: the challenger's colour), `status` (`open`, `accepted`, `declined`, `canceled`, `expired`), `game`, `rematchOf`, `expiresAt` (ms since epoch, server clock: 10 minutes after it was sent) | list: sender and receiver; view: any logged-in account (so a link works) |
+| `friends` | `a`, `b` (players; `a` is the one with the smaller id, so a pair has one record), `aUser`, `bUser`, `requestedBy` (account), `status` (`pending`, `accepted`) | the two people |
+
+Deleting an account deletes its player and with it its games, challenges and
+friends (for the other person too).
 
 ### Routes
 
@@ -66,16 +69,43 @@ a learner can read.
 | `POST /api/online/friends/{id}/accept` | | `{friend}` |
 | `DELETE /api/online/friends/{id}` | | `{}` |
 
-`Player` is `{id, username, ratings, seenAt, online}`.
+`Player` is `{id, username, ratings, seenAt, online}`. `seenAt` is a date
+string like the records API gives (`2026-12-23 12:00:00.000Z`, empty if never
+seen); `online` means seen in the last 60 s.
+
+`game`, `challenge` and `friend` in answers are the record as the records API
+gives it, with the two players under `expand` (`white`/`black`,
+`from`/`to`, `a`/`b`).
+
+More on the answers:
+
+- Most routes need a player first (`POST /api/online/profile`); without one
+  they answer 400 "Pick a username to play online first." `ping` answers `{}`
+  either way.
+- `GET /api/online/seek` answers `{status: "none"}` when the player isn't
+  seeking and no game was found for them. A seek is refused while the player
+  has an active game. After a match, `GET` and `POST` keep answering
+  `matched` with that game while it is active (up to 2 minutes);
+  `DELETE` forgets it.
+- A move (or claim) that arrives after the mover's clock ran out, or after a
+  first move came too late, doesn't count: the game ends on time (or is
+  aborted) and the answer is that finished game, with status 200.
+- A stale `ply` (the game moved on, or a repeated request) answers 409.
+- A move turns down the opponent's draw offer; your own offer stays until
+  they answer or you take it back.
+- `rematch` works on a finished or aborted game; asking twice returns the
+  same challenge.
 
 ### Rules
 
 - **Time controls:** 1 to 60 minutes plus 0 to 60 seconds a move. Speed from
   `initial + 40 × increment` seconds: under 180 bullet, under 480 blitz, under
   1500 rapid, else classical (as Lichess).
-- **First moves:** the clock doesn't run until each side has moved once. A
-  side that doesn't make its first move within 30 s aborts the game (no
-  rating change).
+- **First moves:** the clock doesn't run until each side has moved once (and
+  those first moves get no increment). A side that doesn't make its first
+  move within 30 s (white from the start, black from white's first move)
+  aborts the game (no rating change). Either player can abort until both
+  have moved.
 - **Clocks:** time is taken from the side to move when its move arrives, then
   the increment is added. The server flags a side whose time runs out (checked
   twice a second); if the other side has only a king, it's a draw.
@@ -86,8 +116,17 @@ a learner can read.
   rating is separate from the hidden learning rating the course uses.
 - **Pairing:** same time control and rated choice; the rating window starts
   at ±150 and widens by 50 every 2 s; never yourself.
-- **Abandoned games:** with the opponent gone 30 s on their move (no ping),
-  the player can claim the win.
+  Pairing is checked on every seek and twice a second; the earliest seek
+  goes first; colours are random.
+- **Abandoned games:** with the opponent gone 30 s on their move (no ping or
+  move), once both sides have moved, the player can claim the win
+  (termination `abandoned`, rated like any other result).
+- **Ratings in games:** `ratingChange` holds whole-point changes; the
+  ratings stored on players keep full precision, and `n` counts rated games
+  at that speed. Ratings update in the same transaction that ends the game.
+- **Races:** every change reads the game again inside a database
+  transaction and checks it (status still `active`, `ply` equal to the
+  number of moves), so two requests can't both win.
 
 ## Lichess (lib/lichess)
 

@@ -3,6 +3,7 @@ module github.com/karan-suthar03/learn-chess/server
 go 1.27.5
 
 require (
+	github.com/notnil/chess v1.10.0
 	github.com/pocketbase/dbx v1.12.0
 	github.com/pocketbase/pocketbase v0.40.6
 )

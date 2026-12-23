@@ -20,6 +20,7 @@ import (
 func main() {
 	app := pocketbase.New()
 	registerHooks(app)
+	registerOnline(app, onlineConfig{})
 
 	// PUBLIC_URL is the address people reach the server at; links in emails
 	// (like a password reset) point there.
