@@ -152,7 +152,14 @@ class TimedPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final c = color ?? p.moss;
-    return Row(
+    Widget button({required bool expand}) => BigButton(
+          label: actionLabel,
+          expand: expand,
+          color: c,
+          icon: icon,
+          onPressed: onAction,
+        );
+    final info = Row(
       children: [
         CountdownRing(seconds: seconds, onDone: onDone, color: c),
         const SizedBox(width: Gap.l),
@@ -167,15 +174,21 @@ class TimedPanel extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: Gap.m),
-        BigButton(
-          label: actionLabel,
-          expand: false,
-          color: c,
-          icon: icon,
-          onPressed: onAction,
-        ),
       ],
+    );
+    // On a phone the text needs the width, so the button goes underneath.
+    return LayoutBuilder(
+      builder: (context, box) => Flex(
+        direction: box.maxWidth < 440 ? Axis.vertical : Axis.horizontal,
+        mainAxisSize: MainAxisSize.min,
+        children: box.maxWidth < 440
+            ? [info, const SizedBox(height: Gap.m), button(expand: true)]
+            : [
+                Expanded(child: info),
+                const SizedBox(width: Gap.m),
+                button(expand: false),
+              ],
+      ),
     );
   }
 }
@@ -252,7 +265,6 @@ class _MovesReadAloudState extends State<MovesReadAloud>
                     onPressed: _c.isAnimating ? null : () => _c.forward(from: 0),
                     style: TextButton.styleFrom(
                       foregroundColor: p.inkSoft,
-                      visualDensity: VisualDensity.compact,
                       textStyle: context.text.labelMedium,
                     ),
                     icon: const Icon(Icons.replay_rounded, size: 18),
@@ -327,7 +339,7 @@ class GuessStrip extends StatelessWidget {
             Expanded(
               child: Text(
                 guessed == 0
-                    ? '$total moves to guess'
+                    ? '$total ${total == 1 ? 'move' : 'moves'} to guess'
                     : 'Matched $matched of $guessed so far',
                 style: context.text.labelMedium,
               ),
@@ -338,7 +350,7 @@ class GuessStrip extends StatelessWidget {
         ),
         const SizedBox(height: Gap.s),
         SizedBox(
-          height: 34,
+          height: 34 * math.max(1, MediaQuery.textScalerOf(context).scale(13) / 13),
           child: entries.isEmpty
               ? Align(
                   alignment: Alignment.centerLeft,

@@ -10,6 +10,7 @@ import '../board/chess_board.dart';
 import '../chess/position.dart';
 import '../progress/progress.dart';
 import '../puzzles/puzzle.dart';
+import '../ui/task_look.dart';
 import '../ui/widgets.dart';
 
 /// One puzzle to solve: from the puzzle packs or from the learner's games.
@@ -66,6 +67,13 @@ class PuzzleTask {
 
   Side get solver => start.turn;
 }
+
+/// How a puzzle looks. [shown] is text the learner can already read (the
+/// theme they picked, or the prompt), so a hidden mate stays "Best move".
+TaskKind puzzleKind(String shown) =>
+    RegExp(r'\b(check)?mates?\b', caseSensitive: false).hasMatch(shown)
+    ? TaskKind.mate
+    : TaskKind.move;
 
 /// A source of puzzles for one sitting.
 abstract class PuzzleSet {
@@ -346,7 +354,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     _shown = false;
     _phase = _Phase.playing;
     _mood = CoachMood.calm;
-    _coach = task.prompt ?? '${task.solver.name} to move. Find the best move.';
+    _coach =
+        task.prompt ??
+        '${task.solver.name} to move. '
+            '${_kind == TaskKind.mate ? 'Find the checkmate.' : 'Find the best move.'}';
     _marks = {};
     _arrows = [];
     _pulse = null;
@@ -389,6 +400,8 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       _step++;
       _arrows = [];
       _pulse = null;
+      // The next move gets its own hints (this one is already counted).
+      if (_shown) _hint = 0;
     });
     if (_step >= task.line.length || _pos.isCheckmate) {
       _finish();
@@ -553,6 +566,13 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
   // Build ---------------------------------------------------------------------
 
+  bool get _personal => _task?.id.startsWith('mine-') ?? false;
+
+  /// The task's look; while the answer plays there is nothing to do but watch.
+  TaskKind get _kind => _phase == _Phase.showing
+      ? TaskKind.learn
+      : puzzleKind('${widget.set.title} ${_task?.prompt ?? ''}');
+
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
@@ -692,6 +712,18 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
               ],
             ),
           ),
+        if (task != null) ...[
+          TaskBanner(
+            _kind,
+            label: _phase == _Phase.showing
+                ? 'Watch the idea'
+                : _personal
+                ? 'Find a better move'
+                : null,
+            trailing: SideToMove(task.solver),
+          ),
+          const SizedBox(height: Gap.m),
+        ],
         Semantics(liveRegion: true, child: CoachSays(_coach, mood: _mood)),
       ],
     );
@@ -703,18 +735,21 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
     final showingWrong = _wrongPos != null;
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: maxSize, maxHeight: maxSize),
-      child: ChessBoard(
-        position: showingWrong ? _wrongPos! : _pos,
-        orientation: task.solver,
-        lastMove: showingWrong ? _wrongMove : _last,
-        animateLastMove: _animate,
-        onMove: _onMove,
-        interactive: _phase == _Phase.playing,
-        marks: _marks,
-        arrows: _arrows,
-        highlightPiece: _pulse,
-        showCoordinates: s.coordinates,
-        showLegalMoves: s.legalMoves,
+      child: TaskFrame(
+        _kind,
+        child: ChessBoard(
+          position: showingWrong ? _wrongPos! : _pos,
+          orientation: task.solver,
+          lastMove: showingWrong ? _wrongMove : _last,
+          animateLastMove: _animate,
+          onMove: _onMove,
+          interactive: _phase == _Phase.playing,
+          marks: _marks,
+          arrows: _arrows,
+          highlightPiece: _pulse,
+          showCoordinates: s.coordinates,
+          showLegalMoves: s.legalMoves,
+        ),
       ),
     );
   }

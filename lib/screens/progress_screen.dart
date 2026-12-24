@@ -185,7 +185,9 @@ class _Calendar extends StatelessWidget {
     final p = context.palette;
     final today = DateTime(progress.now.year, progress.now.month, progress.now.day);
     const weeks = 5;
-    final start = today.subtract(Duration(days: today.weekday - 1 + 7 * (weeks - 1)));
+    // Calendar days, not 24-hour steps, which slip when the clocks change.
+    final start = DateTime(today.year, today.month,
+        today.day - (today.weekday - 1 + 7 * (weeks - 1)));
     return Panel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -212,7 +214,7 @@ class _Calendar extends StatelessWidget {
                 children: [
                   for (var d = 0; d < 7; d++)
                     Builder(builder: (_) {
-                      final day = start.add(Duration(days: w * 7 + d));
+                      final day = DateTime(start.year, start.month, start.day + w * 7 + d);
                       final active = progress.activeDays.contains(Progress.dayKey(day));
                       final future = day.isAfter(today);
                       final isToday = day == today;

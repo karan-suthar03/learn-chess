@@ -161,6 +161,7 @@ class PuzzlesCard extends StatelessWidget {
       button: true,
       label: 'Puzzles. Short positions to sharpen your eye.',
       excludeSemantics: true,
+      onTap: () => openPuzzles(context),
       child: Panel(
         onTap: () => openPuzzles(context),
         child: Row(
@@ -397,19 +398,21 @@ class _DailyCard extends StatelessWidget {
     final p = context.palette;
     final done = context.app.progress.dailyDoneToday;
     final position = puzzle.position;
+    void open() => _solve(
+      context,
+      PuzzleListSet('Daily puzzle', [
+        PuzzleTask.fromPuzzle(puzzle),
+      ], isDaily: true),
+    );
     return Semantics(
       button: true,
       label: done
           ? 'Daily puzzle. Done for today.'
           : 'Daily puzzle. ${position.turn.name} to move.',
       excludeSemantics: true,
+      onTap: open,
       child: Panel(
-        onTap: () => _solve(
-          context,
-          PuzzleListSet('Daily puzzle', [
-            PuzzleTask.fromPuzzle(puzzle),
-          ], isDaily: true),
-        ),
+        onTap: open,
         child: Row(
           children: [
             SizedBox(
@@ -478,6 +481,16 @@ class _ThemeTile extends StatelessWidget {
     final fading = card != null && progress.retrievability(card) < 0.8;
     final count = math.min(10, bank.byPattern(pattern).length);
     final name = patternName(pattern);
+    final kind = puzzleKind(name);
+    void open() {
+      final set = themeSet(progress, bank, pattern);
+      if (set.isEmpty) return;
+      _solve(
+        context,
+        PuzzleListSet(name, [for (final x in set) PuzzleTask.fromPuzzle(x)]),
+      );
+    }
+
     return Padding(
       padding: const EdgeInsets.only(bottom: Gap.s),
       child: Semantics(
@@ -485,23 +498,17 @@ class _ThemeTile extends StatelessWidget {
         label:
             '$name. ${_puzzles(count)}.${fading ? ' Ready for a refresh.' : ''}',
         excludeSemantics: true,
+        onTap: open,
         child: Panel(
           padding: const EdgeInsets.symmetric(
             horizontal: Gap.l,
             vertical: Gap.m + 2,
           ),
-          onTap: () {
-            final set = themeSet(progress, bank, pattern);
-            if (set.isEmpty) return;
-            _solve(
-              context,
-              PuzzleListSet(name, [
-                for (final x in set) PuzzleTask.fromPuzzle(x),
-              ]),
-            );
-          },
+          onTap: open,
           child: Row(
             children: [
+              Icon(kind.icon, color: kind.color(p), size: 24),
+              const SizedBox(width: Gap.m),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

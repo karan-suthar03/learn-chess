@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app/app_scope.dart';
@@ -30,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final p = context.palette;
     final wide = MediaQuery.sizeOf(context).width > 900;
     final pages = [
-      const LearnTab(),
+      LearnTab(onPlay: () => setState(() => _tab = 1)),
       DeferredWidget(name: 'play', load: play.loadLibrary, builder: () => play.PlayTab()),
       DeferredWidget(name: 'stats', load: stats.loadLibrary, builder: () => stats.ProgressTab()),
     ];
@@ -118,7 +120,10 @@ void openSettings(BuildContext context) => Navigator.of(context)
 
 /// The learning path.
 class LearnTab extends StatefulWidget {
-  const LearnTab({super.key});
+  const LearnTab({super.key, this.onPlay});
+
+  /// Opens the Play tab, once every lesson and review is done.
+  final VoidCallback? onPlay;
 
   @override
   State<LearnTab> createState() => _LearnTabState();
@@ -156,7 +161,7 @@ class _LearnTabState extends State<LearnTab> {
               maxWidth: 640,
               child: Padding(
                 padding: const EdgeInsets.all(Gap.l),
-                child: _TodayCard(next: next),
+                child: _TodayCard(next: next, onPlay: widget.onPlay),
               ),
             ),
           ),
@@ -247,9 +252,15 @@ class _TopBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: Gap.m),
-        Pill(streak == 0 ? 'Start a streak' : '$streak',
-            color: streak > 0 ? p.amber : p.inkFaint,
-            icon: Icons.local_fire_department_rounded),
+        Semantics(
+          label: streak == 0
+              ? 'No streak yet'
+              : 'Streak: $streak day${streak == 1 ? '' : 's'}',
+          excludeSemantics: true,
+          child: Pill('$streak',
+              color: streak > 0 ? p.amber : p.inkFaint,
+              icon: Icons.local_fire_department_rounded),
+        ),
         if (showSettings)
           IconButton(
             tooltip: 'Settings',
@@ -262,8 +273,9 @@ class _TopBar extends StatelessWidget {
 }
 
 class _TodayCard extends StatelessWidget {
-  const _TodayCard({required this.next});
+  const _TodayCard({required this.next, this.onPlay});
   final Lesson? next;
+  final VoidCallback? onPlay;
 
   @override
   Widget build(BuildContext context) {
@@ -323,9 +335,11 @@ class _TodayCard extends StatelessWidget {
           ],
           BigButton(
             label: next == null
-                ? (due > 0 ? 'Review $due ideas' : 'Play a game')
+                ? (due > 0 ? 'Review $due idea${due == 1 ? '' : 's'}' : 'Play a game')
                 : 'Continue',
-            onPressed: () => Flows.continuePath(context),
+            onPressed: next == null && due == 0
+                ? onPlay
+                : () => Flows.continuePath(context),
           ),
           if (due > 3) ...[
             const SizedBox(height: Gap.s),
@@ -452,8 +466,11 @@ class _UnitPath extends StatelessWidget {
           const SizedBox(height: Gap.m),
           // Lesson nodes on a gentle wave.
           LayoutBuilder(builder: (context, c) {
-            const node = 64.0;
-            final amplitude = (c.maxWidth - node) / 2 * 0.45;
+            // How far a node can move before its label meets the edge, and
+            // how far the wave goes: 45% of the way for the circle itself.
+            final room = math.max(0.0, (c.maxWidth - _LessonNode.width) / 2);
+            final amplitude = math.min(
+                room, math.max(0.0, (c.maxWidth - _LessonNode.size) / 2) * 0.45);
             return Column(
               children: [
                 for (var i = 0; i < unit.lessons.length; i++)
@@ -462,10 +479,10 @@ class _UnitPath extends StatelessWidget {
                     child: Align(
                       // Align (not Transform) so taps land where the node is drawn.
                       alignment: Alignment(
-                          (c.maxWidth > node ? 2 * amplitude / (c.maxWidth - node) : 0) *
+                          (room == 0 ? 0 : amplitude / room) *
                               [0.0, 0.6, 1.0, 0.6, 0.0, -0.6, -1.0, -0.6][i % 8],
                           0),
-                      child: _LessonNode(lesson: unit.lessons[i], size: node),
+                      child: _LessonNode(lesson: unit.lessons[i]),
                     ),
                   ),
               ],
@@ -478,9 +495,12 @@ class _UnitPath extends StatelessWidget {
 }
 
 class _LessonNode extends StatelessWidget {
-  const _LessonNode({required this.lesson, required this.size});
+  const _LessonNode({required this.lesson});
   final Lesson lesson;
-  final double size;
+
+  /// The circle, and the whole node with its label.
+  static const double size = 64;
+  static const double width = 180;
 
   @override
   Widget build(BuildContext context) {
@@ -496,17 +516,19 @@ class _LessonNode extends StatelessWidget {
         : next
             ? p.amber
             : p.line;
-    final icon = lesson.isCheckpoint
-        ? Icons.flag_rounded
-        : done
-            ? Icons.check_rounded
-            : next
-                ? Icons.play_arrow_rounded
-                : Icons.lock_outline_rounded;
+    // The icon says where the learner stands; a checkpoint is square with a
+    // flag on its corner.
+    final icon = done
+        ? Icons.check_rounded
+        : unlocked
+            ? Icons.play_arrow_rounded
+            : Icons.lock_rounded;
+    final filled = done || next;
+    final shape = BorderRadius.circular(lesson.isCheckpoint ? 18 : size / 2);
     return Semantics(
       button: true,
       label:
-          '${lesson.title}. ${done ? 'Done' : next ? 'Next lesson' : unlocked ? 'Open' : 'Locked'}',
+          '${lesson.title}. ${lesson.isCheckpoint ? 'Checkpoint. ' : ''}${done ? 'Done' : next ? 'Next lesson' : unlocked ? 'Open' : 'Locked'}',
       child: Tappable(
         onTap: () => _openLesson(context, lesson, unlocked),
         builder: (context, hover) => Column(
@@ -528,32 +550,52 @@ class _LessonNode extends StatelessWidget {
             AnimatedScale(
               scale: hover ? 1.06 : 1,
               duration: Motion.fast,
-              child: Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                color: done || next ? color : p.surface,
-                shape: BoxShape.circle,
-                border: Border.all(
-                    color: done || next ? Colors.transparent : p.line,
-                    width: 2),
-                boxShadow: [
-                  BoxShadow(
-                    color: done || next
-                        ? Color.lerp(color, Colors.black, 0.25)!
-                        : p.line,
-                    offset: const Offset(0, 5),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    key: ValueKey('lesson-node-${lesson.id}'),
+                    width: size,
+                    height: size,
+                    decoration: BoxDecoration(
+                      color: filled ? color : p.surface,
+                      borderRadius: shape,
+                      border: filled ? null : Border.all(color: p.line, width: 2),
+                      boxShadow: [
+                        BoxShadow(
+                          color: filled
+                              ? Color.lerp(color, Colors.black, 0.25)!
+                              : p.line,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
+                    ),
+                    child: Icon(icon,
+                        size: size * (unlocked ? 0.55 : 0.38),
+                        color: filled ? p.paper : p.inkFaint),
                   ),
+                  if (lesson.isCheckpoint)
+                    Positioned(
+                      top: -8,
+                      right: -8,
+                      child: Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: p.surfaceRaised,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: filled ? color : p.line, width: 2),
+                        ),
+                        child: Icon(Icons.flag_rounded,
+                            size: 16, color: filled ? color : p.inkFaint),
+                      ),
+                    ),
                 ],
               ),
-              child: Icon(icon,
-                  size: size * 0.45,
-                  color: done || next ? p.paper : p.inkFaint),
-            ),
             ),
             const SizedBox(height: Gap.s),
             SizedBox(
-              width: 180,
+              width: width,
               child: Text(lesson.title,
                   textAlign: TextAlign.center,
                   style: context.text.labelMedium!.copyWith(
@@ -574,8 +616,10 @@ class _LessonNode extends StatelessWidget {
       context: context,
       backgroundColor: p.surface,
       showDragHandle: true,
+      isScrollControlled: true,
+      useSafeArea: true,
       builder: (ctx) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(Gap.xl, 0, Gap.xl, Gap.xl),
           child: Readable(
             child: Column(

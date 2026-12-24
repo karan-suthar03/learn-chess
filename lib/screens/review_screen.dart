@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app/app_scope.dart';
@@ -6,6 +8,7 @@ import '../board/chess_board.dart';
 import '../chess/position.dart';
 import '../engine/review.dart';
 import '../progress/progress.dart';
+import '../ui/task_look.dart';
 import '../ui/widgets.dart';
 
 /// Shows the 2-4 moments that mattered, lets the learner retry the misses,
@@ -42,6 +45,24 @@ class _ReviewScreenState extends State<ReviewScreen> {
   Move? _retryLast;
   String? _retryFeedback;
   int _saved = 0;
+
+  /// Puts the position back after a wrong try; the board waits meanwhile.
+  Timer? _reset;
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _reset?.cancel();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// Back to the board and the banner, which may be scrolled off on phones.
+  void _toTop() {
+    if (_scroll.hasClients) {
+      _scroll.animateTo(0, duration: Motion.medium, curve: Motion.curve);
+    }
+  }
 
   @override
   void initState() {
@@ -82,6 +103,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
         ],
       );
       await progress.save();
+      if (!mounted) return;
     }
     setState(() {
       _moments = moments;
@@ -92,6 +114,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
   ReviewMoment get _m => _moments![_index];
 
   void _startRetry() {
+    _toTop();
     setState(() {
       _retrying = true;
       _solved = false;
@@ -121,9 +144,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
     } else {
       sounds.wrong();
       setState(() => _retryFeedback = 'Not that one. Have another look.');
-      Future.delayed(const Duration(milliseconds: 900), () {
-        if (!mounted || _solved) return;
+      _reset = Timer(const Duration(milliseconds: 900), () {
         setState(() {
+          _reset = null;
           _retryPos = Position.fromFen(_m.fenBefore);
           _retryLast = null;
         });
@@ -132,6 +155,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
   }
 
   void _next() {
+    _reset?.cancel();
+    _reset = null;
+    _toTop();
     setState(() {
       _index++;
       _retrying = false;
@@ -226,29 +252,53 @@ class _ReviewScreenState extends State<ReviewScreen> {
     } else if (_revealed && m.better != null) {
       arrows.add(BoardArrow(m.better!.from, m.better!.to, kind: MarkKind.good));
     }
-    final board = ChessBoard(
+    Widget board = ChessBoard(
       position: position,
       orientation: widget.learner,
       lastMove: showPlayed ? m.played : _retryLast,
       marks: marks,
       arrows: arrows,
-      interactive: _retrying && !_solved,
+      interactive: _retrying && !_solved && _reset == null,
       onMove: _onRetryMove,
       showCoordinates: context.app.progress.settings.coordinates,
     );
+    // Retrying is a task and looks like one; reading a moment stays plain.
+    final banner = _retrying
+        ? TaskBanner(
+            TaskKind.move,
+            label: _solved ? 'Found it' : 'Find a better move',
+            trailing: SideToMove(widget.learner),
+          )
+        : null;
+    if (_retrying) board = TaskFrame(TaskKind.move, child: board);
+    final count = Text('${_index + 1} of ${_moments!.length}',
+        style: context.text.labelMedium);
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (!_retrying) ...[
+          Row(
+            children: [
+              Pill(label, color: color, icon: icon),
+              const Spacer(),
+              count,
+            ],
+          ),
+          const SizedBox(height: Gap.m),
+        ],
         Row(
           children: [
-            Pill(label, color: color, icon: icon),
-            const Spacer(),
-            Text('${_index + 1} of ${_moments!.length}', style: context.text.labelMedium),
+            Expanded(
+              child: Text(
+                  _retrying
+                      ? 'Instead of ${m.playedSan}'
+                      : 'Move ${m.moveNumber}: ${m.playedSan}',
+                  style: context.text.titleMedium),
+            ),
+            if (_retrying) count,
           ],
         ),
-        const SizedBox(height: Gap.m),
-        Text('Move ${m.moveNumber}: ${m.playedSan}', style: context.text.titleMedium),
         const SizedBox(height: Gap.s),
         CoachSays(
           _retrying
@@ -295,15 +345,34 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 ),
               ),
               const SizedBox(width: Gap.xxl),
-              Expanded(flex: 4, child: Center(child: text)),
+              Expanded(
+                flex: 4,
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (banner != null) ...[
+                        banner,
+                        const SizedBox(height: Gap.l),
+                      ],
+                      text,
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         );
       }
       final size = c.maxWidth - Gap.l * 2;
       return ListView(
+        controller: _scroll,
         padding: const EdgeInsets.all(Gap.l),
         children: [
+          if (banner != null) ...[
+            Readable(child: banner),
+            const SizedBox(height: Gap.m),
+          ],
           Center(child: SizedBox(width: size.clamp(0, c.maxHeight * 0.55), child: board)),
           const SizedBox(height: Gap.l),
           Readable(child: text),

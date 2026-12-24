@@ -634,9 +634,16 @@ class Progress extends ChangeNotifier {
   /// Lessons are unlocked in order; everything before the start point counts
   /// as unlocked too.
   bool isUnlocked(Course course, Lesson lesson) {
-    final next = nextLesson(course);
     if (isDone(lesson.id)) return true;
-    return next == null || lesson.id == next.id;
+    final next = nextLesson(course);
+    if (next == null || lesson.id == next.id) return true;
+    final start = startLessonId;
+    if (start == null) return false;
+    for (final l in course.lessons) {
+      if (l.id == start) return false;
+      if (l.id == lesson.id) return course.lessonById(start) != null;
+    }
+    return false;
   }
 
   // Spaced review --------------------------------------------------------------

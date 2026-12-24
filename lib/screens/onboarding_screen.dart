@@ -60,11 +60,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
+  /// The page's content, centred (and scrolling when it doesn't fit), above
+  /// a button that is always in view.
+  Widget _step({required List<Widget> children, required Widget button}) => Column(
+        children: [
+          Expanded(
+            child: Center(
+              child: SingleChildScrollView(
+                child: Column(children: children),
+              ),
+            ),
+          ),
+          const SizedBox(height: Gap.m),
+          button,
+        ],
+      );
+
   Widget _welcome() {
     final p = context.palette;
-    return Column(
+    return _step(
       children: [
-        const Spacer(),
         SizedBox(
           width: 240,
           child: ChessBoard(
@@ -83,9 +98,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           style: context.text.bodyLarge!.copyWith(color: p.inkSoft),
           textAlign: TextAlign.center,
         ),
-        const Spacer(),
-        BigButton(label: 'Get started', onPressed: () => setState(() => _page = 1)),
       ],
+      button: BigButton(label: 'Get started', onPressed: () => setState(() => _page = 1)),
     );
   }
 
@@ -118,30 +132,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       );
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return _step(
       children: [
-        const Spacer(),
         const CoachSays('Hi, I\'m your coach. How much chess do you know?'),
         const SizedBox(height: Gap.xl),
         option('new', 'I\'m brand new', 'Start from the very first square.'),
         option('moves', 'I know how the pieces move', 'Skip ahead to capturing safely and checkmate.'),
         option('games', 'I\'ve played some games', 'Start with piece values and good habits.'),
-        const Spacer(),
-        BigButton(
-          label: 'Continue',
-          onPressed: _level == null ? null : () => setState(() => _page = 2),
-        ),
       ],
+      button: BigButton(
+        label: 'Continue',
+        onPressed: _level == null ? null : () => setState(() => _page = 2),
+      ),
     );
   }
 
   Widget _time() {
     final p = context.palette;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return _step(
       children: [
-        const Spacer(),
         const CoachSays('How much time would you like to spend on a normal day?',
             secondary: 'Small and steady beats long and rare. You can change this any time.'),
         const SizedBox(height: Gap.xl),
@@ -154,17 +163,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               onTap: () => setState(() => _minutes = m),
               child: Row(
                 children: [
-                  Text('$m minutes', style: context.text.titleMedium),
-                  const Spacer(),
+                  Expanded(child: Text('$m minutes', style: context.text.titleMedium)),
+                  const SizedBox(width: Gap.s),
                   Text(switch (m) { 5 => 'Light', 10 => 'Steady', 15 => 'Keen', _ => 'Serious' },
                       style: context.text.bodySmall),
                 ],
               ),
             ),
           ),
-        const Spacer(),
-        BigButton(label: 'Start learning', onPressed: _finish),
       ],
+      button: BigButton(label: 'Start learning', onPressed: _finish),
     );
   }
 }

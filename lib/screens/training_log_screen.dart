@@ -29,9 +29,10 @@ String formatMinutes(double m) {
 
 /// "Today", "Yesterday" or "Mon 21 Dec".
 String dayLabel(DateTime day, DateTime now) {
-  final today = DateTime(now.year, now.month, now.day);
-  final d = DateTime(day.year, day.month, day.day);
-  final diff = today.difference(d).inHours ~/ 24;
+  // UTC, so a 23-hour day (clocks going forward) still counts as one.
+  final today = DateTime.utc(now.year, now.month, now.day);
+  final d = DateTime.utc(day.year, day.month, day.day);
+  final diff = today.difference(d).inDays;
   if (diff == 0) return 'Today';
   if (diff == 1) return 'Yesterday';
   return '${_weekdays[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';

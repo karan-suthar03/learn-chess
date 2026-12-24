@@ -91,6 +91,7 @@ class _BigButtonState extends State<BigButton> {
           }),
         },
         child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTapDown: enabled ? (_) => setState(() => _down = true) : null,
           onTapCancel: enabled ? () => setState(() => _down = false) : null,
           onTapUp: enabled
@@ -102,7 +103,10 @@ class _BigButtonState extends State<BigButton> {
               : null,
           child: AnimatedContainer(
             duration: Motion.fast,
-            margin: EdgeInsets.only(top: _down ? depth : 0),
+            // Room for the lip below; pressing moves the face down into it, so
+            // nothing around the button shifts.
+            margin: EdgeInsets.only(
+                top: _down ? depth : 0, bottom: _down ? 0 : depth),
             padding: const EdgeInsets.symmetric(horizontal: Gap.xl, vertical: 15),
             decoration: BoxDecoration(
               color: face,
@@ -163,6 +167,8 @@ class _TappableState extends State<Tappable> {
         }),
       },
       child: GestureDetector(
+        // Gaps between the parts of the child count as well.
+        behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
         child: DecoratedBox(
           position: DecorationPosition.foreground,
@@ -227,6 +233,11 @@ class CoachSays extends StatelessWidget {
         const SizedBox(width: Gap.m),
         Expanded(
           child: AnimatedSwitcher(
+            // Short lines sit next to the coach, not mid-row.
+            layoutBuilder: (current, previous) => Stack(
+              alignment: Alignment.topLeft,
+              children: [...previous, ?current],
+            ),
             duration: Motion.medium,
             transitionBuilder: (c, a) => FadeTransition(
               opacity: a,
@@ -359,22 +370,21 @@ class Panel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final content = Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: color ?? p.surface,
-        borderRadius: BorderRadius.circular(Radii.l),
-        border: Border.all(color: borderColor ?? p.line, width: 1.5),
-      ),
-      child: child,
+    final decoration = BoxDecoration(
+      color: color ?? p.surface,
+      borderRadius: BorderRadius.circular(Radii.l),
+      border: Border.all(color: borderColor ?? p.line, width: 1.5),
     );
-    if (onTap == null) return content;
+    if (onTap == null) {
+      return Container(padding: padding, decoration: decoration, child: child);
+    }
     return Material(
       color: Colors.transparent,
       child: InkWell(
         borderRadius: BorderRadius.circular(Radii.l),
         onTap: onTap,
-        child: content,
+        // Ink, so the press and hover show on top of the panel's colour.
+        child: Ink(padding: padding, decoration: decoration, child: child),
       ),
     );
   }
@@ -418,8 +428,10 @@ class Pill extends StatelessWidget {
             Icon(icon, size: 15, color: c),
             const SizedBox(width: 5),
           ],
-          Text(label,
-              style: context.text.labelMedium!.copyWith(color: c)),
+          Flexible(
+            child: Text(label,
+                style: context.text.labelMedium!.copyWith(color: c)),
+          ),
         ],
       ),
     );

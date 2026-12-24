@@ -22,6 +22,9 @@ class Palette extends ThemeExtension<Palette> {
     required this.clay,
     required this.claySoft,
     required this.sky,
+    required this.plum,
+    required this.teal,
+    required this.rose,
     required this.boardLight,
     required this.boardDark,
     required this.boardCoordLight,
@@ -59,6 +62,11 @@ class Palette extends ThemeExtension<Palette> {
   /// Information.
   final Color sky;
 
+  /// Task colours (see TaskKind): questions, playing on, guessing.
+  final Color plum;
+  final Color teal;
+  final Color rose;
+
   final Color boardLight;
   final Color boardDark;
   final Color boardCoordLight;
@@ -82,6 +90,9 @@ class Palette extends ThemeExtension<Palette> {
     clay: Color(0xFFB4553D),
     claySoft: Color(0xFFF5DDD4),
     sky: Color(0xFF3F6E8F),
+    plum: Color(0xFF7A5488),
+    teal: Color(0xFF2B7A78),
+    rose: Color(0xFFA84A6B),
     boardLight: Color(0xFFEEE2CA),
     boardDark: Color(0xFFB58C63),
     boardCoordLight: Color(0xFF9C7754),
@@ -106,6 +117,9 @@ class Palette extends ThemeExtension<Palette> {
     clay: Color(0xFFE08A72),
     claySoft: Color(0xFF412A23),
     sky: Color(0xFF86AFCB),
+    plum: Color(0xFFBE9BCB),
+    teal: Color(0xFF6FBAB5),
+    rose: Color(0xFFDC8FAA),
     boardLight: Color(0xFFCDBB98),
     boardDark: Color(0xFF8A6748),
     boardCoordLight: Color(0xFF7A5A3E),
@@ -137,6 +151,9 @@ class Palette extends ThemeExtension<Palette> {
       clay: l(clay, other.clay),
       claySoft: l(claySoft, other.claySoft),
       sky: l(sky, other.sky),
+      plum: l(plum, other.plum),
+      teal: l(teal, other.teal),
+      rose: l(rose, other.rose),
       boardLight: l(boardLight, other.boardLight),
       boardDark: l(boardDark, other.boardDark),
       boardCoordLight: l(boardCoordLight, other.boardCoordLight),

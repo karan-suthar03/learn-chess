@@ -79,7 +79,10 @@ class SettingsScreen extends StatelessWidget {
                     (v) => s.haptics = v),
                 ListTile(
                   title: Text('Theme', style: context.text.titleMedium),
-                  trailing: SegmentedButton<ThemePref>(
+                  // Underneath, so it fits narrow phones and large text.
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: Gap.s),
+                    child: SegmentedButton<ThemePref>(
                     showSelectedIcon: false,
                     segments: const [
                       ButtonSegment(value: ThemePref.system, label: Text('Auto')),
@@ -88,6 +91,7 @@ class SettingsScreen extends StatelessWidget {
                     ],
                     selected: {s.theme},
                     onSelectionChanged: (v) => update(() => s.theme = v.first),
+                    ),
                   ),
                 ),
                 _Section('Your data'),

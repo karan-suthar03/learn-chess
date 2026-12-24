@@ -104,8 +104,8 @@ SearchResult search(
   history: history,
 );
 
-/// Same as [search] but yields to the event loop between iterations so a
-/// web UI stays responsive.
+/// Same as [search] but yields to the event loop every few milliseconds, so
+/// the UI keeps drawing (on the web everything shares one thread).
 Future<SearchResult> searchAsync(
   Position p, {
   int maxDepth = 4,
@@ -204,10 +204,31 @@ class Searcher {
     _start(p, maxDepth, nodeLimit, timeLimit, exactRootScores, history);
     // The stopwatch keeps running while we yield; that is intended, the
     // time limit is wall-clock time.
-    while (_iterate()) {
-      await Future<void>.delayed(Duration.zero);
+    _slice
+      ..reset()
+      ..start();
+    while (_canIterate) {
+      final scores = List<int>.filled(_rootMoves.length, -_inf);
+      final exact = List<bool>.filled(_rootMoves.length, false);
+      final ok = await _searchRootAsync(_completedDepth + 1, scores, exact);
+      if (!ok || !_finishIteration(scores, exact)) break;
+      await _breathe();
     }
     return _result();
+  }
+
+  /// How long an async search works before it lets the UI draw.
+  static const int _sliceMs = 8;
+
+  /// Subtrees shallower than this are quick enough to search in one go.
+  static const int _asyncDepth = 3;
+
+  final Stopwatch _slice = Stopwatch();
+
+  Future<void> _breathe() async {
+    if (_slice.elapsedMilliseconds < _sliceMs) return;
+    await Future<void>.delayed(Duration.zero);
+    _slice.reset();
   }
 
   /// Quiescence-only score of [p] (captures resolved, no quiet moves), from
@@ -270,13 +291,20 @@ class Searcher {
 
   /// Runs one more iteration. Returns true if another one is useful.
   bool _iterate() {
-    if (_rootMoves.isEmpty) return false;
-    final depth = _completedDepth + 1;
-    if (depth > _maxDepth) return false;
+    if (!_canIterate) return false;
     final scores = List<int>.filled(_rootMoves.length, -_inf);
     final exact = List<bool>.filled(_rootMoves.length, false);
-    final ok = _searchRoot(depth, scores, exact);
-    if (!ok) return false;
+    if (!_searchRoot(_completedDepth + 1, scores, exact)) return false;
+    return _finishIteration(scores, exact);
+  }
+
+  bool get _canIterate =>
+      _rootMoves.isNotEmpty && _completedDepth + 1 <= _maxDepth;
+
+  /// Takes over a completed iteration's scores. Returns true if another
+  /// iteration is useful.
+  bool _finishIteration(List<int> scores, List<bool> exact) {
+    final depth = _completedDepth + 1;
     // Sort root moves by score (stable: keeps previous order for ties).
     final idx = List<int>.generate(_rootMoves.length, (i) => i);
     idx.sort((a, b) {
@@ -328,6 +356,42 @@ class Searcher {
     return true;
   }
 
+  /// [_searchRoot], pausing for the UI. Keep the two in step.
+  Future<bool> _searchRootAsync(
+    int depth,
+    List<int> scores,
+    List<bool> exact,
+  ) async {
+    var alpha = -_inf;
+    const beta = _inf;
+    var bestMove = 0;
+    for (var i = 0; i < _rootMoves.length; i++) {
+      final m = _rootMoves[i];
+      _b.make(m);
+      int s;
+      if (_exactRoot || i == 0) {
+        s = -await _negamaxAsync(depth - 1, -_inf, _inf, 1, true);
+        exact[i] = true;
+      } else {
+        s = -await _negamaxAsync(depth - 1, -alpha - 1, -alpha, 1, true);
+        if (s > alpha && !_stop) {
+          s = -await _negamaxAsync(depth - 1, -beta, -alpha, 1, true);
+          exact[i] = true;
+        }
+      }
+      _b.unmake();
+      await _breathe();
+      if (_stop && _canStop) return false;
+      scores[i] = s;
+      if (s > alpha) {
+        alpha = s;
+        bestMove = m;
+      }
+    }
+    _storeTT(depth, alpha, _ttExact, bestMove, 0);
+    return true;
+  }
+
   void _checkLimits() {
     if (!_canStop) return;
     if (_nodes >= _nodeLimit) {
@@ -335,6 +399,61 @@ class Searcher {
     } else if (_timeLimitMs >= 0 && _sw.elapsedMilliseconds >= _timeLimitMs) {
       _stop = true;
     }
+  }
+
+  /// Fills this ply's move list with ordering scores; returns the count.
+  int _generateOrdered(int ply, int ttMove) {
+    final b = _b;
+    final moves = _moves[ply];
+    final order = _order[ply];
+    final n = b.generate(moves);
+    final sideIdx = b.side * 4096;
+    for (var i = 0; i < n; i++) {
+      final m = moves[i];
+      int o;
+      if (m == ttMove) {
+        o = 2000000;
+      } else {
+        final victim = b.sq[moveTo(m)].abs();
+        final flag = moveFlag(m);
+        if (victim != 0 || flag == flagEnPassant) {
+          final attacker = b.sq[moveFrom(m)].abs();
+          final v = victim == 0 ? kPawn : victim;
+          o = 1000000 + v * 16 - attacker;
+          if (attacker > v && attacker != kKing && b.see(m) < 0) {
+            o = -100000 + v * 16 - attacker;
+          }
+        } else if (movePromo(m) == kQueen) {
+          o = 900000;
+        } else if (m == _killer1[ply]) {
+          o = 800000;
+        } else if (m == _killer2[ply]) {
+          o = 790000;
+        } else {
+          o = _history[sideIdx + (m & 4095)];
+          if (o > 700000) o = 700000;
+        }
+      }
+      order[i] = o;
+    }
+    return n;
+  }
+
+  /// Selection sort step: swaps the best move left into place [i].
+  int _pickMove(int ply, int i, int n) {
+    final moves = _moves[ply];
+    final order = _order[ply];
+    var bi = i;
+    for (var j = i + 1; j < n; j++) {
+      if (order[j] > order[bi]) bi = j;
+    }
+    final m = moves[bi];
+    moves[bi] = moves[i];
+    moves[i] = m;
+    final om = order[bi];
+    order[bi] = order[i];
+    order[i] = om;
+    return m;
   }
 
   int _negamax(int depth, int alpha, int beta, int ply, bool allowNull) {
@@ -384,56 +503,14 @@ class Searcher {
       if (s >= beta) return isMateScore(s) ? beta : s;
     }
 
-    final moves = _moves[ply];
-    final order = _order[ply];
-    final n = b.generate(moves);
-    final sideIdx = b.side * 4096;
-    for (var i = 0; i < n; i++) {
-      final m = moves[i];
-      int o;
-      if (m == ttMove) {
-        o = 2000000;
-      } else {
-        final victim = b.sq[moveTo(m)].abs();
-        final flag = moveFlag(m);
-        if (victim != 0 || flag == flagEnPassant) {
-          final attacker = b.sq[moveFrom(m)].abs();
-          final v = victim == 0 ? kPawn : victim;
-          o = 1000000 + v * 16 - attacker;
-          if (attacker > v && attacker != kKing && b.see(m) < 0) {
-            o = -100000 + v * 16 - attacker;
-          }
-        } else if (movePromo(m) == kQueen) {
-          o = 900000;
-        } else if (m == _killer1[ply]) {
-          o = 800000;
-        } else if (m == _killer2[ply]) {
-          o = 790000;
-        } else {
-          o = _history[sideIdx + (m & 4095)];
-          if (o > 700000) o = 700000;
-        }
-      }
-      order[i] = o;
-    }
+    final n = _generateOrdered(ply, ttMove);
 
     final origAlpha = alpha;
     var best = -_inf;
     var bestMove = 0;
     var legal = 0;
     for (var i = 0; i < n; i++) {
-      // Selection sort step.
-      var bi = i;
-      for (var j = i + 1; j < n; j++) {
-        if (order[j] > order[bi]) bi = j;
-      }
-      final m = moves[bi];
-      moves[bi] = moves[i];
-      moves[i] = m;
-      final om = order[bi];
-      order[bi] = order[i];
-      order[i] = om;
-
+      final m = _pickMove(ply, i, n);
       final isCapture = b.sq[moveTo(m)] != 0 || moveFlag(m) == flagEnPassant;
       if (!b.make(m)) continue;
       legal++;
@@ -467,7 +544,125 @@ class Searcher {
                 _killer2[ply] = _killer1[ply];
                 _killer1[ply] = m;
               }
-              _history[sideIdx + (m & 4095)] += depth * depth;
+              _history[b.side * 4096 + (m & 4095)] += depth * depth;
+            }
+            break;
+          }
+        }
+      }
+    }
+
+    if (legal == 0) return inCheck ? -mateValue + ply : 0;
+
+    final flag = best >= beta
+        ? _ttLower
+        : (best > origAlpha ? _ttExact : _ttUpper);
+    _storeTT(depth, best, flag, bestMove, ply);
+    return best;
+  }
+
+  /// [_negamax], pausing for the UI between subtrees. It visits the same
+  /// nodes in the same order, so results match; keep the two in step.
+  Future<int> _negamaxAsync(
+    int depth,
+    int alpha,
+    int beta,
+    int ply,
+    bool allowNull,
+  ) async {
+    if (depth < _asyncDepth) {
+      final s = _negamax(depth, alpha, beta, ply, allowNull);
+      await _breathe();
+      return s;
+    }
+    _nodes++;
+    if ((_nodes & 1023) == 0) _checkLimits();
+    if (_stop && _canStop) return 0;
+
+    final b = _b;
+    if (b.halfmove >= 100 || b.isRepetition()) return 0;
+
+    // Mate distance pruning.
+    final matedHere = -mateValue + ply;
+    if (alpha < matedHere) alpha = matedHere;
+    if (beta > mateValue - ply - 1) beta = mateValue - ply - 1;
+    if (alpha >= beta) return alpha;
+
+    final inCheck = b.inCheck();
+    if (inCheck) depth++;
+    if (depth <= 0) return _quiesce(alpha, beta, ply);
+    if (ply >= maxSearchPly) return evaluate(b);
+
+    final pvNode = beta - alpha > 1;
+    final ttIdx = b.hash1 & _tt.mask;
+    var ttMove = 0;
+    if (_tt.flag[ttIdx] != 0 && _tt.lock[ttIdx] == b.hash2) {
+      ttMove = _tt.move[ttIdx];
+      if (!pvNode && _tt.depth[ttIdx] >= depth) {
+        final s = _fromTT(_tt.score[ttIdx], ply);
+        final f = _tt.flag[ttIdx];
+        if (f == _ttExact) return s;
+        if (f == _ttLower && s >= beta) return s;
+        if (f == _ttUpper && s <= alpha) return s;
+      }
+    }
+
+    // Null-move pruning (not in pawn endings, where zugzwang is common).
+    if (allowNull &&
+        !pvNode &&
+        !inCheck &&
+        depth >= 3 &&
+        b.hasPieces(b.side) &&
+        evaluate(b) >= beta) {
+      b.makeNull();
+      final s = -await _negamaxAsync(depth - 3, -beta, -beta + 1, ply + 1, false);
+      b.unmakeNull();
+      if (_stop && _canStop) return 0;
+      if (s >= beta) return isMateScore(s) ? beta : s;
+    }
+
+    final n = _generateOrdered(ply, ttMove);
+
+    final origAlpha = alpha;
+    var best = -_inf;
+    var bestMove = 0;
+    var legal = 0;
+    for (var i = 0; i < n; i++) {
+      final m = _pickMove(ply, i, n);
+      final isCapture = b.sq[moveTo(m)] != 0 || moveFlag(m) == flagEnPassant;
+      if (!b.make(m)) continue;
+      legal++;
+      final quiet = !isCapture && movePromo(m) == 0;
+      int s;
+      if (legal == 1) {
+        s = -await _negamaxAsync(depth - 1, -beta, -alpha, ply + 1, true);
+      } else {
+        var red = 0;
+        if (depth >= 3 && legal > 4 && quiet && !inCheck && !b.inCheck()) {
+          red = 1;
+        }
+        s = -await _negamaxAsync(depth - 1 - red, -alpha - 1, -alpha, ply + 1, true);
+        if (s > alpha && red > 0) {
+          s = -await _negamaxAsync(depth - 1, -alpha - 1, -alpha, ply + 1, true);
+        }
+        if (s > alpha && s < beta) {
+          s = -await _negamaxAsync(depth - 1, -beta, -alpha, ply + 1, true);
+        }
+      }
+      b.unmake();
+      if (_stop && _canStop) return 0;
+      if (s > best) {
+        best = s;
+        bestMove = m;
+        if (s > alpha) {
+          alpha = s;
+          if (s >= beta) {
+            if (quiet) {
+              if (_killer1[ply] != m) {
+                _killer2[ply] = _killer1[ply];
+                _killer1[ply] = m;
+              }
+              _history[b.side * 4096 + (m & 4095)] += depth * depth;
             }
             break;
           }

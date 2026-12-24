@@ -62,6 +62,7 @@ class ChessBoard extends StatefulWidget {
     this.marks = const {},
     this.arrows = const [],
     this.stars = const {},
+    this.targets = const {},
     this.showCoordinates = true,
     this.showLegalMoves = true,
     this.interactive = true,
@@ -84,6 +85,9 @@ class ChessBoard extends StatefulWidget {
   final Map<int, MarkKind> marks;
   final List<BoardArrow> arrows;
   final Set<int> stars;
+
+  /// Pieces to capture, drawn with crosshair corners.
+  final Set<int> targets;
   final bool showCoordinates;
   final bool showLegalMoves;
   final bool interactive;
@@ -334,6 +338,23 @@ class _ChessBoardState extends State<ChessBoard>
         ),
       ),
     ));
+
+    // Crosshair corners on the pieces to capture.
+    if (widget.targets.isNotEmpty && !widget.hidePieces) {
+      children.add(Positioned.fill(
+        child: IgnorePointer(
+          child: CustomPaint(
+            painter: _TargetPainter(
+              rects: [
+                for (final sq in widget.targets)
+                  if (w.contains(sq)) rectOf(sq),
+              ],
+              color: p.clay,
+            ),
+          ),
+        ),
+      ));
+    }
 
     // Legal move hints for the selected piece.
     final sel = _selected ?? _dragFrom;
@@ -593,6 +614,42 @@ class _StarPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_StarPainter old) => old.color != color;
+}
+
+class _TargetPainter extends CustomPainter {
+  _TargetPainter({required this.rects, required this.color});
+  final List<Rect> rects;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (final rect in rects) {
+      final r = rect.deflate(rect.width * 0.08);
+      final len = rect.width * 0.2;
+      final paint = Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = rect.width * 0.06;
+      for (final (corner, dx, dy) in [
+        (r.topLeft, len, len),
+        (r.topRight, -len, len),
+        (r.bottomLeft, len, -len),
+        (r.bottomRight, -len, -len),
+      ]) {
+        canvas.drawPath(
+            Path()
+              ..moveTo(corner.dx + dx, corner.dy)
+              ..lineTo(corner.dx, corner.dy)
+              ..lineTo(corner.dx, corner.dy + dy),
+            paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TargetPainter old) => true;
 }
 
 class _SquaresPainter extends CustomPainter {

@@ -10,6 +10,7 @@ import '../app/theme.dart';
 import '../board/chess_board.dart';
 import '../chess/position.dart';
 import '../progress/progress.dart';
+import '../ui/task_look.dart';
 import '../ui/widgets.dart';
 
 // Drill logic (plain functions, tested directly) ------------------------------
@@ -20,28 +21,36 @@ enum VisionDrill {
     'colour',
     'Square colour',
     'A square name appears. Is that square light or dark?',
-    Icons.contrast_rounded,
+    TaskKind.quiz,
+    'Light or dark?',
   ),
   nameSquare(
     'name',
     'Name the square',
     'A square lights up on a board with no letters or numbers. Pick its name.',
-    Icons.grid_on_rounded,
+    TaskKind.guess,
+    'Which square?',
   ),
   knightRoute(
     'knight',
     'Knight route',
     'How many knight moves does it take to reach the star?',
-    Icons.route_rounded,
+    TaskKind.collect,
+    'Moves to the star?',
   );
 
-  const VisionDrill(this.id, this.title, this.blurb, this.icon);
+  const VisionDrill(this.id, this.title, this.blurb, this.look, this.ask);
 
   /// Saved in progress; never change.
   final String id;
   final String title;
   final String blurb;
-  final IconData icon;
+
+  /// The drill's colour and icon, from its menu tile through to the drill.
+  final TaskKind look;
+
+  /// The question, short enough for the banner.
+  final String ask;
 }
 
 /// a1 is dark, h1 is light.
@@ -213,6 +222,7 @@ class VisionCard extends StatelessWidget {
       button: true,
       label: 'Board vision. One-minute drills to see the board faster.',
       excludeSemantics: true,
+      onTap: () => openVision(context),
       child: Panel(
         onTap: () => openVision(context),
         child: Row(
@@ -330,26 +340,30 @@ class _DrillTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final c = drill.look.color(p);
+    void open() => Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => VisionDrillScreen(drill: drill)));
     return Semantics(
       button: true,
+      onTap: open,
       label:
           '${drill.title}. ${drill.blurb} '
           '${best == null ? 'Not tried yet.' : 'Personal best $best.'}',
       excludeSemantics: true,
       child: Panel(
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => VisionDrillScreen(drill: drill)),
-        ),
+        onTap: open,
+        borderColor: c.withValues(alpha: 0.5),
         child: Row(
           children: [
             Container(
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: p.sky.withValues(alpha: 0.14),
+                color: c,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Icon(drill.icon, color: p.sky, size: 26),
+              child: Icon(drill.look.icon, color: p.surface, size: 26),
             ),
             const SizedBox(width: Gap.l),
             Expanded(
@@ -364,7 +378,7 @@ class _DrillTile extends StatelessWidget {
             ),
             const SizedBox(width: Gap.s),
             best == null
-                ? Pill('New', color: p.sky)
+                ? Pill('New', color: c)
                 : Pill('Best $best', color: p.moss, icon: Icons.star_rounded),
           ],
         ),
@@ -519,17 +533,15 @@ class _VisionDrillScreenState extends State<VisionDrillScreen>
   Widget _ready(BuildContext context) {
     final p = context.palette;
     final best = context.app.progress.visionBests[widget.drill.id];
+    final c = widget.drill.look.color(p);
     return _Centered(
       key: const ValueKey('ready'),
       children: [
         Container(
           width: 96,
           height: 96,
-          decoration: BoxDecoration(
-            color: p.sky.withValues(alpha: 0.14),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(widget.drill.icon, color: p.sky, size: 48),
+          decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+          child: Icon(widget.drill.look.icon, color: p.surface, size: 48),
         ),
         const SizedBox(height: Gap.xl),
         Text(
@@ -551,7 +563,7 @@ class _VisionDrillScreenState extends State<VisionDrillScreen>
             Pill(
               '${widget.seconds} seconds',
               icon: Icons.schedule_rounded,
-              color: p.sky,
+              color: c,
             ),
             if (best != null)
               Pill('Best $best', icon: Icons.star_rounded, color: p.moss),
@@ -574,6 +586,76 @@ class _VisionDrillScreenState extends State<VisionDrillScreen>
         const SingleActivator(LogicalKeyboardKey.keyD): () => _answer('Dark'),
       },
     };
+    // A phone on its side: the question beside the answers.
+    final screen = MediaQuery.sizeOf(context);
+    final flat = screen.height < 500 && screen.width > screen.height;
+    final banner = TaskBanner(widget.drill.look, label: widget.drill.ask);
+    final clock = AnimatedBuilder(
+      animation: _clock,
+      builder: (context, _) {
+        final left = (widget.seconds * (1 - _clock.value)).ceil();
+        final low = left <= 10;
+        return Column(
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Semantics(
+                  liveRegion: true,
+                  label: '$_score right',
+                  excludeSemantics: true,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      AnimatedSwitcher(
+                        duration: Motion.fast,
+                        transitionBuilder: (c, a) =>
+                            ScaleTransition(scale: a, child: c),
+                        child: Text(
+                          '$_score',
+                          key: ValueKey(_score),
+                          style: context.text.displaySmall,
+                        ),
+                      ),
+                      const SizedBox(width: Gap.xs),
+                      Text('right', style: context.text.bodySmall),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+                Semantics(
+                  label: '$left seconds left',
+                  excludeSemantics: true,
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.schedule_rounded,
+                        size: 18,
+                        color: low ? p.clay : p.inkFaint,
+                      ),
+                      const SizedBox(width: Gap.xs),
+                      Text(
+                        '$left s',
+                        style: context.text.titleMedium!.copyWith(
+                          color: low ? p.clay : p.inkSoft,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: Gap.s),
+            SoftProgress(
+              value: 1 - _clock.value,
+              height: 8,
+              color: low ? p.clay : widget.drill.look.color(p),
+            ),
+          ],
+        );
+      },
+    );
     return CallbackShortcuts(
       key: const ValueKey('running'),
       bindings: keys,
@@ -581,83 +663,42 @@ class _VisionDrillScreenState extends State<VisionDrillScreen>
         focusNode: _focus,
         autofocus: true,
         child: Readable(
-          maxWidth: 560,
+          maxWidth: flat ? 900 : 560,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.l),
-            child: Column(
-              children: [
-                AnimatedBuilder(
-                  animation: _clock,
-                  builder: (context, _) {
-                    final left = (widget.seconds * (1 - _clock.value)).ceil();
-                    final low = left <= 10;
-                    return Column(
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Semantics(
-                              liveRegion: true,
-                              label: '$_score right',
-                              excludeSemantics: true,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.baseline,
-                                textBaseline: TextBaseline.alphabetic,
-                                children: [
-                                  AnimatedSwitcher(
-                                    duration: Motion.fast,
-                                    transitionBuilder: (c, a) =>
-                                        ScaleTransition(scale: a, child: c),
-                                    child: Text(
-                                      '$_score',
-                                      key: ValueKey(_score),
-                                      style: context.text.displaySmall,
-                                    ),
-                                  ),
-                                  const SizedBox(width: Gap.xs),
-                                  Text('right', style: context.text.bodySmall),
-                                ],
-                              ),
+            child: flat
+                ? Row(
+                    children: [
+                      Expanded(child: _prompt(context, q)),
+                      const SizedBox(width: Gap.xl),
+                      Expanded(
+                        child: Center(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                clock,
+                                const SizedBox(height: Gap.m),
+                                banner,
+                                const SizedBox(height: Gap.l),
+                                _choices(context, q),
+                              ],
                             ),
-                            const Spacer(),
-                            Semantics(
-                              label: '$left seconds left',
-                              excludeSemantics: true,
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    Icons.schedule_rounded,
-                                    size: 18,
-                                    color: low ? p.amber : p.inkFaint,
-                                  ),
-                                  const SizedBox(width: Gap.xs),
-                                  Text(
-                                    '$left s',
-                                    style: context.text.titleMedium!.copyWith(
-                                      color: low ? p.amber : p.inkSoft,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                        const SizedBox(height: Gap.s),
-                        SoftProgress(
-                          value: 1 - _clock.value,
-                          height: 8,
-                          color: low ? p.amber : p.sky,
-                        ),
-                      ],
-                    );
-                  },
-                ),
-                const SizedBox(height: Gap.l),
-                Expanded(child: _prompt(context, q)),
-                const SizedBox(height: Gap.l),
-                _choices(context, q),
-              ],
-            ),
+                      ),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      clock,
+                      const SizedBox(height: Gap.m),
+                      banner,
+                      const SizedBox(height: Gap.m),
+                      Expanded(child: _prompt(context, q)),
+                      const SizedBox(height: Gap.l),
+                      _choices(context, q),
+                    ],
+                  ),
           ),
         ),
       ),
@@ -718,35 +759,43 @@ class _VisionDrillScreenState extends State<VisionDrillScreen>
       return Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          AnimatedContainer(
-            duration: Motion.medium,
-            curve: Motion.curve,
-            width: 200,
-            height: 200,
-            decoration: BoxDecoration(
-              color: shown ? (light ? p.boardLight : p.boardDark) : p.surface,
-              borderRadius: BorderRadius.circular(Radii.l),
-              border: Border.all(color: p.line, width: 1.5),
-            ),
-            alignment: Alignment.center,
-            child: AnimatedSwitcher(
-              duration: Motion.fast,
-              child: Text(
-                squareName(q.square),
-                key: ValueKey('${q.square}-$_answered'),
-                semanticsLabel: 'Square ${squareName(q.square)}',
-                style: context.text.displayLarge!.copyWith(
-                  fontSize: 72,
-                  color: !shown
-                      ? p.ink
-                      : (light ? p.boardCoordLight : p.boardCoordDark),
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: AnimatedContainer(
+                duration: Motion.medium,
+                curve: Motion.curve,
+                width: 200,
+                height: 200,
+                decoration: BoxDecoration(
+                  color: shown
+                      ? (light ? p.boardLight : p.boardDark)
+                      : p.surface,
+                  borderRadius: BorderRadius.circular(Radii.l),
+                  border: Border.all(
+                    color: widget.drill.look.color(p),
+                    width: TaskFrame.width,
+                  ),
+                ),
+                alignment: Alignment.center,
+                child: AnimatedSwitcher(
+                  duration: Motion.fast,
+                  child: Text(
+                    squareName(q.square),
+                    key: ValueKey('${q.square}-$_answered'),
+                    semanticsLabel: 'Square ${squareName(q.square)}',
+                    style: context.text.displayLarge!.copyWith(
+                      fontSize: 72,
+                      color: !shown
+                          ? p.ink
+                          : (light ? p.boardCoordLight : p.boardCoordDark),
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
           const SizedBox(height: Gap.l),
-          Text('Light or dark?', style: context.text.titleMedium),
-          const SizedBox(height: Gap.s),
           feedbackLine,
         ],
       );
@@ -766,14 +815,6 @@ class _VisionDrillScreenState extends State<VisionDrillScreen>
     };
     return Column(
       children: [
-        Text(
-          knight
-              ? 'Knight to the star: how many moves?'
-              : 'Which square is this?',
-          style: context.text.titleMedium,
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: Gap.m),
         Expanded(
           child: LayoutBuilder(
             builder: (context, c) {
@@ -787,23 +828,30 @@ class _VisionDrillScreenState extends State<VisionDrillScreen>
                         ? 'Knight on ${squareName(q.square)}, star on ${squareName(q.target!)}'
                         : 'A highlighted square',
                     excludeSemantics: true,
-                    child: ChessBoard(
-                      position: knight
-                          ? _boardWith(q.square, 'N')
-                          : Position.initial(),
-                      hidePieces: !knight,
-                      interactive: false,
-                      animateLastMove: false,
-                      showLegalMoves: false,
-                      showCoordinates: knight
-                          ? context.app.progress.settings.coordinates
-                          : picked != null && !right,
-                      marks: marks,
-                      stars: knight ? {q.target!} : const {},
-                      arrows: [
-                        for (var i = 0; i + 1 < path.length; i++)
-                          BoardArrow(path[i], path[i + 1], kind: MarkKind.good),
-                      ],
+                    child: TaskFrame(
+                      widget.drill.look,
+                      child: ChessBoard(
+                        position: knight
+                            ? _boardWith(q.square, 'N')
+                            : Position.initial(),
+                        hidePieces: !knight,
+                        interactive: false,
+                        animateLastMove: false,
+                        showLegalMoves: false,
+                        showCoordinates: knight
+                            ? context.app.progress.settings.coordinates
+                            : picked != null && !right,
+                        marks: marks,
+                        stars: knight ? {q.target!} : const {},
+                        arrows: [
+                          for (var i = 0; i + 1 < path.length; i++)
+                            BoardArrow(
+                              path[i],
+                              path[i + 1],
+                              kind: MarkKind.good,
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -1002,6 +1050,7 @@ class _ChoiceButton extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
+      onTap: state == _ChoiceState.idle ? onTap : null,
       child: AnimatedOpacity(
         duration: Motion.fast,
         opacity: state == _ChoiceState.faded ? 0.5 : 1,

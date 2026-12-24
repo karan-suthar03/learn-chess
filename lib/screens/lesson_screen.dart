@@ -14,6 +14,7 @@ import '../lessons/model.dart';
 import '../lessons/rules.dart';
 import '../lessons/session.dart';
 import '../ui/lesson_tools.dart';
+import '../ui/task_look.dart';
 import '../ui/widgets.dart';
 
 /// Runs a sequence of exercises: a lesson, a review warm-up, or both.
@@ -24,6 +25,7 @@ class LessonScreen extends StatefulWidget {
     required this.items,
     this.lesson,
     this.alternatives = const {},
+    this.newDefender = DefenderBot.new,
   });
 
   final String title;
@@ -33,6 +35,9 @@ class LessonScreen extends StatefulWidget {
   /// Other exercises per pattern, used to re-ask an idea the learner needed
   /// the answer for (a fresh position with the same idea).
   final Map<String, List<Exercise>> alternatives;
+
+  /// Makes the computer opponent for playouts.
+  final DefenderBot Function() newDefender;
 
   @override
   State<LessonScreen> createState() => _LessonScreenState();
@@ -74,7 +79,10 @@ class _LessonScreenState extends State<LessonScreen> {
   int? _drillStars;
   Timer? _hintTimer;
   bool _hintReady = false;
-  final DefenderBot _defender = DefenderBot();
+  late DefenderBot _defender = widget.newDefender();
+
+  /// Playout: the computer is choosing its reply.
+  bool _replying = false;
 
   // Lesson tools ---------------------------------------------------------------
   /// Changes with every exercise setup, so late async work can tell that the
@@ -138,6 +146,11 @@ class _LessonScreenState extends State<LessonScreen> {
   void _setup({bool again = false}) {
     final e = _ex;
     _token++;
+    if (_replying) {
+      // The old search may still be running; don't share it.
+      _defender = widget.newDefender();
+      _replying = false;
+    }
     final qfen = e.questionFen;
     _pos = Position.fromFen(qfen ?? '8/8/8/8/8/8/8/8 w - - 0 1');
     _lastMove = null;
@@ -494,15 +507,30 @@ class _LessonScreenState extends State<LessonScreen> {
               : 'That took more than ${e.maxMoves} moves. Try a more direct plan.');
       return;
     }
-    setState(() => _phase = _Phase.waiting);
-    await Future<void>.delayed(const Duration(milliseconds: 350));
-    final reply = await _defender.chooseMove(
-      _pos,
-      history: hold
-          ? _playoutHistory.sublist(0, _playoutHistory.length - 1)
-          : null,
-    );
-    if (!mounted) return;
+    setState(() {
+      _phase = _Phase.waiting;
+      _replying = true;
+    });
+    final token = _token;
+    // Long enough to see whose turn it is.
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    if (!mounted || token != _token) return;
+    Move reply;
+    try {
+      reply = await _defender.chooseMove(
+        _pos,
+        history: hold
+            ? _playoutHistory.sublist(0, _playoutHistory.length - 1)
+            : null,
+      );
+    } catch (error, stack) {
+      // Any legal move keeps the exercise going.
+      debugPrint('Playout reply failed: $error\n$stack');
+      reply = before.play(m).legalMoves().first;
+    }
+    // Started over or moved on in the meantime: this reply is stale.
+    if (!mounted || token != _token) return;
+    _replying = false;
     _playRealMove(reply);
     if (hold) {
       _playoutHistory.add(_pos);
@@ -964,6 +992,114 @@ class _LessonScreenState extends State<LessonScreen> {
     );
   }
 
+  // Task look ------------------------------------------------------------------
+
+  static bool _says(String text, String words) =>
+      RegExp('\\b($words)\\b', caseSensitive: false).hasMatch(text);
+
+  /// The number of squares to tap, when the prompt already gives it away.
+  int? get _statedTapTotal {
+    const words = {
+      2: 'both|two',
+      3: 'three',
+      4: 'four',
+      5: 'five',
+      6: 'six',
+      7: 'seven',
+      8: 'eight',
+    };
+    final n = _ex.squares.length;
+    final w = words[n];
+    return w != null && _says(_ex.prompt, w) ? n : null;
+  }
+
+  /// [TaskKind.of], but "tap the piece" is one tap even when the data lists
+  /// every square.
+  TaskKind get _task {
+    final kind = TaskKind.of(_ex);
+    if (kind == TaskKind.tapAll &&
+        _statedTapTotal == null &&
+        !_says(_ex.prompt, 'every|all')) {
+      return TaskKind.tap;
+    }
+    return kind;
+  }
+
+  /// The page background: paper with a hint of the task's colour.
+  Color _tint(Palette p) => _ex.isTask
+      ? Color.alphaBlend(_task.color(p).withValues(alpha: 0.05), p.paper)
+      : p.paper;
+
+  /// Pieces a capture drill still asks for.
+  Set<int> _enemies(Position pos) => {
+        for (var sq = 0; sq < 64; sq++)
+          if (pos.pieceAt(sq) case final pc?
+              when pc.side != _learner && pc.type != PieceType.king)
+            sq,
+      };
+
+  Widget _banner() {
+    final kind = _task;
+    if (!_replying) {
+      return TaskBanner(kind, trailing: _bannerTrailing(kind));
+    }
+    return Semantics(
+      liveRegion: true,
+      child: TaskBanner(
+        kind,
+        label: 'Computer thinking',
+        trailing: SizedBox.square(
+          dimension: 22,
+          child: CircularProgressIndicator(
+              strokeWidth: 3, color: kind.color(context.palette)),
+        ),
+      ),
+    );
+  }
+
+  Widget? _bannerTrailing(TaskKind kind) {
+    final e = _ex;
+    final p = context.palette;
+    final Widget? status;
+    switch (e.type) {
+      case ExerciseType.collect:
+        final total = e.stars.toSet().length;
+        status =
+            TaskCount(kind, done: total - _starsLeft.length, total: total);
+      case ExerciseType.capture:
+        final total = _enemies(Position.fromFen(e.fen!)).length;
+        status = TaskCount(kind,
+            done: total - _enemies(_pos).length, total: total);
+      case ExerciseType.tapSquare when kind == TaskKind.tapAll:
+        final total = _statedTapTotal;
+        status = total != null
+            ? TaskCount(kind, done: _tapped.length, total: total)
+            // The total would be a hint here, so only count what is found.
+            : Text('${_tapped.length} found',
+                style: context.text.titleSmall!.copyWith(color: kind.color(p)));
+      case ExerciseType.findMove:
+      case ExerciseType.guessMove:
+      case ExerciseType.playout:
+        status = SideToMove(_learner);
+      default:
+        status = null;
+    }
+    if (e.blind == null) return status;
+    final hidden = _piecesHidden;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (status != null) ...[status, const SizedBox(width: Gap.s)],
+        Icon(
+          hidden ? Icons.visibility_off_rounded : Icons.visibility_rounded,
+          color: kind.color(p),
+          size: 22,
+          semanticLabel: hidden ? 'Pieces hidden' : 'Pieces visible',
+        ),
+      ],
+    );
+  }
+
   // Build ----------------------------------------------------------------------
 
   String _name(Position p, int sq) {
@@ -1005,7 +1141,7 @@ class _LessonScreenState extends State<LessonScreen> {
         if (await _confirmExit() && context.mounted) Navigator.of(context).pop();
       },
       child: Scaffold(
-        backgroundColor: p.paper,
+        backgroundColor: _tint(p),
         body: SafeArea(
           child: Column(
             children: [
@@ -1059,6 +1195,8 @@ class _LessonScreenState extends State<LessonScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _banner(),
+        const SizedBox(height: Gap.s),
         if (label != null) ...[
           Pill(label, color: context.palette.sky, icon: Icons.replay_rounded),
           const SizedBox(height: Gap.s),
@@ -1123,8 +1261,8 @@ class _LessonScreenState extends State<LessonScreen> {
     final tapMode = e.type == ExerciseType.tapSquare;
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: maxSize, maxHeight: maxSize),
-      child: AspectRatio(
-        aspectRatio: window.files / window.ranks,
+      child: TaskFrame(
+        _task,
         child: ChessBoard(
           position: _shownPos,
           orientation: _orientation,
@@ -1135,6 +1273,7 @@ class _LessonScreenState extends State<LessonScreen> {
           marks: _marks,
           arrows: _arrows,
           stars: _starsLeft,
+          targets: e.type == ExerciseType.capture ? _enemies(_pos) : const {},
           showCoordinates:
               s.coordinates || e.id.startsWith('u01') || e.blind != null,
           showLegalMoves: s.legalMoves && e.blind == null,
@@ -1156,12 +1295,12 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget _narrowLayout(BoxConstraints c) {
     final board = _board(math.min(c.maxWidth - 2 * Gap.l, c.maxHeight * 0.66));
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(Gap.l, Gap.l, Gap.l, Gap.l),
+      padding: const EdgeInsets.fromLTRB(Gap.l, Gap.m, Gap.l, Gap.l),
       child: Readable(
         child: Column(
           children: [
             _header(),
-            const SizedBox(height: Gap.l),
+            const SizedBox(height: Gap.m),
             if (board != null) Center(child: board),
             if (_ex.type == ExerciseType.collect && _ex.par != null) ...[
               const SizedBox(height: Gap.m),
@@ -1216,7 +1355,7 @@ class _LessonScreenState extends State<LessonScreen> {
     final p = context.palette;
     final e = _ex;
     Widget content;
-    Color bg = p.paper;
+    Color bg = _tint(p);
     if (_phase == _Phase.review) {
       bg = switch (_reviewCredit) {
         GuessCredit.full => p.mossSoft,
@@ -1330,16 +1469,20 @@ class _LessonScreenState extends State<LessonScreen> {
         ],
       );
     } else {
-      content = Row(
+      // Wraps rather than overflows on narrow phones.
+      content = Wrap(
+        alignment: WrapAlignment.spaceBetween,
         children: [
-          _hintButton(),
-          if (_canPeek) _peekButton(),
-          const Spacer(),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [_hintButton(), if (_canPeek) _peekButton()],
+          ),
           if (e.type == ExerciseType.collect ||
               e.type == ExerciseType.capture ||
               e.type == ExerciseType.playout)
             TextButton.icon(
-              onPressed: _phase == _Phase.playing ? _retry : null,
+              onPressed:
+                  _phase == _Phase.playing || _replying ? _retry : null,
               icon: const Icon(Icons.restart_alt_rounded),
               label: const Text('Start over'),
             ),
@@ -1354,8 +1497,10 @@ class _LessonScreenState extends State<LessonScreen> {
         color: bg,
         border: Border(top: BorderSide(color: p.line)),
       ),
-      padding: const EdgeInsets.fromLTRB(Gap.xl, Gap.l, Gap.xl, Gap.xl),
-      child: Readable(child: content),
+      padding: const EdgeInsets.fromLTRB(Gap.l, Gap.l, Gap.l, Gap.xl),
+      child: Readable(
+        child: SizedBox(width: double.infinity, child: content),
+      ),
     );
   }
 

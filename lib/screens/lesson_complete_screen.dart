@@ -51,59 +51,68 @@ class LessonCompleteScreen extends StatelessWidget {
             padding: const EdgeInsets.all(Gap.xl),
             child: Column(
               children: [
-                const Spacer(),
-                TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0.5, end: 1),
-                  duration: const Duration(milliseconds: 700),
-                  curve: Curves.elasticOut,
-                  builder: (_, s, child) =>
-                      Transform.scale(scale: s, child: child),
-                  child: const CoachAvatar(size: 96, mood: CoachMood.happy),
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          TweenAnimationBuilder<double>(
+                            tween: Tween(begin: 0.5, end: 1),
+                            duration: const Duration(milliseconds: 700),
+                            curve: Curves.elasticOut,
+                            builder: (_, s, child) =>
+                                Transform.scale(scale: s, child: child),
+                            child: const CoachAvatar(size: 96, mood: CoachMood.happy),
+                          ),
+                          const SizedBox(height: Gap.xl),
+                          Text(headline,
+                              style: context.text.displaySmall,
+                              textAlign: TextAlign.center),
+                          const SizedBox(height: Gap.s),
+                          Text(title,
+                              style: context.text.titleSmall,
+                              textAlign: TextAlign.center),
+                          const SizedBox(height: Gap.l),
+                          Stars(result.stars, size: 40),
+                          const SizedBox(height: Gap.l),
+                          Text(sub,
+                              style: context.text.bodyLarge!.copyWith(color: p.inkSoft),
+                              textAlign: TextAlign.center),
+                          const SizedBox(height: Gap.xl),
+                          Row(
+                            children: [
+                              Expanded(
+                                  child: _Stat(
+                                      label: 'First try',
+                                      value: '$accuracy%',
+                                      color: p.moss)),
+                              const SizedBox(width: Gap.m),
+                              Expanded(
+                                  child: _Stat(
+                                      label: 'Time',
+                                      value: minutes < 1
+                                          ? '<1 min'
+                                          : '${minutes.round()} min',
+                                      color: p.sky)),
+                              const SizedBox(width: Gap.m),
+                              Expanded(
+                                  child: _Stat(
+                                      label: 'Ideas saved',
+                                      value: '$patterns',
+                                      color: p.amber)),
+                            ],
+                          ),
+                          if (streak > streakBefore && streak > 1) ...[
+                            const SizedBox(height: Gap.l),
+                            Pill('$streak days in a row',
+                                color: p.amber, icon: Icons.local_fire_department_rounded),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-                const SizedBox(height: Gap.xl),
-                Text(headline,
-                    style: context.text.displaySmall,
-                    textAlign: TextAlign.center),
-                const SizedBox(height: Gap.s),
-                Text(title,
-                    style: context.text.titleSmall,
-                    textAlign: TextAlign.center),
-                const SizedBox(height: Gap.l),
-                Stars(result.stars, size: 40),
-                const SizedBox(height: Gap.l),
-                Text(sub,
-                    style: context.text.bodyLarge!.copyWith(color: p.inkSoft),
-                    textAlign: TextAlign.center),
-                const SizedBox(height: Gap.xl),
-                Row(
-                  children: [
-                    Expanded(
-                        child: _Stat(
-                            label: 'First try',
-                            value: '$accuracy%',
-                            color: p.moss)),
-                    const SizedBox(width: Gap.m),
-                    Expanded(
-                        child: _Stat(
-                            label: 'Time',
-                            value: minutes < 1
-                                ? '<1 min'
-                                : '${minutes.round()} min',
-                            color: p.sky)),
-                    const SizedBox(width: Gap.m),
-                    Expanded(
-                        child: _Stat(
-                            label: 'Ideas saved',
-                            value: '$patterns',
-                            color: p.amber)),
-                  ],
-                ),
-                if (streak > streakBefore && streak > 1) ...[
-                  const SizedBox(height: Gap.l),
-                  Pill('$streak days in a row',
-                      color: p.amber, icon: Icons.local_fire_department_rounded),
-                ],
-                const Spacer(),
+                const SizedBox(height: Gap.m),
                 Text(
                   'Saved ideas come back for a quick review just before you\'d forget them.',
                   style: context.text.bodySmall,

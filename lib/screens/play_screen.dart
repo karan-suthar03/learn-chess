@@ -225,12 +225,14 @@ Future<void> _showLater(BuildContext context, Opponent o) async {
   final me = context.app.progress.gameRating.rating.round();
   final play = await showModalBottomSheet<bool>(
     context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
     showDragHandle: true,
     backgroundColor: context.palette.surface,
     builder: (ctx) => SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(Gap.xl, 0, Gap.xl, Gap.xl),
-        child: Readable(
+        child: _SheetWidth(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -320,12 +322,14 @@ class _GameTile extends StatelessWidget {
 Future<void> startGame(BuildContext context, Opponent o) async {
   final side = await showModalBottomSheet<Side>(
     context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
     showDragHandle: true,
     backgroundColor: context.palette.surface,
     builder: (ctx) => SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(Gap.xl, 0, Gap.xl, Gap.xl),
-        child: Readable(
+        child: _SheetWidth(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -371,9 +375,17 @@ Future<void> startGame(BuildContext context, Opponent o) async {
 }
 
 class GameScreen extends StatefulWidget {
-  const GameScreen({super.key, required this.opponent, required this.learner});
+  const GameScreen({
+    super.key,
+    required this.opponent,
+    required this.learner,
+    this.makeBot,
+  });
   final Opponent opponent;
   final Side learner;
+
+  /// The computer player; by default one that fits the opponent's rating.
+  final Bot Function()? makeBot;
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -382,7 +394,17 @@ class GameScreen extends StatefulWidget {
 class _GameScreenState extends State<GameScreen> {
   final List<Position> _history = [Position.initial()];
   final List<Move> _moves = [];
-  late final Bot _bot = botForRating(widget.opponent.rating);
+  late Bot _bot = _newBot();
+  Bot _newBot() =>
+      widget.makeBot?.call() ?? botForRating(widget.opponent.rating);
+
+  /// Changes when the computer's turn is called off, so its late answer is
+  /// ignored.
+  int _turnToken = 0;
+
+  /// The learner's move, on the board but still being checked by the coach.
+  Move? _trying;
+  bool _animate = true;
   final ActiveClock _clock = ActiveClock()..start();
   bool _thinking = false;
   bool _over = false;
@@ -415,8 +437,22 @@ class _GameScreenState extends State<GameScreen> {
   bool get _coachOn => context.app.progress.settings.coach;
 
   Future<void> _onMove(Move m) async {
-    if (_over || _thinking || _pos.turn != widget.learner) return;
+    if (_over ||
+        _thinking ||
+        _trying != null ||
+        _pos.turn != widget.learner) {
+      return;
+    }
     final before = _pos;
+    final since = Stopwatch()..start();
+    // Let the piece land first: the coach's check can take a moment.
+    _moveSound(m);
+    setState(() {
+      _trying = m;
+      _animate = true;
+    });
+    await Future<void>.delayed(Motion.medium);
+    if (!mounted || _over) return;
     final warnings = coach.checkMove(before, m)
         .where((w) =>
             w.kind == coach.CoachWarningKind.allowsMate ||
@@ -441,6 +477,8 @@ class _GameScreenState extends State<GameScreen> {
       });
       if (!play) {
         setState(() {
+          _trying = null;
+          _animate = false; // The piece goes back; nothing else moves.
           _mood = CoachMood.calm;
           _coachLine = 'Good call. Look around: what is safe here?';
         });
@@ -450,7 +488,7 @@ class _GameScreenState extends State<GameScreen> {
     if (warnings.any((w) => w.kind != coach.CoachWarningKind.allowsMate)) {
       _dropped++;
     }
-    _play(m);
+    _play(m, sound: false);
     final praise = coach.praise(before, m);
     setState(() {
       if (praise != null) {
@@ -460,20 +498,22 @@ class _GameScreenState extends State<GameScreen> {
         _mood = CoachMood.calm;
       }
     });
-    if (!_checkEnd()) await _botMove();
+    if (!_checkEnd()) await _botMove(since);
   }
 
   Future<bool> _askSure(String message) async {
     final p = context.palette;
     final r = await showModalBottomSheet<bool>(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: p.surface,
       barrierColor: Colors.black.withValues(alpha: 0.15),
       isDismissible: false,
       builder: (ctx) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(Gap.xl),
-          child: Readable(
+          child: _SheetWidth(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -507,33 +547,63 @@ class _GameScreenState extends State<GameScreen> {
     return r ?? false;
   }
 
-  void _play(Move m) {
-    final capture = _pos.isCapture(m);
-    final castle = _pos.isCastling(m);
+  void _moveSound(Move m) => context.app.sounds.playForMove(
+      capture: _pos.isCapture(m),
+      check: _pos.play(m).inCheck(),
+      castle: _pos.isCastling(m));
+
+  void _play(Move m, {bool sound = true}) {
+    if (sound) _moveSound(m);
     final next = _pos.play(m);
-    context.app.sounds
-        .playForMove(capture: capture, check: next.inCheck(), castle: castle);
     setState(() {
+      _trying = null;
+      _animate = true;
       _history.add(next);
       _moves.add(m);
     });
   }
 
-  Future<void> _botMove() async {
+  /// At least this long from the learner's move to the reply, so it doesn't
+  /// feel instant. Long thinks get nothing added.
+  static const _shortestTurn = Duration(milliseconds: 500);
+
+  /// Calls off the computer's turn, if it is thinking.
+  void _stopBot() {
+    _turnToken++;
+    if (!_thinking) return;
+    _thinking = false;
+    _bot = _newBot(); // The old one may still be busy with its search.
+  }
+
+  Future<void> _botMove([Stopwatch? since]) async {
     if (_over) return;
+    final clock = since ?? (Stopwatch()..start());
+    final token = ++_turnToken;
+    bool calledOff() => !mounted || token != _turnToken;
     setState(() => _thinking = true);
-    final started = DateTime.now();
+    // Draw the learner's move and the thinking strip before any hard work.
+    await WidgetsBinding.instance.endOfFrame;
+    if (calledOff()) return;
     final bot = _bot;
     if (bot is ClubBot) {
       // Earlier positions, so the bot sees repetitions as draws.
       bot.history = _history.sublist(0, _history.length - 1);
     }
-    final m = await bot.chooseMove(_pos);
-    // A natural pause, so the reply doesn't feel instant.
-    final elapsed = DateTime.now().difference(started);
-    final pause = Duration(milliseconds: 450 + math.Random().nextInt(500));
-    if (elapsed < pause) await Future<void>.delayed(pause - elapsed);
-    if (!mounted || _over) return;
+    final legal = _pos.legalMoves();
+    Move? m;
+    try {
+      m = await bot.chooseMove(_pos);
+    } catch (e) {
+      debugPrint('Bot failed: $e');
+    }
+    if (calledOff()) return;
+    if (m == null || !_pos.isLegal(m)) {
+      // Never leave the game stuck: any legal move will do.
+      m = legal[math.Random().nextInt(legal.length)];
+    }
+    final left = _shortestTurn - clock.elapsed;
+    if (left > Duration.zero) await Future<void>.delayed(left);
+    if (calledOff()) return;
     _play(m);
     setState(() => _thinking = false);
     _checkEnd();
@@ -567,6 +637,8 @@ class _GameScreenState extends State<GameScreen> {
 
   Future<void> _endGame(double result, String status) async {
     setState(() {
+      _stopBot();
+      _trying = null;
       _over = true;
       _result = result;
       _status = status;
@@ -605,19 +677,21 @@ class _GameScreenState extends State<GameScreen> {
     await progress.save();
     if (!mounted) return;
     await Future<void>.delayed(const Duration(milliseconds: 600));
-    if (mounted) _showEnd();
+    if (mounted && _over) _showEnd();
   }
 
   void _showEnd() {
     final p = context.palette;
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: p.surface,
       showDragHandle: true,
       builder: (ctx) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(Gap.xl, 0, Gap.xl, Gap.xl),
-          child: Readable(
+          child: _SheetWidth(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -673,9 +747,17 @@ class _GameScreenState extends State<GameScreen> {
     ));
   }
 
+  /// Needs a move of the learner's to undo: as Black, taking back only the
+  /// computer's first move would leave nobody to play.
+  bool get _canTakeBack =>
+      _trying == null &&
+      _moves.length > (_pos.turn == widget.learner ? 1 : 0);
+
   void _takeBack() {
-    if (_thinking || _moves.isEmpty) return;
+    if (!_canTakeBack) return;
     setState(() {
+      _stopBot();
+      _animate = false;
       // Undo the bot's reply and the learner's move.
       var n = _pos.turn == widget.learner ? 2 : 1;
       while (n-- > 0 && _moves.isNotEmpty) {
@@ -707,7 +789,7 @@ class _GameScreenState extends State<GameScreen> {
         ],
       ),
     );
-    if (ok == true && mounted) _endGame(0, 'You resigned.');
+    if (ok == true && mounted && !_over) _endGame(0, 'You resigned.');
   }
 
   @override
@@ -715,15 +797,32 @@ class _GameScreenState extends State<GameScreen> {
     final p = context.palette;
     final settings = context.app.progress.settings;
     final board = ChessBoard(
-      position: _pos,
+      position: _trying == null ? _pos : _pos.play(_trying!),
       orientation: widget.learner,
-      lastMove: _last,
+      lastMove: _trying ?? _last,
+      animateLastMove: _animate,
       onMove: _onMove,
-      interactive: !_over && !_thinking && _pos.turn == widget.learner,
+      interactive: !_over &&
+          !_thinking &&
+          _trying == null &&
+          _pos.turn == widget.learner,
       marks: _marks,
       arrows: _arrows,
       showCoordinates: settings.coordinates,
       showLegalMoves: settings.legalMoves,
+    );
+    final turn = _TurnStrip(
+      side: _pos.turn,
+      state: _over
+          ? _Turn.over
+          : _pos.turn == widget.learner
+              ? _Turn.yours
+              : _Turn.thinking,
+      text: _over
+          ? _status
+          : _pos.turn == widget.learner
+              ? 'Your turn'
+              : '${widget.opponent.name} is thinking',
     );
     final sanMoves = <String>[];
     for (var i = 0; i < _moves.length; i++) {
@@ -736,7 +835,7 @@ class _GameScreenState extends State<GameScreen> {
         CoachSays(_coachLine, mood: _mood),
         const SizedBox(height: Gap.m),
         SizedBox(
-          height: 32,
+          height: math.max(32, MediaQuery.textScalerOf(context).scale(20) + 8),
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             reverse: true,
@@ -756,11 +855,12 @@ class _GameScreenState extends State<GameScreen> {
         ),
       ],
     );
-    final controls = Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    // Wraps on narrow screens and with large text.
+    final controls = Wrap(
+      alignment: WrapAlignment.spaceEvenly,
       children: [
         TextButton.icon(
-          onPressed: _moves.isEmpty || _thinking ? null : _takeBack,
+          onPressed: _canTakeBack ? _takeBack : null,
           icon: const Icon(Icons.undo_rounded),
           label: const Text('Take back'),
         ),
@@ -796,12 +896,11 @@ class _GameScreenState extends State<GameScreen> {
           children: [
             PieceIcon(Piece(Side.black, widget.opponent.piece), size: 28),
             const SizedBox(width: Gap.s),
-            Text(widget.opponent.name, style: context.text.titleLarge),
-            const SizedBox(width: Gap.s),
-            if (_thinking)
-              Text('is thinking…', style: context.text.bodySmall)
-            else if (_over)
-              Text(_status, style: context.text.bodySmall),
+            Flexible(
+              child: Text(widget.opponent.name,
+                  style: context.text.titleLarge,
+                  overflow: TextOverflow.ellipsis),
+            ),
           ],
         ),
       ),
@@ -827,7 +926,13 @@ class _GameScreenState extends State<GameScreen> {
                     flex: 4,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: [info, const SizedBox(height: Gap.xl), controls],
+                      children: [
+                        turn,
+                        const SizedBox(height: Gap.l),
+                        info,
+                        const SizedBox(height: Gap.xl),
+                        controls,
+                      ],
                     ),
                   ),
                 ],
@@ -838,15 +943,147 @@ class _GameScreenState extends State<GameScreen> {
           return ListView(
             padding: const EdgeInsets.all(Gap.l),
             children: [
-              Readable(child: info),
-              const SizedBox(height: Gap.l),
+              // The board stays put; the coach's changing text goes below.
+              Center(child: SizedBox(width: size, child: turn)),
+              const SizedBox(height: Gap.s),
               Center(child: SizedBox(width: size, child: board)),
-              const SizedBox(height: Gap.m),
-              Readable(child: controls),
+              const SizedBox(height: Gap.s),
+              Readable(
+                child: SizedBox(width: double.infinity, child: controls),
+              ),
+              const SizedBox(height: Gap.s),
+              Readable(child: info),
             ],
           );
         }),
       ),
     );
   }
+}
+
+enum _Turn { yours, thinking, over }
+
+/// Whose turn it is, next to the board: filled when it is the learner's,
+/// with moving dots while the computer thinks. Always the same height.
+class _TurnStrip extends StatelessWidget {
+  const _TurnStrip({required this.side, required this.state, required this.text});
+  final Side side;
+  final _Turn state;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final yours = state == _Turn.yours;
+    return Semantics(
+      liveRegion: true,
+      child: AnimatedContainer(
+        duration: Motion.medium,
+        height: math.max(44, MediaQuery.textScalerOf(context).scale(34) + 10),
+        padding: const EdgeInsets.symmetric(horizontal: Gap.m),
+        decoration: BoxDecoration(
+          color: yours ? p.moss : p.surface,
+          borderRadius: BorderRadius.circular(Radii.s),
+          border: Border.all(color: yours ? p.moss : p.line, width: 1.5),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 18,
+              height: 18,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: side == Side.white ? Colors.white : const Color(0xFF2A2823),
+                border: Border.all(color: p.inkFaint, width: 1.5),
+              ),
+            ),
+            const SizedBox(width: Gap.s + 2),
+            Flexible(
+              child: Text(text,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.titleMedium!.copyWith(
+                      color: yours ? p.surface : p.ink,
+                      fontSize: state == _Turn.over ? 14 : null,
+                      height: 1.2)),
+            ),
+            if (state == _Turn.thinking) ...[
+              const SizedBox(width: Gap.s),
+              const ThinkingDots(),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Three dots that hop in turn, for as long as they are on screen.
+class ThinkingDots extends StatefulWidget {
+  const ThinkingDots({super.key});
+
+  @override
+  State<ThinkingDots> createState() => _ThinkingDotsState();
+}
+
+class _ThinkingDotsState extends State<ThinkingDots>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 1100))
+    ..repeat();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.palette.moss;
+    return ExcludeSemantics(
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (_, _) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < 3; i++)
+              Builder(builder: (_) {
+                final t = (_c.value - i * 0.16) % 1.0;
+                final hop = t < 0.5 ? math.sin(t * 2 * math.pi) : 0.0;
+                return Transform.translate(
+                  offset: Offset(0, -6 * hop),
+                  child: Container(
+                    width: 8,
+                    height: 8,
+                    margin: const EdgeInsets.symmetric(horizontal: 2),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: color.withValues(alpha: 0.45 + 0.55 * hop),
+                    ),
+                  ),
+                );
+              }),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Reading width for a bottom sheet, only as tall as its content ([Readable]
+/// centres, which stretches a sheet over the board); scrolls when that is
+/// more than the screen.
+class _SheetWidth extends StatelessWidget {
+  const _SheetWidth({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Align(
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: SingleChildScrollView(child: child),
+        ),
+      );
 }

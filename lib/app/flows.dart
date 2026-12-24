@@ -52,7 +52,14 @@ abstract final class Flows {
           app.progress.dueCards(limit: limit * 2).map((c) => c.pattern));
 
   /// Waits for [loads]; says so and returns false when they fail (offline).
+  /// Also false while another session is still loading, so a double tap
+  /// doesn't open it twice.
   static Future<bool> _fetch(BuildContext context, List<Future<void>> loads) async {
+    if (_fetching) {
+      Future.wait(loads).ignore();
+      return false;
+    }
+    _fetching = true;
     try {
       await Future.wait(loads);
       return true;
@@ -63,8 +70,12 @@ abstract final class Flows {
             content: Text('Couldn\'t load this lesson. Check your connection and try again.')));
       }
       return false;
+    } finally {
+      _fetching = false;
     }
   }
+
+  static bool _fetching = false;
 
   /// "Continue": the next lesson on the path, with a warm-up.
   static Future<void> continuePath(BuildContext context) async {
