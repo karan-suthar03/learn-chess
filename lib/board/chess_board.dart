@@ -116,6 +116,10 @@ class _ChessBoardState extends State<ChessBoard>
   int? _dragFrom;
   Offset? _dragPos;
   Move? _pendingPromotion;
+
+  /// The last move made by dropping a piece. The learner already carried that
+  /// piece to its square, so it must not slide there again.
+  Move? _dropped;
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),
@@ -127,6 +131,9 @@ class _ChessBoardState extends State<ChessBoard>
     if (old.position.fen != widget.position.fen) {
       _selected = null;
       _pendingPromotion = null;
+    }
+    if (old.lastMove != widget.lastMove && widget.lastMove != _dropped) {
+      _dropped = null;
     }
   }
 
@@ -195,12 +202,14 @@ class _ChessBoardState extends State<ChessBoard>
     }
   }
 
-  void _commit(List<Move> candidates) {
+  void _commit(List<Move> candidates, {bool dropped = false}) {
+    _dropped = null;
     if (candidates.length > 1 && candidates.first.promotion != null) {
       setState(() => _pendingPromotion = candidates.first);
       return;
     }
     setState(() => _selected = null);
+    if (dropped) _dropped = candidates.first;
     widget.onMove?.call(candidates.first);
   }
 
@@ -292,10 +301,11 @@ class _ChessBoardState extends State<ChessBoard>
           child: img,
         );
       }
-      // Animate the piece that just moved (and the rook when castling).
+      // Animate the piece that just moved (and the rook when castling). A
+      // piece dropped by hand is already there; only its rook still slides.
       Offset? startOffset;
       if (widget.animateLastMove && last != null) {
-        if (sq == last.to && w.contains(last.from)) {
+        if (sq == last.to && last != _dropped && w.contains(last.from)) {
           startOffset = Offset(
               (_col(last.from) - _col(sq)) * cell, (_row(last.from) - _row(sq)) * cell);
         }
@@ -481,7 +491,7 @@ class _ChessBoardState extends State<ChessBoard>
           if (to == null || to == from) return;
           final candidates = _moves(from).where((m) => m.to == to).toList();
           if (candidates.isNotEmpty) {
-            _commit(candidates);
+            _commit(candidates, dropped: true);
           } else {
             setState(() => _selected = null);
           }
