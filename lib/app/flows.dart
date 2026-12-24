@@ -105,7 +105,11 @@ abstract final class Flows {
     Lesson? lesson,
   }) async {
     final app = AppScope.read(context);
-    final result = await Navigator.of(context).push<SessionResult>(
+    // Don't use [context] after the session: the button that started it may be
+    // gone by then (the home screen is laid out anew when the window is
+    // resized or the phone turned, and a finished stage folds away).
+    final navigator = Navigator.of(context);
+    final result = await navigator.push<SessionResult>(
       MaterialPageRoute(
         builder: (_) => lessons.LessonScreen(
           title: title,
@@ -115,7 +119,7 @@ abstract final class Flows {
         ),
       ),
     );
-    if (result == null || !context.mounted) return;
+    if (result == null) return;
     final progress = app.progress;
     final wasDone = lesson != null && progress.isDone(lesson.id);
     final streakBefore = progress.streak;
@@ -140,10 +144,15 @@ abstract final class Flows {
       items: result.outcomes.length,
       good: result.outcomes.where((o) => o.recall != Recall.again).length,
     );
-    await progress.save();
+    try {
+      await progress.save();
+    } catch (e) {
+      // Kept in memory, and written with the next save.
+      debugPrint('Could not save progress: $e');
+    }
     app.sounds.lessonComplete();
-    if (!context.mounted) return;
-    await Navigator.of(context).push(MaterialPageRoute(
+    if (!navigator.mounted) return;
+    await navigator.push(MaterialPageRoute(
       builder: (_) => LessonCompleteScreen(
         title: lesson?.title ?? title,
         result: result,
